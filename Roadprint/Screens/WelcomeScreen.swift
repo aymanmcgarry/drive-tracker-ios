@@ -19,6 +19,26 @@ struct WelcomeScreen: View {
     }
 }
 
+/// Comes right before the iPhone asks about location.
+struct WhyLocationScreen: View {
+    @Environment(Model.self) private var model
+
+    var body: some View {
+        MapAndSigns(map: .init(lines: [ExampleDrive.line], canMove: false), lap: 64) {
+            Sign(color: .signBlue) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Your location\ndraws the line").font(.road(38)).minimumScaleFactor(0.7)
+                    Text("A drive to the beach becomes a line on your map.").font(.road(17, .semibold))
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 14).padding(.vertical, 16)
+            }
+            Text("Used only while you record. It stays on this iPhone.").note().padding(.top, 18).padding(.bottom, 16)
+            Button("Continue") { model.recorder.ask() }.buttonStyle(.road)
+        }
+    }
+}
+
 /// Shown when the phone won't tell the app where it is.
 struct LocationScreen: View {
     @Environment(Model.self) private var model

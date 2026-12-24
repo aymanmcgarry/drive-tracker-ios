@@ -38,10 +38,10 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIRequiredDeviceCapabilities: [arm64]
         UIAppFonts: &fonts [Overpass-SemiBold.ttf, Overpass-Bold.ttf, Overpass-ExtraBold.ttf]
-        NSPhotoLibraryAddUsageDescription: Saves the picture you made to your photos.
-        NSLocationWhenInUseUsageDescription: Your location draws your drives on the map. It stays on this iPhone.
+        NSPhotoLibraryAddUsageDescription: When you tap Save Image, the poster or share picture you made is added to your photos. For example, your December road poster. Roadprint can’t see your other photos.
+        NSLocationWhenInUseUsageDescription: While you record a drive, your location draws its line on your map and measures how far you went. For example, a Sunday drive along the coast. It stays on this iPhone.
         NSLocationTemporaryUsageDescriptionDictionary:
-          Draw: Your exact location is needed to draw the roads you drive. It stays on this iPhone.
+          Draw: Your exact location shows which road you took. For example, the coast road and not the highway beside it. It stays on this iPhone.
   RoadprintWidgets:
     type: app-extension
     platform: iOS
@@ -60,7 +60,7 @@ targets:
   RoadprintTests:
     type: bundle.unit-test
     platform: iOS
-    sources: [Tests/AppTests, { path: Roadprint.storekit, buildPhase: resources }]
+    sources: [Tests/AppTests, Later, { path: Roadprint.storekit, buildPhase: resources }]
     dependencies: [{ target: Roadprint }]
     settings: { base: { GENERATE_INFOPLIST_FILE: YES } }
   RoadprintUITests:

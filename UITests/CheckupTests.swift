@@ -136,10 +136,13 @@ final class CheckupTests: XCTestCase {
     }
 
     /// Saying no first, then changing one's mind in Settings.
-    func testAllowingLocationLater() {
+    func testAllowingLocationLater() throws {
         app.resetAuthorizationStatus(for: .location)
         open(.normal, "-freshStart")
         press("Start a drive")
+        waitFor("draws the line")
+        try check("why location")
+        press("Continue")
         let phone = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         XCTAssertTrue(phone.buttons["Don’t Allow"].waitForExistence(timeout: 10))
         phone.buttons["Don’t Allow"].tap()

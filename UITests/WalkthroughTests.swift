@@ -59,6 +59,9 @@ final class WalkthroughTests: XCTestCase {
         XCTAssertTrue(app.buttons["Start a drive"].waitForExistence(timeout: 20))
         keep("01-first-open", after: 4)
         tap("Start a drive")
+        XCTAssertTrue(app.buttons["Continue"].waitForExistence(timeout: 10))
+        keep("01b-why-location", after: 3)
+        tap("Continue")
         XCTAssertTrue(phone.buttons["Allow While Using App"].waitForExistence(timeout: 10))
         keep("02-allow-location")
         phone.buttons["Allow While Using App"].tap()
@@ -107,6 +110,7 @@ final class WalkthroughTests: XCTestCase {
         app.resetAuthorizationStatus(for: .location)
         open("-freshStart")
         tap("Start a drive")
+        tap("Continue")
         XCTAssertTrue(phone.buttons["Don’t Allow"].waitForExistence(timeout: 10))
         phone.buttons["Don’t Allow"].tap()
         XCTAssertTrue(app.buttons["Open Settings"].waitForExistence(timeout: 10))
@@ -192,22 +196,17 @@ final class WalkthroughTests: XCTestCase {
         keep("17b-plan-ended", after: 3)
     }
 
-    /// Every style with the person's own roads. Looking is free, sharing is part of the plan.
+    /// The person's own roads as a poster. Looking is free, sharing is part of the plan.
     func testRoadPosters() {
         open("-demo", "21")
         tap("Road posters")
-        XCTAssertTrue(text("Poster of December, Highway sign").waitForExistence(timeout: 20))
+        XCTAssertTrue(text("Poster of December, Night drive").waitForExistence(timeout: 20))
         keep("19-road-posters")
+        tap("Highway sign")
+        XCTAssertTrue(text("Poster of December, Highway sign").waitForExistence(timeout: 10))
+        keep("19b-another-style")
         tap("Share poster")
         XCTAssertTrue(app.buttons["Start for $4.99 a month"].waitForExistence(timeout: 15))
-        open("-demo", "21", "-month", "2027-06")
-        tap("Road posters")
-        XCTAssertTrue(text("New this month: Mileposts").waitForExistence(timeout: 20))
-        keep("19b-posters-in-june")
-        for name in ["Sunset", "Road work", "Calendar", "Trail board", "Night drive", "Highway sign"] {
-            tap(name)
-            XCTAssertTrue(text("Poster of December, \(name)").waitForExistence(timeout: 10))
-        }
     }
 
     func testSettings() {

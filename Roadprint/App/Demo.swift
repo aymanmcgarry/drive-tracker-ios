@@ -6,7 +6,6 @@ import Foundation
 ///
 /// `-demo 21` opens the app with 21 drives. `-freshStart` opens it empty. `-parked` shows a drive the app saved by itself,
 /// and `-cutOff` one that was still going when the phone turned off.
-/// `-month 2027-03` pretends it is that month, for the posters.
 enum Demo {
     private struct Sample {
         var name: String, day: Int, minutes: Double, line: String
@@ -26,10 +25,6 @@ enum Demo {
         let preferences = Preferences(store)
         preferences.distance = .miles
         let model = Model(files: files, preferences: preferences)
-        if let index = arguments.firstIndex(of: "-month") {
-            let parts = arguments[index + 1].split(separator: "-").compactMap { Int($0) }, month = Month(year: parts[0], month: parts[1])
-            model.now = { month.first }
-        }
         if arguments.contains("-parked") { model.recorder.onFinish(unfinished(), unfinished().lastTime, .parked) }
         return model
     }

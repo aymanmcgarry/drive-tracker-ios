@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One month of the person's own roads as a poster, in a style that changes every month.
+/// One month of the person's own roads as a poster, in a choice of styles.
 /// Everyone can look. Sharing is part of the plan.
 struct PostersScreen: View {
     @Environment(Model.self) private var model
@@ -8,11 +8,11 @@ struct PostersScreen: View {
     @State private var style: PosterStyle?
     @State private var month: Month?
     @State private var picture: UIImage?
-    @State private var small: [PosterStyle: UIImage] = [:]
+    @State private var small: [String: UIImage] = [:]
     @State private var isPaying = false
 
     private var months: [RoadMonth] { RoadMonth.all(model.drives) }
-    private var shown: PosterStyle { style ?? PosterStyle.open(in: model.month)[0] }
+    private var shown: PosterStyle { style ?? .newest }
 
     var body: some View {
         @Bindable var preferences = model.preferences
@@ -25,7 +25,7 @@ struct PostersScreen: View {
                 VStack(alignment: .leading, spacing: 0) {
                     preview(roadMonth).padding(.vertical, 16)
                     if months.count > 1 { monthPicker(months, picked: roadMonth?.month).padding(.bottom, 16) }
-                    Text(news).font(.road(18)).padding(.horizontal, 24).padding(.bottom, 8)
+                    Text("Style").font(.road(18)).padding(.horizontal, 24).padding(.bottom, 8)
                     styles
                     Toggle(isOn: $preferences.hidesEnds) {
                         VStack(alignment: .leading, spacing: 2) {
@@ -55,7 +55,7 @@ struct PostersScreen: View {
         .presentationBackground(.white)
         .sheet(isPresented: $isPaying) { PayScreen() }
         .task(id: "\(roadMonth?.id ?? 0) \(preferences.hidesEnds) \(model.drives.count)") { paint(roadMonth, all: true) }
-        .onChange(of: style) { paint(roadMonth, all: false) }
+        .onChange(of: style?.id) { paint(roadMonth, all: false) }
     }
 
     private func isEmpty(_ month: RoadMonth?) -> Bool {
@@ -80,7 +80,7 @@ struct PostersScreen: View {
                 ForEach(months) { item in
                     let isPicked = item.month == picked
                     Button { month = item.month } label: {
-                        Text(item.month.year == model.month.year ? item.month.name : "\(item.month.name) \(String(item.month.year))").font(.road(16, .bold))
+                        Text(item.month.year == Month(.now).year ? item.month.name : "\(item.month.name) \(String(item.month.year))").font(.road(16, .bold))
                             .foregroundStyle(isPicked ? .white : Color.ink)
                             .padding(.horizontal, 16).frame(minHeight: 44)
                             .background(isPicked ? Color.signGreen : .paper, in: .rect(cornerRadius: 11))
@@ -93,23 +93,12 @@ struct PostersScreen: View {
         .scrollIndicators(.hidden)
     }
 
-    /// What is new and what comes next, by name.
-    private var news: String {
-        if let new = PosterStyle.new(in: model.month) { return say("New this month: \(new.name)") }
-        if let next = PosterStyle.coming(after: model.month).first { return say("Coming in \(next.opens!.name): \(next.name)") }
-        return say("Styles")
-    }
-
     private var styles: some View {
         ScrollView(.horizontal) {
             HStack(alignment: .top, spacing: 12) {
-                ForEach(PosterStyle.open(in: model.month)) { item in
-                    Button { style = item } label: { tile(item, note: item == PosterStyle.new(in: model.month) ? say("New") : " ") }
+                ForEach(PosterStyle.all) { item in
+                    Button { style = item } label: { tile(item) }
                         .accessibilityLabel(item.name).accessibilityAddTraits(item == shown ? .isSelected : [])
-                }
-                ForEach(PosterStyle.coming(after: model.month)) { item in
-                    tile(item, note: item.opens!.name).accessibilityElement(children: .ignore)
-                        .accessibilityLabel("\(item.name), coming in \(item.opens!.name)")
                 }
             }
             .buttonStyle(.plain).padding(.horizontal, 18)
@@ -117,21 +106,15 @@ struct PostersScreen: View {
         .scrollIndicators(.hidden)
     }
 
-    private func tile(_ item: PosterStyle, note: String) -> some View {
-        let isOpen = item.isOpen(in: model.month)
-        return VStack(spacing: 5) {
-            ZStack {
-                if isOpen, let image = small[item] {
-                    Image(uiImage: image).resizable()
-                } else {
-                    Color.paper
-                    if !isOpen { Image(systemName: "calendar").font(.system(size: 22, weight: .semibold)).foregroundStyle(Color.quiet) }
-                }
+    private func tile(_ item: PosterStyle) -> some View {
+        VStack(spacing: 5) {
+            Group {
+                if let image = small[item.id] { Image(uiImage: image).resizable() } else { Color.paper }
             }
             .frame(width: 70, height: 105).clipShape(.rect(cornerRadius: 6))
             .padding(4).overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(Color.ink, lineWidth: item == shown ? 3 : 0) }
             Text(item.name).font(.road(14, .bold)).foregroundStyle(Color.ink)
-            Text(note).font(.road(14, .semibold)).foregroundStyle(Color.quiet)
+            Text(item == .newest ? "New" : " ").font(.road(14, .semibold)).foregroundStyle(Color.quiet)
         }
         .lineLimit(1).minimumScaleFactor(0.8).frame(width: 92)
     }
@@ -141,6 +124,6 @@ struct PostersScreen: View {
         let content = PosterContent(month, distance: model.preferences.distance, hidesEnds: model.preferences.hidesEnds)
         picture = PosterPainter.image(shown, content)
         guard all else { return }
-        for item in PosterStyle.open(in: model.month) { small[item] = PosterPainter.image(item, content, scale: 0.7) }
+        for item in PosterStyle.all { small[item.id] = PosterPainter.image(item, content, scale: 0.7) }
     }
 }

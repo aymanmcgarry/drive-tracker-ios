@@ -11,27 +11,6 @@ final class PosterTests: XCTestCase {
         return Drive(name: day, start: start, end: start + 600, meters: meters, path: path, color: 0)
     }
 
-    func testOneStyleIsAlwaysThereAndSixComeOneAMonth() {
-        let december = Month(year: 2026, month: 12)
-        XCTAssertEqual(PosterStyle.open(in: december), [.guideSign])
-        XCTAssertNil(PosterStyle.new(in: december))
-        XCTAssertEqual(PosterStyle.coming(after: december).count, 6)
-        let months = PosterStyle.allCases.compactMap(\.opens)
-        XCTAssertEqual(months.count, 6)
-        for (one, next) in zip(months, months.dropFirst()) { XCTAssertEqual(next.id, one.id + 1, "no month is left out") }
-        XCTAssertEqual(Set(PosterStyle.allCases.map(\.name)).count, PosterStyle.allCases.count)
-    }
-
-    func testANewStyleOpensInItsMonthAndStaysOpen() {
-        let march = Month(year: 2027, month: 3)
-        XCTAssertEqual(PosterStyle.open(in: march), [.calendar, .trailBoard, .nightDrive, .guideSign])
-        XCTAssertEqual(PosterStyle.new(in: march), .calendar)
-        XCTAssertEqual(PosterStyle.coming(after: march), [.roadWork, .sunset, .mileposts])
-        let later = Month(year: 2028, month: 1)
-        XCTAssertEqual(PosterStyle.open(in: later).count, 7)
-        XCTAssertNil(PosterStyle.new(in: later), "so the app can stop promising")
-    }
-
     func testMonthsAreTheSameInEveryCalendarAndZone() {
         let edge = ISO8601DateFormatter().date(from: "2027-02-01T03:00:00Z")!
         XCTAssertEqual(Month(edge, zone: utc), Month(year: 2027, month: 2))

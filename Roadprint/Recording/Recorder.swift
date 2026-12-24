@@ -22,6 +22,9 @@ final class Recorder: NSObject {
     @ObservationIgnored private var wantsToStart = false
     @ObservationIgnored private var clock: Timer?
 
+    /// The screen before the iPhone's own question about location.
+    private(set) var isExplaining = false
+
     init(files: DriveFiles) {
         self.files = files
         super.init()
@@ -34,17 +37,26 @@ final class Recorder: NSObject {
 
     // MARK: Start and end
 
-    /// Asks for location the first time, then starts.
+    /// Explains location the first time, then starts.
     func start() {
         guard !isRecording else { return }
+        if manager.authorizationStatus == .notDetermined { return isExplaining = true }
         wantsToStart = true
         proceed()
     }
 
+    /// The person read why location is needed, so now the iPhone may ask.
+    func ask() {
+        wantsToStart = true
+        manager.requestWhenInUseAuthorization()
+    }
+
     private func proceed() {
         guard wantsToStart else { return }
-        switch manager.authorizationStatus {
-        case .notDetermined: manager.requestWhenInUseAuthorization()
+        let status = manager.authorizationStatus
+        guard status != .notDetermined else { return }
+        isExplaining = false
+        switch status {
         case .denied, .restricted: stopAsking(.off)
         default:
             if manager.accuracyAuthorization == .fullAccuracy { return begin(DriveTracker(started: now())) }

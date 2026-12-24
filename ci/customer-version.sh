@@ -3,7 +3,7 @@
 app="$1"; bad=0
 [ -d "$app" ] || { echo "no app at $app"; exit 1; }
 everything=$(find "$app" -type f \( -perm -u+x -o -name '*.plist' -o -name '*.dylib' \) -exec strings - {} +)
-for word in "-freshStart" "-cutOff" "-parked" "-month" "Tomales Point" "Lighthouse road" "lorem"; do
+for word in "-freshStart" "-cutOff" "-parked" "Trail board" "Road work" "Mileposts" "Tomales Point" "Lighthouse road" "lorem"; do
   if grep -qiF -- "$word" <<< "$everything"; then echo "FOUND $word"; bad=1; fi
 done
 if find "$app" -name '*.storekit' | grep .; then echo "FOUND the pretend store"; bad=1; fi

@@ -1,45 +1,5 @@
 import Foundation
 
-/// The looks a road poster can have. One is always there. The others open in their month, and all of them are in the app from the start.
-/// Keep at least three months ahead: add new cases here and draw them in PosterPainter.
-enum PosterStyle: String, CaseIterable, Identifiable {
-    case guideSign, nightDrive, trailBoard, calendar, roadWork, sunset, mileposts
-
-    var id: Self { self }
-
-    var name: String {
-        switch self {
-        case .guideSign: say("Highway sign")
-        case .nightDrive: say("Night drive")
-        case .trailBoard: say("Trail board")
-        case .calendar: say("Calendar")
-        case .roadWork: say("Road work")
-        case .sunset: say("Sunset")
-        case .mileposts: say("Mileposts")
-        }
-    }
-
-    /// The month it is new. Nil for the one that is always there.
-    var opens: Month? {
-        switch self {
-        case .guideSign: nil
-        case .nightDrive: Month(year: 2027, month: 1)
-        case .trailBoard: Month(year: 2027, month: 2)
-        case .calendar: Month(year: 2027, month: 3)
-        case .roadWork: Month(year: 2027, month: 4)
-        case .sunset: Month(year: 2027, month: 5)
-        case .mileposts: Month(year: 2027, month: 6)
-        }
-    }
-
-    func isOpen(in month: Month) -> Bool { opens.map { $0 <= month } ?? true }
-
-    /// Newest first, so the latest one is picked.
-    static func open(in month: Month) -> [PosterStyle] { allCases.filter { $0.isOpen(in: month) }.reversed() }
-    static func new(in month: Month) -> PosterStyle? { allCases.first { $0.opens == month } }
-    static func coming(after month: Month) -> [PosterStyle] { allCases.filter { !$0.isOpen(in: month) } }
-}
-
 /// A month of a year, always counted the same way, whatever calendar the iPhone shows.
 struct Month: Hashable, Comparable, Identifiable {
     var year: Int

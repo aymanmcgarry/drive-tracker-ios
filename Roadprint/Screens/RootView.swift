@@ -9,6 +9,8 @@ struct RootView: View {
         Group {
             if model.recorder.isRecording {
                 RecordingScreen()
+            } else if model.recorder.isExplaining {
+                WhyLocationScreen()
             } else if let problem = model.recorder.problem {
                 LocationScreen(problem: problem)
             } else if let saved = model.saved, let drive = model.drive(saved.id) {

@@ -80,7 +80,7 @@ struct PayScreen: View {
                 VStack(alignment: .leading, spacing: 0) {
                     part(olderTitle, olderNames)
                     HStack(spacing: 14) {
-                        part(posterTitle, posterNews)
+                        part(say("A new road poster style every month"), say("Made from your own drives. The newest is \(PosterStyle.newest.name)."))
                         if let poster {
                             Image(uiImage: poster).resizable().frame(width: 74, height: 111).clipShape(.rect(cornerRadius: 4))
                                 .overlay { RoundedRectangle(cornerRadius: 4).strokeBorder(.white, lineWidth: 2) }
@@ -122,22 +122,10 @@ struct PayScreen: View {
         return say("\(gray[0].name), \(gray[1].name) and \(gray.count - 2) more")
     }
 
-    /// Promises a new style every month only while there is one.
-    private var posterTitle: String {
-        let isRunning = PosterStyle.new(in: model.month) != nil || !PosterStyle.coming(after: model.month).isEmpty
-        return isRunning ? say("A new road poster style every month") : say("Road posters in \(PosterStyle.allCases.count) styles")
-    }
-
-    private var posterNews: String {
-        if let new = PosterStyle.new(in: model.month) { return say("Made from your own drives. New now: \(new.name).") }
-        if let next = PosterStyle.coming(after: model.month).first { return say("Made from your own drives. \(next.name) comes in \(next.opens!.name).") }
-        return say("Made from your own drives.")
-    }
-
     private func paintPoster() {
         guard let month = RoadMonth.all(model.drives).first else { return }
         let content = PosterContent(month, distance: model.preferences.distance, hidesEnds: model.preferences.hidesEnds)
-        poster = PosterPainter.image(PosterStyle.open(in: model.month)[0], content, scale: 1.5)
+        poster = PosterPainter.image(.newest, content, scale: 1.5)
     }
 
     private var post: some View { Color.signGray.frame(width: 12, height: 40) }

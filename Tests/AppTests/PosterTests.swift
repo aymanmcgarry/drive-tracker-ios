@@ -1,9 +1,17 @@
 import XCTest
 @testable import Roadprint
 
-/// Draws every poster for real and keeps the pictures to look at.
+/// Draws every poster for real and keeps the pictures to look at, also the ones that wait in `Later/`.
 @MainActor
 final class PosterTests: XCTestCase {
+    private let styles = PosterStyle.all + [.trailBoard, .calendar, .roadWork, .sunset, .mileposts]
+
+    func testEveryStyleHasItsOwnName() {
+        XCTAssertGreaterThan(PosterStyle.all.count, 1)
+        XCTAssertEqual(Set(styles.map(\.id)).count, styles.count)
+        XCTAssertEqual(Set(styles.map(\.name)).count, styles.count)
+    }
+
     private func content(_ drives: [Drive], hidesEnds: Bool = true, distance: Distance = .miles) throws -> PosterContent {
         PosterContent(try XCTUnwrap(RoadMonth.all(drives).first), distance: distance, hidesEnds: hidesEnds)
     }
@@ -12,17 +20,17 @@ final class PosterTests: XCTestCase {
         let month = try content(Demo.drives(21))
         XCTAssertEqual(month.month.drives.count, 10)
         var seen = Set<Data>()
-        for style in PosterStyle.allCases {
+        for style in styles {
             let picture = PosterPainter.image(style, month)
             XCTAssertEqual(picture.cgImage?.width, 1080)
             XCTAssertEqual(picture.cgImage?.height, 1620)
             seen.insert(try XCTUnwrap(picture.pngData()))
             let kept = XCTAttachment(image: picture)
-            kept.name = "poster-\(style.rawValue)"
+            kept.name = "poster-\(style.id)"
             kept.lifetime = .keepAlways
             add(kept)
         }
-        XCTAssertEqual(seen.count, PosterStyle.allCases.count, "every style looks different")
+        XCTAssertEqual(seen.count, styles.count, "every style looks different")
     }
 
     func testOddMonthsStillDraw() throws {
@@ -40,9 +48,9 @@ final class PosterTests: XCTestCase {
         for (name, drives, hides) in months {
             let month = try content(drives, hidesEnds: hides, distance: .kilometers)
             if name == "too-short" { XCTAssertTrue(month.roads.isEmpty, "never draws the way home") }
-            for style in PosterStyle.allCases {
+            for style in styles {
                 let kept = XCTAttachment(image: PosterPainter.image(style, month, scale: 1))
-                kept.name = "poster-\(name)-\(style.rawValue)"
+                kept.name = "poster-\(name)-\(style.id)"
                 kept.lifetime = .keepAlways
                 add(kept)
             }
@@ -51,7 +59,7 @@ final class PosterTests: XCTestCase {
 
     func testAPosterIsQuick() throws {
         let month = try content(Demo.drives(21)), start = Date.now
-        for style in PosterStyle.allCases { _ = PosterPainter.image(style, month) }
+        for style in styles { _ = PosterPainter.image(style, month) }
         XCTAssertLessThan(Date.now.timeIntervalSince(start), 4)
     }
 }

@@ -11,9 +11,10 @@ Working name: Roadprint. Press one button, drive, and the route is drawn on a ma
 - `Widgets/`: the miles on the Lock Screen and the Lock Screen button
 - `project.yml`: the Xcode project is made from this with `xcodegen generate`
 - Mac check: Actions, Check, Run workflow. By hand only. It goes through a list of iPhones and an iPad (`ci/devices.sh`), and makes sure the customer version holds no test data (`ci/customer-version.sh`). Results land on `check-results-26` and `check-results-27`
-- Test launches: `-freshStart`, `-demo 21`, `-parked`, `-cutOff`, `-month 2027-03` (debug builds only)
+- Test launches: `-freshStart`, `-demo 21`, `-parked`, `-cutOff` (debug builds only)
 - Plan: `roadprint.allroads.month`, "All Roads", $4.99 a month, no trial. It opens drives older than the latest 10 and lets people share road posters. When it ends, older drives turn gray, stay saved and can still be exported
-- Road posters: `Core/Posters.swift` says which style opens in which month, `Look/PosterPainter.swift` draws them, without any map. All styles are inside the app from the start and the app lists what is coming. The last one is dated June 2027. Add six more before that, and move the dates if the launch moves
+- Road posters: `Roadprint/Posters/`, one file per style, drawn without any map. Version 1.0 has Highway sign and Night drive. Each month's update adds one: move its file from `Later/` into `Roadprint/Posters/` and put it first in `PosterStyle.all`. `Later/` is only built into the tests, never into the app (`ci/customer-version.sh` checks). Five are waiting there. The app never locks anything by date and never lists what is coming
+- `docs/outside-testers.md`: a dated record of what outside testers said and what changed. Never a name, and nothing made up
 
 ## Design
 
