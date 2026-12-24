@@ -10,14 +10,12 @@ Working name: Roadprint. Press one button, drive, and the route is drawn on a ma
 - `Roadprint/`: the app (SwiftUI, iOS 18 and later). `Recording/Recorder.swift` listens to the GPS
 - `Widgets/`: the miles on the Lock Screen and the Lock Screen button
 - `project.yml`: the Xcode project is made from this with `xcodegen generate`
-- Mac check: Actions, Check, Run workflow. By hand only. Results land on the `check-results` branch
+- Mac check: Actions, Check, Run workflow. By hand only. Results land on the `check-results` branch, or `check-results-small` when a kind of iPhone is named
 - Test launches: `-freshStart`, `-demo 21`, `-parked`, `-cutOff` (debug builds only)
 - Purchase: `roadprint.map.once`, $34.99 paid once. No subscription
 
 ## Design
 
-- Plan: https://claude.ai/artifact/AqMj5qukhZpeCD4qBFbeGf
-- Design page: https://claude.ai/artifact/1MZLAS68mKCmm9QBpe3sEy
 - `design/five-looks.jpg`, `design/five-logos.jpg`, `design/every-step-road-signs.jpg` (current), `design/paywall.png`
 - `design/logos/`: the five logos as SVG
 - `design/source/`: scripts that draw the mockups (their paths point at `/tmp/w`)
@@ -26,7 +24,8 @@ Working name: Roadprint. Press one button, drive, and the route is drawn on a ma
 
 - No server, no account, no outside packages. Apple's built-in maps only.
 - "While Using" location only, never "Always". Never show or share top speed.
-- Mac builds are started by hand only, to stay inside the free minutes.
+- Mac builds are started by hand, a few at a time.
+- This repo is public: no secrets, names, email addresses or private notes.
 
 ## Credits for the mockups
 

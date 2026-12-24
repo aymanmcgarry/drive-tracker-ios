@@ -14,7 +14,7 @@ on:
       device:
         description: "Kind of iPhone, like iPhone 16e. Empty uses a recent one"
         default: ""
-concurrency: { group: check, cancel-in-progress: true }
+concurrency: { group: "check-${{ inputs.device }}", cancel-in-progress: true }
 permissions: { contents: write } # only to save the results on their own branch
 jobs:
   check:
@@ -52,6 +52,6 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/r" && cp -r pictures "$RUNNER_TEMP/r/" 2>/dev/null || true
           cp ./*.log "$RUNNER_TEMP/r/" 2>/dev/null || true
-          cd "$RUNNER_TEMP/r" && git init -q -b check-results && git add -A
+          cd "$RUNNER_TEMP/r" && git init -q -b "check-results${{ inputs.device && '-small' }}" && git add -A
           git -c user.name=check -c user.email=check@users.noreply.github.com commit -qm "Results of ${{ github.sha }}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" check-results
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD
