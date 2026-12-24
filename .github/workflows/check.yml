@@ -1,34 +1,26 @@
-# Started by hand only. Builds once per Xcode, then goes through a list of devices.
+# Started by hand only. Builds once, then tests on one device, or on a few with ; between them.
 name: Check
 on:
   workflow_dispatch:
     inputs:
-      where:
-        description: "26 is Xcode 26.2 with older iPhones, 27 is Xcode 27 with the newest"
+      xcode:
+        description: "26 for iOS 18 and 26 (long line), 27 for iOS 27"
         type: choice
-        options: [both, "26", "27"]
-        default: "26"
-      only:
-        description: "Tests to run on every device, like RoadprintUITests/WalkthroughTests/testARealDrive. Empty runs each device's own list"
-        default: ""
+        options: ["26", "27"]
+        default: "27"
       devices:
-        description: "Devices to use, like iPhone 17@27.2;iPad (A16)@27.2. Empty uses the whole list"
+        description: "Name@iOS=list. The lists are all, screens, drive, taps. The full round is in ci/devices.sh"
+        default: "iPhone 17@27.2=all"
+      only:
+        description: "Only these tests, like RoadprintUITests/WalkthroughTests/testARealDrive"
         default: ""
-concurrency: { group: "check-${{ inputs.where }}", cancel-in-progress: true }
+concurrency: { group: check, cancel-in-progress: false } # one Mac at a time
 permissions: { contents: write } # only to save the results on their own branch
 jobs:
   check:
-    strategy:
-      fail-fast: false
-      max-parallel: 1
-      matrix:
-        xcode: ${{ fromJSON(inputs.where == 'both' && '["26", "27"]' || format('["{0}"]', inputs.where)) }}
-    runs-on: ${{ matrix.xcode == '26' && 'macos-15' || 'xcode-27' }}
-    timeout-minutes: 100
-    env:
-      XCODE: ${{ matrix.xcode }}
-      EVERY_26: "iPhone 17@26.2=all;iPhone SE (3rd generation)@26.2=screens;iPhone 16@18=drive"
-      EVERY_27: "iPhone 17@27.2=all;iPhone 18 Pro Max@27.2=screens;iPad (A16)@27.2=screens;iPhone Duo@27.2=screens;iPhone 17@27.2=taps"
+    runs-on: ${{ inputs.xcode == '26' && 'macos-15' || 'xcode-27' }}
+    timeout-minutes: 60
+    env: { XCODE: "${{ inputs.xcode }}" }
     steps:
       - uses: actions/checkout@v4
       - name: Make the project
@@ -44,7 +36,7 @@ jobs:
           bash ci/customer-version.sh "$(find release/Build/Products -name Roadprint.app -maxdepth 3 | head -1)" | tee out/customer-version.txt
       - name: Test on each device
         if: always()
-        env: { DEVICES: "${{ inputs.devices || (matrix.xcode == '26' && env.EVERY_26 || env.EVERY_27) }}", ONLY: "${{ inputs.only }}" }
+        env: { DEVICES: "${{ inputs.devices }}", ONLY: "${{ inputs.only }}" }
         run: bash ci/devices.sh
       - name: Save logs and screenshots on their own branch
         if: always()

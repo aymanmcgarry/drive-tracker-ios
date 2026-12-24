@@ -1,5 +1,8 @@
 #!/bin/bash
 # DEVICES is a list like "iPhone 17@26.2=all;iPad (A16)@27.2=screens". Each one gets a folder in out/.
+# The full round before a submission:
+#   Xcode 26: iPhone 17@26.2=all  iPhone SE (3rd generation)@26.2=screens  iPhone 16@18=drive
+#   Xcode 27: iPhone 17@27.2=all  iPhone 18 Pro Max@27.2=screens  iPad (A16)@27.2=screens  iPhone Duo@27.2=screens  iPhone 17@27.2=taps
 failed=0
 IFS=';' read -ra list <<< "$DEVICES"
 for entry in "${list[@]}"; do
