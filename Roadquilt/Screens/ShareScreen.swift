@@ -25,7 +25,7 @@ struct ShareScreen: View {
             Toggle(isOn: $preferences.hidesEnds) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Hide where I start and stop").font(.road(18))
-                    Text("Cuts the first and last half mile").font(.road(15, .semibold)).foregroundStyle(Color.quiet)
+                    Text(preferences.distance.homeCut).font(.road(15, .semibold)).foregroundStyle(Color.quiet)
                 }
             }
             .tint(.signGreen).padding(.horizontal, 6)

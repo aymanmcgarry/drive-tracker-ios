@@ -2031,6 +2031,122 @@
         }
       }
     },
+    "Cuts the first and last 800 m": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Entfernt die ersten und letzten 800 Meter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quita los primeros y los últimos 800 metros"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quita los primeros y los últimos 800 metros"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Retire les 800 premiers et derniers mètres"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Toglie i primi e gli ultimi 800 metri"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "最初と最後の約800メートルを省きます"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "처음과 마지막 800m를 잘라내요"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Corta os primeiros e os últimos 800 metros"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "裁掉最前和最後800 公尺"
+          }
+        }
+      }
+    },
+    "Cuts the first and last 800 m of every drive": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Entfernt die ersten und letzten 800 Meter jeder Fahrt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quita los primeros y los últimos 800 metros de cada viaje"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quita los primeros y los últimos 800 metros de cada viaje"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Retire les 800 premiers et derniers mètres de chaque trajet"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Toglie i primi e gli ultimi 800 metri di ogni viaggio"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "各ドライブの最初と最後の約800メートルを省きます"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "모든 드라이브의 처음과 마지막 800m를 잘라내요"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Corta os primeiros e os últimos 800 metros de cada trajeto"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "裁掉每趟行程最前和最後800 公尺"
+          }
+        }
+      }
+    },
     "Cuts the first and last half mile": {
       "localizations": {
         "de": {

@@ -8,6 +8,10 @@ enum Distance: String, CaseIterable {
     var short: String { self == .miles ? say("mi") : say("km") }
     var speedWord: String { self == .miles ? say("mph") : say("km/h") }
 
+    /// What hiding your home does to one drive, in the units the person picked. See Path.nearHome.
+    var homeCut: String { self == .miles ? say("Cuts the first and last half mile") : say("Cuts the first and last 800 m") }
+    var homeCutEveryDrive: String { self == .miles ? say("Cuts the first and last half mile of every drive") : say("Cuts the first and last 800 m of every drive") }
+
     /// 19.8, or 286 from a hundred up.
     func number(_ length: Double, locale: Locale = .current) -> String {
         let value = length / meters

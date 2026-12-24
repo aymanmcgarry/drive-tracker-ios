@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LANGUAGES = ["es-419", "pt-BR", "ja", "de", "fr", "es", "it", "ko", "zh-Hant"]
 CATALOG = ROOT / "Translations/Localizable.xcstrings"
-STORE_PAGES = ["en-US", "es-MX", "pt-BR", "ja", "de-DE", "fr-FR", "es-ES", "it", "ko", "zh-Hant"]
+STORE_PAGES = ["en-US", "en-GB", "en-AU", "en-CA", "es-MX", "pt-BR", "ja", "de-DE", "fr-FR", "es-ES", "it", "ko", "zh-Hant"]
 PLIST = ROOT / "Translations/InfoPlist.xcstrings"
 STORE = ROOT / "docs/store"
 LIMITS = {"name": 30, "subtitle": 30, "keywords": 100, "description": 4000, "plan name": 30, "plan description": 45} # Apple's

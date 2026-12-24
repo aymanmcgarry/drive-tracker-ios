@@ -30,7 +30,7 @@ struct PostersScreen: View {
                     Toggle(isOn: $preferences.hidesEnds) {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Hide where I start and stop").font(.road(18))
-                            Text(isEmpty(roadMonth) ? "These drives are too short to hide your home. Turn this off to draw them." : "Cuts the first and last half mile of every drive")
+                            Text(isEmpty(roadMonth) ? say("These drives are too short to hide your home. Turn this off to draw them.") : preferences.distance.homeCutEveryDrive)
                                 .font(.road(15, .semibold)).foregroundStyle(Color.quiet).fixedSize(horizontal: false, vertical: true)
                         }
                     }

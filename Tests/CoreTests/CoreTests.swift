@@ -152,6 +152,15 @@ final class CoreTests: XCTestCase {
 
     // MARK: Words
 
+    /// It said "half mile" to people who picked kilometers.
+    func testHidingHomeIsExplainedInTheUnitsPicked() {
+        XCTAssertEqual(Distance.miles.homeCut, "Cuts the first and last half mile")
+        XCTAssertEqual(Distance.kilometers.homeCut, "Cuts the first and last 800 m")
+        XCTAssertEqual(Distance.miles.homeCutEveryDrive, "Cuts the first and last half mile of every drive")
+        XCTAssertEqual(Distance.kilometers.homeCutEveryDrive, "Cuts the first and last 800 m of every drive")
+        XCTAssertEqual(Path.nearHome, 800, accuracy: 10)
+    }
+
     func testNumbers() {
         let us = Locale(identifier: "en_US"), german = Locale(identifier: "de_DE")
         XCTAssertEqual(Distance.miles.number(59.9 * 1609.344, locale: us), "59.9")
