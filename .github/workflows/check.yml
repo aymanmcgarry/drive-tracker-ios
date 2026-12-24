@@ -1,58 +1,53 @@
-# Started by hand only. Mac minutes are free up to a monthly limit shared by all the apps.
+# Started by hand only. Builds once per Xcode, then goes through a list of devices.
 name: Check
 on:
   workflow_dispatch:
     inputs:
-      what:
-        description: build only, or build and test
+      where:
+        description: "26 is Xcode 26.2 with older iPhones, 27 is Xcode 27 with the newest"
         type: choice
-        options: [build, test]
-        default: test
+        options: [both, "26", "27"]
+        default: both
       only:
-        description: "Tests to run, separated by spaces, like RoadprintUITests/WalkthroughTests/testARealDrive. Empty runs all"
+        description: "Tests to run on every device, like RoadprintUITests/WalkthroughTests/testARealDrive. Empty runs each device's own list"
         default: ""
-      device:
-        description: "Kind of iPhone, like iPhone 16e. Empty uses a recent one"
+      devices:
+        description: "Devices to use, like iPhone 17@27.2;iPad (A16)@27.2. Empty uses the whole list"
         default: ""
-concurrency: { group: "check-${{ inputs.device }}", cancel-in-progress: true }
+concurrency: { group: "check-${{ inputs.where }}", cancel-in-progress: true }
 permissions: { contents: write } # only to save the results on their own branch
 jobs:
   check:
-    runs-on: macos-15
-    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        xcode: ${{ fromJSON(inputs.where == 'both' && '["26", "27"]' || format('["{0}"]', inputs.where)) }}
+    runs-on: ${{ matrix.xcode == '26' && 'macos-15' || 'xcode-27' }}
+    timeout-minutes: 100
+    env:
+      XCODE: ${{ matrix.xcode }}
+      EVERY_26: "iPhone 17@26.2=all;iPhone SE (3rd generation)@26.2=screens;iPhone 16@18=drive"
+      EVERY_27: "iPhone 17@27.2=all;iPhone 18 Pro Max@27.2=screens;iPad (A16)@27.2=screens;iPhone Duo@27.2=screens;iPhone 17@27.2=taps"
     steps:
       - uses: actions/checkout@v4
       - name: Make the project
-        run: brew install xcodegen --quiet && xcodegen generate
-      - name: Pick an iPhone
-        env: { DEVICE: "${{ inputs.device }}" }
-        run: |
-          sudo xcode-select -s /Applications/Xcode_26.2.app # Apple only takes apps made with version 26 or later
-          xcodebuild -version
-          if [ -n "$DEVICE" ]; then echo "SIM=$(xcrun simctl create test "$DEVICE" com.apple.CoreSimulator.SimRuntime.iOS-26-2)" >> "$GITHUB_ENV"; exit; fi
-          # Test purchases only work on iOS 26.2, so that one is picked when it is there.
-          echo "SIM=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; r=sorted((k for k in d if 'iOS' in k), key=lambda k: ('26-2' in k, k)); print([x['udid'] for k in r for x in d[k] if x['name'] in ('iPhone 16','iPhone 17')][-1])")" >> "$GITHUB_ENV"
+        run: sudo xcode-select -s "/Applications/Xcode_$XCODE.2.app" && xcodebuild -version && brew install xcodegen --quiet && xcodegen generate
       - name: Build
         run: |
-          set -o pipefail
+          set -o pipefail; mkdir -p out
           defaults write com.apple.dt.Xcode IDEBuildingContinueBuildingAfterErrors -bool YES # list every mistake at once
-          xcodebuild build-for-testing -project Roadprint.xcodeproj -scheme Roadprint -destination "id=$SIM" -derivedDataPath build CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E "error:|warning: .*Roadprint|\*\*" || (grep -E "error" build.log | head -60; exit 1)
-      - name: Test
-        if: inputs.what == 'test'
-        env: { WANTED: "${{ inputs.only }}" }
+          xcodebuild build-for-testing -project Roadprint.xcodeproj -scheme Roadprint -destination "generic/platform=iOS Simulator" -derivedDataPath build CODE_SIGNING_ALLOWED=NO 2>&1 | tee out/build.log | grep -E "error:|\*\*"
+      - name: The version for customers has nothing from the tests in it
         run: |
-          set -o pipefail
-          ONLY=(); for t in $WANTED; do ONLY+=("-only-testing:$t"); done
-          xcodebuild test-without-building -project Roadprint.xcodeproj -scheme Roadprint -destination "id=$SIM" -derivedDataPath build ${ONLY[@]+"${ONLY[@]}"} -resultBundlePath out.xcresult 2>&1 | tee test.log | grep -E "error:|Test Case|\*\*|measured"
-      - name: Take out the pictures
-        if: always() && inputs.what == 'test'
-        run: xcrun xcresulttool export attachments --path out.xcresult --output-path pictures || true
-      - name: Save logs and screenshots on the check-results branch
+          xcodebuild build -project Roadprint.xcodeproj -scheme Roadprint -configuration Release -destination "generic/platform=iOS Simulator" -derivedDataPath release CODE_SIGNING_ALLOWED=NO > out/release.log 2>&1 || { grep error: out/release.log; exit 1; }
+          bash ci/customer-version.sh "$(find release/Build/Products -name Roadprint.app -maxdepth 3 | head -1)" | tee out/customer-version.txt
+      - name: Test on each device
         if: always()
-        env: { DEVICE: "${{ inputs.device }}" }
+        env: { DEVICES: "${{ inputs.devices || (matrix.xcode == '26' && env.EVERY_26 || env.EVERY_27) }}", ONLY: "${{ inputs.only }}" }
+        run: bash ci/devices.sh
+      - name: Save logs and screenshots on their own branch
+        if: always()
         run: |
-          mkdir -p "$RUNNER_TEMP/r" && cp -r pictures "$RUNNER_TEMP/r/" 2>/dev/null || true
-          cp ./*.log "$RUNNER_TEMP/r/" 2>/dev/null || true
-          cd "$RUNNER_TEMP/r" && git init -q -b "check-results$(echo "$DEVICE" | tr "[:upper:]" "[:lower:]" | sed -E "s/[^a-z0-9]+/-/g; s/-$//; s/^(.)/-\1/")" && git add -A
+          cp -r out "$RUNNER_TEMP/r" && cd "$RUNNER_TEMP/r" && git init -q -b "check-results-$XCODE" && git add -A
           git -c user.name=check -c user.email=check@users.noreply.github.com commit -qm "Results of ${{ github.sha }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD

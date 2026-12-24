@@ -26,7 +26,7 @@ struct SavedScreen: View {
             } else {
                 NameSign(name: "Saved for you", note: by == .parked ? "You parked at \(time), so it ends there." : "Recording stopped at \(time).")
                 NumberSign(rows: drive.rows(distance, withSpeed: false)).padding(.top, 8)
-                Text(by == .parked ? "The time you sat still is not counted." : "The app was closed or the phone turned off.").note().padding(.vertical, 22)
+                Text(by == .parked ? "The time you sat still is not counted." : "The app was closed, or the phone or its location was turned off.").note().padding(.vertical, 22)
                 HStack(spacing: 10) {
                     Button("Looks right") { model.closeSaved() }.buttonStyle(.road)
                     if model.canKeepGoing { Button("Keep going") { model.keepGoing() }.buttonStyle(.road(.paper, .ink)) }
@@ -64,7 +64,7 @@ struct RenameSheet: View {
                     .accessibilityLabel("Drive name")
             }
             .padding(.top, 12)
-            if !drive.needsName { Text("Suggested from the places you passed.").font(.road(16, .semibold)).foregroundStyle(Color.quiet).padding(.horizontal, 6).padding(.top, 10) }
+            if !drive.needsName, drive.hasOwnName != true { Text("Suggested from the places you passed.").font(.road(16, .semibold)).foregroundStyle(Color.quiet).padding(.horizontal, 6).padding(.top, 10) }
             Spacer(minLength: 0)
         }
         .foregroundStyle(Color.ink)

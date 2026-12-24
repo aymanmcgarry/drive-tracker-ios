@@ -153,13 +153,16 @@ final class CoreTests: XCTestCase {
     // MARK: Words
 
     func testNumbers() {
-        XCTAssertEqual(Distance.miles.number(59.9 * 1609.344), "59.9")
-        XCTAssertEqual(Distance.miles.number(286.4 * 1609.344), "286")
-        XCTAssertEqual(Distance.miles.number(12_345 * 1609.344), "12,345")
-        XCTAssertEqual(Distance.miles.number(1_234_567 * 1609.344), "1,234,567")
-        XCTAssertEqual(Distance.miles.number(99.97 * 1609.344), "100")
-        XCTAssertEqual(Distance.kilometers.number(1500), "1.5")
-        XCTAssertEqual(Distance.miles.speed(12.07), "27")
+        let us = Locale(identifier: "en_US"), german = Locale(identifier: "de_DE")
+        XCTAssertEqual(Distance.miles.number(59.9 * 1609.344, locale: us), "59.9")
+        XCTAssertEqual(Distance.miles.number(286.4 * 1609.344, locale: us), "286")
+        XCTAssertEqual(Distance.miles.number(12_345 * 1609.344, locale: us), "12,345")
+        XCTAssertEqual(Distance.miles.number(1_234_567 * 1609.344, locale: us), "1,234,567")
+        XCTAssertEqual(Distance.miles.number(99.97 * 1609.344, locale: us), "100")
+        XCTAssertEqual(Distance.kilometers.number(1500, locale: us), "1.5")
+        XCTAssertEqual(Distance.miles.speed(12.07, locale: us), "27")
+        XCTAssertEqual(Distance.kilometers.number(1500, locale: german), "1,5")
+        XCTAssertEqual(Distance.kilometers.number(12_345_000, locale: german), "12.345")
         XCTAssertEqual(Clock.hours(2 * 3600 + 14 * 60), "2:14")
         XCTAssertEqual(Clock.hours(38 * 60), "0:38")
         XCTAssertEqual(Clock.words(2 * 3600 + 14 * 60), "2 hours 14 minutes")

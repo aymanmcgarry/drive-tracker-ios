@@ -100,6 +100,13 @@ final class Recorder: NSObject {
         finish(ended, end: ended.lastTime, by: .parked)
     }
 
+    /// Location was switched off during a drive. Nothing more can be drawn, so what there is gets saved.
+    func endIfForbidden(_ status: CLAuthorizationStatus) {
+        guard let tracker, status == .denied || status == .restricted else { return }
+        problem = .off
+        finish(tracker, end: tracker.lastTime, by: .interrupted)
+    }
+
     private func finish(_ tracker: DriveTracker, end: Date, by: Model.SavedBy) {
         stop()
         onFinish(tracker, end, by)
@@ -150,6 +157,7 @@ extension Recorder: CLLocationManagerDelegate {
         Task { @MainActor in
             if [.authorizedWhenInUse, .authorizedAlways].contains(self.manager.authorizationStatus), self.problem == .off { self.problem = nil }
             if self.manager.authorizationStatus != .notDetermined { self.proceed() }
+            self.endIfForbidden(self.manager.authorizationStatus)
         }
     }
 

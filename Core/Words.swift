@@ -9,21 +9,13 @@ enum Distance: String, CaseIterable {
     var speedWord: String { self == .miles ? "mph" : "km/h" }
 
     /// 19.8, or 286 from a hundred up.
-    func number(_ length: Double) -> String {
+    func number(_ length: Double, locale: Locale = .current) -> String {
         let value = length / meters
-        return value >= 99.95 ? Self.whole(value) : String(format: "%.1f", value)
+        return value.formatted(.number.precision(.fractionLength(value >= 99.95 ? 0 : 1)).locale(locale))
     }
 
-    func speed(_ metersPerSecond: Double) -> String { Self.whole(metersPerSecond * 3600 / meters) }
-
-    private static func whole(_ value: Double) -> String {
-        var digits = Array(String(Int(value.rounded())))
-        var index = digits.count - 3
-        while index > 0 {
-            digits.insert(",", at: index)
-            index -= 3
-        }
-        return String(digits)
+    func speed(_ metersPerSecond: Double, locale: Locale = .current) -> String {
+        (metersPerSecond * 3600 / meters).formatted(.number.precision(.fractionLength(0)).locale(locale))
     }
 }
 

@@ -1,0 +1,153 @@
+import StoreKitTest
+import XCTest
+
+/// Can everyone read it and tap it? Goes through the screens with Apple's own check, and again with the largest letters.
+final class CheckupTests: XCTestCase {
+    private let app = XCUIApplication()
+    private var problems: [String] = []
+
+    override func setUpWithError() throws {
+        continueAfterFailure = false
+        let store = try SKTestSession(configurationFileNamed: "Roadprint")
+        store.resetToDefaultState()
+        store.clearTransactions()
+    }
+
+    private enum Letters: String {
+        case normal = "UICTContentSizeCategoryL", largest = "UICTContentSizeCategoryAccessibilityXXXL"
+    }
+
+    private func open(_ letters: Letters, _ arguments: String...) {
+        app.launchArguments = arguments + ["-UIPreferredContentSizeCategoryName", letters.rawValue]
+        app.launch()
+    }
+
+    private func picture(_ name: String) {
+        Thread.sleep(forTimeInterval: 2)
+        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        shot.name = "screen-\(name)"
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+
+    private func check(_ screen: String) throws {
+        Thread.sleep(forTimeInterval: 2)
+        let map = app.maps.firstMatch, mapFrame = map.exists ? map.frame : .null
+        try app.performAccessibilityAudit { issue in
+            let element = issue.element
+            // Town and road names belong to Apple's map.
+            if element == nil || element!.elementType == .map { return true }
+            if ["Legal", "Maps", "Apple Maps"].contains(element!.label) { return true }
+            if mapFrame.contains(element!.frame), element!.elementType == .other { return true }
+            self.problems.append("\(screen): \(issue.compactDescription) [\(element!.label)] \(element!.frame)")
+            return true
+        }
+    }
+
+    private func press(_ name: String) {
+        XCTAssertTrue(app.buttons[name].firstMatch.waitForExistence(timeout: 15), "no \(name) button")
+        (app.buttons.matching(identifier: name).allElementsBoundByIndex.last { $0.isHittable } ?? app.buttons[name].firstMatch).tap()
+    }
+
+    private func waitFor(_ part: String) {
+        let found = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", part)).firstMatch
+        XCTAssertTrue(found.waitForExistence(timeout: 20), "never saw \(part)")
+    }
+
+    func testEveryScreenPassesApplesCheck() throws {
+        open(.normal, "-freshStart")
+        waitFor("Start a drive")
+        try check("first open")
+        open(.normal, "-freshStart", "-parked")
+        waitFor("Keep going")
+        try check("saved for you")
+        open(.normal, "-demo", "21")
+        waitFor("11 older drives")
+        try check("map")
+        app.descendants(matching: .any)["card"].firstMatch.tap()
+        waitFor("Open older drives, $34.99")
+        try check("pay")
+        press("Not now")
+        press("Settings")
+        waitFor("Export all drives")
+        try check("settings")
+        press("Add the Lock Screen button")
+        waitFor("Got it")
+        try check("lock screen tip")
+        press("Got it")
+        press("Privacy and terms")
+        waitFor("There are no ads")
+        try check("privacy")
+        open(.normal, "-demo", "10")
+        waitFor("Mount Tamalpais")
+        app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Mount Tamalpais'")).firstMatch.tap()
+        waitFor("Average")
+        try check("a drive")
+        press("Share")
+        waitFor("Picture of")
+        try check("share")
+
+        let list = XCTAttachment(string: problems.joined(separator: "\n"))
+        list.name = "accessibility"
+        list.lifetime = .keepAlways
+        add(list)
+        XCTAssertTrue(problems.isEmpty, "\(problems.count) problems:\n" + problems.joined(separator: "\n"))
+    }
+
+    func testTheLargestLetters() {
+        open(.largest, "-freshStart")
+        waitFor("Start a drive")
+        picture("large-01-first-open")
+        XCTAssertTrue(app.buttons["Start a drive"].isHittable)
+        open(.largest, "-freshStart", "-parked")
+        waitFor("Looks right")
+        picture("large-08-saved-for-you")
+        XCTAssertTrue(app.buttons["Looks right"].isHittable)
+        open(.largest, "-demo", "21")
+        waitFor("11 older drives")
+        picture("large-15-map")
+        XCTAssertTrue(app.buttons["Start a drive"].isHittable)
+        app.descendants(matching: .any)["card"].firstMatch.tap()
+        waitFor("Open older drives, $34.99")
+        picture("large-16-pay")
+        press("Close")
+        press("Settings")
+        waitFor("Export all drives")
+        picture("large-18-settings")
+        open(.largest, "-demo", "10")
+        waitFor("10 drives")
+        let row = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Highway 1 loop'")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        row.tap()
+        waitFor("Average")
+        picture("large-14-drive")
+        press("Share")
+        waitFor("Picture of")
+        picture("large-11-share")
+    }
+
+    /// Saying no first, then changing one's mind in Settings.
+    func testAllowingLocationLater() {
+        app.resetAuthorizationStatus(for: .location)
+        open(.normal, "-freshStart")
+        press("Start a drive")
+        let phone = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        XCTAssertTrue(phone.buttons["Don’t Allow"].waitForExistence(timeout: 10))
+        phone.buttons["Don’t Allow"].tap()
+        press("Open Settings")
+        let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
+        let location = settings.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Location'")).firstMatch
+        XCTAssertTrue(location.waitForExistence(timeout: 20))
+        location.tap()
+        let allow = settings.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'While Using'")).firstMatch
+        XCTAssertTrue(allow.waitForExistence(timeout: 10))
+        allow.tap()
+        app.activate()
+        press("Start a drive")
+        XCTAssertTrue(app.buttons["End drive"].waitForExistence(timeout: 10), "it should not ask again")
+        picture("03c-allowed-later")
+        press("End drive")
+        press("Stop without saving")
+        XCTAssertTrue(app.buttons["Start a drive"].waitForExistence(timeout: 10))
+    }
+}

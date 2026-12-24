@@ -1,3 +1,4 @@
+import StoreKit
 import StoreKitTest
 import XCTest
 @testable import Roadprint
@@ -39,5 +40,74 @@ final class PurchaseTests: XCTestCase {
             await till.refresh()
         }
         XCTAssertFalse(till.isPaid)
+    }
+
+    /// The pretend store passes news on a moment later.
+    private func wait(until isDone: () -> Bool) async throws {
+        let limit = Date.now + 10
+        while !isDone(), Date.now < limit {
+            try await Task.sleep(for: .seconds(0.3))
+            await till.refresh()
+        }
+    }
+
+    func testAParentSaysYes() async throws {
+        shelf.askToBuyEnabled = true
+        guard case .note(let words) = await till.buy() else { return XCTFail("should be waiting") }
+        XCTAssertTrue(words.contains("waiting for approval"))
+        XCTAssertFalse(till.isPaid)
+        let request = try XCTUnwrap(shelf.allTransactions().first { $0.pendingAskToBuyConfirmation })
+        try shelf.approveAskToBuyTransaction(identifier: request.identifier)
+        try await wait { till.isPaid }
+        XCTAssertTrue(till.isPaid)
+    }
+
+    func testAParentSaysNo() async throws {
+        shelf.askToBuyEnabled = true
+        _ = await till.buy()
+        let request = try XCTUnwrap(shelf.allTransactions().first { $0.pendingAskToBuyConfirmation })
+        try shelf.declineAskToBuyTransaction(identifier: request.identifier)
+        try await Task.sleep(for: .seconds(1))
+        await till.refresh()
+        XCTAssertFalse(till.isPaid)
+    }
+
+    /// Apple sometimes stops a purchase to ask for something first, like new terms.
+    func testAnInterruptedPurchaseFinishesLaterAndOnlyOnce() async throws {
+        shelf.interruptedPurchasesEnabled = true
+        let ending = await till.buy()
+        XCTAssertNotEqual(ending, .opened)
+        XCTAssertFalse(till.isPaid)
+        shelf.interruptedPurchasesEnabled = false
+        let stuck = try XCTUnwrap(shelf.allTransactions().first { $0.hasPurchaseIssue })
+        try shelf.resolveIssueForTransaction(identifier: stuck.identifier)
+        try await wait { till.isPaid }
+        XCTAssertTrue(till.isPaid)
+        XCTAssertEqual(shelf.allTransactions().filter { $0.state == .purchased }.count, 1)
+    }
+
+    func testAFailedPaymentChangesNothing() async throws {
+        try await shelf.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .purchase)
+        guard case .note(let words) = await till.buy() else { return XCTFail("should say it didn’t work") }
+        XCTAssertTrue(words.contains("Try again"))
+        XCTAssertFalse(till.isPaid)
+        XCTAssertTrue(shelf.allTransactions().isEmpty)
+    }
+
+    func testWithoutAConnectionPaidStaysOpenAndOthersCanTryAgain() async throws {
+        _ = await till.buy()
+        try await shelf.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .loadProducts)
+        let offline = Purchases()
+        await offline.load()
+        XCTAssertTrue(offline.isPaid)
+        guard case .unreachable = offline.offer else { return XCTFail("no price can be shown") }
+        try await shelf.setSimulatedError(nil, forAPI: .loadProducts)
+        await offline.load()
+        XCTAssertEqual(offline.price, "$34.99")
+    }
+
+    func testRestoringWithNothingBought() async {
+        let found = await till.restore()
+        XCTAssertFalse(found)
     }
 }

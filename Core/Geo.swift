@@ -53,19 +53,25 @@ enum Path {
         return zip(path, keep).compactMap { $1 ? $0 : nil }
     }
 
-    /// Cuts a distance off both ends. Returns nil when the path is too short to hide its ends.
+    /// Cuts a distance off both ends, and more when the road was still circling close by.
+    /// Returns nil when the path is too short to hide its ends.
     static func hidingEnds(_ path: [Spot], by meters: Double) -> [Spot]? {
         guard length(path) > meters * 2.5 else { return nil }
         func cut(_ path: [Spot]) -> [Spot] {
+            guard let home = path.first else { return [] }
             var left = meters
             for index in 1..<path.count {
                 let step = path[index - 1].meters(to: path[index])
-                if step > left { return [path[index - 1].toward(path[index], left / step)] + path[index...] }
+                if step > left {
+                    let edge = path[index - 1].toward(path[index], max(0, left) / step)
+                    if home.meters(to: edge) >= meters / 2 { return [edge] + path[index...] }
+                }
                 left -= step
             }
             return []
         }
-        return cut(cut(path).reversed()).reversed()
+        let shared = cut(cut(path).reversed())
+        return shared.count > 1 ? shared.reversed() : nil
     }
 
     // The common "encoded polyline" text format: about one meter exact, and small.

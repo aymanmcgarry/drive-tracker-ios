@@ -79,6 +79,7 @@ final class Model {
         guard !clean.isEmpty else { return }
         drive.name = String(clean.prefix(40))
         drive.needsName = false
+        drive.hasOwnName = true
         keep(drive)
     }
 

@@ -6,6 +6,8 @@ struct Drive: Codable, Identifiable, Equatable, Hashable {
     var name: String
     /// True until the places along the way have been looked up, which needs internet.
     var needsName = false
+    /// True once the person typed a name. Missing in drives saved before this was kept.
+    var hasOwnName: Bool?
     var start: Date
     var end: Date
     var meters: Double
@@ -39,24 +41,26 @@ struct DriveList: Equatable {
     static let freeDrives = 10
 
     /// Newest first.
-    private(set) var drives: [Drive]
-    var isPaid: Bool
+    private(set) var drives: [Drive] { didSet { findGray() } }
+    var isPaid: Bool { didSet { findGray() } }
+    private var grayIDs: Set<UUID> = []
 
     init(_ drives: [Drive], isPaid: Bool) {
         self.drives = drives.sorted { $0.start > $1.start }
         self.isPaid = isPaid
+        findGray()
     }
+
+    private mutating func findGray() { grayIDs = Set(gray.map(\.id)) }
 
     var open: [Drive] { isPaid ? drives : Array(drives.prefix(Self.freeDrives)) }
     var gray: [Drive] { isPaid ? [] : Array(drives.dropFirst(Self.freeDrives)) }
     var meters: Double { drives.reduce(0) { $0 + $1.meters } }
 
-    func isGray(_ drive: Drive) -> Bool { gray.contains { $0.id == drive.id } }
+    func isGray(_ drive: Drive) -> Bool { grayIDs.contains(drive.id) }
 
     mutating func put(_ drive: Drive) {
-        drives.removeAll { $0.id == drive.id }
-        drives.append(drive)
-        drives.sort { $0.start > $1.start }
+        drives = (drives.filter { $0.id != drive.id } + [drive]).sorted { $0.start > $1.start }
     }
 
     mutating func remove(_ id: UUID) { drives.removeAll { $0.id == id } }

@@ -98,4 +98,58 @@ final class RecorderTests: XCTestCase {
         model.delete(id)
         XCTAssertTrue(try makeModel().drives.isEmpty)
     }
+
+    func testSwitchingLocationOffMidDriveSavesWhatThereIs() throws {
+        let model = try makeModel()
+        model.recorder.carryOn(DriveTracker(started: time))
+        drive(model.recorder, seconds: 300)
+        let last = time
+        time += 60
+        model.recorder.endIfForbidden(.denied)
+        XCTAssertFalse(model.recorder.isRecording)
+        XCTAssertEqual(model.recorder.problem, .off)
+        XCTAssertEqual(model.drives.first?.end, last)
+        XCTAssertEqual(model.saved?.by, .interrupted)
+    }
+
+    func testStrangeNames() throws {
+        let model = try makeModel()
+        model.recorder.carryOn(DriveTracker(started: time))
+        drive(model.recorder, seconds: 60)
+        model.recorder.end()
+        let id = try XCTUnwrap(model.drives.first?.id)
+        for name in ["🚗🌉", "رحلة إلى البحر", "<b>&\"quotes\"</b>"] {
+            model.rename(id, to: name)
+            XCTAssertEqual(try makeModel().drive(id)?.name, name)
+        }
+        model.rename(id, to: String(repeating: "long ", count: 200))
+        XCTAssertLessThanOrEqual(try XCTUnwrap(model.drive(id)?.name.count), 40)
+    }
+
+    func testEndingTwiceSavesOnce() throws {
+        let model = try makeModel()
+        model.recorder.carryOn(DriveTracker(started: time))
+        drive(model.recorder, seconds: 60)
+        model.recorder.end()
+        model.recorder.end()
+        XCTAssertEqual(model.drives.count, 1)
+    }
+
+    /// Several drives a day for years.
+    func testThreeThousandDrivesOpenInTwoSeconds() throws {
+        let files = try DriveFiles(folder: folder)
+        let path = (0..<400).map { Spot(latitude: 37.8 + Double($0) * 0.0004, longitude: -122.45 + sin(Double($0) / 7) * 0.003) }
+        for index in 0..<3000 {
+            let start = time - Double(index) * 21_600
+            try files.save(Drive(name: "Drive \(index)", start: start, end: start + 1800, meters: 20_000, path: path, color: index % 3))
+        }
+        let began = Date.now
+        let model = try makeModel()
+        let list = model.list
+        let lines = list.drives.map { (Path.simplify($0.path, tolerance: 12), list.isGray($0)) }
+        XCTAssertEqual(lines.count, 3000)
+        let took = Date.now.timeIntervalSince(began)
+        print("measured \(took) seconds for 3000 drives")
+        XCTAssertLessThan(took, 2)
+    }
 }

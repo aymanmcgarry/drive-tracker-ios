@@ -1,0 +1,39 @@
+#!/bin/bash
+# DEVICES is a list like "iPhone 17@26.2=all;iPad (A16)@27.2=screens". Each one gets a folder in out/.
+failed=0
+IFS=';' read -ra list <<< "$DEVICES"
+for entry in "${list[@]}"; do
+  set_name=${entry##*=}; [ "$set_name" = "$entry" ] && set_name=all
+  device=${entry%%=*}; name=${device%@*}; version=${device#*@}
+  case $set_name in
+    all) tests="RoadprintTests RoadprintUITests/WalkthroughTests RoadprintUITests/CheckupTests" ;;
+    screens) tests="RoadprintUITests/WalkthroughTests RoadprintUITests/CheckupTests" ;;
+    drive) tests="RoadprintTests/RecorderTests RoadprintUITests/WalkthroughTests" ;;
+    taps) tests="RoadprintUITests/RandomTapTests" ;;
+  esac
+  tests=${ONLY:-$tests}
+  folder="out/$(echo "$name-$version-$set_name" | tr -c 'A-Za-z0-9.\n' '-' | tr -s '-')"; mkdir -p "$folder"
+  id=$(xcrun simctl list devices available -j | python3 -c "
+import json, sys
+name, version = sys.argv[1:]
+for runtime, devices in sorted(json.load(sys.stdin)['devices'].items(), reverse=True):
+    if 'iOS-' + version.replace('.', '-') in runtime:
+        for device in devices:
+            if device['name'] == name: print(device['udid']); sys.exit()" "$name" "$version")
+  if [ -z "$id" ]; then
+    runtime=$(xcrun simctl list runtimes -j | python3 -c "
+import json, sys
+print(next((r['identifier'] for r in reversed(json.load(sys.stdin)['runtimes']) if r['isAvailable'] and 'iOS-' + sys.argv[1].replace('.', '-') in r['identifier']), ''))" "$version")
+    id=$(xcrun simctl create "$name" "$name" $runtime) || { echo "NO DEVICE $device"; xcrun simctl list devices available > "$folder/devices.txt"; failed=1; continue; }
+  fi
+  echo "== $device ($set_name)"
+  only=(); for test in $tests; do only+=("-only-testing:$test"); done
+  xcodebuild test-without-building -project Roadprint.xcodeproj -scheme Roadprint -destination "id=$id" -derivedDataPath build "${only[@]}" \
+    -parallel-testing-enabled NO -resultBundlePath "$folder.xcresult" 2>&1 | tee "$folder/test.log" | grep -E "error:|Test Case.*(passed|failed)|\*\*"
+  [ "${PIPESTATUS[0]}" = 0 ] || failed=1
+  xcrun xcresulttool export attachments --path "$folder.xcresult" --output-path "$folder/pictures" > /dev/null || true
+  find "$folder" -name '*.mp4' -delete
+  rm -rf "$folder.xcresult"
+  xcrun simctl shutdown "$id" || true
+done
+exit $failed
