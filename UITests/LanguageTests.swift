@@ -51,12 +51,13 @@ final class LanguageTests: XCTestCase {
         (app.buttons.matching(identifier: name).allElementsBoundByIndex.last { $0.isHittable } ?? app.buttons[name].firstMatch).tap()
     }
 
-    private func picture(_ name: String) throws {
+    private func picture(_ name: String, isAppleAsking: Bool = false) throws {
         Thread.sleep(forTimeInterval: 2)
         let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         shot.name = "screen-\(language)-\(name)"
         shot.lifetime = .keepAlways
         add(shot)
+        guard !isAppleAsking else { return } // the check can't reach the app behind Apple's question
         try app.performAccessibilityAudit(for: .textClipped) { issue in
             if let element = issue.element, element.elementType != .map { self.problems.append("\(name): [\(element.label)] \(element.frame)") }
             return true
@@ -76,7 +77,7 @@ final class LanguageTests: XCTestCase {
         see("Continue")
         try picture("02-why-location")
         press("Continue")
-        try picture("03-allow-location")
+        try picture("03-allow-location", isAppleAsking: true)
 
         open(locale, "-freshStart", "-parked")
         see("Keep going")
