@@ -14,11 +14,20 @@ struct DriveFiles {
     }
 
     func load() -> [Drive] {
-        let files = (try? FileManager.default.contentsOfDirectory(at: drives, includingPropertiesForKeys: nil)) ?? []
-        let reader = JSONDecoder()
-        // A file that can't be read stays where it is, so a later update can still open it.
-        return files.filter { $0.pathExtension == "json" }
-            .compactMap { try? reader.decode(Drive.self, from: Data(contentsOf: $0)) }
+        let files = ((try? FileManager.default.contentsOfDirectory(at: drives, includingPropertiesForKeys: nil)) ?? []).filter { $0.pathExtension == "json" }
+        // The app waits for this while it opens, so every core of the phone reads a share.
+        let share = 200
+        var parts = [[Drive]](repeating: [], count: (files.count + share - 1) / share)
+        parts.withUnsafeMutableBufferPointer { parts in
+            nonisolated(unsafe) let parts = parts
+            DispatchQueue.concurrentPerform(iterations: parts.count) { part in
+                let reader = JSONDecoder()
+                // A file that can't be read stays where it is, so a later update can still open it.
+                parts[part] = files[part * share ..< min(files.count, (part + 1) * share)]
+                    .compactMap { try? reader.decode(Drive.self, from: Data(contentsOf: $0)) }
+            }
+        }
+        return parts.flatMap { $0 }
     }
 
     func save(_ drive: Drive) throws {

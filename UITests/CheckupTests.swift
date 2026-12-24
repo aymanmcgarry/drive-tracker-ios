@@ -170,6 +170,8 @@ final class CheckupTests: XCTestCase {
             // A simulator can open Settings at the top and not at our page. Then walk there: Apps, Roadquilt.
             for name in ["Apps", "Roadquilt"] {
                 for _ in 0..<6 where !(row(name).exists && row(name).isHittable) { settings.swipeUp() }
+                // On iOS 27.2 the simulator's list of apps is empty. Then only iOS 26 and a real iPhone can show this.
+                if name == "Roadquilt", !row(name).exists { throw XCTSkip("Settings on this simulator doesn't list any app") }
                 row(name).tap()
             }
         }

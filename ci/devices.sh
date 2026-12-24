@@ -17,6 +17,7 @@ for entry in "${list[@]}"; do
     languages) tests="RoadquiltUITests/LanguageTests" ;;
     store) tests="RoadquiltUITests/StorePictures" ;;
     taps) tests="RoadquiltUITests/RandomTapTests" ;;
+    *) tests=${set_name//+/ } ;; # tests by name with + between them, to repeat what failed
   esac
   tests=${ONLY:-$tests}
   folder="out/$(echo "$name-$version-$set_name" | tr -c 'A-Za-z0-9.\n' '-' | tr -s '-')"; mkdir -p "$folder"
@@ -36,7 +37,7 @@ print(next((r['identifier'] for r in reversed(json.load(sys.stdin)['runtimes']) 
   echo "== $device ($set_name)"
   only=(); for test in $tests; do only+=("-only-testing:$test"); done
   # The first launch on a new simulator can't reach the pretend store. This one doesn't count.
-  case $set_name in all|screens|languages|store) xcodebuild test-without-building -project Roadquilt.xcodeproj -scheme Roadquilt -destination "id=$id" -derivedDataPath build \
+  case $set_name in drive|taps) ;; *) xcodebuild test-without-building -project Roadquilt.xcodeproj -scheme Roadquilt -destination "id=$id" -derivedDataPath build \
     -only-testing:RoadquiltTests/PurchaseTests/testOnePriceAMonthAndNothingBoughtYet > "$folder/warm-up.log" 2>&1 || true ;; esac
   # A stuck simulator must not eat the results: ask Xcode to stop after 35 minutes, and it still writes its report.
   (sleep 2100; pkill -INT -f "xcodebuild test-without-building") > /dev/null 2>&1 & watch=$!

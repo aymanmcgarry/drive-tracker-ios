@@ -19,7 +19,11 @@ final class PurchaseTests: XCTestCase {
             shelf.clearTransactions()
             till = Purchases()
             await till.load()
-            if case .forSale = till.offer { return }
+            if case .forSale = till.offer {
+                // What the test before this one bought can take a moment to go away.
+                try await wait { till.plan == .none }
+                return
+            }
             try await Task.sleep(for: .seconds(2))
         } while Date.now < limit
         throw StoreClosed()
@@ -149,11 +153,12 @@ final class PurchaseTests: XCTestCase {
     func testAParentSaysNo() async throws {
         shelf.askToBuyEnabled = true
         _ = await till.buy()
+        XCTAssertEqual(till.plan, .none, "nothing is open while the parent decides")
         let request = try XCTUnwrap(shelf.allTransactions().first { $0.pendingAskToBuyConfirmation })
         try shelf.declineAskToBuyTransaction(identifier: request.identifier)
         try await Task.sleep(for: .seconds(1))
         await till.refresh()
-        XCTAssertFalse(till.isPaid)
+        XCTAssertEqual(till.plan, .none)
     }
 
     /// Apple sometimes stops a purchase to ask for something first, like new terms.
