@@ -2,7 +2,7 @@
 
 Working name: Roadprint. Press one button, drive, and the route is drawn on a map of everywhere the car has been.
 
-**State:** built. All 14 tests pass in the iPhone 16 simulator (Xcode 26.2); real screens in `design/app-screens.jpg`. Still to check: iPhone SE size (the pay button may need a scroll), a real iPhone in a real car, battery. Look 4 "Road signs", logo D, the 18 steps and the price ($14.99 a year or $34.99 once) are approved. Not on the App Store, and not yet tried in a real car.
+**State:** built. All tests passed in the iPhone 16 simulator (Xcode 26.2) before the yearly plan was taken out on December 24; `design/app-screens.jpg` still shows the old pay screen, `design/paywall.png` the new one. Still to check on the Mac: the new pay screen, iPhone SE size, a real iPhone in a real car, battery. Look 4 "Road signs", logo D, the 18 steps and the price are approved. Not on the App Store, and not yet tried in a real car.
 
 ## How it is put together
 
@@ -12,7 +12,7 @@ Working name: Roadprint. Press one button, drive, and the route is drawn on a ma
 - `project.yml`: the Xcode project is made from this with `xcodegen generate`
 - Mac check: Actions, Check, Run workflow. By hand only. Results land on the `check-results` branch
 - Test launches: `-freshStart`, `-demo 21`, `-parked`, `-cutOff` (debug builds only)
-- Purchases: `roadprint.map.yearly` and `roadprint.map.once`
+- Purchase: `roadprint.map.once`, $34.99 paid once. No subscription
 
 ## Design
 

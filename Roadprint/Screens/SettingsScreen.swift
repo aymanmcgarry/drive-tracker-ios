@@ -11,7 +11,6 @@ struct SettingsScreen: View {
     @Environment(\.openURL) private var openURL
     @State private var sheet: Sheet?
     @State private var isDeleting = false
-    @State private var isManaging = false
     @State private var message: String?
     @State private var export: URL?
 
@@ -24,7 +23,7 @@ struct SettingsScreen: View {
                     Spacer()
                     CornerButton(symbol: "xmark", name: "Close", color: .ink, ink: .signYellow) { dismiss() }
                 }
-                Button { if !model.purchases.isPaid { sheet = .paywall } else if model.purchases.plan == .yearly { isManaging = true } } label: {
+                Button { if !model.purchases.isPaid { sheet = .paywall } } label: {
                     Sign(color: .signGreen) {
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
@@ -32,7 +31,7 @@ struct SettingsScreen: View {
                                 Text(planNote).font(.road(16.5, .bold))
                             }
                             Spacer()
-                            if model.purchases.plan != .once { Image(systemName: "chevron.right").font(.system(size: 19, weight: .heavy)) }
+                            if !model.purchases.isPaid { Image(systemName: "chevron.right").font(.system(size: 19, weight: .heavy)) }
                         }
                         .padding(.horizontal, 10).padding(.vertical, 9)
                     }
@@ -81,7 +80,6 @@ struct SettingsScreen: View {
             case .privacy: PrivacyScreen()
             }
         }
-        .manageSubscriptionsSheet(isPresented: $isManaging)
         .alert(message ?? "", isPresented: .init(get: { message != nil }, set: { if !$0 { message = nil } })) { Button("OK") {} }
         .alert("Delete every drive?", isPresented: $isDeleting) {
             Button("Delete everything", role: .destructive) {
@@ -94,11 +92,7 @@ struct SettingsScreen: View {
     }
 
     private var planNote: String {
-        switch model.purchases.plan {
-        case .once: "Open for good. Thank you."
-        case .yearly: "Open. Tap to manage your yearly plan."
-        case nil: "Free opens your latest 10 drives"
-        }
+        model.purchases.isPaid ? "Open for good. Thank you." : "Free opens your latest 10 drives"
     }
 
     private func writeExport() {
@@ -180,7 +174,7 @@ struct PrivacyScreen: View {
                 Text("To draw the map and suggest a name, the iPhone asks Apple for map pictures and for the towns at the start, the farthest point and the end of a drive. Apple’s privacy policy covers that.")
                 Text("Purchases are handled by Apple. We don’t see your name or your card.")
                 Text("There are no ads and no trackers.")
-                Text("A yearly plan renews until you cancel it in your Apple Account, at least a day before it ends.")
+                Text("The whole map is one payment. It is not a subscription, and nothing renews.")
                 Link("Terms of use", destination: AppInfo.termsURL).font(.road(18)).foregroundStyle(Color.signBlue)
                 Text("The example drive on the first screen is made up. Its road data is © OpenStreetMap contributors. Letters: Overpass, SIL Open Font License.").font(.road(15, .semibold)).foregroundStyle(Color.quiet)
             }
