@@ -27,8 +27,9 @@ jobs:
       - name: Pick an iPhone
         env: { DEVICE: "${{ inputs.device }}" }
         run: |
+          sudo xcode-select -s /Applications/Xcode_26.2.app # Apple only takes apps made with version 26 or later
           xcodebuild -version
-          if [ -n "$DEVICE" ]; then echo "SIM=$(xcrun simctl create test "$DEVICE")" >> "$GITHUB_ENV"; exit; fi
+          if [ -n "$DEVICE" ]; then echo "SIM=$(xcrun simctl create test "$DEVICE" com.apple.CoreSimulator.SimRuntime.iOS-26-2)" >> "$GITHUB_ENV"; exit; fi
           # Test purchases only work on iOS 26.2, so that one is picked when it is there.
           echo "SIM=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; r=sorted((k for k in d if 'iOS' in k), key=lambda k: ('26-2' in k, k)); print([x['udid'] for k in r for x in d[k] if x['name'] in ('iPhone 16','iPhone 17')][-1])")" >> "$GITHUB_ENV"
       - name: Build

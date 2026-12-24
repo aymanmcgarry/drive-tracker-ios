@@ -41,11 +41,18 @@ struct SettingsScreen: View {
 
                 Group {
                     row("Distance") {
-                        Picker("Distance", selection: $preferences.distance) {
-                            Text("Miles").tag(Distance.miles)
-                            Text("Kilometers").tag(Distance.kilometers)
+                        Menu {
+                            Picker("Distance", selection: $preferences.distance) {
+                                Text("Miles").tag(Distance.miles)
+                                Text("Kilometers").tag(Distance.kilometers)
+                            }
+                        } label: {
+                            HStack(spacing: 6) {
+                                Text(preferences.distance == .miles ? "Miles" : "Kilometers").font(.road(16, .semibold))
+                                Image(systemName: "chevron.up.chevron.down").font(.system(size: 12, weight: .bold))
+                            }
+                            .foregroundStyle(Color.quiet)
                         }
-                        .labelsHidden().tint(.quiet)
                     }
                     row("Hide start and stop when sharing") { Toggle("Hide start and stop when sharing", isOn: $preferences.hidesEnds).labelsHidden().tint(.signGreen) }
                     tapRow("Add the Lock Screen button") { sheet = .lockScreen }

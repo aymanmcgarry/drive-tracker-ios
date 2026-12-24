@@ -27,8 +27,8 @@ final class PurchaseTests: XCTestCase {
         let shop = Purchases()
         await shop.load()
         XCTAssertEqual(shop.shelf, .ready)
-        XCTAssertEqual(shop.yearly?.price, 14.99)
-        XCTAssertEqual(shop.once?.price, 34.99)
+        XCTAssertEqual(shop.yearly?.price, Decimal(string: "14.99"))
+        XCTAssertEqual(shop.once?.price, Decimal(string: "34.99"))
         XCTAssertNil(shop.plan)
     }
 
