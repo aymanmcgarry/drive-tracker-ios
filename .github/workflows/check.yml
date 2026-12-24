@@ -44,6 +44,7 @@ jobs:
       - name: Save logs and screenshots on their own branch
         if: always()
         run: |
+          rm -rf out/*.xcresult; find out -size +90M -delete # GitHub refuses files over 100 MB, and then nothing is saved
           cp -r out "$RUNNER_TEMP/r" && cd "$RUNNER_TEMP/r" && git init -q -b "check-results-$XCODE" && git add -A
           git -c user.name=check -c user.email=check@users.noreply.github.com commit -qm "Results of ${{ github.sha }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD
