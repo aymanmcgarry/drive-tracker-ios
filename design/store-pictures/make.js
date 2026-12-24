@@ -13,9 +13,10 @@ const pictures = [
   { screen: '5-share', color: blue },
   { screen: '6-poster', color: brown, paid: true },
 ];
-const places = [['Sausalito', 8], ['Muir Woods', 17], ['Point Reyes', 41]]; // the app's own example, in miles
+// What the road sign says for the ten drives in the pictures, the same as on picture 3.
+const places = { mi: [['Mount Tamalpais', 7], ['Marin Headlands', 9], ['Bolinas', 26]], km: [['Mount Tamalpais', 12], ['Marin Headlands', 15], ['Bolinas', 41]] };
 
-const html = (picture, caption, screen, plan) => `<meta charset="utf-8"><style>
+const html = (picture, caption, screen, plan, unit) => `<meta charset="utf-8"><style>
 @font-face{font-family:Sign;src:url(file://${fonts}/Overpass-ExtraBold.ttf)}
 *{margin:0;box-sizing:border-box}
 body{width:1320px;height:2868px;background:${yellow};font-family:Sign;color:#fff;overflow:hidden;position:relative}
@@ -29,14 +30,14 @@ p{font-size:52px;line-height:1;margin-top:14px}
 #screen{position:absolute;left:115px;top:640px;width:1090px;border-radius:92px;overflow:hidden}
 #screen img{display:block;width:100%}
 #places{position:absolute;left:190px;width:940px;bottom:170px;background:${green};box-shadow:0 24px 60px rgba(0,0,0,.35)}
-#places>div{padding:44px 54px 30px;font-size:98px;line-height:1.32}
+#places>div{padding:44px 54px 30px;font-size:92px;line-height:1.36}
 #places div div{display:flex;justify-content:space-between}
 </style>
 <div class="post" style="left:330px;top:540px;height:140px"></div><div class="post" style="right:330px;top:540px;height:140px"></div>
 <div id="caption" class="sign"><div><h1>${caption}</h1>${picture.paid ? `<p>${plan}</p>` : ''}</div></div>
 <div id="screen"><img src="file://${screen}"></div>
 ${picture.sign ? `<div class="post" style="left:360px;bottom:0;height:190px"></div><div class="post" style="right:360px;bottom:0;height:190px"></div>
-<div id="places" class="sign"><div>${places.map(([name, miles]) => `<div><span>${name}</span><span>${miles}</span></div>`).join('')}</div></div>` : ''}`;
+<div id="places" class="sign"><div>${places[unit].map(([name, miles]) => `<div><span>${name}</span><span>${miles}</span></div>`).join('')}</div></div>` : ''}`;
 
 (async () => {
   const [source, out, ...pages] = process.argv.slice(2);
@@ -48,7 +49,7 @@ ${picture.sign ? `<div class="post" style="left:360px;bottom:0;height:190px"></d
       const unit = ['en-US', 'en-GB'].includes(page) ? 'mi' : 'km'; // a British road sign is in miles too
       const screen = path.resolve(source, `store-${picture.screen}-${unit}.png`);
       if (!fs.existsSync(screen)) { console.log('MISSING', screen); continue; }
-      fs.writeFileSync('/tmp/store-picture.html', html(picture, words.captions[index], screen, words['paid note'] ?? words['plan name']));
+      fs.writeFileSync('/tmp/store-picture.html', html(picture, words.captions[index], screen, words['paid note'] ?? words['plan name'], unit));
       await tab.goto('file:///tmp/store-picture.html');
       await tab.evaluate(async () => {
         await document.fonts.ready;
