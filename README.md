@@ -2,7 +2,7 @@
 
 Working name: Roadprint. Press one button, drive, and the route is drawn on a map of everywhere the car has been.
 
-**State:** being built. Look 4 "Road signs", logo D, the 18 steps and the price ($14.99 a year or $34.99 once) are approved. Not on the App Store, and not yet tried in a real car.
+**State:** built. All 14 tests pass in the iPhone 17 size simulator (Xcode 26.2); real screens in `design/app-screens.jpg`. Still to check: iPhone SE size (the pay button may need a scroll), a real iPhone in a real car, battery. Look 4 "Road signs", logo D, the 18 steps and the price ($14.99 a year or $34.99 once) are approved. Not on the App Store, and not yet tried in a real car.
 
 ## How it is put together
 
