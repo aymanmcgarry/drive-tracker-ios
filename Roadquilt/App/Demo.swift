@@ -34,7 +34,9 @@ enum Demo {
         return samples.prefix(count).enumerated().map { index, sample in
             let path = Path.decode(sample.line)
             let start = calendar.date(byAdding: .day, value: sample.day - 1, to: december)!.addingTimeInterval(Double(-index * 60))
-            return Drive(name: sample.name, start: start, end: start + sample.minutes * 60, meters: Path.length(path), path: path, color: index)
+            var drive = Drive(name: sample.name, start: start, end: start + sample.minutes * 60, meters: Path.length(path), path: path, color: index)
+            drive.hasOwnName = true
+            return drive
         }
     }
 

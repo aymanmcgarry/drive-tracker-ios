@@ -19,7 +19,8 @@ FOLDERS = ["Core", "Roadquilt", "Widgets", "Later"]
 HIDDEN = re.compile(r"""(symbol|systemName|systemImage|id|forKey|withPurposeKey|reuseIdentifier|kind|separator|joined|of|with|path|string|format|static let \w+|let\smonthly
     |accessibilityIdentifier|appendingPathComponent|hasSuffix|\.custom|pathExtension\s==|uuidString\s\+|symbol\s==|square)\s*[:(=]?\s*\(?$
     |symbol\s==\s"checkmark"\s\?\s("xmark"\s:\s)?$|case\s[.\w,\s]+:\s?$|\b(heavy|bold|name)\s=\s$|default:\s$|out\s\+=\s$|out\s=\s$|let\stext\s=\s$|return\sout\s\+\s$""", re.X)
-HIDDEN_FILES = {"Demo.swift", "DriveFiles.swift", "AppInfo.swift", "Signs.swift"}
+# ExampleDrive has place names only. DriveShortcuts reuses texts from elsewhere, and what people say to Siri is English until languages go live.
+HIDDEN_FILES = {"Demo.swift", "DriveFiles.swift", "AppInfo.swift", "Signs.swift", "ExampleDrive.swift", "DriveShortcuts.swift"}
 NUMBER = re.compile(r"(drives\.count|gray\.count|^h|^m|^gray)( - \d+)?$")
 
 

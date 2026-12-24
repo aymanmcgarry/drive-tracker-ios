@@ -121,6 +121,9 @@ final class WalkthroughTests: XCTestCase {
         tap("Look around first")
         XCTAssertTrue(app.buttons["Start a drive"].waitForExistence(timeout: 5))
         keep("03b-look-around", after: 3)
+        tap("Your road sign")
+        XCTAssertTrue(text("Stinson Beach, ").waitForExistence(timeout: 10), "an example before the first drive")
+        keep("03c-example-road-sign")
     }
 
     func testSavedByItself() {
@@ -237,12 +240,27 @@ final class WalkthroughTests: XCTestCase {
         XCTAssertTrue(app.buttons["Subscribe for $4.99 a month"].waitForExistence(timeout: 15))
     }
 
+    /// The places of the person's own drives. Free to look at and to share.
+    func testTheRoadSign() {
+        open("-demo", "21")
+        tap("Your road sign")
+        XCTAssertTrue(app.buttons["Share"].waitForExistence(timeout: 15))
+        XCTAssertTrue(text("Point Reyes, ").waitForExistence(timeout: 5))
+        keep("20-road-sign")
+        tap("Share")
+        keep("20b-sending-the-road-sign", after: 4)
+    }
+
     func testSettings() {
         open("-demo", "21")
         tap("Settings")
         XCTAssertTrue(text("Export all drives, free").waitForExistence(timeout: 10))
         keep("18-settings")
         XCTAssertTrue(text("Help and contact").exists)
+        tap("Start with your car")
+        XCTAssertTrue(text("Automation").waitForExistence(timeout: 5))
+        keep("18d-start-with-your-car")
+        tap("Got it")
         tap("Privacy and terms")
         keep("18c-privacy")
         tap("Close")

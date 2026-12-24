@@ -2901,6 +2901,64 @@
         }
       }
     },
+    "Ends the drive and saves it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Beendet die Fahrt und speichert sie."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Termina el viaje y lo guarda."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Termina el viaje y lo guarda."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Termine le trajet et l’enregistre."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Termina il viaggio e lo salva."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ドライブを終了して保存します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "드라이브를 끝내고 저장해요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Encerra o trajeto e o salva."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "結束行程並儲存。"
+          }
+        }
+      }
+    },
     "Every drive, however old": {
       "localizations": {
         "de": {
@@ -3825,6 +3883,64 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "小時"
+          }
+        }
+      }
+    },
+    "If your iPhone is locked, it can ask you to unlock it first. Do that before you drive off.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Wenn dein iPhone gesperrt ist, musst du es vielleicht zuerst entsperren. Mach das, bevor du losfährst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Si tu iPhone está bloqueado, puede pedirte que lo desbloquees. Hazlo antes de arrancar."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Si tu iPhone está bloqueado, puede pedirte que lo desbloquees. Hazlo antes de arrancar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Si votre iPhone est verrouillé, il peut vous demander de le déverrouiller. Faites-le avant de partir."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Se l’iPhone è bloccato, può chiederti di sbloccarlo. Fallo prima di partire."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "iPhoneがロックされていると、先にロック解除を求められることがあります。走り出す前に済ませてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "iPhone이 잠겨 있으면 먼저 잠금 해제를 요청할 수 있어요. 출발하기 전에 해 주세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Se o iPhone estiver bloqueado, ele pode pedir para você desbloquear. Faça isso antes de sair."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "如果 iPhone 已鎖定，可能會先要求你解鎖。請在開車前完成。"
           }
         }
       }
@@ -4757,6 +4873,64 @@
         }
       }
     },
+    "Make a second one for when your car disconnects, with End drive.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Erstelle eine zweite mit „Fahrt beenden“ für den Moment, in dem sich dein Auto trennt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Crea otra para cuando tu coche se desconecte, con Terminar viaje."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Crea otra para cuando tu auto se desconecte, con Terminar viaje."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Créez-en une deuxième pour la déconnexion de la voiture, avec Terminer le trajet."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Creane un’altra per quando l’auto si scollega, con Termina viaggio."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "車との接続が切れたとき用に、「ドライブを終了」でもう1つ作ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "자동차 연결이 끊길 때를 위해 ‘드라이브 종료’로 하나 더 만드세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Crie outra para quando o carro se desconectar, com Encerrar trajeto."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "再建立一個車輛斷線時用的，選「結束行程」。"
+          }
+        }
+      }
+    },
     "Manage plan": {
       "localizations": {
         "de": {
@@ -5453,6 +5627,64 @@
         }
       }
     },
+    "Open the Shortcuts app and tap Automation.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Öffne die App „Kurzbefehle“ und tippe auf „Automation“."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abre la app Atajos y toca Automatización."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abre la app Atajos y toca Automatización."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ouvrez l’app Raccourcis et touchez Automatisation."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Apri l’app Comandi Rapidi e tocca Automazione."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ショートカットアプリを開き、「オートメーション」をタップします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "단축어 앱을 열고 ‘자동화’를 탭하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abra o app Atalhos e toque em Automação."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "打開「捷徑」App，點一下「自動化」。"
+          }
+        }
+      }
+    },
     "Open until %@": {
       "localizations": {
         "de": {
@@ -5739,6 +5971,64 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "付款由 Apple 處理。我們看不到你的姓名或卡片資料。"
+          }
+        }
+      }
+    },
+    "Pick Run Immediately, then add Start a drive from Roadquilt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Wähle „Sofort ausführen“ und füge „Fahrt starten“ von Roadquilt hinzu."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Elige Ejecutar inmediatamente y añade Iniciar viaje de Roadquilt."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Elige Ejecutar inmediatamente y agrega Iniciar viaje de Roadquilt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Choisissez Exécuter immédiatement, puis ajoutez Démarrer un trajet de Roadquilt."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Scegli Esegui subito, poi aggiungi Inizia un viaggio di Roadquilt."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "「すぐに実行」を選び、Roadquiltの「ドライブを開始」を追加します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "‘즉시 실행’을 선택한 다음 Roadquilt의 ‘드라이브 시작’을 추가하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Escolha Executar Imediatamente e adicione Iniciar trajeto do Roadquilt."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "選擇「立即執行」，再加入 Roadquilt 的「開始行程」。"
           }
         }
       }
@@ -7715,6 +8005,64 @@
         }
       }
     },
+    "Start with your car": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mit deinem Auto starten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Empezar con tu coche"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Empezar con tu auto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Démarrer avec votre voiture"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Avvia con la tua auto"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "車とつながったら開始"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "자동차 연결 시 시작"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Começar com seu carro"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "連接車輛時開始"
+          }
+        }
+      }
+    },
     "Stop without saving": {
       "localizations": {
         "de": {
@@ -8179,6 +8527,64 @@
         }
       }
     },
+    "Tap the plus, then pick CarPlay, or Bluetooth and your car.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tippe auf das Plus und wähle CarPlay oder Bluetooth und dein Auto."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Toca el signo más y elige CarPlay, o Bluetooth y tu coche."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Toca el signo más y elige CarPlay, o Bluetooth y tu auto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Touchez le plus, puis choisissez CarPlay, ou Bluetooth et votre voiture."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tocca il più, poi scegli CarPlay, oppure Bluetooth e la tua auto."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "プラスをタップし、CarPlay、またはBluetoothと自分の車を選びます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "더하기를 탭하고 CarPlay를 선택하거나, Bluetooth와 내 차를 선택하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Toque no sinal de mais e escolha CarPlay, ou Bluetooth e seu carro."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "點一下加號，選擇 CarPlay，或選擇藍牙和你的車。"
+          }
+        }
+      }
+    },
     "Terms": {
       "localizations": {
         "de": {
@@ -8407,6 +8813,64 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "第一個畫面上的範例行程是虛構的。道路資料 © OpenStreetMap 貢獻者。字型：Overpass，SIL Open Font License。"
+          }
+        }
+      }
+    },
+    "The farthest places you drove to, and how far each one is from where you set off.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Die entferntesten Orte, zu denen du gefahren bist, und wie weit sie vom Start der Fahrt entfernt sind."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Los lugares más lejanos a los que has conducido y a qué distancia están de donde saliste."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Los lugares más lejanos a los que manejaste y a qué distancia están de donde saliste."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Les endroits les plus lointains où vous avez roulé, et leur distance depuis votre point de départ."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "I posti più lontani che hai raggiunto in auto e quanto distano da dove sei partito."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "車で行ったいちばん遠い場所と、それぞれの出発地からの距離です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "운전해서 간 가장 먼 곳들과 출발지에서의 거리예요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Os lugares mais distantes aonde você dirigiu e a distância de cada um até o ponto de partida."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "你開車去過最遠的地方，以及每個地方離出發點有多遠。"
           }
         }
       }
@@ -9803,6 +10267,64 @@
         }
       }
     },
+    "Your iPhone can start a drive when it connects to your car.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dein iPhone kann eine Fahrt starten, wenn es sich mit deinem Auto verbindet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tu iPhone puede iniciar un viaje cuando se conecta a tu coche."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tu iPhone puede iniciar un viaje cuando se conecta a tu auto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Votre iPhone peut démarrer un trajet quand il se connecte à votre voiture."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Il tuo iPhone può iniziare un viaggio quando si collega alla tua auto."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "iPhoneが車に接続されたときに、ドライブを開始できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "iPhone이 자동차에 연결되면 드라이브를 시작할 수 있어요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Seu iPhone pode iniciar um trajeto quando se conecta ao carro."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "iPhone 連接到你的車時，可以自動開始行程。"
+          }
+        }
+      }
+    },
     "Your last 10 drives are free. No account.": {
       "localizations": {
         "de": {
@@ -10263,6 +10785,64 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "你的訂閱有效。較早的行程已可開啟。"
+          }
+        }
+      }
+    },
+    "Your road sign": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dein Straßenschild"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tu señal de carretera"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tu letrero de carretera"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Votre panneau routier"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Il tuo cartello stradale"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "あなたの道路標識"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "나만의 도로 표지판"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sua placa de estrada"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "你的路牌"
           }
         }
       }

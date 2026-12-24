@@ -38,6 +38,20 @@ final class RecorderTests: XCTestCase {
         XCTAssertEqual(try makeModel().drives, [drive], "still there after closing the app")
     }
 
+    /// The Shortcuts action, for when the phone leaves the car.
+    func testTheShortcutEndsTheDriveAndSavesIt() async throws {
+        let model = try makeModel()
+        StartRequest.shared.end = { model.recorder.end() }
+        defer { StartRequest.shared.end = {} }
+        _ = try await EndDriveIntent().perform()
+        XCTAssertTrue(model.drives.isEmpty, "nothing happens when no drive is on")
+        model.recorder.carryOn(DriveTracker(started: time))
+        drive(model.recorder, seconds: 300)
+        _ = try await EndDriveIntent().perform()
+        XCTAssertFalse(model.recorder.isRecording)
+        XCTAssertEqual(model.drives.count, 1)
+    }
+
     func testForgettingToEndSavesItAndKeepGoingCarriesOn() throws {
         let model = try makeModel()
         model.recorder.carryOn(DriveTracker(started: time))

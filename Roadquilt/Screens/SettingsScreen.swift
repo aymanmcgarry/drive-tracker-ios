@@ -3,7 +3,7 @@ import SwiftUI
 
 struct SettingsScreen: View {
     private enum Sheet: Identifiable {
-        case paywall, posters, lockScreen, privacy
+        case paywall, sign, posters, lockScreen, car, privacy
         var id: Self { self }
     }
 
@@ -42,6 +42,7 @@ struct SettingsScreen: View {
 
                 Group {
                     if hasPlan { tapRow("Manage plan") { isManaging = true } }
+                    tapRow("Your road sign") { sheet = .sign }
                     if !model.drives.isEmpty { tapRow("Road posters") { sheet = .posters } }
                     row("Distance") {
                         Menu {
@@ -59,6 +60,7 @@ struct SettingsScreen: View {
                     }
                     row("Hide start and stop when sharing") { Toggle("Hide start and stop when sharing", isOn: $preferences.hidesEnds).labelsHidden().tint(.signGreen) }
                     tapRow("Add the Lock Screen button") { sheet = .lockScreen }
+                    tapRow("Start with your car") { sheet = .car }
                     if let export {
                         ShareLink(item: export) { rowBody("Export all drives, free") { chevron } }.buttonStyle(.plain)
                     }
@@ -81,8 +83,10 @@ struct SettingsScreen: View {
         .sheet(item: $sheet) { sheet in
             switch sheet {
             case .paywall: PayScreen()
+            case .sign: SignScreen()
             case .posters: PostersScreen()
             case .lockScreen: LockScreenTip()
+            case .car: CarTip()
             case .privacy: PrivacyScreen()
             }
         }
@@ -144,23 +148,45 @@ struct SettingsScreen: View {
 
 /// Apple doesn't let an app add its own Lock Screen button, so this says how.
 struct LockScreenTip: View {
+    var body: some View {
+        StepsScreen(title: "Start from the Lock Screen", intro: "Add the button once. After that, one press starts a drive.", steps: [
+            "Lock your iPhone, then touch and hold the Lock Screen.",
+            "Tap Customize, then Lock Screen.",
+            "Tap the minus on the flashlight or camera button.",
+            "Tap the plus, search for Roadquilt and pick Start a drive.",
+        ])
+    }
+}
+
+/// Apple's Shortcuts app can press the button when the phone meets the car. This way the app never needs to know where the phone is all day.
+struct CarTip: View {
+    var body: some View {
+        StepsScreen(title: "Start with your car", intro: "Your iPhone can start a drive when it connects to your car.", steps: [
+            "Open the Shortcuts app and tap Automation.",
+            "Tap the plus, then pick CarPlay, or Bluetooth and your car.",
+            "Pick Run Immediately, then add Start a drive from Roadquilt.",
+            "Make a second one for when your car disconnects, with End drive.",
+        ], note: "If your iPhone is locked, it can ask you to unlock it first. Do that before you drive off.")
+    }
+}
+
+/// Numbered steps for something the person sets up outside the app.
+struct StepsScreen: View {
     @Environment(\.dismiss) private var dismiss
-    private let steps: [LocalizedStringKey] = [
-        "Lock your iPhone, then touch and hold the Lock Screen.",
-        "Tap Customize, then Lock Screen.",
-        "Tap the minus on the flashlight or camera button.",
-        "Tap the plus, search for Roadquilt and pick Start a drive.",
-    ]
+    var title: LocalizedStringKey
+    var intro: LocalizedStringKey
+    var steps: [LocalizedStringKey]
+    var note: LocalizedStringKey?
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(alignment: .top) {
-                    Text("Start from the Lock Screen").font(.road(38)).minimumScaleFactor(0.7)
+                    Text(title).font(.road(38)).minimumScaleFactor(0.7)
                     Spacer(minLength: 8)
                     CornerButton(symbol: "xmark", name: "Close", color: .ink, ink: .signYellow) { dismiss() }
                 }
-                Text("Add the button once. After that, one press starts a drive.").font(.road(18, .semibold)).padding(.top, 8).padding(.bottom, 26)
+                Text(intro).font(.road(18, .semibold)).padding(.top, 8).padding(.bottom, 26)
                 ForEach(steps.indices, id: \.self) { index in
                     HStack(alignment: .top, spacing: 14) {
                         Sign(color: .signGreen, radius: 10, line: 2) { Text("\(index + 1)").font(.road(20)).frame(width: 24, height: 24) }
@@ -168,6 +194,7 @@ struct LockScreenTip: View {
                     }
                     .padding(.bottom, 18).accessibilityElement(children: .combine)
                 }
+                if let note { Text(note).font(.road(16.5, .semibold)).foregroundStyle(Color.quiet).padding(.bottom, 8) }
                 Button("Got it") { dismiss() }.buttonStyle(.road).padding(.top, 10)
             }
             .padding(.horizontal, 18).padding(.vertical, 24)

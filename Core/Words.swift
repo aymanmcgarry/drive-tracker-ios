@@ -18,6 +18,11 @@ enum Distance: String, CaseIterable {
         return value.formatted(.number.precision(.fractionLength(value >= 99.95 ? 0 : 1)).locale(locale))
     }
 
+    /// Whole miles, and never 0, like on a highway sign.
+    func onSign(_ length: Double, locale: Locale = .current) -> String {
+        max(1, (length / meters).rounded()).formatted(.number.precision(.fractionLength(0)).locale(locale))
+    }
+
     func speed(_ metersPerSecond: Double, locale: Locale = .current) -> String {
         (metersPerSecond * 3600 / meters).formatted(.number.precision(.fractionLength(0)).locale(locale))
     }

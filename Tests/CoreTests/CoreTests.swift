@@ -150,6 +150,44 @@ final class CoreTests: XCTestCase {
         XCTAssertTrue(eleven.gray.isEmpty)
     }
 
+    // MARK: The person's own road sign
+
+    private func straight(_ name: String, east meters: Double, from start: Spot = Spot(latitude: 0, longitude: 0), own: Bool = false) -> Drive {
+        let spots = (0...20).map { Spot(latitude: start.latitude, longitude: start.longitude + meters / 111_195 * Double($0) / 20) }
+        var drive = Drive(name: name, start: Date(timeIntervalSince1970: 1_800_000_000), end: Date(timeIntervalSince1970: 1_800_003_600), meters: meters, path: spots, color: 0)
+        drive.hasOwnName = own
+        return drive
+    }
+
+    func testTheRoadSignHasTheFarthestPlacesWithTheNearestOnTop() {
+        let drives = [10_000.0, 80_000, 30_000, 60_000, 20_000].map { straight("\(Int($0))", east: $0) }
+        let places = SignPlace.farthest(drives), rows = SignPlace.rows(places, towns: [:])
+        XCTAssertEqual(rows.map(\.name), ["20000", "30000", "60000", "80000"])
+        XCTAssertEqual(rows.map { Distance.kilometers.onSign($0.meters) }, ["20", "30", "60", "80"])
+    }
+
+    func testAPlaceIsOnTheRoadSignOnce() {
+        let places = SignPlace.farthest([straight("Monday", east: 30_000), straight("Tuesday", east: 30_500), straight("Beach", east: 90_000), straight("Far beach", east: 98_000)])
+        XCTAssertEqual(places.map(\.driveName), ["Far beach", "Beach", "Tuesday"], "two drives to the same spot count once")
+        let town = Dictionary(uniqueKeysWithValues: places.prefix(2).map { ($0.id, "Long Beach") })
+        XCTAssertEqual(SignPlace.rows(places, towns: town).map(\.name), ["Tuesday", "Long Beach"], "and so do two spots in one town")
+    }
+
+    func testTheRoadSignSaysWhatThePersonCalledIt() {
+        let own = straight("Grandma", east: 50_000, own: true), plain = straight("Saturday morning drive", east: 20_000)
+        let rows = SignPlace.rows(SignPlace.farthest([own, plain]), towns: [own.id: "Fresno", plain.id: "Madera"])
+        XCTAssertEqual(rows.map(\.name), ["Madera", "Grandma"])
+    }
+
+    /// There and back again counts the way there, not the whole loop.
+    func testTheRoadSignCountsTheWayThere() {
+        let there = straight("Lake", east: 40_000).path
+        let loop = Drive(name: "Lake", start: .distantPast, end: .distantPast, meters: 80_000, path: there + there.reversed(), color: 0)
+        XCTAssertEqual(SignPlace.farthest([loop]).first?.meters ?? 0, 40_000, accuracy: 200)
+        XCTAssertEqual(Distance.miles.onSign(300), "1", "a sign never says 0")
+        XCTAssertTrue(SignPlace.farthest([]).isEmpty)
+    }
+
     // MARK: Words
 
     /// It said "half mile" to people who picked kilometers.

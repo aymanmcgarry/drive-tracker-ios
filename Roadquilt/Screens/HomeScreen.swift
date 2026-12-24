@@ -4,12 +4,13 @@ import SwiftUI
 /// The map of every drive, with the list underneath.
 struct HomeScreen: View {
     enum Sheet: Identifiable {
-        case drive(UUID), paywall, posters, settings, lockScreen
+        case drive(UUID), paywall, sign, posters, settings, lockScreen
 
         var id: String {
             switch self {
             case .drive(let id): id.uuidString
             case .paywall: "paywall"
+            case .sign: "sign"
             case .posters: "posters"
             case .settings: "settings"
             case .lockScreen: "lockScreen"
@@ -44,6 +45,7 @@ struct HomeScreen: View {
                         Spacer()
                         VStack(spacing: 10) {
                             CornerButton(symbol: "slider.horizontal.3", name: "Settings") { sheet = .settings }
+                            CornerButton(symbol: "signpost.right.fill", name: "Your road sign") { sheet = .sign }
                             if !list.drives.isEmpty { CornerButton(symbol: "photo.artframe", name: "Road posters") { sheet = .posters } }
                         }
                         .padding(.top, 8)
@@ -77,6 +79,7 @@ struct HomeScreen: View {
             switch sheet {
             case .drive(let id): DriveScreen(id: id)
             case .paywall: PayScreen()
+            case .sign: SignScreen()
             case .posters: PostersScreen()
             case .settings: SettingsScreen()
             case .lockScreen: LockScreenTip()
