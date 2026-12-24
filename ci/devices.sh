@@ -31,9 +31,13 @@ print(next((r['identifier'] for r in reversed(json.load(sys.stdin)['runtimes']) 
   fi
   echo "== $device ($set_name)"
   only=(); for test in $tests; do only+=("-only-testing:$test"); done
+  # A stuck simulator must not eat the results: ask Xcode to stop after 35 minutes, and it still writes its report.
+  (sleep 2100; pkill -INT -f "xcodebuild test-without-building") > /dev/null 2>&1 & watch=$!
   xcodebuild test-without-building -project Roadprint.xcodeproj -scheme Roadprint -destination "id=$id" -derivedDataPath build "${only[@]}" \
-    -parallel-testing-enabled NO -resultBundlePath "$folder.xcresult" 2>&1 | tee "$folder/test.log" | grep -E "error:|Test Case.*(passed|failed)|\*\*"
+    -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 240 -maximum-test-execution-time-allowance 480 \
+    -resultBundlePath "$folder.xcresult" 2>&1 | tee "$folder/test.log" | grep -E "error:|Test Case.*(passed|failed)|\*\*"
   [ "${PIPESTATUS[0]}" = 0 ] || failed=1
+  kill $watch 2> /dev/null
   xcrun xcresulttool export attachments --path "$folder.xcresult" --output-path "$folder/pictures" > /dev/null || true
   find "$folder" -name '*.mp4' -delete
   rm -rf "$folder.xcresult"

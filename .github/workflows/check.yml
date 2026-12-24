@@ -36,6 +36,7 @@ jobs:
           bash ci/customer-version.sh "$(find release/Build/Products -name Roadprint.app -maxdepth 3 | head -1)" | tee out/customer-version.txt
       - name: Test on each device
         if: always()
+        timeout-minutes: 45 # leaves time to save what there is
         env: { DEVICES: "${{ inputs.devices }}", ONLY: "${{ inputs.only }}" }
         run: bash ci/devices.sh
       - name: Save logs and screenshots on their own branch
