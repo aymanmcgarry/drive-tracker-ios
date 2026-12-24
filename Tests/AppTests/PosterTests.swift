@@ -1,5 +1,5 @@
 import XCTest
-@testable import Roadprint
+@testable import Roadquilt
 
 /// Draws every poster for real and keeps the pictures to look at, also the ones that wait in `Later/`.
 @MainActor

@@ -10,7 +10,7 @@ final class WalkthroughTests: XCTestCase {
 
     override func setUpWithError() throws {
         continueAfterFailure = false
-        store = try SKTestSession(configurationFileNamed: "Roadprint")
+        store = try SKTestSession(configurationFileNamed: "Roadquilt")
         store.resetToDefaultState()
         store.clearTransactions()
         store.disableDialogs = true
@@ -215,7 +215,7 @@ final class WalkthroughTests: XCTestCase {
         tap("Start for $4.99 a month")
         XCTAssertTrue(text("All 21 drives are open").waitForExistence(timeout: 20))
         app.descendants(matching: .any)["card"].firstMatch.tap()
-        try store.expireSubscription(productIdentifier: "roadprint.allroads.month")
+        try store.expireSubscription(productIdentifier: "roadquilt.allroads.month")
         XCUIDevice.shared.press(.home)
         Thread.sleep(forTimeInterval: 3)
         app.activate()

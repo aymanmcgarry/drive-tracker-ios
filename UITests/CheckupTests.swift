@@ -8,7 +8,7 @@ final class CheckupTests: XCTestCase {
 
     override func setUpWithError() throws {
         continueAfterFailure = false
-        let store = try SKTestSession(configurationFileNamed: "Roadprint")
+        let store = try SKTestSession(configurationFileNamed: "Roadquilt")
         store.resetToDefaultState()
         store.clearTransactions()
     }

@@ -1,7 +1,7 @@
-# The app with Spanish (Latin America), Portuguese (Brazil) and Japanese in it: `xcodegen generate --spec translated.yml`
+# The app with the nine languages in Translations in it: `xcodegen generate --spec translated.yml`
 # Version 1.0 is made from project.yml and has English only. To release the languages, move these lines there.
 include: [project.yml]
 targets:
-  Roadprint: { sources: [Translations] }
-  RoadprintWidgets: { sources: [Translations/Localizable.xcstrings] }
-  RoadprintUITests: { sources: [Translations/Localizable.xcstrings] }
+  Roadquilt: { sources: [Translations] }
+  RoadquiltWidgets: { sources: [Translations/Localizable.xcstrings] }
+  RoadquiltUITests: { sources: [Translations/Localizable.xcstrings] }

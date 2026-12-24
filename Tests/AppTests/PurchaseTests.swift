@@ -1,7 +1,7 @@
 import StoreKit
 import StoreKitTest
 import XCTest
-@testable import Roadprint
+@testable import Roadquilt
 
 /// Buys from Apple's pretend store.
 @MainActor
@@ -10,7 +10,7 @@ final class PurchaseTests: XCTestCase {
     private var till: Purchases!
 
     override func setUp() async throws {
-        shelf = try SKTestSession(configurationFileNamed: "Roadprint")
+        shelf = try SKTestSession(configurationFileNamed: "Roadquilt")
         shelf.resetToDefaultState()
         shelf.disableDialogs = true
         shelf.clearTransactions()

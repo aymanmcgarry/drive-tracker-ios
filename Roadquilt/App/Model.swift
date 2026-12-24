@@ -65,7 +65,7 @@ final class Model {
     func keepGoing() {
         guard let saved, let tracker = lastTracker else { return }
         // The saved drive goes only once the one that carries on is written down.
-        guard recorder.carryOn(tracker) else { return trouble = say("There is no room left on this iPhone to save the drive. Make some room, then open Roadprint again.") }
+        guard recorder.carryOn(tracker) else { return trouble = say("There is no room left on this iPhone to save the drive. Make some room, then open Roadquilt again.") }
         delete(saved.id)
         self.saved = nil
         lastTracker = nil
@@ -113,7 +113,7 @@ final class Model {
     @discardableResult
     private func keep(_ drive: Drive) -> Bool {
         do { try files.save(drive) } catch {
-            trouble = say("There is no room left on this iPhone to save the drive. Make some room, then open Roadprint again.")
+            trouble = say("There is no room left on this iPhone to save the drive. Make some room, then open Roadquilt again.")
             return false
         }
         var list = list
@@ -157,7 +157,7 @@ final class Model {
         #if DEBUG
         if let demo = Demo.model() { return demo }
         #endif
-        let folder = URL.applicationSupportDirectory.appending(path: "Roadprint")
+        let folder = URL.applicationSupportDirectory.appending(path: "Roadquilt")
         // Without its folder the app has nowhere to keep drives, and nothing else can work.
         let files = try! DriveFiles(folder: folder)
         // Drives have to be written while the phone is locked in a pocket.

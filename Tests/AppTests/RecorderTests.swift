@@ -1,5 +1,5 @@
 import XCTest
-@testable import Roadprint
+@testable import Roadquilt
 
 /// The recorder with a made-up clock and made-up GPS readings.
 @MainActor

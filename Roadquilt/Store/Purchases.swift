@@ -5,7 +5,7 @@ import StoreKit
 @MainActor
 @Observable
 final class Purchases {
-    nonisolated static let monthly = "roadprint.allroads.month"
+    nonisolated static let monthly = "roadquilt.allroads.month"
 
     /// What the sales screen can offer right now.
     enum Offer {

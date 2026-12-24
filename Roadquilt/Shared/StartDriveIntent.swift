@@ -4,7 +4,7 @@ import Observation
 /// The Lock Screen button. It opens the app, and the app starts recording.
 struct StartDriveIntent: AppIntent {
     static let title: LocalizedStringResource = "Start a drive"
-    static let description = IntentDescription("Opens Roadprint and starts recording.")
+    static let description = IntentDescription("Opens Roadquilt and starts recording.")
     static let openAppWhenRun = true
 
     @MainActor

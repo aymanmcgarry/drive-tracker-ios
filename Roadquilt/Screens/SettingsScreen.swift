@@ -118,7 +118,7 @@ struct SettingsScreen: View {
     private func writeExport() {
         export = nil
         guard !model.drives.isEmpty else { return }
-        let url = URL.temporaryDirectory.appending(path: "Roadprint drives.gpx")
+        let url = URL.temporaryDirectory.appending(path: "Roadquilt drives.gpx")
         guard (try? GPX.file(model.list.drives).write(to: url, atomically: true, encoding: .utf8)) != nil else { return }
         export = url
     }
@@ -149,7 +149,7 @@ struct LockScreenTip: View {
         "Lock your iPhone, then touch and hold the Lock Screen.",
         "Tap Customize, then Lock Screen.",
         "Tap the minus on the flashlight or camera button.",
-        "Tap the plus, search for Roadprint and pick Start a drive.",
+        "Tap the plus, search for Roadquilt and pick Start a drive.",
     ]
 
     var body: some View {

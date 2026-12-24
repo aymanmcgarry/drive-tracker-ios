@@ -1,6 +1,6 @@
 #!/bin/bash
 # Fails when the app that customers get holds sample drives, test launches, the pretend store or a language that is not released yet.
-# customer-version.sh Roadprint.app [translated]
+# customer-version.sh Roadquilt.app [translated]
 app="$1"; bad=0
 [ -d "$app" ] || { echo "no app at $app"; exit 1; }
 everything=$(find "$app" -type f \( -perm -u+x -o -name '*.plist' -o -name '*.dylib' \) -exec strings - {} +)

@@ -3,10 +3,22 @@
   "strings": {
     "Draw": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dein genauer Standort zeigt, welche Straße du genommen hast. Zum Beispiel die Küstenstraße und nicht die Autobahn daneben. Er bleibt auf diesem iPhone."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Your exact location shows which road you took. For example, the coast road and not the highway beside it. It stays on this iPhone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tu ubicación exacta muestra qué carretera has tomado. Por ejemplo, la de la costa y no la autopista de al lado. Se queda en este iPhone."
           }
         },
         "es-419": {
@@ -15,10 +27,28 @@
             "value": "Tu ubicación precisa muestra qué camino tomaste. Por ejemplo, la carretera de la costa y no la autopista de al lado. Se queda en este iPhone."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Votre position exacte montre quelle route vous avez prise. Par exemple, la route de la côte et non l’autoroute voisine. Elle reste sur cet iPhone."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La tua posizione esatta mostra quale strada hai preso. Per esempio, la strada costiera e non l’autostrada accanto. Resta su questo iPhone."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
             "value": "正確な位置情報で、どの道を走ったかがわかります。例: 隣の高速道路ではなく海沿いの道。データはこのiPhoneに残ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "정확한 위치로 어떤 길을 달렸는지 알 수 있어요. 예: 옆 고속도로가 아닌 해안 도로. 위치는 이 iPhone에만 저장돼요."
           }
         },
         "pt-BR": {
@@ -26,15 +56,33 @@
             "state": "needs_review",
             "value": "Sua localização precisa mostra qual estrada você pegou. Por exemplo, a estrada do litoral e não a rodovia ao lado. Ela fica neste iPhone."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "你的準確位置會顯示你走了哪條路。例如，是海岸公路，而不是旁邊的高速公路。資料會留在這部 iPhone 上。"
+          }
         }
       }
     },
     "NSLocationWhenInUseUsageDescription": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Während du eine Fahrt aufzeichnest, zeichnet dein Standort ihre Linie auf deine Karte und misst die Strecke. Zum Beispiel eine Sonntagsfahrt an der Küste. Er bleibt auf diesem iPhone."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "While you record a drive, your location draws its line on your map and measures how far you went. For example, a Sunday drive along the coast. It stays on this iPhone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mientras grabas un viaje, tu ubicación dibuja su línea en tu mapa y mide la distancia. Por ejemplo, una vuelta de domingo por la costa. Se queda en este iPhone."
           }
         },
         "es-419": {
@@ -43,10 +91,28 @@
             "value": "Mientras grabas un viaje, tu ubicación dibuja su línea en tu mapa y mide la distancia. Por ejemplo, un paseo de domingo por la costa. Se queda en este iPhone."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pendant l’enregistrement d’un trajet, votre position trace sa ligne sur votre carte et mesure la distance. Par exemple, une balade du dimanche sur la côte. Elle reste sur cet iPhone."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mentre registri un viaggio, la tua posizione ne disegna la linea sulla mappa e misura la distanza. Per esempio, un giro della domenica lungo la costa. Resta su questo iPhone."
+          }
+        },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
             "value": "ドライブの記録中に、位置情報を使って地図に線を描き、走った距離を測ります。例: 日曜日の海沿いのドライブ。データはこのiPhoneに残ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "드라이브를 기록하는 동안 위치를 사용해 지도에 선을 그리고 달린 거리를 측정해요. 예: 일요일 해안 드라이브. 위치는 이 iPhone에만 저장돼요."
           }
         },
         "pt-BR": {
@@ -54,33 +120,75 @@
             "state": "needs_review",
             "value": "Enquanto você grava um trajeto, sua localização desenha a linha no mapa e mede a distância. Por exemplo, um passeio de domingo pelo litoral. Ela fica neste iPhone."
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "在你記錄行程時，你的位置會在地圖上畫出路線並計算距離。例如，星期天沿著海岸開車。資料會留在這部 iPhone 上。"
+          }
         }
       }
     },
     "NSPhotoLibraryAddUsageDescription": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Wenn du auf „Bild sichern“ tippst, wird dein Poster oder Bild zu deinen Fotos hinzugefügt. Zum Beispiel dein Straßenposter vom Dezember. Roadquilt kann deine anderen Fotos nicht sehen."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "When you tap Save Image, the poster or share picture you made is added to your photos. For example, your December road poster. Roadprint can’t see your other photos."
+            "value": "When you tap Save Image, the poster or share picture you made is added to your photos. For example, your December road poster. Roadquilt can’t see your other photos."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cuando tocas Guardar imagen, el póster o la imagen que has creado se añade a tus fotos. Por ejemplo, tu póster de diciembre. Roadquilt no puede ver tus otras fotos."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Cuando tocas Guardar imagen, el póster o la imagen que hiciste se agrega a tus fotos. Por ejemplo, tu póster de diciembre. Roadprint no puede ver tus otras fotos."
+            "value": "Cuando tocas Guardar imagen, el póster o la imagen que hiciste se agrega a tus fotos. Por ejemplo, tu póster de diciembre. Roadquilt no puede ver tus otras fotos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quand vous touchez Enregistrer l’image, l’affiche ou l’image que vous avez créée est ajoutée à vos photos. Par exemple, votre affiche de décembre. Roadquilt ne peut pas voir vos autres photos."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quando tocchi Salva immagine, il poster o l’immagine che hai creato viene aggiunto alle tue foto. Per esempio, il tuo poster di dicembre. Roadquilt non può vedere le altre foto."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "「画像を保存」をタップすると、作成したポスターや画像が写真に追加されます。例: 12月の道のポスター。Roadprintがほかの写真を見ることはできません。"
+            "value": "「画像を保存」をタップすると、作成したポスターや画像が写真に追加されます。例: 12月の道のポスター。Roadquiltがほかの写真を見ることはできません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "‘이미지 저장’을 누르면 직접 만든 포스터나 이미지가 사진에 추가돼요. 예: 12월 도로 포스터. Roadquilt는 다른 사진을 볼 수 없어요."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Quando você toca em Salvar Imagem, o pôster ou a imagem que você criou vai para suas fotos. Por exemplo, seu pôster de dezembro. O Roadprint não vê suas outras fotos."
+            "value": "Quando você toca em Salvar Imagem, o pôster ou a imagem que você criou vai para suas fotos. Por exemplo, seu pôster de dezembro. O Roadquilt não vê suas outras fotos."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "點一下「儲存影像」後，你製作的海報或圖片會加入你的照片。例如，你的十二月道路海報。Roadquilt 看不到你的其他照片。"
           }
         }
       }

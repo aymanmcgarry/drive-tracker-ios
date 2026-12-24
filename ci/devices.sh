@@ -10,11 +10,11 @@ for entry in "${list[@]}"; do
   set_name=${entry##*=}; [ "$set_name" = "$entry" ] && set_name=all
   device=${entry%%=*}; name=${device%@*}; version=${device#*@}
   case $set_name in
-    all) tests="RoadprintTests RoadprintUITests/WalkthroughTests RoadprintUITests/CheckupTests" ;;
-    screens) tests="RoadprintUITests/WalkthroughTests RoadprintUITests/CheckupTests" ;;
-    drive) tests="RoadprintTests/RecorderTests RoadprintUITests/WalkthroughTests" ;;
-    languages) tests="RoadprintUITests/LanguageTests" ;;
-    taps) tests="RoadprintUITests/RandomTapTests" ;;
+    all) tests="RoadquiltTests RoadquiltUITests/WalkthroughTests RoadquiltUITests/CheckupTests" ;;
+    screens) tests="RoadquiltUITests/WalkthroughTests RoadquiltUITests/CheckupTests" ;;
+    drive) tests="RoadquiltTests/RecorderTests RoadquiltUITests/WalkthroughTests" ;;
+    languages) tests="RoadquiltUITests/LanguageTests" ;;
+    taps) tests="RoadquiltUITests/RandomTapTests" ;;
   esac
   tests=${ONLY:-$tests}
   folder="out/$(echo "$name-$version-$set_name" | tr -c 'A-Za-z0-9.\n' '-' | tr -s '-')"; mkdir -p "$folder"
@@ -35,7 +35,7 @@ print(next((r['identifier'] for r in reversed(json.load(sys.stdin)['runtimes']) 
   only=(); for test in $tests; do only+=("-only-testing:$test"); done
   # A stuck simulator must not eat the results: ask Xcode to stop after 35 minutes, and it still writes its report.
   (sleep 2100; pkill -INT -f "xcodebuild test-without-building") > /dev/null 2>&1 & watch=$!
-  xcodebuild test-without-building -project Roadprint.xcodeproj -scheme Roadprint -destination "id=$id" -derivedDataPath build "${only[@]}" \
+  xcodebuild test-without-building -project Roadquilt.xcodeproj -scheme Roadquilt -destination "id=$id" -derivedDataPath build "${only[@]}" \
     -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 480 -maximum-test-execution-time-allowance 600 \
     -resultBundlePath "$folder.xcresult" 2>&1 | tee "$folder/test.log" | grep -E "error:|Test Case.*(passed|failed)|\*\*"
   [ "${PIPESTATUS[0]}" = 0 ] || failed=1

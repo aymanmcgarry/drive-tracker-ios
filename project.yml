@@ -1,7 +1,7 @@
 # The Xcode project is made from this file: `xcodegen generate`
-name: Roadprint
+name: Roadquilt
 options:
-  bundleIdPrefix: app.roadprint
+  bundleIdPrefix: app.roadquilt
   deploymentTarget: { iOS: "18.0" }
   createIntermediateGroups: true
 settings:
@@ -13,20 +13,20 @@ settings:
     TARGETED_DEVICE_FAMILY: "1"
     ENABLE_USER_SCRIPT_SANDBOXING: YES
 targets:
-  Roadprint:
+  Roadquilt:
     type: application
     platform: iOS
-    sources: [Core, Roadprint]
-    dependencies: [{ target: RoadprintWidgets }]
+    sources: [Core, Roadquilt]
+    dependencies: [{ target: RoadquiltWidgets }]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.roadprint.drives
+        PRODUCT_BUNDLE_IDENTIFIER: app.roadquilt.drives
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: NO
     info:
-      path: Roadprint/Info.plist
+      path: Roadquilt/Info.plist
       properties:
-        CFBundleDisplayName: Roadprint
+        CFBundleDisplayName: Roadquilt
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.travel
@@ -38,39 +38,39 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIRequiredDeviceCapabilities: [arm64]
         UIAppFonts: &fonts [Overpass-SemiBold.ttf, Overpass-Bold.ttf, Overpass-ExtraBold.ttf]
-        NSPhotoLibraryAddUsageDescription: When you tap Save Image, the poster or share picture you made is added to your photos. For example, your December road poster. Roadprint can’t see your other photos.
+        NSPhotoLibraryAddUsageDescription: When you tap Save Image, the poster or share picture you made is added to your photos. For example, your December road poster. Roadquilt can’t see your other photos.
         NSLocationWhenInUseUsageDescription: While you record a drive, your location draws its line on your map and measures how far you went. For example, a Sunday drive along the coast. It stays on this iPhone.
         NSLocationTemporaryUsageDescriptionDictionary:
           Draw: Your exact location shows which road you took. For example, the coast road and not the highway beside it. It stays on this iPhone.
-  RoadprintWidgets:
+  RoadquiltWidgets:
     type: app-extension
     platform: iOS
-    sources: [Core, Widgets, Roadprint/Shared, Roadprint/Resources/Fonts]
+    sources: [Core, Widgets, Roadquilt/Shared, Roadquilt/Resources/Fonts]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.roadprint.drives.widgets
+        PRODUCT_BUNDLE_IDENTIFIER: app.roadquilt.drives.widgets
     info:
       path: Widgets/Info.plist
       properties:
-        CFBundleDisplayName: Roadprint
+        CFBundleDisplayName: Roadquilt
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension: { NSExtensionPointIdentifier: com.apple.widgetkit-extension }
         UIAppFonts: *fonts
-  RoadprintTests:
+  RoadquiltTests:
     type: bundle.unit-test
     platform: iOS
-    sources: [Tests/AppTests, Later, { path: Roadprint.storekit, buildPhase: resources }]
-    dependencies: [{ target: Roadprint }]
+    sources: [Tests/AppTests, Later, { path: Roadquilt.storekit, buildPhase: resources }]
+    dependencies: [{ target: Roadquilt }]
     settings: { base: { GENERATE_INFOPLIST_FILE: YES } }
-  RoadprintUITests:
+  RoadquiltUITests:
     type: bundle.ui-testing
     platform: iOS
-    sources: [UITests, { path: Roadprint.storekit, buildPhase: resources }]
-    dependencies: [{ target: Roadprint }]
+    sources: [UITests, { path: Roadquilt.storekit, buildPhase: resources }]
+    dependencies: [{ target: Roadquilt }]
     settings: { base: { GENERATE_INFOPLIST_FILE: YES } }
 schemes:
-  Roadprint:
-    build: { targets: { Roadprint: all, RoadprintTests: [test], RoadprintUITests: [test] } }
-    run: { storeKitConfiguration: Roadprint.storekit }
-    test: { targets: [RoadprintTests, RoadprintUITests] }
+  Roadquilt:
+    build: { targets: { Roadquilt: all, RoadquiltTests: [test], RoadquiltUITests: [test] } }
+    run: { storeKitConfiguration: Roadquilt.storekit }
+    test: { targets: [RoadquiltTests, RoadquiltUITests] }

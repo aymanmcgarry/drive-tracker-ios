@@ -11,7 +11,7 @@ final class LanguageTests: XCTestCase {
 
     override func setUpWithError() throws {
         continueAfterFailure = false
-        let store = try SKTestSession(configurationFileNamed: "Roadprint")
+        let store = try SKTestSession(configurationFileNamed: "Roadquilt")
         store.resetToDefaultState()
         store.clearTransactions()
     }
@@ -19,6 +19,12 @@ final class LanguageTests: XCTestCase {
     func testSpanish() throws { try walk("es-419", "es_MX") }
     func testPortuguese() throws { try walk("pt-BR", "pt_BR") }
     func testJapanese() throws { try walk("ja", "ja_JP") }
+    func testGerman() throws { try walk("de", "de_DE") }
+    func testFrench() throws { try walk("fr", "fr_FR") }
+    func testSpanishInSpain() throws { try walk("es", "es_ES") }
+    func testItalian() throws { try walk("it", "it_IT") }
+    func testKorean() throws { try walk("ko", "ko_KR") }
+    func testChinese() throws { try walk("zh-Hant", "zh_TW") }
 
     /// The translation of an English text. With a blank in it, the longest piece beside the blank, because what goes in isn't known here.
     private func say(_ english: String) -> String {

@@ -27,7 +27,7 @@ row4=lambda t,r='',c=K,b=1:f'<div class="f sb" style="height:56px;border-bottom:
 ch=ic('chev',18)
 S4=[
 ('First open',l4[0],'One sign, one button. No sign-up and no questions.'),
-('Allow location',over(l4[0],alert('Allow “Roadprint” to use your location?','Your location draws your drives on the map. It stays on this iPhone.',(['Allow Once','Allow While Using App','Don’t Allow'],1))),'Apple asks right after that tap. We never ask for “Always”.'),
+('Allow location',over(l4[0],alert('Allow “Roadquilt” to use your location?','Your location draws your drives on the map. It stays on this iPhone.',(['Allow Once','Allow While Using App','Don’t Allow'],1))),'Apple asks right after that tap. We never ask for “Always”.'),
 ('Only if you said no',P(m('g1',410)+w(440)+sign(18,410,354,186,BR,T('Location<br>is off',20,20,42,850,'#fff')+T('We need it to draw your drive.',21,118,17,650,'#fff','line-height:1.3',300))+T('Turn it on in Settings, under Location.',24,620,17,600,K)+bt('Open Settings',668)+T('Look around first',18,752,18,800,K,'text-align:center',354)),'One tap to fix it. You can also look around first.'),
 ('Recording starts',P(m('h0',410)+puck(195,240,G)+w(440)+sign(18,410,354,186,G,T('Recording',18,20,52,850,'#fff','letter-spacing:-.8px')+T('Put your phone away<br>and drive.',20,90,25,750,'#fff','line-height:1.25'))+T('Lock your phone. It keeps recording.',24,622,17,600,K)+bt('End drive',722,RED,'#fff',70,z=21)),'It starts at once, before you pull out.'),
 ('Phone locked',lk(live4),'Miles and minutes show on the Lock Screen. Nothing to touch.'),

@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct RoadprintApp: App {
+struct RoadquiltApp: App {
     @State private var model = Model.make()
 
     var body: some Scene {

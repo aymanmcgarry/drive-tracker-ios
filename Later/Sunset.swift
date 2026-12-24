@@ -1,5 +1,5 @@
 import SwiftUI
-@testable import Roadprint // Delete this line when the file moves into the app.
+@testable import Roadquilt // Delete this line when the file moves into the app.
 
 extension PosterStyle {
     static let sunset = PosterStyle(id: "sunset", name: say("Sunset")) { $0.sunset() }

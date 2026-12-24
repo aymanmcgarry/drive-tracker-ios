@@ -40,9 +40,39 @@
               "description": "以前のドライブすべてと、毎月新しいポスター",
               "displayName": "すべての道",
               "locale": "ja"
+            },
+            {
+              "description": "Ältere Fahrten, jeden Monat ein neues Poster",
+              "displayName": "Alle Straßen",
+              "locale": "de"
+            },
+            {
+              "description": "Anciens trajets, nouvelle affiche par mois",
+              "displayName": "Toutes les routes",
+              "locale": "fr"
+            },
+            {
+              "description": "Viajes anteriores y un póster nuevo al mes",
+              "displayName": "Todas las carreteras",
+              "locale": "es_ES"
+            },
+            {
+              "description": "Viaggi passati e un poster nuovo ogni mese",
+              "displayName": "Tutte le strade",
+              "locale": "it"
+            },
+            {
+              "description": "이전 드라이브 전체와 매달 새로운 포스터",
+              "displayName": "모든 길",
+              "locale": "ko"
+            },
+            {
+              "description": "開啟所有較早的行程，每月一款新海報",
+              "displayName": "所有道路",
+              "locale": "zh_Hant"
             }
           ],
-          "productID": "roadprint.allroads.month",
+          "productID": "roadquilt.allroads.month",
           "recurringSubscriptionPeriod": "P1M",
           "referenceName": "All Roads, monthly",
           "subscriptionGroupID": "21670001",

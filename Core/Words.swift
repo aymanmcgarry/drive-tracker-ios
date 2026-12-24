@@ -42,7 +42,7 @@ enum GPX {
         func safe(_ text: String) -> String {
             text.replacingOccurrences(of: "&", with: "&amp;").replacingOccurrences(of: "<", with: "&lt;").replacingOccurrences(of: ">", with: "&gt;")
         }
-        var out = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<gpx version=\"1.1\" creator=\"Roadprint\" xmlns=\"http://www.topografix.com/GPX/1/1\">\n"
+        var out = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<gpx version=\"1.1\" creator=\"Roadquilt\" xmlns=\"http://www.topografix.com/GPX/1/1\">\n"
         for drive in drives {
             out += "<trk><name>\(safe(drive.name))</name><desc>\(dates.string(from: drive.start)) to \(dates.string(from: drive.end))</desc><trkseg>\n"
             for spot in drive.path { out += String(format: "<trkpt lat=\"%.5f\" lon=\"%.5f\"/>\n", spot.latitude, spot.longitude) }

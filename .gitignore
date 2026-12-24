@@ -2,7 +2,7 @@
 build/
 DerivedData/
 *.xcodeproj
-Roadprint/Info.plist
+Roadquilt/Info.plist
 Widgets/Info.plist
 .DS_Store
 __pycache__/

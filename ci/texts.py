@@ -8,12 +8,13 @@ import json, re, sys, unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LANGUAGES = ["es-419", "pt-BR", "ja"]
+LANGUAGES = ["es-419", "pt-BR", "ja", "de", "fr", "es", "it", "ko", "zh-Hant"]
 CATALOG = ROOT / "Translations/Localizable.xcstrings"
+STORE_PAGES = ["en-US", "es-MX", "pt-BR", "ja", "de-DE", "fr-FR", "es-ES", "it", "ko", "zh-Hant"]
 PLIST = ROOT / "Translations/InfoPlist.xcstrings"
 STORE = ROOT / "docs/store"
 LIMITS = {"name": 30, "subtitle": 30, "keywords": 100, "description": 4000, "plan name": 30, "plan description": 45} # Apple's
-FOLDERS = ["Core", "Roadprint", "Widgets", "Later"]
+FOLDERS = ["Core", "Roadquilt", "Widgets", "Later"]
 # What stands before a text that nobody sees, such as a file name or the name of a symbol. Anything else needs a translation.
 HIDDEN = re.compile(r"""(symbol|systemName|systemImage|id|forKey|withPurposeKey|reuseIdentifier|kind|separator|joined|of|with|path|string|format|static let \w+|let\smonthly
     |accessibilityIdentifier|appendingPathComponent|hasSuffix|\.custom|pathExtension\s==|uuidString\s\+|symbol\s==|square)\s*[:(=]?\s*\(?$
@@ -99,6 +100,7 @@ def check():
     for key, entry in json.loads(PLIST.read_text())["strings"].items():
         if f"{key}: {entry['localizations']['en']['stringUnit']['value']}\n" not in project: wrong.append(f"project.yml has another English text for {key}")
     pages = sorted(STORE.glob("*.json"))
+    wrong += [f"no store page for {name}" for name in STORE_PAGES if not (STORE / f"{name}.json").exists()]
     for path in pages: wrong += [f"{path.stem} store page: {problem}" for problem in store_problems(json.loads(path.read_text()))]
     print("\n".join(wrong) or f"{len(pages)} store pages fit. {len(wanted)} texts, all in {len(LANGUAGES)} languages")
     return bool(wrong)

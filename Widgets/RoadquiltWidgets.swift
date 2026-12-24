@@ -3,7 +3,7 @@ import SwiftUI
 import WidgetKit
 
 @main
-struct RoadprintWidgets: WidgetBundle {
+struct RoadquiltWidgets: WidgetBundle {
     var body: some Widget {
         DriveOnLockScreen()
         StartDriveButton()
@@ -61,10 +61,10 @@ struct DriveTimer: View {
 /// The button people can put on the Lock Screen or in Control Center.
 struct StartDriveButton: ControlWidget {
     var body: some ControlWidgetConfiguration {
-        StaticControlConfiguration(kind: "app.roadprint.start") {
+        StaticControlConfiguration(kind: "app.roadquilt.start") {
             ControlWidgetButton(action: StartDriveIntent()) { Label("Start a drive", systemImage: "road.lanes") }
         }
         .displayName("Start a drive")
-        .description("Opens Roadprint and starts recording.")
+        .description("Opens Roadquilt and starts recording.")
     }
 }
