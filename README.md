@@ -17,7 +17,7 @@ Working name: Roadprint. Press one button, drive, and the route is drawn on a ma
 
 ## Design
 
-- `design/five-looks.jpg`, `design/five-logos.jpg`, `design/every-step-road-signs.jpg` (current), `design/paywall.png`
+- `design/five-looks.jpg`, `design/five-logos.jpg`, `design/every-step-road-signs.jpg` (current), `design/plan-and-posters.jpg`, `design/seven-posters.jpg`, `design/paywall.png`
 - `design/logos/`: the five logos as SVG
 - `design/source/`: scripts that draw the mockups (their paths point at `/tmp/w`)
 

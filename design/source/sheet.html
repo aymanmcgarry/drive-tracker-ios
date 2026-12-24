@@ -1,0 +1,7 @@
+<style>@font-face{font-family:XB;src:url(Overpass-ExtraBold.ttf)}@font-face{font-family:B;src:url(Overpass-Bold.ttf)}body{margin:10px;background:#ddd;display:flex;flex-wrap:wrap;gap:10px;width:1500px}canvas{width:360px;height:540px}span{font:10px XB}i{font:10px B}</style><span>a</span><i>b</i><script src=poster.js></script><script>
+async function go(demo,q){await document.fonts.load('20px XB');await document.fonts.load('20px B')
+const all=demo.map(d=>{const path=decode(d.line);let m=0;const R=6371008.8,r=Math.PI/180;for(let i=1;i<path.length;i++){const[a,b]=[path[i-1],path[i]];m+=2*R*Math.asin(Math.sqrt(Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2))}return{...d,path,meters:m}})
+let D=all.filter(d=>q.nov?d.day<1:d.day>0).map(d=>q.nov?{...d,day:d.day+30}:d).sort((a,b)=>a.day-b.day).slice(0,q.n||99);const min=D.reduce((a,d)=>a+d.minutes,0)
+const m={name:q.nov?'November':'December',year:'2026',first:q.nov?0:2,days:q.nov?30:31,drives:D,meters:D.reduce((a,d)=>a+d.meters,0),hours:Math.floor(min/60)+':'+String(min%60).padStart(2,0)}
+for(const k in styles){const c=document.createElement('canvas');c.width=1080;c.height=1620;c.id=k;document.body.append(c);const x=c.getContext('2d');x.scale(3,3);styles[k](x,m)}}
+</script>
