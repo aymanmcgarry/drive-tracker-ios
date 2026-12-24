@@ -1,0 +1,642 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Roadprint.xcodeproj -scheme Roadprint -destination id=06AAB959-2B6C-4DF0-98E2-359877513300 -derivedDataPath build -resultBundlePath out.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/drive-tracker-ios/drive-tracker-ios/out.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:06AAB959-2B6C-4DF0-98E2-359877513300, OS:26.2, name:iPhone 16 }
+{ platform:iOS Simulator, arch:x86_64, id:06AAB959-2B6C-4DF0-98E2-359877513300, OS:26.2, name:iPhone 16 }
+2026-12-24 09:06:14.036574+0000 Roadprint[12456:40248] [ResourceManifest] Failed to locate resource named "default.csv"
+2026-12-24 09:06:14.099309+0000 Roadprint[12456:40248] [API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+2026-12-24 09:06:14.313768+0000 Roadprint[12456:40248] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-24 09:06:14.313887+0000 Roadprint[12456:40248] Errors found! Invalidating cache...
+2026-12-24 09:06:14.911465+0000 Roadprint[12456:40248] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-24 09:06:14.911610+0000 Roadprint[12456:40248] Errors found! Invalidating cache...
+Test Suite 'All tests' started at 2026-12-24 09:06:17.565.
+Test Suite 'RoadprintTests.xctest' started at 2026-12-24 09:06:17.566.
+Test Suite 'PurchaseTests' started at 2026-12-24 09:06:17.566.
+Test Case '-[RoadprintTests.PurchaseTests testBothPricesLoad]' started.
+Test Case '-[RoadprintTests.PurchaseTests testBothPricesLoad]' passed (0.482 seconds).
+Test Case '-[RoadprintTests.PurchaseTests testPaidOnceIsForGoodUntilRefunded]' started.
+Test Case '-[RoadprintTests.PurchaseTests testPaidOnceIsForGoodUntilRefunded]' passed (1.606 seconds).
+Test Case '-[RoadprintTests.PurchaseTests testYearlyUnlocksAndEnds]' started.
+Test Case '-[RoadprintTests.PurchaseTests testYearlyUnlocksAndEnds]' passed (0.823 seconds).
+Test Suite 'PurchaseTests' passed at 2026-12-24 09:06:20.478.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 2.911 (2.912) seconds
+Test Suite 'RecorderTests' started at 2026-12-24 09:06:20.478.
+Test Case '-[RoadprintTests.RecorderTests testADeadBatteryLosesNothing]' started.
+Test Case '-[RoadprintTests.RecorderTests testADeadBatteryLosesNothing]' passed (0.219 seconds).
+Test Case '-[RoadprintTests.RecorderTests testEndingSavesTheDrive]' started.
+2026-12-24 09:06:20.712031+0000 Roadprint[12456:40671] [api] Updating content for activity 2D1A328C-0E65-443D-A020-DD8B9A6F7617
+2026-12-24 09:06:20.732303+0000 Roadprint[12456:40631] [api] Updating content for activity 2D1A328C-0E65-443D-A020-DD8B9A6F7617
+2026-12-24 09:06:20.733503+0000 Roadprint[12456:40873] [api] Updating content for activity 2D1A328C-0E65-443D-A020-DD8B9A6F7617
+2026-12-24 09:06:20.748790+0000 Roadprint[12456:40631] [api] Updating content for activity 2D1A328C-0E65-443D-A020-DD8B9A6F7617
+2026-12-24 09:06:20.749532+0000 Roadprint[12456:40873] [api] Updating content for activity 2D1A328C-0E65-443D-A020-DD8B9A6F7617
+2026-12-24 09:06:20.767448+0000 Roadprint[12456:40873] [api] Updating content for activity 2D1A328C-0E65-443D-A020-DD8B9A6F7617
+2026-12-24 09:06:20.768253+0000 Roadprint[12456:40873] [api] Updating content for activity 2D1A328C-0E65-443D-A020-DD8B9A6F7617
+2026-12-24 09:06:20.888804+0000 Roadprint[12456:40873] [api] Updating content for activity 2D1A328C-0E65-443D-A020-DD8B9A6F7617
+2026-12-24 09:06:20.889131+0000 Roadprint[12456:40873] [api] Updating content for activity 2D1A328C-0E65-443D-A020-DD8B9A6F7617
+2026-12-24 09:06:20.889347+0000 Roadprint[12456:40873] [api] Updating content for activity 2D1A328C-0E65-443D-A020-DD8B9A6F7617
+2026-12-24 09:06:20.889614+0000 Roadprint[12456:40873] [api] Updating content for activity 2D1A328C-0E65-443D-A020-DD8B9A6F7617
+2026-12-24 09:06:20.889832+0000 Roadprint[12456:40873] [api] Updating content for activity 2D1A328C-0E65-443D-A020-DD8B9A6F7617
+Test Case '-[RoadprintTests.RecorderTests testEndingSavesTheDrive]' passed (0.230 seconds).
+Test Case '-[RoadprintTests.RecorderTests testForgettingToEndSavesItAndKeepGoingCarriesOn]' started.
+2026-12-24 09:06:20.933890+0000 Roadprint[12456:40627] [api] Updating content for activity 777BF4DE-1675-45A7-B7B9-F145D0B5D13D
+2026-12-24 09:06:21.147760+0000 Roadprint[12456:40627] [api] Updating content for activity 777BF4DE-1675-45A7-B7B9-F145D0B5D13D
+2026-12-24 09:06:21.148093+0000 Roadprint[12456:40627] [api] Updating content for activity 777BF4DE-1675-45A7-B7B9-F145D0B5D13D
+2026-12-24 09:06:21.148235+0000 Roadprint[12456:40627] [api] Updating content for activity 777BF4DE-1675-45A7-B7B9-F145D0B5D13D
+2026-12-24 09:06:21.148587+0000 Roadprint[12456:40627] [api] Updating content for activity 777BF4DE-1675-45A7-B7B9-F145D0B5D13D
+2026-12-24 09:06:21.148868+0000 Roadprint[12456:40627] [api] Updating content for activity 777BF4DE-1675-45A7-B7B9-F145D0B5D13D
+2026-12-24 09:06:21.149119+0000 Roadprint[12456:40627] [api] Updating content for activity 777BF4DE-1675-45A7-B7B9-F145D0B5D13D
+2026-12-24 09:06:21.149339+0000 Roadprint[12456:40627] [api] Updating content for activity 777BF4DE-1675-45A7-B7B9-F145D0B5D13D
+2026-12-24 09:06:21.149533+0000 Roadprint[12456:40627] [api] Updating content for activity 777BF4DE-1675-45A7-B7B9-F145D0B5D13D
+2026-12-24 09:06:21.232709+0000 Roadprint[12456:40627] [api] Updating content for activity 777BF4DE-1675-45A7-B7B9-F145D0B5D13D
+2026-12-24 09:06:21.232982+0000 Roadprint[12456:40627] [api] Updating content for activity 777BF4DE-1675-45A7-B7B9-F145D0B5D13D
+2026-12-24 09:06:21.233273+0000 Roadprint[12456:40627] [api] Updating content for activity 777BF4DE-1675-45A7-B7B9-F145D0B5D13D
+2026-12-24 09:06:21.233825+0000 Roadprint[12456:40627] [api] Updating content for activity 777BF4DE-1675-45A7-B7B9-F145D0B5D13D
+Test Case '-[RoadprintTests.RecorderTests testForgettingToEndSavesItAndKeepGoingCarriesOn]' passed (0.349 seconds).
+Test Case '-[RoadprintTests.RecorderTests testRenamingAndDeleting]' started.
+2026-12-24 09:06:21.285034+0000 Roadprint[12456:40676] [api] Updating content for activity 451F52F0-487D-4479-82D0-14C0A5E595E7
+2026-12-24 09:06:21.298083+0000 Roadprint[12456:40676] [api] Updating content for activity 451F52F0-487D-4479-82D0-14C0A5E595E7
+2026-12-24 09:06:21.314973+0000 Roadprint[12456:40676] [api] Updating content for activity 451F52F0-487D-4479-82D0-14C0A5E595E7
+2026-12-24 09:06:21.315550+0000 Roadprint[12456:40676] [api] Updating content for activity 451F52F0-487D-4479-82D0-14C0A5E595E7
+2026-12-24 09:06:21.316063+0000 Roadprint[12456:40676] [api] Updating content for activity 451F52F0-487D-4479-82D0-14C0A5E595E7
+2026-12-24 09:06:21.329597+0000 Roadprint[12456:40631] [api] Updating content for activity 451F52F0-487D-4479-82D0-14C0A5E595E7
+2026-12-24 09:06:21.330513+0000 Roadprint[12456:40631] [api] Updating content for activity 451F52F0-487D-4479-82D0-14C0A5E595E7
+2026-12-24 09:06:21.344605+0000 Roadprint[12456:40626] [api] Updating content for activity 451F52F0-487D-4479-82D0-14C0A5E595E7
+2026-12-24 09:06:21.345674+0000 Roadprint[12456:40872] [api] Updating content for activity 451F52F0-487D-4479-82D0-14C0A5E595E7
+2026-12-24 09:06:21.360119+0000 Roadprint[12456:40872] [api] Updating content for activity 451F52F0-487D-4479-82D0-14C0A5E595E7
+2026-12-24 09:06:21.360949+0000 Roadprint[12456:40621] [api] Updating content for activity 451F52F0-487D-4479-82D0-14C0A5E595E7
+2026-12-24 09:06:21.561143+0000 Roadprint[12456:40621] [api] Updating content for activity 451F52F0-487D-4479-82D0-14C0A5E595E7
+2026-12-24 09:06:21.561907+0000 Roadprint[12456:40621] [api] Updating content for activity 451F52F0-487D-4479-82D0-14C0A5E595E7
+2026-12-24 09:06:21.562029+0000 Roadprint[12456:40621] [api] Updating content for activity 451F52F0-487D-4479-82D0-14C0A5E595E7
+2026-12-24 09:06:21.562237+0000 Roadprint[12456:40621] [api] Updating content for activity E141A960-CE9B-4DE6-9287-6011BE95FBA2
+2026-12-24 09:06:21.562585+0000 Roadprint[12456:40621] [api] Updating content for activity E141A960-CE9B-4DE6-9287-6011BE95FBA2
+2026-12-24 09:06:21.562885+0000 Roadprint[12456:40621] [api] Updating content for activity E141A960-CE9B-4DE6-9287-6011BE95FBA2
+2026-12-24 09:06:21.563100+0000 Roadprint[12456:40621] [api] Updating content for activity E141A960-CE9B-4DE6-9287-6011BE95FBA2
+2026-12-24 09:06:21.563383+0000 Roadprint[12456:40621] [api] Updating content for activity E141A960-CE9B-4DE6-9287-6011BE95FBA2
+2026-12-24 09:06:21.563690+0000 Roadprint[12456:40621] [api] Updating content for activity E141A960-CE9B-4DE6-9287-6011BE95FBA2
+2026-12-24 09:06:21.564104+0000 Roadprint[12456:40621] [api] Updating content for activity E141A960-CE9B-4DE6-9287-6011BE95FBA2
+2026-12-24 09:06:21.805554+0000 Roadprint[12456:40621] [api] Updating content for activity E141A960-CE9B-4DE6-9287-6011BE95FBA2
+2026-12-24 09:06:21.805643+0000 Roadprint[12456:40621] [api] Updating content for activity E141A960-CE9B-4DE6-9287-6011BE95FBA2
+2026-12-24 09:06:21.805999+0000 Roadprint[12456:40621] [api] Updating content for activity E141A960-CE9B-4DE6-9287-6011BE95FBA2
+2026-12-24 09:06:21.806063+0000 Roadprint[12456:40621] [api] Updating content for activity E141A960-CE9B-4DE6-9287-6011BE95FBA2
+2026-12-24 09:06:21.806125+0000 Roadprint[12456:40621] [api] Updating content for activity E141A960-CE9B-4DE6-9287-6011BE95FBA2
+2026-12-24 09:06:21.806766+0000 Roadprint[12456:40621] [api] Updating content for activity E141A960-CE9B-4DE6-9287-6011BE95FBA2
+Test Case '-[RoadprintTests.RecorderTests testRenamingAndDeleting]' passed (0.539 seconds).
+Test Case '-[RoadprintTests.RecorderTests testStartingAndStoppingAtHomeSavesNothing]' started.
+2026-12-24 09:06:21.823443+0000 Roadprint[12456:40872] [api] Updating content for activity F400A237-24D4-4B5E-841B-C13DDBA98715
+2026-12-24 09:06:21.886432+0000 Roadprint[12456:40872] [api] Updating content for activity F400A237-24D4-4B5E-841B-C13DDBA98715
+2026-12-24 09:06:21.886545+0000 Roadprint[12456:40872] [api] Updating content for activity F400A237-24D4-4B5E-841B-C13DDBA98715
+Test Case '-[RoadprintTests.RecorderTests testStartingAndStoppingAtHomeSavesNothing]' passed (0.085 seconds).
+Test Suite 'RecorderTests' passed at 2026-12-24 09:06:21.902.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 1.422 (1.423) seconds
+Test Suite 'RoadprintTests.xctest' passed at 2026-12-24 09:06:21.902.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 4.332 (4.336) seconds
+Test Suite 'All tests' passed at 2026-12-24 09:06:21.902.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 4.332 (4.337) seconds
+2026-12-24 09:06:28.231054+0000 RoadprintUITests-Runner[12701:41347] [Default] Running tests...
+2026-12-24 09:06:28.259978+0000 RoadprintUITests-Runner[12701:41392] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-24 09:06:28.303651+0000 RoadprintUITests-Runner[12701:41392] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'All tests' started at 2026-12-24 09:06:33.860.
+Test Suite 'RoadprintUITests.xctest' started at 2026-12-24 09:06:33.861.
+Test Suite 'WalkthroughTests' started at 2026-12-24 09:06:33.861.
+Test Case '-[RoadprintUITests.WalkthroughTests testARealDrive]' started.
+    t =     0.00s Start Test at 2026-12-24 09:06:33.863
+    t =     0.28s Set Up
+    t =     0.34s Setting simulated location to <+37.80780000,-122.47500000> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:06:34 AM Greenwich Mean Time
+    t =     1.36s Open app.roadprint.drives
+    t =     1.36s     Launch app.roadprint.drives
+    t =     4.63s         Setting up automation session
+    t =     4.82s         Wait for app.roadprint.drives to idle
+    t =     5.84s Waiting 20.0s for "Start a drive" Button to exist
+    t =     6.90s     Checking `Expect predicate `existsNoRetry == 1` for object "Start a drive" Button`
+    t =     6.90s         Checking existence of `"Start a drive" Button`
+    t =    11.07s Added attachment named 'screen-01-first-open'
+    t =    11.07s Waiting 10.0s for "Start a drive" Button to exist
+    t =    12.09s     Checking `Expect predicate `existsNoRetry == 1` for object "Start a drive" Button`
+    t =    12.09s         Checking existence of `"Start a drive" Button`
+    t =    12.10s Get all elements bound by index for: Elements matching predicate '"Start a drive" IN identifiers'
+    t =    12.11s Find the "Start a drive" Button
+    t =    12.14s Tap "Start a drive" Button
+    t =    12.14s     Wait for app.roadprint.drives to idle
+    t =    12.14s     Find the "Start a drive" Button
+    t =    12.15s     Check for interrupting elements affecting "Start a drive" Button
+    t =    12.17s     Synthesize event
+    t =    12.58s     Wait for app.roadprint.drives to idle
+    t =    12.59s Waiting 10.0s for "Allow While Using App" Button to exist
+    t =    13.63s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow While Using App" Button`
+    t =    13.63s         Checking existence of `"Allow While Using App" Button`
+    t =    15.40s Added attachment named 'screen-02-allow-location'
+    t =    15.40s Tap "Allow While Using App" Button
+    t =    15.40s     Wait for com.apple.springboard to idle
+    t =    15.41s     Find the "Allow While Using App" Button
+    t =    15.44s     Check for interrupting elements affecting "Allow While Using App" Button
+    t =    15.48s     Synthesize event
+    t =    15.91s     Wait for com.apple.springboard to idle
+    t =    16.32s Waiting 10.0s for "End drive" Button to exist
+    t =    17.38s     Checking `Expect predicate `existsNoRetry == 1` for object "End drive" Button`
+    t =    17.38s         Checking existence of `"End drive" Button`
+    t =    17.52s Setting simulated location to <+37.80823667,-122.47508333> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:06:51 AM Greenwich Mean Time
+    t =    18.54s Setting simulated location to <+37.80867333,-122.47516667> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:06:52 AM Greenwich Mean Time
+    t =    21.81s Added attachment named 'screen-04-recording'
+    t =    21.81s Setting simulated location to <+37.80911000,-122.47525000> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:06:55 AM Greenwich Mean Time
+    t =    22.88s Setting simulated location to <+37.80954667,-122.47533333> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:06:56 AM Greenwich Mean Time
+    t =    23.90s Setting simulated location to <+37.80998333,-122.47541667> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:06:57 AM Greenwich Mean Time
+    t =    24.91s Setting simulated location to <+37.81042000,-122.47550000> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:06:58 AM Greenwich Mean Time
+    t =    25.91s Setting simulated location to <+37.81085667,-122.47558333> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:06:59 AM Greenwich Mean Time
+    t =    26.95s Setting simulated location to <+37.81129333,-122.47566667> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:00 AM Greenwich Mean Time
+    t =    27.96s Setting simulated location to <+37.81173000,-122.47575000> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:01 AM Greenwich Mean Time
+    t =    28.97s Setting simulated location to <+37.81216667,-122.47583333> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:02 AM Greenwich Mean Time
+    t =    29.99s Setting simulated location to <+37.81260333,-122.47591667> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:03 AM Greenwich Mean Time
+    t =    31.00s Setting simulated location to <+37.81304000,-122.47600000> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:04 AM Greenwich Mean Time
+    t =    32.04s Setting simulated location to <+37.81347667,-122.47608333> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:05 AM Greenwich Mean Time
+    t =    33.06s Setting simulated location to <+37.81391333,-122.47616667> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:06 AM Greenwich Mean Time
+    t =    35.67s Added attachment named 'screen-06-on-the-way'
+    t =    35.67s Get all elements bound by index for: Descendants matching type StaticText
+    t =    35.68s Find the StaticText (Element at index 0)
+    t =    35.68s Find the StaticText (Element at index 1)
+    t =    35.69s Find the StaticText (Element at index 2)
+    t =    35.70s Find the StaticText (Element at index 3)
+    t =    35.71s Find the StaticText (Element at index 4)
+    t =    35.72s Pressing lock button
+    t =    35.93s Setting simulated location to <+37.81435000,-122.47625000> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:09 AM Greenwich Mean Time
+    t =    36.96s Setting simulated location to <+37.81478667,-122.47633333> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:10 AM Greenwich Mean Time
+    t =    38.00s Setting simulated location to <+37.81522333,-122.47641667> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:11 AM Greenwich Mean Time
+    t =    39.01s Setting simulated location to <+37.81566000,-122.47650000> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:12 AM Greenwich Mean Time
+    t =    40.04s Setting simulated location to <+37.81609667,-122.47658333> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:13 AM Greenwich Mean Time
+    t =    41.04s Setting simulated location to <+37.81653333,-122.47666667> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:14 AM Greenwich Mean Time
+    t =    42.06s Setting simulated location to <+37.81697000,-122.47675000> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:15 AM Greenwich Mean Time
+    t =    43.07s Setting simulated location to <+37.81740667,-122.47683333> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:16 AM Greenwich Mean Time
+    t =    44.07s Setting simulated location to <+37.81784333,-122.47691667> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:17 AM Greenwich Mean Time
+    t =    45.08s Setting simulated location to <+37.81828000,-122.47700000> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:18 AM Greenwich Mean Time
+    t =    46.09s Setting simulated location to <+37.81871667,-122.47708333> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:19 AM Greenwich Mean Time
+    t =    47.09s Setting simulated location to <+37.81915333,-122.47716667> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:20 AM Greenwich Mean Time
+    t =    48.11s Setting simulated location to <+37.81959000,-122.47725000> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:21 AM Greenwich Mean Time
+    t =    49.12s Setting simulated location to <+37.82002667,-122.47733333> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:22 AM Greenwich Mean Time
+    t =    50.13s Setting simulated location to <+37.82046333,-122.47741667> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:23 AM Greenwich Mean Time
+    t =    51.14s Setting simulated location to <+37.82090000,-122.47750000> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:25 AM Greenwich Mean Time
+    t =    52.15s Setting simulated location to <+37.82133667,-122.47758333> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:26 AM Greenwich Mean Time
+    t =    53.16s Setting simulated location to <+37.82177333,-122.47766667> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:27 AM Greenwich Mean Time
+    t =    54.17s Setting simulated location to <+37.82221000,-122.47775000> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:28 AM Greenwich Mean Time
+    t =    55.18s Setting simulated location to <+37.82264667,-122.47783333> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:29 AM Greenwich Mean Time
+    t =    56.19s Pressing Home button
+    t =    58.86s Added attachment named 'screen-05-phone-locked'
+    t =    58.86s Swipe up Application 'com.apple.springboard'
+    t =    58.86s     Wait for com.apple.springboard to idle
+    t =    58.87s     Find the Application 'com.apple.springboard'
+    t =    58.94s     Check for interrupting elements affecting " " Application
+    t =    58.99s     Synthesize event
+    t =    59.42s     Wait for com.apple.springboard to idle
+    t =    61.27s Open app.roadprint.drives
+    t =    61.27s     Activate app.roadprint.drives
+    t =    61.37s         Wait for app.roadprint.drives to idle
+    t =    61.37s Waiting 10.0s for "End drive" Button to exist
+    t =    62.41s     Checking `Expect predicate `existsNoRetry == 1` for object "End drive" Button`
+    t =    62.41s         Checking existence of `"End drive" Button`
+    t =    64.03s Added attachment named 'screen-06b-after-unlocking'
+    t =    64.03s Setting simulated location to <+37.82308333,-122.47791667> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:37 AM Greenwich Mean Time
+    t =    65.03s Setting simulated location to <+37.82352000,-122.47800000> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:38 AM Greenwich Mean Time
+    t =    66.04s Setting simulated location to <+37.82395667,-122.47808333> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:39 AM Greenwich Mean Time
+    t =    67.05s Setting simulated location to <+37.82439333,-122.47816667> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:40 AM Greenwich Mean Time
+    t =    68.06s Setting simulated location to <+37.82483000,-122.47825000> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:41 AM Greenwich Mean Time
+    t =    69.08s Setting simulated location to <+37.82526667,-122.47833333> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/24/26, 9:07:42 AM Greenwich Mean Time
+    t =    70.08s Waiting 10.0s for "End drive" Button to exist
+    t =    71.08s     Checking `Expect predicate `existsNoRetry == 1` for object "End drive" Button`
+    t =    71.08s         Checking existence of `"End drive" Button`
+    t =    71.12s Get all elements bound by index for: Elements matching predicate '"End drive" IN identifiers'
+    t =    71.13s Find the "End drive" Button
+    t =    71.16s Tap "End drive" Button
+    t =    71.16s     Wait for app.roadprint.drives to idle
+    t =    71.16s     Find the "End drive" Button
+    t =    71.17s     Check for interrupting elements affecting "End drive" Button
+    t =    71.18s     Synthesize event
+    t =    71.47s     Wait for app.roadprint.drives to idle
+    t =    71.87s Waiting 5.0s for "End and save" Button to exist
+    t =    72.88s     Checking `Expect predicate `existsNoRetry == 1` for object "End and save" Button`
+    t =    72.88s         Checking existence of `"End and save" Button`
+    t =    72.90s Checking existence of `Any (First Match)`
+    t =    74.52s Added attachment named 'screen-07-end'
+    t =    74.53s Waiting 10.0s for "End and save" Button to exist
+    t =    75.54s     Checking `Expect predicate `existsNoRetry == 1` for object "End and save" Button`
+    t =    75.54s         Checking existence of `"End and save" Button`
+    t =    75.56s Get all elements bound by index for: Elements matching predicate '"End and save" IN identifiers'
+    t =    75.57s Find the "End and save" Button
+    t =    75.59s Tap "End and save" Button
+    t =    75.59s     Wait for app.roadprint.drives to idle
+    t =    75.59s     Find the "End and save" Button
+    t =    75.60s     Check for interrupting elements affecting "End and save" Button
+    t =    75.61s     Synthesize event
+    t =    75.90s     Wait for app.roadprint.drives to idle
+    t =    76.00s Waiting 10.0s for "Share this drive" Button to exist
+    t =    77.01s     Checking `Expect predicate `existsNoRetry == 1` for object "Share this drive" Button`
+    t =    77.01s         Checking existence of `"Share this drive" Button`
+    t =    82.14s Added attachment named 'screen-09-saved'
+    t =    82.14s Get all elements bound by index for: Descendants matching type StaticText
+    t =    82.15s Find the StaticText (Element at index 0)
+    t =    82.16s Find the "Miles, 1.2" StaticText
+    t =    82.16s Find the StaticText (Element at index 1)
+    t =    82.17s Find the StaticText (Element at index 2)
+    t =    82.18s Find the StaticText (Element at index 3)
+    t =    82.19s Find the StaticText (Element at index 4)
+    t =    82.20s Find the "Miles" StaticText
+    t =    82.21s Find the StaticText (Element at index 5)
+    t =    82.21s Find the StaticText (Element at index 6)
+    t =    82.22s Find the StaticText (Element at index 7)
+    t =    82.23s Find the StaticText (Element at index 8)
+    t =    82.24s Find the StaticText (Element at index 9)
+    t =    82.25s Waiting 10.0s for "Rename" Button to exist
+    t =    83.31s     Checking `Expect predicate `existsNoRetry == 1` for object "Rename" Button`
+    t =    83.31s         Checking existence of `"Rename" Button`
+    t =    83.34s Get all elements bound by index for: Elements matching predicate '"Rename" IN identifiers'
+    t =    83.35s Find the "Rename" Button
+    t =    83.37s Tap "Rename" Button
+    t =    83.37s     Wait for app.roadprint.drives to idle
+    t =    83.38s     Find the "Rename" Button
+    t =    83.39s     Check for interrupting elements affecting "Rename" Button
+    t =    83.41s     Synthesize event
+    t =    83.71s     Wait for app.roadprint.drives to idle
+    t =    84.08s Waiting 5.0s for "Drive name" TextField to exist
+    t =    85.14s     Checking `Expect predicate `existsNoRetry == 1` for object "Drive name" TextField`
+    t =    85.14s         Checking existence of `"Drive name" TextField`
+    t =    86.85s Added attachment named 'screen-10-rename'
+    t =    86.85s Type ' home' into "Drive name" TextField
+    t =    86.85s     Wait for app.roadprint.drives to idle
+    t =    86.86s     Find the "Drive name" TextField
+    t =    86.88s     Check for interrupting elements affecting "Name" TextField
+    t =    86.91s     Synthesize event
+    t =    87.20s     Wait for app.roadprint.drives to idle
+    t =    87.20s Waiting 10.0s for "Save" Button to exist
+    t =    88.24s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =    88.24s         Checking existence of `"Save" Button`
+    t =    88.30s Get all elements bound by index for: Elements matching predicate '"Save" IN identifiers'
+    t =    88.33s Find the "Save" Button
+    t =    88.36s Tap "Save" Button
+    t =    88.36s     Wait for app.roadprint.drives to idle
+    t =    88.37s     Find the "Save" Button
+    t =    88.40s     Check for interrupting elements affecting "Save" Button
+    t =    88.43s     Synthesize event
+    t =    88.73s     Wait for app.roadprint.drives to idle
+    t =    89.12s Waiting 10.0s for "Done" Button to exist
+    t =    90.16s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    90.16s         Checking existence of `"Done" Button`
+    t =    90.18s Get all elements bound by index for: Elements matching predicate '"Done" IN identifiers'
+    t =    90.19s Find the "Done" Button
+    t =    90.21s Tap "Done" Button
+    t =    90.21s     Wait for app.roadprint.drives to idle
+    t =    90.21s     Find the "Done" Button
+    t =    90.23s     Check for interrupting elements affecting "Done" Button
+    t =    90.24s     Synthesize event
+    t =    90.54s     Wait for app.roadprint.drives to idle
+    t =    90.54s Waiting 5.0s for "card" Any to exist
+    t =    91.61s     Checking `Expect predicate `existsNoRetry == 1` for object "card" Any`
+    t =    91.61s         Checking existence of `"card" Any`
+    t =    94.79s Added attachment named 'screen-12a-first-drive-on-the-map'
+    t =    94.79s Tap "card" Any
+    t =    94.79s     Wait for app.roadprint.drives to idle
+    t =    94.79s     Find the "card" Any
+    t =    94.83s     Check for interrupting elements affecting "card" Button
+    t =    94.85s     Synthesize event
+    t =    95.15s     Wait for app.roadprint.drives to idle
+    t =    95.50s Waiting 5.0s for "Got it" Button to exist
+    t =    96.54s     Checking `Expect predicate `existsNoRetry == 1` for object "Got it" Button`
+    t =    96.55s         Checking existence of `"Got it" Button`
+    t =    98.24s Added attachment named 'screen-13-lock-screen-button'
+    t =    98.24s Tear Down
+Test Case '-[RoadprintUITests.WalkthroughTests testARealDrive]' passed (98.551 seconds).
+Test Case '-[RoadprintUITests.WalkthroughTests testFromTheEleventhDriveToTheWholeMap]' started.
+    t =     0.00s Start Test at 2026-12-24 09:08:12.418
+    t =     0.05s Set Up
+    t =     0.06s Open app.roadprint.drives
+    t =     0.06s     Launch app.roadprint.drives
+    t =     0.06s         Terminate app.roadprint.drives:13384
+    t =     1.30s         Setting up automation session
+    t =     2.17s         Wait for app.roadprint.drives to idle
+    t =     3.51s Waiting 20.0s for Any (First Match) to exist
+    t =     4.53s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     4.53s         Checking existence of `Any (First Match)`
+    t =     9.76s Added attachment named 'screen-15-eleventh-drive'
+    t =     9.76s Open app.roadprint.drives
+    t =     9.76s     Launch app.roadprint.drives
+    t =     9.76s         Terminate app.roadprint.drives:18552
+    t =    11.06s         Setting up automation session
+    t =    11.84s         Wait for app.roadprint.drives to idle
+    t =    13.19s Waiting 20.0s for Any (First Match) to exist
+    t =    14.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    14.20s         Checking existence of `Any (First Match)`
+    t =    18.41s Added attachment named 'screen-15b-more-gray'
+    t =    18.41s Tap "card" Any
+    t =    18.41s     Wait for app.roadprint.drives to idle
+    t =    18.41s     Find the "card" Any
+    t =    18.44s     Check for interrupting elements affecting "card" Button
+    t =    18.47s     Synthesize event
+    t =    18.76s     Wait for app.roadprint.drives to idle
+    t =    19.19s Waiting 15.0s for Any (First Match) to exist
+    t =    20.21s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    20.21s         Checking existence of `Any (First Match)`
+    t =    21.88s Added attachment named 'screen-16-paid-screen'
+    t =    21.88s Tap Any (First Match)
+    t =    21.88s     Wait for app.roadprint.drives to idle
+    t =    21.88s     Find the Any (First Match)
+    t =    21.92s     Check for interrupting elements affecting "$34.99 once. Yours for good" Button
+    t =    21.95s     Synthesize event
+    t =    22.24s     Wait for app.roadprint.drives to idle
+    t =    22.33s Waiting 5.0s for Any (First Match) to exist
+    t =    23.37s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    23.37s         Checking existence of `Any (First Match)`
+    t =    25.01s Added attachment named 'screen-16b-paid-once'
+    t =    25.01s Tap Any (First Match)
+    t =    25.01s     Wait for app.roadprint.drives to idle
+    t =    25.01s     Find the Any (First Match)
+    t =    25.05s     Check for interrupting elements affecting "$14.99 a year. Renews until you cancel" Button
+    t =    25.08s     Synthesize event
+    t =    25.37s     Wait for app.roadprint.drives to idle
+    t =    25.38s Tap Any (First Match)
+    t =    25.38s     Wait for app.roadprint.drives to idle
+    t =    25.38s     Find the Any (First Match)
+    t =    25.42s     Check for interrupting elements affecting "Open my whole map, $14.99" Button
+    t =    25.45s     Synthesize event
+    t =    25.74s     Wait for app.roadprint.drives to idle
+    t =    25.75s Waiting 20.0s for Any (First Match) to exist
+    t =    26.78s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    26.78s         Checking existence of `Any (First Match)`
+    t =    31.00s Added attachment named 'screen-17-every-road-green'
+    t =    31.00s Waiting 10.0s for "Settings" Button to exist
+    t =    32.03s     Checking `Expect predicate `existsNoRetry == 1` for object "Settings" Button`
+    t =    32.03s         Checking existence of `"Settings" Button`
+    t =    32.06s Get all elements bound by index for: Elements matching predicate '"Settings" IN identifiers'
+    t =    32.09s Find the "Settings" Button
+    t =    32.11s Tap "slider.horizontal.3" Button
+    t =    32.12s     Wait for app.roadprint.drives to idle
+    t =    32.12s     Find the "slider.horizontal.3" Button
+    t =    32.13s     Check for interrupting elements affecting "slider.horizontal.3" Button
+    t =    32.15s     Synthesize event
+    t =    32.44s     Wait for app.roadprint.drives to idle
+    t =    32.83s Waiting 5.0s for Any (First Match) to exist
+    t =    33.87s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    33.87s         Checking existence of `Any (First Match)`
+    t =    35.53s Added attachment named 'screen-18b-settings-paid'
+    t =    35.53s Tear Down
+Test Case '-[RoadprintUITests.WalkthroughTests testFromTheEleventhDriveToTheWholeMap]' passed (35.752 seconds).
+Test Case '-[RoadprintUITests.WalkthroughTests testSavedByItself]' started.
+    t =     0.00s Start Test at 2026-12-24 09:08:48.169
+    t =     0.02s Set Up
+    t =     0.03s Open app.roadprint.drives
+    t =     0.03s     Launch app.roadprint.drives
+    t =     0.03s         Terminate app.roadprint.drives:19057
+    t =     1.30s         Setting up automation session
+    t =     2.12s         Wait for app.roadprint.drives to idle
+    t =     3.43s Waiting 20.0s for "Keep going" Button to exist
+    t =     4.49s     Checking `Expect predicate `existsNoRetry == 1` for object "Keep going" Button`
+    t =     4.49s         Checking existence of `"Keep going" Button`
+    t =     8.64s Added attachment named 'screen-08-saved-for-you'
+    t =     8.64s Waiting 10.0s for "Looks right" Button to exist
+    t =     9.69s     Checking `Expect predicate `existsNoRetry == 1` for object "Looks right" Button`
+    t =     9.69s         Checking existence of `"Looks right" Button`
+    t =     9.71s Get all elements bound by index for: Elements matching predicate '"Looks right" IN identifiers'
+    t =     9.72s Find the "Looks right" Button
+    t =     9.76s Tap "Looks right" Button
+    t =     9.76s     Wait for app.roadprint.drives to idle
+    t =     9.77s     Find the "Looks right" Button
+    t =     9.79s     Check for interrupting elements affecting "Looks right" Button
+    t =     9.81s     Synthesize event
+    t =    10.11s     Wait for app.roadprint.drives to idle
+    t =    10.14s Waiting 5.0s for "Start a drive" Button to exist
+    t =    11.19s     Checking `Expect predicate `existsNoRetry == 1` for object "Start a drive" Button`
+    t =    11.19s         Checking existence of `"Start a drive" Button`
+    t =    11.21s Open app.roadprint.drives
+    t =    11.21s     Launch app.roadprint.drives
+    t =    11.21s         Terminate app.roadprint.drives:21021
+    t =    12.50s         Setting up automation session
+    t =    13.62s         Wait for app.roadprint.drives to idle
+    t =    14.95s Waiting 20.0s for "Looks right" Button to exist
+    t =    15.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Looks right" Button`
+    t =    15.99s         Checking existence of `"Looks right" Button`
+    t =    19.14s Added attachment named 'screen-08b-cut-off'
+    t =    19.14s Tear Down
+Test Case '-[RoadprintUITests.WalkthroughTests testSavedByItself]' passed (19.374 seconds).
+Test Case '-[RoadprintUITests.WalkthroughTests testSayingNoToLocation]' started.
+    t =     0.00s Start Test at 2026-12-24 09:09:07.543
+    t =     0.02s Set Up
+    t =     0.03s Open app.roadprint.drives
+    t =     0.03s     Launch app.roadprint.drives
+    t =     0.03s         Terminate app.roadprint.drives:21431
+    t =     1.29s         Setting up automation session
+    t =     2.16s         Wait for app.roadprint.drives to idle
+    t =     3.46s Waiting 10.0s for "Start a drive" Button to exist
+    t =     4.48s     Checking `Expect predicate `existsNoRetry == 1` for object "Start a drive" Button`
+    t =     4.48s         Checking existence of `"Start a drive" Button`
+    t =     4.51s Get all elements bound by index for: Elements matching predicate '"Start a drive" IN identifiers'
+    t =     4.52s Find the "Start a drive" Button
+    t =     4.54s Tap "Start a drive" Button
+    t =     4.54s     Wait for app.roadprint.drives to idle
+    t =     4.54s     Find the "Start a drive" Button
+    t =     4.55s     Check for interrupting elements affecting "Start a drive" Button
+    t =     4.56s     Synthesize event
+    t =     4.85s     Wait for app.roadprint.drives to idle
+    t =     4.86s Waiting 10.0s for "Don’t Allow" Button to exist
+    t =     5.90s     Checking `Expect predicate `existsNoRetry == 1` for object "Don’t Allow" Button`
+    t =     5.90s         Checking existence of `"Don’t Allow" Button`
+    t =     5.94s Tap "Don’t Allow" Button
+    t =     5.94s     Wait for com.apple.springboard to idle
+    t =     5.94s     Find the "Don’t Allow" Button
+    t =     5.97s     Check for interrupting elements affecting "Don’t Allow" Button
+    t =     6.01s     Synthesize event
+    t =     6.31s     Wait for com.apple.springboard to idle
+    t =     6.54s Waiting 10.0s for "Open Settings" Button to exist
+    t =     7.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Open Settings" Button`
+    t =     7.57s         Checking existence of `"Open Settings" Button`
+    t =    10.71s Added attachment named 'screen-03-location-off'
+    t =    10.71s Waiting 10.0s for "Look around first" Button to exist
+    t =    11.74s     Checking `Expect predicate `existsNoRetry == 1` for object "Look around first" Button`
+    t =    11.74s         Checking existence of `"Look around first" Button`
+    t =    11.76s Get all elements bound by index for: Elements matching predicate '"Look around first" IN identifiers'
+    t =    11.76s Find the "Look around first" Button
+    t =    11.78s Tap "Look around first" Button
+    t =    11.78s     Wait for app.roadprint.drives to idle
+    t =    11.78s     Find the "Look around first" Button
+    t =    11.80s     Check for interrupting elements affecting "Look around first" Button
+    t =    11.81s     Synthesize event
+    t =    12.10s     Wait for app.roadprint.drives to idle
+    t =    12.10s Waiting 5.0s for "Start a drive" Button to exist
+    t =    13.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Start a drive" Button`
+    t =    13.15s         Checking existence of `"Start a drive" Button`
+    t =    16.30s Added attachment named 'screen-03b-look-around'
+    t =    16.30s Tear Down
+Test Case '-[RoadprintUITests.WalkthroughTests testSayingNoToLocation]' passed (16.525 seconds).
+Test Case '-[RoadprintUITests.WalkthroughTests testSettings]' started.
+    t =     0.00s Start Test at 2026-12-24 09:09:24.069
+    t =     0.02s Set Up
+    t =     0.03s Open app.roadprint.drives
+    t =     0.03s     Launch app.roadprint.drives
+    t =     0.03s         Terminate app.roadprint.drives:22599
+    t =     1.30s         Setting up automation session
+    t =     2.32s         Wait for app.roadprint.drives to idle
+    t =     3.66s Waiting 10.0s for "Settings" Button to exist
+    t =     4.66s     Checking `Expect predicate `existsNoRetry == 1` for object "Settings" Button`
+    t =     4.67s         Checking existence of `"Settings" Button`
+    t =     4.69s Get all elements bound by index for: Elements matching predicate '"Settings" IN identifiers'
+    t =     4.72s Find the "Settings" Button
+    t =     4.74s Tap "slider.horizontal.3" Button
+    t =     4.74s     Wait for app.roadprint.drives to idle
+    t =     4.75s     Find the "slider.horizontal.3" Button
+    t =     4.76s     Check for interrupting elements affecting "slider.horizontal.3" Button
+    t =     4.78s     Synthesize event
+    t =     5.07s     Wait for app.roadprint.drives to idle
+    t =     5.49s Waiting 10.0s for Any (First Match) to exist
+    t =     6.52s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     6.52s         Checking existence of `Any (First Match)`
+    t =     8.19s Added attachment named 'screen-18-settings'
+    t =     8.19s Waiting 10.0s for "Privacy and terms" Button to exist
+    t =     9.21s     Checking `Expect predicate `existsNoRetry == 1` for object "Privacy and terms" Button`
+    t =     9.21s         Checking existence of `"Privacy and terms" Button`
+    t =     9.28s Get all elements bound by index for: Elements matching predicate '"Privacy and terms" IN identifiers'
+    t =     9.31s Find the "Privacy and terms" Button
+    t =     9.34s Tap "Privacy and terms" Button
+    t =     9.34s     Wait for app.roadprint.drives to idle
+    t =     9.34s     Find the "Privacy and terms" Button
+    t =     9.37s     Check for interrupting elements affecting "Privacy and terms" Button
+    t =     9.40s     Synthesize event
+    t =     9.69s     Wait for app.roadprint.drives to idle
+    t =    11.63s Added attachment named 'screen-18c-privacy'
+    t =    11.63s Waiting 10.0s for "Close" Button to exist
+    t =    12.69s     Checking `Expect predicate `existsNoRetry == 1` for object "Close" Button`
+    t =    12.69s         Checking existence of `"Close" Button`
+    t =    12.75s Get all elements bound by index for: Elements matching predicate '"Close" IN identifiers'
+    t =    12.78s Find the "Close" Button
+    t =    12.82s Tap "xmark" Button
+    t =    12.83s     Wait for app.roadprint.drives to idle
+    t =    12.83s     Find the "xmark" Button
+    t =    12.86s     Check for interrupting elements affecting "xmark" Button
+    t =    12.89s     Synthesize event
+    t =    13.19s     Wait for app.roadprint.drives to idle
+    t =    13.52s Waiting 10.0s for "Delete everything" Button to exist
+    t =    14.55s     Checking `Expect predicate `existsNoRetry == 1` for object "Delete everything" Button`
+    t =    14.55s         Checking existence of `"Delete everything" Button`
+    t =    14.63s Get all elements bound by index for: Elements matching predicate '"Delete everything" IN identifiers'
+    t =    14.66s Find the "Delete everything" Button
+    t =    14.69s Tap "Delete everything" Button
+    t =    14.69s     Wait for app.roadprint.drives to idle
+    t =    14.69s     Find the "Delete everything" Button
+    t =    14.72s     Check for interrupting elements affecting "Delete everything" Button
+    t =    14.75s     Synthesize event
+    t =    15.04s     Wait for app.roadprint.drives to idle
+    t =    15.34s Tap "Delete everything" Button
+    t =    15.34s     Wait for app.roadprint.drives to idle
+    t =    15.35s     Find the "Delete everything" Button
+    t =    15.39s     Check for interrupting elements affecting "Delete everything" Button
+    t =    15.45s     Synthesize event
+    t =    15.74s     Wait for app.roadprint.drives to idle
+    t =    16.01s Waiting 5.0s for Any (First Match) to exist
+    t =    17.05s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    17.05s         Checking existence of `Any (First Match)`
+    t =    17.06s Tear Down
+Test Case '-[RoadprintUITests.WalkthroughTests testSettings]' passed (17.301 seconds).
+Test Case '-[RoadprintUITests.WalkthroughTests testTenDrivesAndSharing]' started.
+    t =     0.00s Start Test at 2026-12-24 09:09:41.370
+    t =     0.02s Set Up
+    t =     0.05s Open app.roadprint.drives
+    t =     0.05s     Launch app.roadprint.drives
+    t =     0.05s         Terminate app.roadprint.drives:23457
+    t =     1.27s         Setting up automation session
+    t =     2.11s         Wait for app.roadprint.drives to idle
+    t =     3.46s Waiting 20.0s for Any (First Match) to exist
+    t =     4.49s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     4.49s         Checking existence of `Any (First Match)`
+    t =     9.66s Added attachment named 'screen-12-your-map'
+    t =     9.66s Tap Any (First Match)
+    t =     9.66s     Wait for app.roadprint.drives to idle
+    t =     9.66s     Find the Any (First Match)
+    t =     9.69s     Check for interrupting elements affecting "Mount Tamalpais, 10.7 mi" Button
+    t =     9.72s     Synthesize event
+    t =    10.02s     Wait for app.roadprint.drives to idle
+    t =    10.44s Waiting 5.0s for "Delete" Button to exist
+    t =    11.47s     Checking `Expect predicate `existsNoRetry == 1` for object "Delete" Button`
+    t =    11.47s         Checking existence of `"Delete" Button`
+    t =    15.63s Added attachment named 'screen-14-old-drive'
+    t =    15.63s Waiting 10.0s for "Share" Button to exist
+    t =    16.67s     Checking `Expect predicate `existsNoRetry == 1` for object "Share" Button`
+    t =    16.67s         Checking existence of `"Share" Button`
+    t =    16.70s Get all elements bound by index for: Elements matching predicate '"Share" IN identifiers'
+    t =    16.72s Find the "Share" Button
+    t =    16.75s Tap "Share" Button
+    t =    16.75s     Wait for app.roadprint.drives to idle
+    t =    16.85s     Find the "Share" Button
+    t =    16.87s     Check for interrupting elements affecting "Share" Button
+    t =    16.90s     Synthesize event
+    t =    17.19s     Wait for app.roadprint.drives to idle
+    t =    17.55s Waiting 30.0s for Any (First Match) to exist
+    t =    18.58s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    18.58s         Checking existence of `Any (First Match)`
+    t =    20.26s Added attachment named 'screen-11-share'
+    t =    20.26s Waiting 10.0s for "Red" Button to exist
+    t =    21.34s     Checking `Expect predicate `existsNoRetry == 1` for object "Red" Button`
+    t =    21.34s         Checking existence of `"Red" Button`
+    t =    21.39s Get all elements bound by index for: Elements matching predicate '"Red" IN identifiers'
+    t =    21.42s Find the "Red" Button
+    t =    21.46s Tap "Red" Button
+    t =    21.46s     Wait for app.roadprint.drives to idle
+    t =    21.46s     Find the "Red" Button
+    t =    21.48s     Check for interrupting elements affecting "Red" Button
+    t =    21.51s     Synthesize event
+    t =    21.81s     Wait for app.roadprint.drives to idle
+    t =    21.81s Tap Switch (First Match)
+    t =    21.81s     Wait for app.roadprint.drives to idle
+    t =    21.82s     Find the Switch (First Match)
+    t =    21.87s     Check for interrupting elements affecting "1" Switch
+    t =    21.90s     Synthesize event
+    t =    22.19s     Wait for app.roadprint.drives to idle
+    t =    23.44s Waiting 30.0s for Any (First Match) to exist
+    t =    24.45s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    24.45s         Checking existence of `Any (First Match)`
+    t =    27.63s Added attachment named 'screen-11b-share-red-with-ends'
+    t =    27.63s Waiting 10.0s for "Close" Button to exist
+    t =    28.66s     Checking `Expect predicate `existsNoRetry == 1` for object "Close" Button`
+    t =    28.66s         Checking existence of `"Close" Button`
+    t =    28.70s Get all elements bound by index for: Elements matching predicate '"Close" IN identifiers'
+    t =    28.72s Find the "Close" Button
+    t =    28.75s Tap "xmark" Button
+    t =    28.75s     Wait for app.roadprint.drives to idle
+    t =    28.75s     Find the "xmark" Button
+    t =    28.78s     Check for interrupting elements affecting "xmark" Button
+    t =    28.80s     Synthesize event
+    t =    29.10s     Wait for app.roadprint.drives to idle
+    t =    29.44s Waiting 10.0s for "Delete" Button to exist
+    t =    30.45s     Checking `Expect predicate `existsNoRetry == 1` for object "Delete" Button`
+    t =    30.45s         Checking existence of `"Delete" Button`
+    t =    30.48s Get all elements bound by index for: Elements matching predicate '"Delete" IN identifiers'
+    t =    30.50s Find the "Delete" Button
+    t =    30.53s Tap "trash" Button
+    t =    30.53s     Wait for app.roadprint.drives to idle
+    t =    30.53s     Find the "trash" Button
+    t =    30.56s     Check for interrupting elements affecting "trash" Button
+    t =    30.58s     Synthesize event
+    t =    30.87s     Wait for app.roadprint.drives to idle
+    t =    31.16s Tap "Delete" Button
+    t =    31.16s     Wait for app.roadprint.drives to idle
+    t =    31.16s     Find the "Delete" Button
+    t =    31.24s     Check for interrupting elements affecting "Delete" Button
+    t =    31.28s     Synthesize event
+    t =    31.59s     Wait for app.roadprint.drives to idle
+    t =    31.84s Waiting 5.0s for Any (First Match) to exist
+    t =    32.87s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    32.87s         Checking existence of `Any (First Match)`
+    t =    32.88s Tear Down
+Test Case '-[RoadprintUITests.WalkthroughTests testTenDrivesAndSharing]' passed (33.118 seconds).
+Test Suite 'WalkthroughTests' passed at 2026-12-24 09:10:14.488.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 220.621 (220.627) seconds
+Test Suite 'RoadprintUITests.xctest' passed at 2026-12-24 09:10:14.488.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 220.621 (220.627) seconds
+Test Suite 'All tests' passed at 2026-12-24 09:10:14.489.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 220.621 (220.628) seconds
+2026-12-24 09:10:14.959 xcodebuild[11706:36063] [MT] IDETestOperationsObserverDebug: 289.926 elapsed -- Testing started completed.
+2026-12-24 09:10:14.960 xcodebuild[11706:36063] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 09:10:14.960 xcodebuild[11706:36063] [MT] IDETestOperationsObserverDebug: 289.926 sec, +289.926 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/drive-tracker-ios/drive-tracker-ios/out.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
