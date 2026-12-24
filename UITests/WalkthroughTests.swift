@@ -155,15 +155,61 @@ final class WalkthroughTests: XCTestCase {
         XCTAssertTrue(text("11 older drives").waitForExistence(timeout: 20))
         keep("15b-more-gray", after: 4)
         app.descendants(matching: .any)["card"].firstMatch.tap()
-        XCTAssertTrue(text("Open older drives, $34.99").waitForExistence(timeout: 15))
-        XCTAssertTrue(text("and 8 more").exists)
+        XCTAssertTrue(app.buttons["Start for $4.99 a month"].waitForExistence(timeout: 15))
+        XCTAssertTrue(text("Renews every month until you cancel").exists)
+        XCTAssertTrue(text("and 9 more").exists)
+        for link in ["Restore", "Terms", "Privacy"] { XCTAssertTrue(text(link).exists, "no \(link)") }
         keep("16-paid-screen")
-        text("Open older drives, $34.99").tap()
+        tap("Start for $4.99 a month")
         XCTAssertTrue(text("All 21 drives are open").waitForExistence(timeout: 20))
         keep("17-every-road-green", after: 4)
         tap("Settings")
-        XCTAssertTrue(text("Open for good").waitForExistence(timeout: 5))
+        XCTAssertTrue(text("Renews ").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Manage plan"].exists)
         keep("18b-settings-paid")
+        tap("Close")
+        tap("Road posters")
+        XCTAssertTrue(text("Poster of December").waitForExistence(timeout: 20))
+        tap("November")
+        XCTAssertTrue(text("Poster of November").waitForExistence(timeout: 10))
+        tap("Share poster")
+        keep("19c-sending-a-poster", after: 4)
+    }
+
+    /// The plan runs out: gray again, said once, nothing lost.
+    func testWhenThePlanEnds() throws {
+        open("-demo", "21")
+        app.descendants(matching: .any)["card"].firstMatch.tap()
+        tap("Start for $4.99 a month")
+        XCTAssertTrue(text("All 21 drives are open").waitForExistence(timeout: 20))
+        app.descendants(matching: .any)["card"].firstMatch.tap()
+        try store.expireSubscription(productIdentifier: "roadprint.allroads.month")
+        XCUIDevice.shared.press(.home)
+        Thread.sleep(forTimeInterval: 3)
+        app.activate()
+        XCTAssertTrue(text("Your plan ended").waitForExistence(timeout: 20))
+        XCTAssertTrue(text("21 drives").exists)
+        keep("17b-plan-ended", after: 3)
+    }
+
+    /// Every style with the person's own roads. Looking is free, sharing is part of the plan.
+    func testRoadPosters() {
+        open("-demo", "21")
+        tap("Road posters")
+        XCTAssertTrue(text("Poster of December, Highway sign").waitForExistence(timeout: 20))
+        keep("19-road-posters")
+        tap("Share poster")
+        XCTAssertTrue(app.buttons["Start for $4.99 a month"].waitForExistence(timeout: 15))
+        open("-demo", "21", "-month", "2027-06")
+        tap("Road posters")
+        XCTAssertTrue(text("New this month: Mileposts").waitForExistence(timeout: 20))
+        keep("19b-posters-in-june")
+        let strip = app.buttons["Mileposts"].firstMatch
+        for name in ["Sunset", "Road work", "Calendar", "Trail board", "Night drive", "Highway sign"] {
+            if !app.buttons[name].firstMatch.isHittable { strip.exists && strip.isHittable ? strip.swipeLeft() : app.buttons["Road work"].firstMatch.swipeLeft() }
+            tap(name)
+            XCTAssertTrue(text("Poster of December, \(name)").waitForExistence(timeout: 10))
+        }
     }
 
     func testSettings() {

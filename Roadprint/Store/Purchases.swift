@@ -1,17 +1,28 @@
 import Observation
 import StoreKit
 
-/// Sells one thing: older drives, open for good.
+/// Sells one thing: All Roads, a monthly plan with every older drive and the road posters.
 @MainActor
 @Observable
 final class Purchases {
-    nonisolated static let olderDrives = "roadprint.map.once"
+    nonisolated static let monthly = "roadprint.allroads.month"
 
     /// What the sales screen can offer right now.
     enum Offer {
         case asking
         case unreachable
         case forSale(Product)
+    }
+
+    /// Where the person stands with the plan.
+    enum Plan: Equatable {
+        case none
+        case renews(Date)
+        /// Cancelled, but paid until this day.
+        case open(until: Date)
+        /// Apple couldn't take the payment. During Apple's extra days everything stays open.
+        case paymentFailed(stillOpen: Bool)
+        case ended
     }
 
     /// How a tap on the buy button ended. A note is something to tell the person.
@@ -22,17 +33,33 @@ final class Purchases {
     }
 
     private(set) var offer = Offer.asking
-    private(set) var isPaid = false
-    @ObservationIgnored private var listener: Task<Void, Never>?
+    private(set) var plan = Plan.none
+    /// Apple's number for the plan, needed to open its "Manage" sheet.
+    private(set) var group = ""
+    /// False for the first moment after opening the app.
+    private(set) var hasLooked = false
+    @ObservationIgnored private var listeners: [Task<Void, Never>] = []
 
-    init() {
-        // A parent's approval or a refund can arrive at any time.
-        listener = Task { [weak self] in
-            for await news in Transaction.updates { await self?.settle(news) }
+    var isPaid: Bool {
+        switch plan {
+        case .renews, .open, .paymentFailed(stillOpen: true): true
+        case .none, .paymentFailed(stillOpen: false), .ended: false
         }
     }
 
-    deinit { listener?.cancel() }
+    init() {
+        // Renewals, a parent's approval, a refund or a failed payment can arrive at any time.
+        listeners = [
+            Task { [weak self] in
+                for await news in Transaction.updates { await self?.settle(news) }
+            },
+            Task { [weak self] in
+                for await _ in Product.SubscriptionInfo.Status.updates { await self?.refresh() }
+            },
+        ]
+    }
+
+    deinit { listeners.forEach { $0.cancel() } }
 
     var price: String {
         if case .forSale(let product) = offer { product.displayPrice } else { "" }
@@ -41,17 +68,28 @@ final class Purchases {
     func load() async {
         await refresh()
         offer = .asking
-        let found = try? await Product.products(for: [Self.olderDrives])
+        let found = try? await Product.products(for: [Self.monthly])
         offer = found?.first.map(Offer.forSale) ?? .unreachable
     }
 
-    /// Asks the iPhone for the last receipt. It works without a signal.
+    /// Asks the iPhone for the last receipt and how it stands with Apple. The receipt also works without a signal.
     func refresh() async {
-        if case .verified(let receipt)? = await Transaction.latest(for: Self.olderDrives) {
-            isPaid = receipt.revocationDate == nil
-        } else {
-            isPaid = false
-        }
+        defer { hasLooked = true }
+        guard case .verified(let receipt)? = await Transaction.latest(for: Self.monthly) else { return plan = .none }
+        group = receipt.subscriptionGroupID ?? ""
+        let status = await receipt.subscriptionStatus
+        var renewal: Product.SubscriptionInfo.RenewalInfo?
+        if case .verified(let info)? = status?.renewalInfo { renewal = info }
+        plan = Self.plan(paidUntil: receipt.expirationDate ?? .distantPast, isRefunded: receipt.revocationDate != nil,
+                         state: status?.state, renews: renewal?.willAutoRenew ?? true, now: .now)
+    }
+
+    /// The rule behind the plan, apart from the store so every case can be tested.
+    nonisolated static func plan(paidUntil: Date, isRefunded: Bool, state: Product.SubscriptionInfo.RenewalState?, renews: Bool, now: Date) -> Plan {
+        if isRefunded || state == .revoked { return .ended }
+        if state == .inGracePeriod { return .paymentFailed(stillOpen: true) }
+        if paidUntil > now, state != .expired { return renews ? .renews(paidUntil) : .open(until: paidUntil) }
+        return state == .inBillingRetryPeriod ? .paymentFailed(stillOpen: false) : .ended
     }
 
     func buy() async -> Ending {
@@ -61,13 +99,13 @@ final class Purchases {
         }
         if case .success(let receipt) = answer {
             await settle(receipt)
-            return isPaid ? .opened : .note("Apple couldn’t confirm this purchase. Your older drives aren’t open yet. Try Restore in a minute.")
+            return isPaid ? .opened : .note("Apple couldn’t confirm this purchase. Your plan hasn’t started yet. Try Restore in a minute.")
         }
-        if case .pending = answer { return .note("This purchase is waiting for approval. Your older drives open as soon as it comes through.") }
+        if case .pending = answer { return .note("This purchase is waiting for approval. Your plan starts as soon as it comes through.") }
         return .changedMind
     }
 
-    /// For a new iPhone. Says whether a purchase was found.
+    /// For a new iPhone. Says whether a running plan was found.
     func restore() async -> Bool {
         try? await AppStore.sync()
         await refresh()

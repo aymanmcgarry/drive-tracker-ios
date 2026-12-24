@@ -2,7 +2,7 @@
 
 Working name: Roadprint. Press one button, drive, and the route is drawn on a map of everywhere the car has been.
 
-**State:** built. All tests passed in the iPhone 16 simulator (Xcode 26.2) before the yearly plan was taken out on December 24; `design/app-screens.jpg` still shows the old pay screen, `design/paywall.png` the new one. Still to check on the Mac: the new pay screen, iPhone SE size, a real iPhone in a real car, battery. Look 4 "Road signs", logo D, the 18 steps and the price are approved. Not on the App Store, and not yet tried in a real car.
+**State:** built, not on the App Store. On December 24 the price changed from one payment to $4.99 a month with monthly road posters. The rules in `Core/` pass their tests. The new screens still have to pass the Mac check, and nothing has been tried in a real car yet. `design/app-screens.jpg` shows the version before this change.
 
 ## How it is put together
 
@@ -11,8 +11,9 @@ Working name: Roadprint. Press one button, drive, and the route is drawn on a ma
 - `Widgets/`: the miles on the Lock Screen and the Lock Screen button
 - `project.yml`: the Xcode project is made from this with `xcodegen generate`
 - Mac check: Actions, Check, Run workflow. By hand only. It goes through a list of iPhones and an iPad (`ci/devices.sh`), and makes sure the customer version holds no test data (`ci/customer-version.sh`). Results land on `check-results-26` and `check-results-27`
-- Test launches: `-freshStart`, `-demo 21`, `-parked`, `-cutOff` (debug builds only)
-- Purchase: `roadprint.map.once`, $34.99 paid once. No subscription
+- Test launches: `-freshStart`, `-demo 21`, `-parked`, `-cutOff`, `-month 2027-03` (debug builds only)
+- Plan: `roadprint.allroads.month`, "All Roads", $4.99 a month, no trial. It opens drives older than the latest 10 and lets people share road posters. When it ends, older drives turn gray, stay saved and can still be exported
+- Road posters: `Core/Posters.swift` says which style opens in which month, `Look/PosterPainter.swift` draws them, without any map. All styles are inside the app from the start and the app lists what is coming. The last one is dated June 2027. Add six more before that, and move the dates if the launch moves
 
 ## Design
 

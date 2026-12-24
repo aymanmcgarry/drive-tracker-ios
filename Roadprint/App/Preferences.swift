@@ -14,6 +14,9 @@ final class Preferences {
     /// The newest gray drive the person has already been told about.
     var knownGray: String { didSet { store.set(knownGray, forKey: "knownGray") } }
 
+    /// The person had the plan the last time the app looked. Used to say once that it ended.
+    var hadPlan: Bool { didSet { store.set(hadPlan, forKey: "hadPlan") } }
+
     init(_ store: UserDefaults = .standard) {
         self.store = store
         let usual: Distance = Locale.current.measurementSystem == .metric ? .kilometers : .miles
@@ -22,5 +25,6 @@ final class Preferences {
         lookedAround = store.bool(forKey: "lookedAround")
         closedLockScreenTip = store.bool(forKey: "closedLockScreenTip")
         knownGray = store.string(forKey: "knownGray") ?? ""
+        hadPlan = store.bool(forKey: "hadPlan")
     }
 }

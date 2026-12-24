@@ -20,6 +20,7 @@ struct RootView: View {
             }
         }
         .task { await model.purchases.load() }
+        .onChange(of: model.purchases.plan, initial: true) { model.notePlan() }
         .onChange(of: StartRequest.shared.isWaiting, initial: true) { _, isWaiting in
             guard isWaiting else { return }
             StartRequest.shared.isWaiting = false

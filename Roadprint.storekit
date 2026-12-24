@@ -1,28 +1,42 @@
 {
   "identifier": "ROADSTORE",
   "nonRenewingSubscriptions": [],
-  "products": [
-    {
-      "displayPrice": "34.99",
-      "familyShareable": false,
-      "internalID": "6700000011",
-      "localizations": [
-        {
-          "description": "Every older drive, open for good",
-          "displayName": "Older drives, paid once",
-          "locale": "en_US"
-        }
-      ],
-      "productID": "roadprint.map.once",
-      "referenceName": "Older drives, once",
-      "type": "NonConsumable"
-    }
-  ],
+  "products": [],
   "settings": {
     "_locale": "en_US",
     "_storefront": "USA"
   },
-  "subscriptionGroups": [],
+  "subscriptionGroups": [
+    {
+      "id": "21670001",
+      "localizations": [],
+      "name": "All Roads",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "4.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6700000021",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Every older drive and a new road poster monthly",
+              "displayName": "All Roads",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "roadprint.allroads.month",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "All Roads, monthly",
+          "subscriptionGroupID": "21670001",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        }
+      ]
+    }
+  ],
   "version": {
     "major": 3,
     "minor": 0

@@ -1,13 +1,14 @@
 import StoreKit
 import SwiftUI
 
-/// The only sales screen: one mileage sign with the roads that are waiting, one price, one button.
+/// The only sales screen: one highway sign with what the plan opens, one price, one button.
 struct PayScreen: View {
     @Environment(Model.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var isBusy = false
     @State private var message: String?
     @State private var isReading = false
+    @State private var poster: UIImage?
 
     private var price: String { model.purchases.price }
 
@@ -15,7 +16,7 @@ struct PayScreen: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(alignment: .top) {
-                    Text("Open all your older drives").font(.road(44)).minimumScaleFactor(0.7).lineLimit(2)
+                    Text("Keep all your roads open").font(.road(44)).minimumScaleFactor(0.7).lineLimit(2)
                     Spacer(minLength: 8)
                     CornerButton(symbol: "xmark", name: "Close", color: .ink, ink: .signYellow) { dismiss() }
                 }
@@ -29,10 +30,10 @@ struct PayScreen: View {
                     }
                     .frame(maxWidth: .infinity, minHeight: 260)
                 case .forSale:
-                    mileageSign
+                    planSign
                     HStack(spacing: 150) { post; post }.frame(maxWidth: .infinity)
                     Button(action: buy) {
-                        if isBusy { ProgressView().tint(.white) } else { Text("Open older drives, \(price)") }
+                        if isBusy { ProgressView().tint(.white) } else { Text("Start for \(price) a month") }
                     }
                     .buttonStyle(.road(.ink, .white, height: 60)).disabled(isBusy)
                 }
@@ -66,11 +67,10 @@ struct PayScreen: View {
         }
     }
 
-    /// Like the signs that tell how far the next towns are, with the person's own gray drives.
-    private var mileageSign: some View {
-        let gray = model.list.gray, shown = gray.prefix(gray.count == 4 ? 4 : 3)
-        return VStack(alignment: .trailing, spacing: -5) {
-            Text(gray.isEmpty ? "Paid once" : gray.count == 1 ? "1 older drive" : "\(gray.count) older drives").font(.road(16)).foregroundStyle(.white)
+    /// A highway sign with the plan's name on the tab, like an exit number.
+    private var planSign: some View {
+        VStack(alignment: .trailing, spacing: -5) {
+            Text("All Roads").font(.road(16)).foregroundStyle(.white)
                 .padding(.horizontal, 14).frame(height: 28)
                 .overlay { UnevenRoundedRectangle(topLeadingRadius: 7, topTrailingRadius: 7).strokeBorder(.white, lineWidth: 2.5) }
                 .padding(.horizontal, 4).padding(.top, 4).padding(.bottom, 3)
@@ -78,31 +78,66 @@ struct PayScreen: View {
                 .padding(.trailing, 18)
             Sign(color: .signGreen) {
                 VStack(alignment: .leading, spacing: 0) {
-                    if gray.isEmpty {
-                        Text("Every drive you record, however old").font(.road(23, .bold))
-                    } else {
-                        VStack(spacing: 7) {
-                            ForEach(shown) { drive in
-                                HStack(spacing: 12) {
-                                    Text(drive.name).frame(maxWidth: .infinity, alignment: .leading)
-                                    Text(model.preferences.distance.number(drive.meters)).monospacedDigit().layoutPriority(1)
-                                }
-                                .lineLimit(1).minimumScaleFactor(0.7)
-                            }
-                            if gray.count > shown.count {
-                                Text("and \(gray.count - shown.count) more").font(.road(17, .bold)).frame(maxWidth: .infinity, alignment: .leading)
-                            }
+                    part(olderTitle, olderNames)
+                    HStack(spacing: 14) {
+                        part(posterTitle, posterNews)
+                        if let poster {
+                            Image(uiImage: poster).resizable().frame(width: 74, height: 111).clipShape(.rect(cornerRadius: 4))
+                                .overlay { RoundedRectangle(cornerRadius: 4).strokeBorder(.white, lineWidth: 2) }
+                                .rotationEffect(.degrees(4)).padding(.trailing, 4).accessibilityHidden(true)
                         }
-                        .font(.road(23, .bold))
                     }
+                    .padding(.top, 14)
                     Color.white.frame(height: 3).padding(.top, 14).padding(.bottom, 10)
-                    Text("\(price) once").font(.road(46)).lineLimit(1).minimumScaleFactor(0.6)
-                    Text("Yours for good. Nothing renews.").font(.road(17, .bold))
+                    Text("\(price) a month").font(.road(42)).lineLimit(1).minimumScaleFactor(0.6)
+                    Text("Renews every month until you cancel.").font(.road(17, .bold)).fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(.horizontal, 13).padding(.vertical, 13)
             }
         }
         .accessibilityElement(children: .combine)
+        .task { paintPoster() }
+    }
+
+    private func part(_ title: String, _ detail: String) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(title).font(.road(22, .bold))
+            Text(detail).font(.road(16, .semibold))
+        }
+        .fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var olderTitle: String {
+        switch model.list.gray.count {
+        case 0: "Every drive, however old"
+        case 1: "Your older drive"
+        case let gray: "Your \(gray) older drives"
+        }
+    }
+
+    private var olderNames: String {
+        let gray = model.list.gray
+        if gray.isEmpty { return "Free opens your latest 10. The plan opens them all." }
+        if gray.count <= 3 { return gray.map(\.name).formatted(.list(type: .and)) }
+        return "\(gray[0].name), \(gray[1].name) and \(gray.count - 2) more"
+    }
+
+    /// Promises a new style every month only while there is one.
+    private var posterTitle: String {
+        let isRunning = PosterStyle.new(in: model.month) != nil || !PosterStyle.coming(after: model.month).isEmpty
+        return isRunning ? "A new road poster style every month" : "Road posters in \(PosterStyle.allCases.count) styles"
+    }
+
+    private var posterNews: String {
+        if let new = PosterStyle.new(in: model.month) { return "Made from your own drives. New now: \(new.name)." }
+        if let next = PosterStyle.coming(after: model.month).first { return "Made from your own drives. \(next.name) comes in \(next.opens!.name)." }
+        return "Made from your own drives."
+    }
+
+    private func paintPoster() {
+        guard let month = RoadMonth.all(model.drives).first else { return }
+        let content = PosterContent(month, distance: model.preferences.distance, hidesEnds: model.preferences.hidesEnds)
+        poster = PosterPainter.image(PosterStyle.open(in: model.month)[0], content, scale: 1.5)
     }
 
     private var post: some View { Color.signGray.frame(width: 12, height: 40) }
@@ -121,7 +156,7 @@ struct PayScreen: View {
 
     private func restore() {
         Task {
-            if await model.purchases.restore() { finish() } else { message = "No purchase was found for this Apple Account." }
+            if await model.purchases.restore() { finish() } else { message = "No running plan was found for this Apple Account." }
         }
     }
 

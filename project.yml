@@ -37,6 +37,7 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIRequiredDeviceCapabilities: [arm64]
         UIAppFonts: &fonts [Overpass-SemiBold.ttf, Overpass-Bold.ttf, Overpass-ExtraBold.ttf]
+        NSPhotoLibraryAddUsageDescription: Saves the picture you made to your photos.
         NSLocationWhenInUseUsageDescription: Your location draws your drives on the map. It stays on this iPhone.
         NSLocationTemporaryUsageDescriptionDictionary:
           Draw: Your exact location is needed to draw the roads you drive. It stays on this iPhone.

@@ -19,6 +19,9 @@ struct Spot: Codable, Equatable, Hashable {
 }
 
 enum Path {
+    /// How much is cut off each end when home is hidden: half a mile.
+    static let nearHome = 804.7
+
     static func length(_ path: [Spot]) -> Double {
         zip(path, path.dropFirst()).reduce(0) { $0 + $1.0.meters(to: $1.1) }
     }

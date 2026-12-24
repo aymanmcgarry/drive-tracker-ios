@@ -1,8 +1,9 @@
+import StoreKit
 import SwiftUI
 
 struct SettingsScreen: View {
     private enum Sheet: Identifiable {
-        case paywall, lockScreen, privacy
+        case paywall, posters, lockScreen, privacy
         var id: Self { self }
     }
 
@@ -11,6 +12,7 @@ struct SettingsScreen: View {
     @Environment(\.openURL) private var openURL
     @State private var sheet: Sheet?
     @State private var isDeleting = false
+    @State private var isManaging = false
     @State private var message: String?
     @State private var export: URL?
 
@@ -23,15 +25,15 @@ struct SettingsScreen: View {
                     Spacer()
                     CornerButton(symbol: "xmark", name: "Close", color: .ink, ink: .signYellow) { dismiss() }
                 }
-                Button { if !model.purchases.isPaid { sheet = .paywall } } label: {
+                Button { if hasPlan { isManaging = true } else { sheet = .paywall } } label: {
                     Sign(color: .signGreen) {
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
-                                Text("Older drives").font(.road(27))
+                                Text("All Roads").font(.road(27))
                                 Text(planNote).font(.road(16.5, .bold))
                             }
                             Spacer()
-                            if !model.purchases.isPaid { Image(systemName: "chevron.right").font(.system(size: 19, weight: .heavy)) }
+                            Image(systemName: "chevron.right").font(.system(size: 19, weight: .heavy))
                         }
                         .padding(.horizontal, 10).padding(.vertical, 9)
                     }
@@ -39,6 +41,8 @@ struct SettingsScreen: View {
                 .buttonStyle(.plain).padding(.top, 14).padding(.bottom, 8)
 
                 Group {
+                    if hasPlan { tapRow("Manage plan") { isManaging = true } }
+                    if !model.drives.isEmpty { tapRow("Road posters") { sheet = .posters } }
                     row("Distance") {
                         Menu {
                             Picker("Distance", selection: $preferences.distance) {
@@ -59,7 +63,7 @@ struct SettingsScreen: View {
                         ShareLink(item: export) { rowBody("Export all drives, free") { chevron } }.buttonStyle(.plain)
                     }
                     tapRow("Restore purchase") {
-                        Task { message = await model.purchases.restore() ? "Your older drives are open." : "No purchase was found for this Apple Account." }
+                        Task { message = await model.purchases.restore() ? "Your plan is running. Your older drives are open." : "No running plan was found for this Apple Account." }
                     }
                     tapRow("Help and contact") { openURL(AppInfo.helpURL) }
                     tapRow("Privacy and terms") { sheet = .privacy }
@@ -76,10 +80,12 @@ struct SettingsScreen: View {
         .sheet(item: $sheet) { sheet in
             switch sheet {
             case .paywall: PayScreen()
+            case .posters: PostersScreen()
             case .lockScreen: LockScreenTip()
             case .privacy: PrivacyScreen()
             }
         }
+        .manageSubscriptionsSheet(isPresented: $isManaging, subscriptionGroupID: model.purchases.group)
         .alert(message ?? "", isPresented: .init(get: { message != nil }, set: { if !$0 { message = nil } })) { Button("OK") {} }
         .alert("Delete every drive?", isPresented: $isDeleting) {
             Button("Delete everything", role: .destructive) {
@@ -87,12 +93,25 @@ struct SettingsScreen: View {
                 dismiss()
             }
             Button("Keep them", role: .cancel) {}
-        } message: { Text("Your drives and the map can’t be brought back. A purchase stays yours.") }
+        } message: { Text(hasPlan ? "Your drives and the map can’t be brought back. This doesn’t cancel your plan. Do that under Manage plan." : "Your drives and the map can’t be brought back.") }
         .task(id: model.drives) { writeExport() }
     }
 
     private var planNote: String {
-        model.purchases.isPaid ? "Open for good. Thank you." : "Free opens your latest 10 drives"
+        func day(_ date: Date) -> String { date.formatted(.dateTime.month(.wide).day()) }
+        return switch model.purchases.plan {
+        case .renews(let date): "Renews \(day(date))"
+        case .open(let date): "Open until \(day(date))"
+        case .paymentFailed: "Your payment didn’t go through. Tap to fix it."
+        case .none, .ended: "Free opens your latest 10 drives"
+        }
+    }
+
+    private var hasPlan: Bool {
+        switch model.purchases.plan {
+        case .none, .ended: false
+        default: true
+        }
     }
 
     private func writeExport() {
@@ -172,9 +191,9 @@ struct PrivacyScreen: View {
                 Text("Your drives stay on this iPhone, and in your iPhone backup if you make one. We have no server and no account, and we never see where you go.")
                 Text("Location is used only while you record a drive.")
                 Text("To draw the map and suggest a name, the iPhone asks Apple for map pictures and for the towns at the start, the farthest point and the end of a drive. Apple’s privacy policy covers that.")
-                Text("Purchases are handled by Apple. We don’t see your name or your card.")
+                Text("Payments are handled by Apple. We don’t see your name or your card.")
                 Text("There are no ads and no trackers.")
-                Text("Opening your older drives is one payment. It is not a subscription, and nothing renews.")
+                Text("All Roads is a monthly plan. It renews until you cancel, which you can do any time under Manage plan in Settings. When it ends, older drives turn gray again. They are never deleted, and you can still export them.")
                 VStack(alignment: .leading, spacing: 0) {
                     Link("Full privacy policy", destination: AppInfo.privacyURL).frame(minHeight: 44)
                     Link("Terms of use", destination: AppInfo.termsURL).frame(minHeight: 44)

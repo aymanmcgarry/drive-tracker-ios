@@ -18,16 +18,23 @@ final class PurchaseTests: XCTestCase {
         await till.load()
     }
 
-    func testOnePriceAndNothingBoughtYet() {
+    func testOnePriceAMonthAndNothingBoughtYet() throws {
         guard case .forSale(let product) = till.offer else { return XCTFail("nothing for sale") }
-        XCTAssertEqual(product.price, Decimal(string: "34.99"))
-        XCTAssertEqual(product.type, .nonConsumable, "paid once, never a subscription")
+        XCTAssertEqual(product.displayPrice, "$4.99")
+        let plan = try XCTUnwrap(product.subscription, "a plan that renews")
+        XCTAssertEqual(plan.subscriptionPeriod.unit, .month)
+        XCTAssertEqual(plan.subscriptionPeriod.value, 1)
+        XCTAssertNil(plan.introductoryOffer, "no trial")
+        XCTAssertEqual(till.plan, .none)
         XCTAssertFalse(till.isPaid)
     }
 
-    func testBuyingOpensAndARefundCloses() async throws {
+    func testStartingOpensAndARefundCloses() async throws {
         let ending = await till.buy()
         XCTAssertEqual(ending, .opened)
+        guard case .renews(let day) = till.plan else { return XCTFail("\(till.plan)") }
+        XCTAssertEqual(day.timeIntervalSinceNow / 86_400, 30, accuracy: 2)
+        XCTAssertFalse(till.group.isEmpty, "needed for Manage plan")
 
         let secondLaunch = Purchases()
         await secondLaunch.refresh()
@@ -39,7 +46,70 @@ final class PurchaseTests: XCTestCase {
             try await Task.sleep(for: .seconds(0.3))
             await till.refresh()
         }
-        XCTAssertFalse(till.isPaid)
+        XCTAssertEqual(till.plan, .ended)
+    }
+
+    func testCancellingKeepsTheRestOfTheMonth() async throws {
+        _ = await till.buy()
+        let sale = try XCTUnwrap(shelf.allTransactions().first)
+        try shelf.disableAutoRenewForTransaction(identifier: sale.identifier)
+        try await wait { if case .open = till.plan { true } else { false } }
+        guard case .open = till.plan else { return XCTFail("\(till.plan)") }
+        XCTAssertTrue(till.isPaid)
+    }
+
+    func testWhenThePlanEndsItCanBeStartedAgain() async throws {
+        _ = await till.buy()
+        try shelf.expireSubscription(productIdentifier: Purchases.monthly)
+        try await wait { !till.isPaid }
+        XCTAssertEqual(till.plan, .ended)
+        let again = await till.buy()
+        XCTAssertEqual(again, .opened)
+    }
+
+    func testARenewalKeepsEverythingOpen() async throws {
+        _ = await till.buy()
+        try shelf.forceRenewalOfSubscription(productIdentifier: Purchases.monthly)
+        try await wait { shelf.allTransactions().count == 2 }
+        await till.refresh()
+        XCTAssertTrue(till.isPaid)
+    }
+
+    /// Every case Apple can report, without waiting a month for it.
+    func testTheRuleBehindThePlan() {
+        let now = Date.now, later = now + 86_400, earlier = now - 86_400
+        func plan(_ paidUntil: Date, _ state: Product.SubscriptionInfo.RenewalState?, refunded: Bool = false, renews: Bool = true) -> Purchases.Plan {
+            Purchases.plan(paidUntil: paidUntil, isRefunded: refunded, state: state, renews: renews, now: now)
+        }
+        XCTAssertEqual(plan(later, .subscribed), .renews(later))
+        XCTAssertEqual(plan(later, .subscribed, renews: false), .open(until: later))
+        XCTAssertEqual(plan(later, nil), .renews(later), "without a signal the receipt is enough")
+        XCTAssertEqual(plan(earlier, .inGracePeriod), .paymentFailed(stillOpen: true))
+        XCTAssertEqual(plan(earlier, .inBillingRetryPeriod), .paymentFailed(stillOpen: false))
+        XCTAssertEqual(plan(earlier, .expired), .ended)
+        XCTAssertEqual(plan(earlier, nil), .ended)
+        XCTAssertEqual(plan(later, .revoked), .ended)
+        XCTAssertEqual(plan(later, .subscribed, refunded: true), .ended)
+    }
+
+    /// Nothing a person made may disappear with the plan.
+    func testDrivesTurnGrayAgainButStayAndCanBeExported() async throws {
+        let files = try DriveFiles(folder: URL.temporaryDirectory.appending(path: UUID().uuidString))
+        for drive in Demo.drives(12) { try files.save(drive) }
+        let box = UserDefaults(suiteName: "plan-test")!
+        box.removePersistentDomain(forName: "plan-test")
+        let model = Model(files: files, preferences: Preferences(box), purchases: till)
+        XCTAssertEqual(model.list.gray.count, 2)
+        _ = await till.buy()
+        model.notePlan()
+        XCTAssertTrue(model.list.gray.isEmpty)
+        XCTAssertFalse(model.planJustEnded)
+        try shelf.expireSubscription(productIdentifier: Purchases.monthly)
+        try await wait { !till.isPaid }
+        XCTAssertTrue(model.planJustEnded, "the person is told once")
+        XCTAssertEqual(model.list.gray.count, 2)
+        XCTAssertEqual(files.load().count, 12)
+        XCTAssertEqual(GPX.file(model.list.drives).components(separatedBy: "<trk>").count - 1, 12)
     }
 
     /// The pretend store passes news on a moment later.
@@ -103,7 +173,7 @@ final class PurchaseTests: XCTestCase {
         guard case .unreachable = offline.offer else { return XCTFail("no price can be shown") }
         try await shelf.setSimulatedError(nil, forAPI: .loadProducts)
         await offline.load()
-        XCTAssertEqual(offline.price, "$34.99")
+        XCTAssertEqual(offline.price, "$4.99")
     }
 
     func testRestoringWithNothingBought() async {

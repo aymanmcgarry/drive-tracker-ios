@@ -1,0 +1,57 @@
+import XCTest
+@testable import Roadprint
+
+/// Draws every poster for real and keeps the pictures to look at.
+@MainActor
+final class PosterTests: XCTestCase {
+    private func content(_ drives: [Drive], hidesEnds: Bool = true, distance: Distance = .miles) throws -> PosterContent {
+        PosterContent(try XCTUnwrap(RoadMonth.all(drives).first), distance: distance, hidesEnds: hidesEnds)
+    }
+
+    func testEveryStyleDrawsTheMonth() throws {
+        let month = try content(Demo.drives(21))
+        XCTAssertEqual(month.month.drives.count, 10)
+        var seen = Set<Data>()
+        for style in PosterStyle.allCases {
+            let picture = PosterPainter.image(style, month)
+            XCTAssertEqual(picture.cgImage?.width, 1080)
+            XCTAssertEqual(picture.cgImage?.height, 1620)
+            seen.insert(try XCTUnwrap(picture.pngData()))
+            let kept = XCTAttachment(image: picture)
+            kept.name = "poster-\(style.rawValue)"
+            kept.lifetime = .keepAlways
+            add(kept)
+        }
+        XCTAssertEqual(seen.count, PosterStyle.allCases.count, "every style looks different")
+    }
+
+    func testOddMonthsStillDraw() throws {
+        let day = Month(year: 2027, month: 5).first, spot = Spot(latitude: 41.88, longitude: -87.63)
+        func drive(_ name: String, _ north: Double, meters: Double) -> Drive {
+            Drive(name: name, start: day, end: day + 60, meters: meters, path: [spot, Spot(latitude: spot.latitude + north, longitude: spot.longitude)], color: 0)
+        }
+        let long = String(repeating: "Llanfairpwllgwyngyll ", count: 3)
+        let months: [(String, [Drive], Bool)] = [
+            ("too-short", [drive("Shop", 0.004, meters: 445)], true),
+            ("one", [drive("Shop", 0.004, meters: 445)], false),
+            ("long-name", [drive(long, 1, meters: 1_600_000_000)], true),
+            ("many", (0..<90).map { drive("Drive \($0)", 0.02 + Double($0) / 500, meters: 9000) }, true),
+        ]
+        for (name, drives, hides) in months {
+            let month = try content(drives, hidesEnds: hides, distance: .kilometers)
+            if name == "too-short" { XCTAssertTrue(month.roads.isEmpty, "never draws the way home") }
+            for style in PosterStyle.allCases {
+                let kept = XCTAttachment(image: PosterPainter.image(style, month, scale: 1))
+                kept.name = "poster-\(name)-\(style.rawValue)"
+                kept.lifetime = .keepAlways
+                add(kept)
+            }
+        }
+    }
+
+    func testAPosterIsQuick() throws {
+        let month = try content(Demo.drives(21)), start = Date.now
+        for style in PosterStyle.allCases { _ = PosterPainter.image(style, month) }
+        XCTAssertLessThan(Date.now.timeIntervalSince(start), 4)
+    }
+}

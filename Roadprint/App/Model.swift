@@ -30,7 +30,13 @@ final class Model {
     @ObservationIgnored private var lastTracker: DriveTracker?
     @ObservationIgnored private var isNaming = false
 
-    var list: DriveList { DriveList(drives, isPaid: purchases.isPaid) }
+    /// Which posters are open depends on the month.
+    @ObservationIgnored var now: () -> Date = { .now }
+
+    /// Until the first look at the receipt, the app goes by what it knew last time, so nothing turns gray for a blink.
+    var list: DriveList { DriveList(drives, isPaid: purchases.hasLooked ? purchases.isPaid : preferences.hadPlan) }
+    var month: Month { Month(now()) }
+    var planJustEnded: Bool { preferences.hadPlan && purchases.hasLooked && purchases.plan == .ended }
 
     init(files: DriveFiles, preferences: Preferences, purchases: Purchases? = nil, recorder: Recorder? = nil) {
         self.files = files
@@ -128,6 +134,7 @@ final class Model {
     // MARK: Paying
 
     func didPay() { justPaid = true }
+    func notePlan() { if purchases.isPaid { preferences.hadPlan = true } }
     func closePaidNote() { justPaid = false }
 
     // MARK: Starting up

@@ -1,14 +1,16 @@
+import StoreKit
 import SwiftUI
 
 /// The map of every drive, with the list underneath.
 struct HomeScreen: View {
     enum Sheet: Identifiable {
-        case drive(UUID), paywall, settings, lockScreen
+        case drive(UUID), paywall, posters, settings, lockScreen
 
         var id: String {
             switch self {
             case .drive(let id): id.uuidString
             case .paywall: "paywall"
+            case .posters: "posters"
             case .settings: "settings"
             case .lockScreen: "lockScreen"
             }
@@ -17,6 +19,7 @@ struct HomeScreen: View {
 
     @Environment(Model.self) private var model
     @State private var sheet: Sheet?
+    @State private var isManaging = false
     /// Lines are worked out only when the drives change.
     @State private var lines: [RoadMap.Line] = []
 
@@ -37,7 +40,11 @@ struct HomeScreen: View {
                         }
                         .accessibilityElement(children: .combine)
                         Spacer()
-                        CornerButton(symbol: "slider.horizontal.3", name: "Settings") { sheet = .settings }.padding(.top, 8)
+                        VStack(spacing: 10) {
+                            CornerButton(symbol: "slider.horizontal.3", name: "Settings") { sheet = .settings }
+                            if !list.drives.isEmpty { CornerButton(symbol: "photo.artframe", name: "Road posters") { sheet = .posters } }
+                        }
+                        .padding(.top, 8)
                     }
                     .padding(.horizontal, 18).padding(.top, 8)
                 }
@@ -68,10 +75,12 @@ struct HomeScreen: View {
             switch sheet {
             case .drive(let id): DriveScreen(id: id)
             case .paywall: PayScreen()
+            case .posters: PostersScreen()
             case .settings: SettingsScreen()
             case .lockScreen: LockScreenTip()
             }
         }
+        .manageSubscriptionsSheet(isPresented: $isManaging, subscriptionGroupID: model.purchases.group)
         .onAppear(perform: draw)
         .onChange(of: list) { draw() }
     }
@@ -81,6 +90,13 @@ struct HomeScreen: View {
     private func cards(_ list: DriveList) -> some View {
         if model.justPaid {
             card("All \(list.drives.count) drives are open", symbol: "checkmark") { model.closePaidNote() }
+        } else if model.purchases.plan == .paymentFailed(stillOpen: false) {
+            card("Your payment didn’t go through, so older drives are gray. Tap to fix it.", symbol: "creditcard") { isManaging = true }
+        } else if model.planJustEnded {
+            card(list.gray.isEmpty ? "Your plan ended. All your drives are still saved." : "Your plan ended. Older drives are gray again, and still saved.", symbol: "road.lanes") {
+                model.preferences.hadPlan = false
+                if !list.gray.isEmpty { sheet = .paywall }
+            }
         } else if let newest = list.gray.first, newest.id.uuidString != model.preferences.knownGray {
             card(list.gray.count == 1 ? "\(newest.name) turned gray. It’s saved, but free opens your latest\u{a0}10." : "\(list.gray.count) older drives are gray. They’re saved, but free opens your latest 10.", symbol: "road.lanes") {
                 model.preferences.knownGray = newest.id.uuidString
@@ -110,7 +126,9 @@ struct HomeScreen: View {
 
     private func open(_ id: UUID) {
         guard let drive = model.drive(id) else { return }
-        sheet = model.list.isGray(drive) ? .paywall : .drive(id)
+        guard model.list.isGray(drive) else { return sheet = .drive(id) }
+        // Someone whose payment failed has a plan already. Buying a second time wouldn't help.
+        if model.purchases.plan == .paymentFailed(stillOpen: false) { isManaging = true } else { sheet = .paywall }
     }
 
     private func draw() {
