@@ -43,7 +43,7 @@ struct SettingsScreen: View {
                 Group {
                     if hasPlan { tapRow("Manage plan") { isManaging = true } }
                     tapRow("Your road sign") { sheet = .sign }
-                    if !model.drives.isEmpty { tapRow("Road posters") { sheet = .posters } }
+                    tapRow("Road posters") { sheet = .posters }
                     row("Distance") {
                         Menu {
                             Picker("Distance", selection: $preferences.distance) {

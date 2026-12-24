@@ -240,6 +240,31 @@ final class WalkthroughTests: XCTestCase {
         XCTAssertTrue(app.buttons["Subscribe for $4.99 a month"].waitForExistence(timeout: 15))
     }
 
+    /// Someone at a desk, like Apple's reviewer, sees a finished drive, the sign, the posters and the plan without driving. Nothing asks for location.
+    func testLookingAroundWithoutDriving() {
+        app.resetAuthorizationStatus(for: .location)
+        open("-freshStart")
+        tap("Look around first")
+        XCTAssertTrue(text("This is an example").waitForExistence(timeout: 10))
+        keep("21-looking-around", after: 3)
+        app.buttons.matching(NSPredicate(format: "label CONTAINS 'Highway 1 loop'")).firstMatch.tap()
+        XCTAssertTrue(text("Average").waitForExistence(timeout: 5))
+        keep("21b-example-drive", after: 3)
+        tap("Back")
+        tap("Your road sign")
+        XCTAssertTrue(text("Stinson Beach, ").waitForExistence(timeout: 10))
+        tap("Close")
+        tap("Road posters")
+        XCTAssertTrue(text("Poster of").waitForExistence(timeout: 20))
+        keep("21c-example-poster")
+        tap("Share poster")
+        tap("Subscribe for $4.99 a month")
+        XCTAssertTrue(app.buttons["Share poster"].waitForExistence(timeout: 20))
+        tap("Close")
+        XCTAssertTrue(text("Your plan is running.").waitForExistence(timeout: 10))
+        keep("21d-plan-without-drives")
+    }
+
     /// The places of the person's own drives. Free to look at and to share.
     func testTheRoadSign() {
         open("-demo", "21")

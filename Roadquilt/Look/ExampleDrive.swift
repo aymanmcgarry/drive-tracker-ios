@@ -2,6 +2,9 @@ import Foundation
 
 /// A made-up drive for the first screen. Road data © OpenStreetMap contributors, credited under Privacy.
 enum ExampleDrive {
+    /// The same drive, to open and make a poster of before there is a real one. It is never saved.
+    static let drive = Drive(name: "Highway 1 loop", start: Date.now.addingTimeInterval(-86_400), end: Date.now.addingTimeInterval(-86_400 + 134 * 60), meters: Path.length(line.path), path: line.path, color: 0)
+
     /// What the example road sign says before the first drive.
     static let sign: [SignPlace.Row] = [("Sausalito", 13_000), ("Muir Woods", 27_000), ("Stinson Beach", 38_000), ("Point Reyes", 66_000)]
         .map { .init(id: UUID(), name: $0, meters: $1) }

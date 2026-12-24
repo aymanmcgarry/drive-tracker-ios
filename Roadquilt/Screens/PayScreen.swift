@@ -124,7 +124,7 @@ struct PayScreen: View {
     }
 
     private func paintPoster() {
-        guard let month = RoadMonth.all(model.drives).first else { return }
+        guard let month = RoadMonth.all(model.drives.isEmpty ? [ExampleDrive.drive] : model.drives).first else { return }
         let content = PosterContent(month, distance: model.preferences.distance, hidesEnds: model.preferences.hidesEnds)
         poster = PosterPainter.image(.newest, content, scale: 1.5)
     }

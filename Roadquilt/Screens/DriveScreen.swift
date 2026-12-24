@@ -45,3 +45,22 @@ struct DriveScreen: View {
         .accessibilityLabel(name)
     }
 }
+
+/// What a finished drive looks like, before the first real one.
+struct ExampleScreen: View {
+    @Environment(Model.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    @State private var isSharing = false
+
+    var body: some View {
+        let drive = ExampleDrive.drive
+        MapAndSigns(map: .init(lines: [drive.mapLine])) {
+            NameSign(name: drive.name)
+            NumberSign(rows: drive.rows(model.preferences.distance)).padding(.top, 8)
+            Text("This is an example. Your own drives will show here.").note(.quiet).padding(.vertical, 20)
+            Button("Share") { isSharing = true }.buttonStyle(.road)
+        }
+        .overlay(alignment: .topLeading) { CornerButton(symbol: "chevron.left", name: "Back") { dismiss() }.padding(18) }
+        .sheet(isPresented: $isSharing) { ShareScreen(drive: drive) }
+    }
+}

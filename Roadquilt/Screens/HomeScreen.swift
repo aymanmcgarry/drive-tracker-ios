@@ -4,11 +4,12 @@ import SwiftUI
 /// The map of every drive, with the list underneath.
 struct HomeScreen: View {
     enum Sheet: Identifiable {
-        case drive(UUID), paywall, sign, posters, settings, lockScreen
+        case drive(UUID), example, paywall, sign, posters, settings, lockScreen
 
         var id: String {
             switch self {
             case .drive(let id): id.uuidString
+            case .example: "example"
             case .paywall: "paywall"
             case .sign: "sign"
             case .posters: "posters"
@@ -29,7 +30,7 @@ struct HomeScreen: View {
     var body: some View {
         let list = model.list, distance = model.preferences.distance
         VStack(spacing: 0) {
-            RoadMap(lines: lines.isEmpty && list.drives.isEmpty ? [ExampleDrive.line] : lines, isThick: list.drives.count < 2) { open($0) }
+            RoadMap(lines: lines.isEmpty && list.drives.isEmpty ? [ExampleDrive.line] : lines, isThick: list.drives.count < 2) { if list.drives.isEmpty { sheet = .example } else { open($0) } }
                 .frame(minHeight: 180, maxHeight: .infinity)
                 .ignoresSafeArea(edges: .top)
                 .overlay(alignment: .top) {
@@ -46,7 +47,7 @@ struct HomeScreen: View {
                         VStack(spacing: 10) {
                             CornerButton(symbol: "slider.horizontal.3", name: "Settings") { sheet = .settings }
                             CornerButton(symbol: "signpost.right.fill", name: "Your road sign") { sheet = .sign }
-                            if !list.drives.isEmpty { CornerButton(symbol: "photo.artframe", name: "Road posters") { sheet = .posters } }
+                            CornerButton(symbol: "photo.artframe", name: "Road posters") { sheet = .posters }
                         }
                         .padding(.top, 8)
                     }
@@ -60,13 +61,14 @@ struct HomeScreen: View {
                             DriveRow(drive: drive, isGray: list.isGray(drive), distance: distance) { open(drive.id) }
                         }
                         if list.drives.isEmpty {
-                            Text("This is an example. Your own drives will show here.").note(.quiet).multilineTextAlignment(.center).padding(.vertical, 26)
+                            DriveRow(drive: ExampleDrive.drive, isGray: false, distance: distance) { sheet = .example }
+                            Text("This is an example. Your own drives will show here.").note(.quiet).multilineTextAlignment(.center).padding(.vertical, 12)
                         }
                     }
                     .padding(.top, 8).padding(.bottom, 4)
                 }
                 .scrollBounceBehavior(.basedOnSize)
-                .frame(height: list.drives.isEmpty ? 110 : 222)
+                .frame(height: list.drives.isEmpty ? 150 : 222)
                 Button("Start a drive") { model.recorder.start() }.buttonStyle(.road).padding(.top, 8).padding(.bottom, 12)
             }
             .padding(.horizontal, 18)
@@ -78,6 +80,7 @@ struct HomeScreen: View {
         .sheet(item: $sheet, onDismiss: closed) { sheet in
             switch sheet {
             case .drive(let id): DriveScreen(id: id)
+            case .example: ExampleScreen()
             case .paywall: PayScreen()
             case .sign: SignScreen()
             case .posters: PostersScreen()
@@ -99,7 +102,7 @@ struct HomeScreen: View {
     @ViewBuilder
     private func cards(_ list: DriveList) -> some View {
         if model.justPaid {
-            card(say("All \(list.drives.count) drives are open"), symbol: "checkmark") { model.closePaidNote() }
+            card(list.drives.isEmpty ? say("Your plan is running.") : say("All \(list.drives.count) drives are open"), symbol: "checkmark") { model.closePaidNote() }
         } else if model.purchases.plan == .paymentFailed(stillOpen: false) {
             card(say("Your payment didn’t go through, so older drives are gray. Tap to fix it."), symbol: "creditcard") { isManaging = true }
         } else if model.planJustEnded {

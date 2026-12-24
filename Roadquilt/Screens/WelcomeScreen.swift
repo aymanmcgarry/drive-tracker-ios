@@ -15,6 +15,7 @@ struct WelcomeScreen: View {
             }
             Text("Your last 10 drives are free. No account.").note().padding(.top, 18).padding(.bottom, 16)
             Button("Start a drive") { model.recorder.start() }.buttonStyle(.road)
+            Button("Look around first") { model.preferences.lookedAround = true }.buttonStyle(.road(.white, .ink, height: 48)).padding(.top, 4)
         }
     }
 }

@@ -11,7 +11,8 @@ struct PostersScreen: View {
     @State private var small: [String: UIImage] = [:]
     @State private var isPaying = false
 
-    private var months: [RoadMonth] { RoadMonth.all(model.drives) }
+    /// Before the first drive, the example stands in.
+    private var months: [RoadMonth] { RoadMonth.all(model.drives.isEmpty ? [ExampleDrive.drive] : model.drives) }
     private var shown: PosterStyle { style ?? .newest }
 
     var body: some View {
@@ -24,6 +25,7 @@ struct PostersScreen: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     preview(roadMonth).padding(.vertical, 16)
+                    if model.drives.isEmpty { Text("This is an example. Your own drives will show here.").note(.quiet).padding(.horizontal, 18).padding(.bottom, 16) }
                     if months.count > 1 { monthPicker(months, picked: roadMonth?.month).padding(.bottom, 16) }
                     Text("Style").font(.road(18)).padding(.horizontal, 24).padding(.bottom, 8)
                     styles
