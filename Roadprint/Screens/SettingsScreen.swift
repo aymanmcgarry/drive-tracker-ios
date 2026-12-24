@@ -65,6 +65,7 @@ struct SettingsScreen: View {
                     tapRow("Restore purchase") {
                         Task { message = await model.purchases.restore() ? say("Your plan is running. Your older drives are open.") : say("No running plan was found for this Apple Account.") }
                     }
+                    tapRow("Send feedback") { openURL(AppInfo.feedbackURL) { if !$0 { openURL(AppInfo.helpURL) } } }
                     tapRow("Help and contact") { openURL(AppInfo.helpURL) }
                     tapRow("Privacy and terms") { sheet = .privacy }
                     Button { isDeleting = true } label: { Text("Delete everything").font(.road(18, .bold)).foregroundStyle(Color(red: 0.77, green: 0.13, blue: 0.06)).frame(maxWidth: .infinity, minHeight: 56, alignment: .leading) }

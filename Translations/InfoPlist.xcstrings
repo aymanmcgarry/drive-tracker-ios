@@ -1,0 +1,90 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Draw": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your exact location shows which road you took. For example, the coast road and not the highway beside it. It stays on this iPhone."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tu ubicación precisa muestra qué camino tomaste. Por ejemplo, la carretera de la costa y no la autopista de al lado. Se queda en este iPhone."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "正確な位置情報で、どの道を走ったかがわかります。例: 隣の高速道路ではなく海沿いの道。データはこのiPhoneに残ります。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sua localização precisa mostra qual estrada você pegou. Por exemplo, a estrada do litoral e não a rodovia ao lado. Ela fica neste iPhone."
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "While you record a drive, your location draws its line on your map and measures how far you went. For example, a Sunday drive along the coast. It stays on this iPhone."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mientras grabas un viaje, tu ubicación dibuja su línea en tu mapa y mide la distancia. Por ejemplo, un paseo de domingo por la costa. Se queda en este iPhone."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ドライブの記録中に、位置情報を使って地図に線を描き、走った距離を測ります。例: 日曜日の海沿いのドライブ。データはこのiPhoneに残ります。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Enquanto você grava um trajeto, sua localização desenha a linha no mapa e mede a distância. Por exemplo, um passeio de domingo pelo litoral. Ela fica neste iPhone."
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you tap Save Image, the poster or share picture you made is added to your photos. For example, your December road poster. Roadprint can’t see your other photos."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cuando tocas Guardar imagen, el póster o la imagen que hiciste se agrega a tus fotos. Por ejemplo, tu póster de diciembre. Roadprint no puede ver tus otras fotos."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "「画像を保存」をタップすると、作成したポスターや画像が写真に追加されます。例: 12月の道のポスター。Roadprintがほかの写真を見ることはできません。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quando você toca em Salvar Imagem, o pôster ou a imagem que você criou vai para suas fotos. Por exemplo, seu pôster de dezembro. O Roadprint não vê suas outras fotos."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

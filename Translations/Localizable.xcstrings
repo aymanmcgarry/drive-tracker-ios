@@ -1,0 +1,3988 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ a month": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ al mes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "月額%@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ por mês"
+          }
+        }
+      }
+    },
+    "%@ afternoon drive": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Viaje del %@ por la tarde"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@の午後のドライブ"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Trajeto de %@ à tarde"
+          }
+        }
+      }
+    },
+    "%@ evening drive": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Viaje del %@ al atardecer"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@の夕方のドライブ"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Trajeto de %@ no fim da tarde"
+          }
+        }
+      }
+    },
+    "%@ loop": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Vuelta por %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@をめぐるドライブ"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Volta por %@"
+          }
+        }
+      }
+    },
+    "%@ morning drive": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Viaje del %@ por la mañana"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@の朝のドライブ"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Trajeto de %@ de manhã"
+          }
+        }
+      }
+    },
+    "%@ night drive": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Viaje del %@ por la noche"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@の夜のドライブ"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Trajeto de %@ à noite"
+          }
+        }
+      }
+    },
+    "%@ on the road": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ en el camino"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "走行 %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ na estrada"
+          }
+        }
+      }
+    },
+    "%@ to %@": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "De %@ a %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@から%@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "De %@ a %@"
+          }
+        }
+      }
+    },
+    "%@ turned gray. It’s saved, but free opens your latest 10.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "“%@” quedó en gris. Está guardado, pero la versión gratis abre tus últimos 10."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "「%@」がグレーになりました。保存されていますが、無料で開けるのは最新の10回です。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "“%@” ficou em cinza. Está salvo, mas a versão grátis abre os últimos 10."
+          }
+        }
+      }
+    },
+    "%@, %@ and %lld more": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@, %@ y %lld más"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@、%@、ほか%lld回"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@, %@ e mais %lld"
+          }
+        }
+      }
+    },
+    "%@, one after another": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ en total"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "合計 %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ no total"
+          }
+        }
+      }
+    },
+    "%lld drives": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld viajes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld回のドライブ"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld trajetos"
+          }
+        }
+      }
+    },
+    "%lld hours": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld horas"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld時間"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld horas"
+          }
+        }
+      }
+    },
+    "%lld minutes": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld minutos"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld分"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld minutos"
+          }
+        }
+      }
+    },
+    "%lld older drives are gray. They’re saved, but free opens your latest 10.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld viajes anteriores están en gris. Están guardados, pero la versión gratis abre tus últimos 10."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "以前のドライブ%lld回がグレーになっています。保存されていますが、無料で開けるのは最新の10回です。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld trajetos anteriores estão em cinza. Estão salvos, mas a versão grátis abre os últimos 10."
+          }
+        }
+      }
+    },
+    "1 drive": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1 viaje"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1回のドライブ"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1 trajeto"
+          }
+        }
+      }
+    },
+    "1 hour": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1 hora"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1時間"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1 hora"
+          }
+        }
+      }
+    },
+    "1 minute": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1 minuto"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1分"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1 minuto"
+          }
+        }
+      }
+    },
+    "A drive to the beach becomes a line on your map.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Un viaje a la playa se vuelve una línea en tu mapa."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "たとえば海までのドライブが、地図の上の線になります。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Um passeio até a praia vira uma linha no seu mapa."
+          }
+        }
+      }
+    },
+    "A new road poster style every month": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Un nuevo estilo de póster cada mes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "毎月、新しいデザインのポスター"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Um novo estilo de pôster todo mês"
+          }
+        }
+      }
+    },
+    "Add the Lock Screen button": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Agregar botón a la pantalla bloqueada"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ロック画面にボタンを追加"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Adicionar botão à Tela Bloqueada"
+          }
+        }
+      }
+    },
+    "Add the button once. After that, one press starts a drive.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Agrega el botón una sola vez. Después, un toque inicia un viaje."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ボタンを一度追加すれば、次からはワンタッチでドライブを開始できます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Adicione o botão uma vez. Depois, um toque inicia um trajeto."
+          }
+        }
+      }
+    },
+    "All %lld drives are open": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tus %lld viajes están abiertos"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld回のドライブがすべて開けます"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Seus %lld trajetos estão abertos"
+          }
+        }
+      }
+    },
+    "All Roads": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Todos los caminos"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "すべての道"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Todas as estradas"
+          }
+        }
+      }
+    },
+    "All Roads is a monthly plan. It renews until you cancel, which you can do any time under Manage plan in Settings. When it ends, older drives turn gray again. They are never deleted, and you can still export them.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Todos los caminos es un plan mensual. Se renueva hasta que lo canceles, y puedes hacerlo cuando quieras en Administrar plan, en la configuración de Roadprint. Cuando termina, los viajes anteriores vuelven a estar en gris. Nunca se eliminan y puedes seguir exportándolos."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "「すべての道」は月額プランです。解約するまで自動で更新され、Roadprintの設定の「プランを管理」からいつでも解約できます。終了すると、以前のドライブはまたグレーになります。削除されることはなく、書き出しは引き続きできます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Todas as estradas é um plano mensal. Ele renova até você cancelar, o que pode ser feito a qualquer momento em Gerenciar plano, nos ajustes do Roadprint. Quando termina, os trajetos anteriores voltam a ficar em cinza. Eles nunca são apagados, e você ainda pode exportá-los."
+          }
+        }
+      }
+    },
+    "Apple couldn’t confirm this purchase. Your plan hasn’t started yet. Try Restore in a minute.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Apple no pudo confirmar esta compra. Tu plan aún no comienza. Espera un minuto y toca Restaurar."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Appleがこの購入を確認できませんでした。プランはまだ始まっていません。1分ほど待ってから「復元」をお試しください。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "A Apple não conseguiu confirmar esta compra. Seu plano ainda não começou. Espere um minuto e toque em Restaurar."
+          }
+        }
+      }
+    },
+    "Around %@": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cerca de %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@周辺"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Perto de %@"
+          }
+        }
+      }
+    },
+    "Average %@": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Promedio en %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "平均 %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Média em %@"
+          }
+        }
+      }
+    },
+    "Back": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Atrás"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "戻る"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Voltar"
+          }
+        }
+      }
+    },
+    "Blue": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Azul"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "青"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Azul"
+          }
+        }
+      }
+    },
+    "Brown": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Café"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "茶"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Marrom"
+          }
+        }
+      }
+    },
+    "Calendar": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Calendario"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "カレンダー"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Calendário"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cancelar"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "キャンセル"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cancelar"
+          }
+        }
+      }
+    },
+    "Close": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cerrar"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "閉じる"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fechar"
+          }
+        }
+      }
+    },
+    "Continue": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Continuar"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "続ける"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Continuar"
+          }
+        }
+      }
+    },
+    "Cuts the first and last half mile": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quita los primeros y los últimos 800 metros"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "最初と最後の約800メートルを省きます"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Corta os primeiros e os últimos 800 metros"
+          }
+        }
+      }
+    },
+    "Cuts the first and last half mile of every drive": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quita los primeros y los últimos 800 metros de cada viaje"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "各ドライブの最初と最後の約800メートルを省きます"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Corta os primeiros e os últimos 800 metros de cada trajeto"
+          }
+        }
+      }
+    },
+    "Delete": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Eliminar"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "削除"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Apagar"
+          }
+        }
+      }
+    },
+    "Delete every drive?": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "¿Eliminar todos los viajes?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ドライブをすべて削除しますか？"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Apagar todos os trajetos?"
+          }
+        }
+      }
+    },
+    "Delete everything": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Eliminar todo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "すべて削除"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Apagar tudo"
+          }
+        }
+      }
+    },
+    "Delete this drive?": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "¿Eliminar este viaje?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このドライブを削除しますか？"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Apagar este trajeto?"
+          }
+        }
+      }
+    },
+    "Distance": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Distancia"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "距離の単位"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Distância"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Listo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "完了"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Concluído"
+          }
+        }
+      }
+    },
+    "Drive name": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nombre del viaje"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ドライブの名前"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nome do trajeto"
+          }
+        }
+      }
+    },
+    "Drives": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Viajes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ドライブ"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Trajetos"
+          }
+        }
+      }
+    },
+    "End and save": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Terminar y guardar"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "終了して保存"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Encerrar e salvar"
+          }
+        }
+      }
+    },
+    "End drive": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Terminar viaje"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ドライブを終了"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Encerrar trajeto"
+          }
+        }
+      }
+    },
+    "End this drive?": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "¿Terminar este viaje?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このドライブを終了しますか？"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Encerrar este trajeto?"
+          }
+        }
+      }
+    },
+    "Every drive, however old": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Todos los viajes, por antiguos que sean"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "どんなに前のドライブも"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Todos os trajetos, até os mais antigos"
+          }
+        }
+      }
+    },
+    "Everywhere\nyou have\ndriven": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Todo lo que\nhas recorrido\nen carro"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "走った道が\nぜんぶ\n地図になる"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Todo lugar\npor onde você\njá dirigiu"
+          }
+        }
+      }
+    },
+    "Export all drives, free": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Exportar todos los viajes, gratis"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "すべてのドライブを無料で書き出す"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Exportar todos os trajetos, grátis"
+          }
+        }
+      }
+    },
+    "Free always opens your latest 10 drives. Older ones stay saved.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Siempre puedes abrir gratis tus últimos 10 viajes. Los anteriores siguen guardados."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "最新の10回のドライブは、いつでも無料で開けます。それより前のドライブも保存されています。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "De graça, você sempre abre seus últimos 10 trajetos. Os antigos continuam salvos."
+          }
+        }
+      }
+    },
+    "Free always opens your latest 10 drives. Your %lld older ones stay saved.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Siempre puedes abrir gratis tus últimos 10 viajes. Los %lld anteriores siguen guardados."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "最新の10回のドライブは、いつでも無料で開けます。それより前の%lld回も保存されています。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "De graça, você sempre abre seus últimos 10 trajetos. Os %lld mais antigos continuam salvos."
+          }
+        }
+      }
+    },
+    "Free always opens your latest 10 drives. Your older one stays saved.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Siempre puedes abrir gratis tus últimos 10 viajes. El anterior sigue guardado."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "最新の10回のドライブは、いつでも無料で開けます。それより前の1回も保存されています。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "De graça, você sempre abre seus últimos 10 trajetos. O mais antigo continua salvo."
+          }
+        }
+      }
+    },
+    "Free opens your latest 10 drives": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abre gratis tus últimos 10 viajes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "無料で最新の10回を開けます"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "De graça, seus últimos 10 trajetos"
+          }
+        }
+      }
+    },
+    "Free opens your latest 10. The plan opens them all.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abre gratis los últimos 10. El plan los abre todos."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "無料で開けるのは最新の10回。プランならすべて開けます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "De graça, os últimos 10. O plano abre todos."
+          }
+        }
+      }
+    },
+    "Full privacy policy": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Política de privacidad completa"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "プライバシーポリシー全文"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Política de privacidade completa"
+          }
+        }
+      }
+    },
+    "Got it": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Entendido"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "わかりました"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Entendi"
+          }
+        }
+      }
+    },
+    "Green": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Verde"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "緑"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Verde"
+          }
+        }
+      }
+    },
+    "Help and contact": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ayuda y contacto"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ヘルプとお問い合わせ"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ajuda e contato"
+          }
+        }
+      }
+    },
+    "Hide start and stop when sharing": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ocultar inicio y final al compartir"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "共有時に出発地と到着地を隠す"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ocultar início e fim ao compartilhar"
+          }
+        }
+      }
+    },
+    "Hide where I start and stop": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ocultar dónde empiezo y termino"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "出発地と到着地を隠す"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ocultar onde começo e termino"
+          }
+        }
+      }
+    },
+    "Highway sign": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Señal de autopista"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "高速道路の標識"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Placa de rodovia"
+          }
+        }
+      }
+    },
+    "Hours": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Horas"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "時間"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Horas"
+          }
+        }
+      }
+    },
+    "In Settings, under Location, turn on Precise Location.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "En Configuración, en Localización, activa Ubicación precisa."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "「設定」の「位置情報」で「正確な位置情報」をオンにしてください。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Em Ajustes, em Localização, ative Localização Precisa."
+          }
+        }
+      }
+    },
+    "It can’t be brought back.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se puede recuperar."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "元に戻すことはできません。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Não dá para recuperar."
+          }
+        }
+      }
+    },
+    "Keep all your roads open": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mantén abiertos todos tus viajes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "すべてのドライブをいつでも開ける"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Todos os seus trajetos abertos"
+          }
+        }
+      }
+    },
+    "Keep going": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Continuar viaje"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "続ける"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Continuar trajeto"
+          }
+        }
+      }
+    },
+    "Keep it": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Conservarlo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "残す"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Manter"
+          }
+        }
+      }
+    },
+    "Keep recording": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Seguir grabando"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "記録を続ける"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Continuar gravando"
+          }
+        }
+      }
+    },
+    "Keep them": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Conservarlos"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "残す"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Manter"
+          }
+        }
+      }
+    },
+    "Kilometers": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kilómetros"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "キロメートル"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quilômetros"
+          }
+        }
+      }
+    },
+    "Location\nis off": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Localización\ndesactivada"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "位置情報が\nオフです"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Localização\ndesativada"
+          }
+        }
+      }
+    },
+    "Location is\nnot exact": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La ubicación\nno es precisa"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "位置情報が\n正確ではありません"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "A localização\nnão é precisa"
+          }
+        }
+      }
+    },
+    "Location is used only while you record a drive.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La localización se usa solo mientras grabas un viaje."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "位置情報は、ドライブを記録している間だけ使います。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "A localização só é usada enquanto você grava um trajeto."
+          }
+        }
+      }
+    },
+    "Lock your iPhone, then touch and hold the Lock Screen.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bloquea tu iPhone y mantén presionada la pantalla bloqueada."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "iPhoneをロックし、ロック画面を長押しします。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bloqueie o iPhone e toque e segure a Tela Bloqueada."
+          }
+        }
+      }
+    },
+    "Lock your phone. It keeps recording.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bloquea tu teléfono. Sigue grabando."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "画面をロックしても記録は続きます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bloqueie o telefone. A gravação continua."
+          }
+        }
+      }
+    },
+    "Look around first": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Primero quiero ver la app"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "先にアプリを見る"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quero ver o app primeiro"
+          }
+        }
+      }
+    },
+    "Looks right": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Está bien"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "これでOK"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Está bom assim"
+          }
+        }
+      }
+    },
+    "Made from your own drives. The newest is %@.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hecho con tus propios viajes. El más nuevo es %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "あなたのドライブから作ります。最新は「%@」です。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Feito com seus próprios trajetos. O mais novo é %@."
+          }
+        }
+      }
+    },
+    "Manage plan": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Administrar plan"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "プランを管理"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Gerenciar plano"
+          }
+        }
+      }
+    },
+    "Map of your drives": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mapa de tus viajes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ドライブの地図"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mapa dos seus trajetos"
+          }
+        }
+      }
+    },
+    "Mileposts": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Postes de kilómetro"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "距離標"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Marcos quilométricos"
+          }
+        }
+      }
+    },
+    "Miles": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Millas"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "マイル"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Milhas"
+          }
+        }
+      }
+    },
+    "Name": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nombre"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "名前"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nome"
+          }
+        }
+      }
+    },
+    "Name this drive": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nombra este viaje"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "名前を付ける"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nomeie o trajeto"
+          }
+        }
+      }
+    },
+    "New": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nuevo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "NEW"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Novo"
+          }
+        }
+      }
+    },
+    "Night drive": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Viaje nocturno"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "夜のドライブ"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Trajeto noturno"
+          }
+        }
+      }
+    },
+    "No running plan was found for this Apple Account.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se encontró un plan activo en esta cuenta de Apple."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このApple Accountに有効なプランは見つかりませんでした。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nenhum plano ativo foi encontrado nesta Conta Apple."
+          }
+        }
+      }
+    },
+    "Not now": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ahora no"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "今はしない"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Agora não"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "OK"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "OK"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abrir Configuración"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "設定を開く"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abrir Ajustes"
+          }
+        }
+      }
+    },
+    "Open until %@": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abierto hasta: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@まで利用できます"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aberto até %@"
+          }
+        }
+      }
+    },
+    "Opens Roadprint and starts recording.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abre Roadprint y empieza a grabar."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Roadprintを開いて記録を開始します。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abre o Roadprint e começa a gravar."
+          }
+        }
+      }
+    },
+    "Opens this drive": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abre este viaje"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このドライブを開きます"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abre este trajeto"
+          }
+        }
+      }
+    },
+    "Orange": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Naranja"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "オレンジ"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Laranja"
+          }
+        }
+      }
+    },
+    "Payments are handled by Apple. We don’t see your name or your card.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Apple se encarga de los pagos. No vemos tu nombre ni tu tarjeta."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "お支払いはAppleが処理します。お名前やカード情報を私たちが見ることはありません。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Os pagamentos são feitos pela Apple. Não vemos seu nome nem seu cartão."
+          }
+        }
+      }
+    },
+    "Picture of %@": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Imagen de %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@の画像"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Imagem de %@"
+          }
+        }
+      }
+    },
+    "Poster of %@, %@": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Póster de %@, %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@のポスター、%@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pôster de %@, %@"
+          }
+        }
+      }
+    },
+    "Prices come from the App Store, and it can’t be reached right now.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Los precios vienen del App Store y ahora no hay conexión con él."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "価格はApp Storeから取得しますが、現在接続できません。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Os preços vêm da App Store, e ela não está acessível agora."
+          }
+        }
+      }
+    },
+    "Privacy": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Privacidad"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "プライバシー"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Privacidade"
+          }
+        }
+      }
+    },
+    "Privacy and terms": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Privacidad y términos"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "プライバシーと利用規約"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Privacidade e termos"
+          }
+        }
+      }
+    },
+    "Put your phone away\nand drive.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Guarda tu teléfono\ny maneja."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "スマホをしまって\n運転しましょう。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Guarde o telefone\ne dirija."
+          }
+        }
+      }
+    },
+    "Recording": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Grabando"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "記録中"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Gravando"
+          }
+        }
+      }
+    },
+    "Recording stopped at %@.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La grabación se detuvo. Hora: %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "記録は%@に止まりました。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "A gravação parou. Hora: %@."
+          }
+        }
+      }
+    },
+    "Recording your drive": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Grabando tu viaje"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ドライブを記録中"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Gravando seu trajeto"
+          }
+        }
+      }
+    },
+    "Red": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Rojo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "赤"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Vermelho"
+          }
+        }
+      }
+    },
+    "Rename": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cambiar nombre"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "名前を変更"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Renomear"
+          }
+        }
+      }
+    },
+    "Renames this drive": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cambia el nombre de este viaje"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このドライブの名前を変更します"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Renomeia este trajeto"
+          }
+        }
+      }
+    },
+    "Renews %@": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Se renueva: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "次回更新: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Renova em %@"
+          }
+        }
+      }
+    },
+    "Renews every month until you cancel.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Se renueva cada mes hasta que canceles."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "解約するまで毎月自動で更新されます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Renova todo mês até você cancelar."
+          }
+        }
+      }
+    },
+    "Restore": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Restaurar"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "復元"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Restaurar"
+          }
+        }
+      }
+    },
+    "Restore purchase": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Restaurar compra"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "購入を復元"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Restaurar compra"
+          }
+        }
+      }
+    },
+    "Road poster": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Póster de ruta"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "道のポスター"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pôster de rota"
+          }
+        }
+      }
+    },
+    "Road posters": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pósteres de tus rutas"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "道のポスター"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pôsteres das suas rotas"
+          }
+        }
+      }
+    },
+    "Road work": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Obras en el camino"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "道路工事"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Obras na pista"
+          }
+        }
+      }
+    },
+    "Road work done: %@": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Camino recorrido: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "走った道: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Estrada percorrida: %@"
+          }
+        }
+      }
+    },
+    "Save": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Guardar"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "保存"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Salvar"
+          }
+        }
+      }
+    },
+    "Saved for you": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lo guardamos por ti"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "自動で保存しました"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Salvamos para você"
+          }
+        }
+      }
+    },
+    "Saved. Opens with your older drives": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Guardado. Se abre con el plan"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "保存済み。プランで開けます"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Salvo. Abre com o plano"
+          }
+        }
+      }
+    },
+    "Send feedback": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Enviar comentarios"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ご意見を送る"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Enviar comentários"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Configuración"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "設定"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ajustes"
+          }
+        }
+      }
+    },
+    "Share": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Compartir"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "共有"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Compartilhar"
+          }
+        }
+      }
+    },
+    "Share picture": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Compartir imagen"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "画像を共有"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Compartilhar imagem"
+          }
+        }
+      }
+    },
+    "Share poster": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Compartir póster"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ポスターを共有"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Compartilhar pôster"
+          }
+        }
+      }
+    },
+    "Share this drive": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Compartir este viaje"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このドライブを共有"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Compartilhar trajeto"
+          }
+        }
+      }
+    },
+    "Some drives couldn’t be deleted. Try again in a moment.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se pudieron eliminar algunos viajes. Inténtalo de nuevo en un momento."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "一部のドライブを削除できませんでした。少し待ってからもう一度お試しください。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Não foi possível apagar alguns trajetos. Tente de novo daqui a pouco."
+          }
+        }
+      }
+    },
+    "Something went wrong": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Algo salió mal"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "問題が起きました"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Algo deu errado"
+          }
+        }
+      }
+    },
+    "Start a drive": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Iniciar viaje"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ドライブを開始"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Iniciar trajeto"
+          }
+        }
+      }
+    },
+    "Start for %@ a month": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Suscribirme por %@ al mes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "月額%@で始める"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Assinar por %@ por mês"
+          }
+        }
+      }
+    },
+    "Start from the Lock Screen": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Inicia desde la pantalla bloqueada"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ロック画面から開始"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Comece pela Tela Bloqueada"
+          }
+        }
+      }
+    },
+    "Start with one press. Add the Lock Screen button.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Empieza con un toque. Agrega el botón a la pantalla bloqueada."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ワンタッチで開始。ロック画面にボタンを追加しましょう。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Comece com um toque. Adicione o botão à Tela Bloqueada."
+          }
+        }
+      }
+    },
+    "Stop without saving": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Terminar sin guardar"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "保存せずに終了"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Encerrar sem salvar"
+          }
+        }
+      }
+    },
+    "Style": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Estilo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "デザイン"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Estilo"
+          }
+        }
+      }
+    },
+    "Suggested from the places you passed.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sugerido según los lugares por los que pasaste."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "通った場所から付けた名前です。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sugerido pelos lugares por onde você passou."
+          }
+        }
+      }
+    },
+    "Sunset": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Atardecer"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "夕焼け"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pôr do sol"
+          }
+        }
+      }
+    },
+    "Tap Customize, then Lock Screen.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Toca Personalizar y luego Pantalla bloqueada."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "「カスタマイズ」、「ロック画面」の順にタップします。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Toque em Personalizar e depois em Tela Bloqueada."
+          }
+        }
+      }
+    },
+    "Tap the minus on the flashlight or camera button.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Toca el signo menos en el botón de la linterna o la cámara."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "フラッシュライトかカメラのボタンのマイナスをタップします。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Toque no sinal de menos do botão da lanterna ou da câmera."
+          }
+        }
+      }
+    },
+    "Tap the plus, search for Roadprint and pick Start a drive.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Toca el signo más, busca Roadprint y elige Iniciar viaje."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "プラスをタップし、Roadprintを検索して「ドライブを開始」を選びます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Toque no sinal de mais, busque Roadprint e escolha Iniciar trajeto."
+          }
+        }
+      }
+    },
+    "Terms": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Términos"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "利用規約"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Termos"
+          }
+        }
+      }
+    },
+    "Terms of use": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Términos de uso"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "利用規約"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Termos de uso"
+          }
+        }
+      }
+    },
+    "The app was closed, or the phone or its location was turned off.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Se cerró la app, o se apagó el teléfono o su localización."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "アプリが閉じられたか、iPhoneの電源または位置情報がオフになりました。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O app foi fechado, o telefone desligou ou a localização foi desativada."
+          }
+        }
+      }
+    },
+    "The example drive on the first screen is made up. Its road data is © OpenStreetMap contributors. Letters: Overpass, SIL Open Font License.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El viaje de ejemplo de la primera pantalla es inventado. Sus datos de caminos son © colaboradores de OpenStreetMap. Tipografía: Overpass, SIL Open Font License."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "最初の画面のドライブは架空の見本です。道路データ © OpenStreetMap contributors。書体: Overpass、SIL Open Font License。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O trajeto de exemplo da primeira tela é inventado. Os dados das ruas são © colaboradores do OpenStreetMap. Tipografia: Overpass, SIL Open Font License."
+          }
+        }
+      }
+    },
+    "The map picture needs internet.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La imagen del mapa necesita internet."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "地図の画像にはインターネット接続が必要です。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "A imagem do mapa precisa de internet."
+          }
+        }
+      }
+    },
+    "The purchase didn’t go through. Try again in a moment.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se completó la compra. Inténtalo de nuevo en un momento."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "購入を完了できませんでした。少し待ってからもう一度お試しください。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "A compra não foi concluída. Tente de novo daqui a pouco."
+          }
+        }
+      }
+    },
+    "The time you sat still is not counted.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El tiempo que estuviste parado no cuenta."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "止まっていた時間は含まれません。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O tempo parado não é contado."
+          }
+        }
+      }
+    },
+    "There are no ads and no trackers.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No hay anuncios ni rastreadores."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "広告もトラッキングもありません。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Não há anúncios nem rastreadores."
+          }
+        }
+      }
+    },
+    "There is no room left on this iPhone to save the drive. Make some room, then open Roadprint again.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No queda espacio en este iPhone para guardar el viaje. Libera espacio y vuelve a abrir Roadprint."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このiPhoneに空き容量がないため、ドライブを保存できません。空き容量を増やしてから、もう一度Roadprintを開いてください。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Não há espaço neste iPhone para salvar o trajeto. Libere espaço e abra o Roadprint de novo."
+          }
+        }
+      }
+    },
+    "There is nothing to save yet.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Todavía no hay nada que guardar."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "まだ保存するものがありません。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ainda não há nada para salvar."
+          }
+        }
+      }
+    },
+    "These drives are too short to hide your home. Turn this off to draw them.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Estos viajes son demasiado cortos para ocultar tu casa. Desactiva esto para dibujarlos."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "これらのドライブは短すぎて自宅を隠せません。描くにはこの設定をオフにしてください。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Estes trajetos são curtos demais para ocultar sua casa. Desative isto para desenhá-los."
+          }
+        }
+      }
+    },
+    "This drive couldn’t be deleted. Try again in a moment.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se pudo eliminar este viaje. Inténtalo de nuevo en un momento."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このドライブを削除できませんでした。少し待ってからもう一度お試しください。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Não foi possível apagar este trajeto. Tente de novo daqui a pouco."
+          }
+        }
+      }
+    },
+    "This drive is too short to hide your home. Turn off the switch below to share it anyway.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Este viaje es demasiado corto para ocultar tu casa. Desactiva la opción de abajo para compartirlo de todos modos."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このドライブは短すぎて自宅を隠せません。それでも共有するには、下のスイッチをオフにしてください。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Este trajeto é curto demais para ocultar sua casa. Desative a opção abaixo para compartilhar mesmo assim."
+          }
+        }
+      }
+    },
+    "This is an example. Your own drives will show here.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Este es un ejemplo. Aquí aparecerán tus viajes."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "これは見本です。ここにあなたのドライブが表示されます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Este é um exemplo. Seus trajetos vão aparecer aqui."
+          }
+        }
+      }
+    },
+    "This purchase is waiting for approval. Your plan starts as soon as it comes through.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esta compra está pendiente de aprobación. Tu plan comienza en cuanto se apruebe."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "この購入は承認待ちです。承認されるとすぐにプランが始まります。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esta compra está aguardando aprovação. Seu plano começa assim que ela for aprovada."
+          }
+        }
+      }
+    },
+    "To draw the map and suggest a name, the iPhone asks Apple for map pictures and for the towns at the start, the farthest point and the end of a drive. Apple’s privacy policy covers that.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Para dibujar el mapa y sugerir un nombre, el iPhone le pide a Apple imágenes del mapa y los lugares del inicio, del punto más lejano y del final de un viaje. Eso lo cubre la política de privacidad de Apple."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "地図の表示と名前の提案のため、iPhoneは地図の画像と、出発地・最も遠い地点・到着地の地名をAppleに問い合わせます。これにはAppleのプライバシーポリシーが適用されます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Para desenhar o mapa e sugerir um nome, o iPhone pede à Apple imagens do mapa e os lugares do início, do ponto mais distante e do fim de um trajeto. Isso é regido pela política de privacidade da Apple."
+          }
+        }
+      }
+    },
+    "Trail board": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Letrero de sendero"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "登山道の標識"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Placa de trilha"
+          }
+        }
+      }
+    },
+    "Try again": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Reintentar"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "もう一度試す"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tentar de novo"
+          }
+        }
+      }
+    },
+    "Turn it on in Settings, under Location.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Actívala en Configuración, en Localización."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "「設定」の「位置情報」でオンにしてください。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ative em Ajustes, em Localização."
+          }
+        }
+      }
+    },
+    "Used only while you record. It stays on this iPhone.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Se usa solo mientras grabas. Se queda en este iPhone."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "使うのは記録中だけ。データはこのiPhoneに残ります。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Usada só enquanto você grava. Fica neste iPhone."
+          }
+        }
+      }
+    },
+    "We need it to draw your drive.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La necesitamos para dibujar tu viaje."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ドライブを描くために必要です。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Precisamos dela para desenhar seu trajeto."
+          }
+        }
+      }
+    },
+    "You have barely moved": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Casi no te has movido"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "まだほとんど動いていません"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Você quase não se moveu"
+          }
+        }
+      }
+    },
+    "You parked at %@, so it ends there.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Te estacionaste (%@), así que termina ahí."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@に駐車したので、そこで終了しました。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Você estacionou (%@), então termina ali."
+          }
+        }
+      }
+    },
+    "Your %lld older drives": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tus %lld viajes anteriores"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "以前のドライブ%lld回"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Seus %lld trajetos anteriores"
+          }
+        }
+      }
+    },
+    "Your drives and the map can’t be brought back.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tus viajes y el mapa no se pueden recuperar."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ドライブと地図は元に戻せません。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Seus trajetos e o mapa não podem ser recuperados."
+          }
+        }
+      }
+    },
+    "Your drives and the map can’t be brought back. This doesn’t cancel your plan. Do that under Manage plan.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tus viajes y el mapa no se pueden recuperar. Esto no cancela tu plan. Eso se hace en Administrar plan."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ドライブと地図は元に戻せません。プランは解約されません。解約は「プランを管理」から行ってください。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Seus trajetos e o mapa não podem ser recuperados. Isto não cancela seu plano. Faça isso em Gerenciar plano."
+          }
+        }
+      }
+    },
+    "Your drives are stored on this iPhone. We can’t see them.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tus viajes se guardan en este iPhone. Nosotros no podemos verlos."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ドライブはこのiPhoneに保存されます。私たちが見ることはできません。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Seus trajetos ficam neste iPhone. Nós não podemos vê-los."
+          }
+        }
+      }
+    },
+    "Your drives stay on this iPhone, and in your iPhone backup if you make one. We have no server and no account, and we never see where you go.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tus viajes se quedan en este iPhone, y en su copia de seguridad si la haces. No tenemos servidor ni cuentas, y nunca vemos a dónde vas."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ドライブはこのiPhoneと、作成している場合はiPhoneのバックアップに保存されます。サーバーもアカウントもなく、あなたの行き先を私たちが見ることはありません。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Seus trajetos ficam neste iPhone e no backup dele, se você fizer um. Não temos servidor nem contas, e nunca vemos aonde você vai."
+          }
+        }
+      }
+    },
+    "Your last 10 drives are free. No account.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tus últimos 10 viajes son gratis. Sin cuenta."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "最新の10回は無料。アカウントは不要です。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Seus últimos 10 trajetos são grátis. Sem conta."
+          }
+        }
+      }
+    },
+    "Your location\ndraws the line": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tu ubicación\ndibuja la línea"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "位置情報で\n道を描きます"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sua localização\ndesenha a linha"
+          }
+        }
+      }
+    },
+    "Your older drive": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tu viaje anterior"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "以前のドライブ"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Seu trajeto anterior"
+          }
+        }
+      }
+    },
+    "Your payment didn’t go through, so older drives are gray. Tap to fix it.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se pudo procesar tu pago, así que los viajes anteriores están en gris. Toca para corregirlo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "お支払いを処理できなかったため、以前のドライブはグレーになっています。タップして確認してください。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Seu pagamento não foi aprovado, por isso os trajetos anteriores estão em cinza. Toque para corrigir."
+          }
+        }
+      }
+    },
+    "Your payment didn’t go through. Tap to fix it.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se pudo procesar tu pago. Toca para corregirlo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "お支払いを処理できませんでした。タップして確認してください。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Seu pagamento não foi aprovado. Toque para corrigir."
+          }
+        }
+      }
+    },
+    "Your plan ended. All your drives are still saved.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tu plan terminó. Todos tus viajes siguen guardados."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "プランが終了しました。ドライブはすべて保存されています。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Seu plano terminou. Todos os seus trajetos continuam salvos."
+          }
+        }
+      }
+    },
+    "Your plan ended. Older drives are gray again, and still saved.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tu plan terminó. Los viajes anteriores están otra vez en gris y siguen guardados."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "プランが終了しました。以前のドライブはまたグレーになりましたが、保存されています。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Seu plano terminou. Os trajetos anteriores voltaram a ficar em cinza e continuam salvos."
+          }
+        }
+      }
+    },
+    "Your plan is running. Your older drives are open.": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tu plan está activo. Tus viajes anteriores están abiertos."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "プランは有効です。以前のドライブを開けます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Seu plano está ativo. Seus trajetos anteriores estão abertos."
+          }
+        }
+      }
+    },
+    "after %@": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "después de %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@で"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "depois de %@"
+          }
+        }
+      }
+    },
+    "km": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "km"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "km"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "km"
+          }
+        }
+      }
+    },
+    "km/h": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "km/h"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "km/h"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "km/h"
+          }
+        }
+      }
+    },
+    "mi": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "mi"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "mi"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "mi"
+          }
+        }
+      }
+    },
+    "miles": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "millas"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "マイル"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "milhas"
+          }
+        }
+      }
+    },
+    "mph": {
+      "localizations": {
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "mph"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "mph"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "mph"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

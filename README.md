@@ -15,6 +15,9 @@ Working name: Roadprint. Press one button, drive, and the route is drawn on a ma
 - Plan: `roadprint.allroads.month`, "All Roads", $4.99 a month, no trial. It opens drives older than the latest 10 and lets people share road posters. When it ends, older drives turn gray, stay saved and can still be exported
 - Road posters: `Roadprint/Posters/`, one file per style, drawn without any map. Version 1.0 has Highway sign and Night drive. Each month's update adds one: move its file from `Later/` into `Roadprint/Posters/` and put it first in `PosterStyle.all`. `Later/` is only built into the tests, never into the app (`ci/customer-version.sh` checks). Five are waiting there. The app never locks anything by date and never lists what is coming
 - The price screen opens by itself once ever: `Core/PriceMoment.swift`. Not within three minutes of driving, not with the plan, not without a price
+- Languages: `Translations/` holds Spanish (Latin America), Portuguese (Brazil) and Japanese. `project.yml` leaves them out, so version 1.0 is English only and `ci/customer-version.sh` fails if one gets in. `translated.yml` makes the app with them, for the test `iPhone 17@27.2=languages` and for the first update. Everything is marked "needs review": a fluent reader has to read the payment texts before release
+- Store pages: `docs/store/`, one file per language, each with search words from that country's own App Store. `ci/texts.py check` also checks Apple's length limits there
+- `docs/promises.md`: why people come back, what happens when something interrupts a drive, how drives are kept, and which test covers it
 - `docs/testers.md`: a dated record of in-house and outside testing and what changed because of it. Never a name, and nothing made up
 
 ## Design
@@ -25,7 +28,7 @@ Working name: Roadprint. Press one button, drive, and the route is drawn on a ma
 
 ## Rules
 
-- Ready for translation: sentences made in code go through `say(…)` (`Core/Say.swift`), the rest are SwiftUI texts. Spanish (Mexico), Portuguese (Brazil) and Japanese come with the first real update.
+- Every text is translated: sentences made in code go through `say(…)` (`Core/Say.swift`), the rest are SwiftUI texts. After changing a text, change `Translations/` too and run `python3 ci/texts.py check`.
 - No server, no account, no outside packages. Apple's built-in maps only.
 - "While Using" location only, never "Always". Never show or share top speed.
 - Mac builds are started by hand, a few at a time.

@@ -22,9 +22,24 @@
           "introductoryOffer": null,
           "localizations": [
             {
-              "description": "Every older drive and a new road poster monthly",
+              "description": "Every older drive, and a new poster monthly",
               "displayName": "All Roads",
               "locale": "en_US"
+            },
+            {
+              "description": "Viajes anteriores y un póster nuevo al mes",
+              "displayName": "Todos los caminos",
+              "locale": "es_MX"
+            },
+            {
+              "description": "Trajetos anteriores e pôster novo todo mês",
+              "displayName": "Todas as estradas",
+              "locale": "pt_BR"
+            },
+            {
+              "description": "以前のドライブすべてと、毎月新しいポスター",
+              "displayName": "すべての道",
+              "locale": "ja"
             }
           ],
           "productID": "roadprint.allroads.month",

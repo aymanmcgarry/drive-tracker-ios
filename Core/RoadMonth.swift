@@ -23,7 +23,11 @@ struct Month: Hashable, Comparable, Identifiable {
 
     var first: Date { Month.calendar().date(from: DateComponents(year: year, month: month, day: 1, hour: 12))! }
     var days: Int { Month.calendar().range(of: .day, in: .month, for: first)!.count }
-    var name: String { first.formatted(.dateTime.month(.wide)) }
+    /// With a capital letter in every language, because it stands alone on a poster.
+    var name: String {
+        let name = first.formatted(.dateTime.month(.wide))
+        return name.prefix(1).uppercased() + name.dropFirst()
+    }
 
     /// How many empty places come before the 1st in a calendar.
     func lead(firstWeekday: Int = Calendar.current.firstWeekday) -> Int {

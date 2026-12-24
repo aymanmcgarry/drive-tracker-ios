@@ -33,7 +33,7 @@ struct RoadMap: UIViewRepresentable {
         map.showsCompass = false
         map.delegate = context.coordinator
         map.isAccessibilityElement = true
-        map.accessibilityLabel = "Map of your drives"
+        map.accessibilityLabel = say("Map of your drives")
         map.addGestureRecognizer(UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.tapped)))
         return map
     }

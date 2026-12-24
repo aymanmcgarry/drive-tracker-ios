@@ -220,6 +220,45 @@ final class CoreTests: XCTestCase {
         XCTAssertNil(files.readCurrent())
     }
 
+    /// Files exactly as version 1.0 writes them. Never change these texts: every later version has to open them.
+    func testOpensDrivesSavedByVersionOne() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let files = try DriveFiles(folder: folder)
+        let id = "3F2504E0-4F89-41D3-9A0C-0305E82C3301"
+        let saved = #"{"format":1,"id":"\#(id)","name":"Coast road","needsName":false,"hasOwnName":true,"start":819300000,"end":819301800,"meters":20000,"line":"_p~iF~ps|U_ulLnnqC","color":2}"#
+        try saved.write(to: folder.appendingPathComponent("drives/\(id).json"), atomically: true, encoding: .utf8)
+        let drive = try XCTUnwrap(files.load().first)
+        XCTAssertEqual([drive.name, drive.id.uuidString], ["Coast road", id])
+        XCTAssertEqual(drive.path.count, 2)
+        XCTAssertEqual(drive.seconds, 1800)
+        XCTAssertEqual(drive.format, 1)
+
+        try "1,1797600000.0\n1797600001.0,37.8,-122.45\n1797600011.0,37.802,-122.45\n".write(to: folder.appendingPathComponent("current.txt"), atomically: true, encoding: .utf8)
+        XCTAssertEqual(files.readCurrent()?.points.count, 2)
+    }
+
+    func testAFileItCannotReadStaysOnThePhone() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let files = try DriveFiles(folder: folder)
+        let strange = folder.appendingPathComponent("drives/later.json")
+        try #"{"format":9}"#.write(to: strange, atomically: true, encoding: .utf8)
+        try files.save(list(1).drives[0])
+        XCTAssertEqual(files.load().count, 1)
+        XCTAssertTrue(FileManager.default.fileExists(atPath: strange.path))
+    }
+
+    /// Ten minutes without a signal, in a tunnel for example. The drive goes on where the signal comes back.
+    func testLosingTheSignalKeepsTheDriveGoing() {
+        var t = DriveTracker(started: noon)
+        for s in 0..<60 { t.take(Fix(spot: at(Double(s) * 20), time: noon + Double(s), accuracy: 5, speed: 20)) }
+        t.take(Fix(spot: at(1400), time: noon + 61, accuracy: 900, speed: nil))
+        XCTAssertFalse(t.hasParked(at: noon + 660))
+        XCTAssertNotNil(t.take(Fix(spot: at(13_200), time: noon + 660, accuracy: 5, speed: 20)))
+        XCTAssertEqual(t.meters, 13_200, accuracy: 30)
+    }
+
     func testEndTimeNeverComesBeforeTheLastPoint() {
         var t = DriveTracker(started: noon)
         drive(&t, seconds: 100, speed: 20)

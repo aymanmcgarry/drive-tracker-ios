@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Lists every text a person can see, the way Apple's String Catalog names it, and checks the translations.
+
+  ci/texts.py          prints the texts
+  ci/texts.py check    fails when a translation is missing, left over, or has different blanks
+"""
+import json, re, sys, unicodedata
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+LANGUAGES = ["es-419", "pt-BR", "ja"]
+CATALOG = ROOT / "Translations/Localizable.xcstrings"
+PLIST = ROOT / "Translations/InfoPlist.xcstrings"
+STORE = ROOT / "docs/store"
+LIMITS = {"name": 30, "subtitle": 30, "keywords": 100, "description": 4000, "plan name": 30, "plan description": 45} # Apple's
+FOLDERS = ["Core", "Roadprint", "Widgets", "Later"]
+# What stands before a text that nobody sees, such as a file name or the name of a symbol. Anything else needs a translation.
+HIDDEN = re.compile(r"""(symbol|systemName|systemImage|id|forKey|withPurposeKey|reuseIdentifier|kind|separator|joined|of|with|path|string|format|static let \w+|let\smonthly
+    |accessibilityIdentifier|appendingPathComponent|hasSuffix|\.custom|pathExtension\s==|uuidString\s\+|symbol\s==|square)\s*[:(=]?\s*\(?$
+    |symbol\s==\s"checkmark"\s\?\s("xmark"\s:\s)?$|case\s[.\w,\s]+:\s?$|\b(heavy|bold|name)\s=\s$|default:\s$|out\s\+=\s$|out\s=\s$|let\stext\s=\s$|return\sout\s\+\s$""", re.X)
+HIDDEN_FILES = {"Demo.swift", "DriveFiles.swift", "AppInfo.swift", "Signs.swift"}
+NUMBER = re.compile(r"(drives\.count|gray\.count|^h|^m|^gray)( - \d+)?$")
+
+
+def strings(source):
+    """Every text in quotes with its place and what comes before it. Blanks in a text come back as \\(code)."""
+    i, n = 0, len(source)
+    while i < n:
+        if source.startswith("//", i):
+            i = source.find("\n", i)
+            if i < 0: return
+        elif source.startswith('#"', i):
+            i = source.index('"#', i + 2) + 2
+        elif source.startswith('"""', i):
+            i = source.index('"""', i + 3) + 3
+        elif source[i] == '"':
+            start, i, parts, text = i, i + 1, [], ""
+            while source[i] != '"':
+                if source.startswith("\\(", i):
+                    depth, j, quoted = 1, i + 2, False
+                    while depth:
+                        c = source[j]
+                        if c == '"': quoted = not quoted
+                        elif not quoted: depth += (c == "(") - (c == ")")
+                        j += 1
+                    parts += [text, source[i + 2:j - 1]]; text = ""; i = j
+                elif source.startswith("\\u{", i):
+                    j = source.index("}", i); text += chr(int(source[i + 3:j], 16)); i = j + 1
+                elif source[i] == "\\":
+                    text += {"n": "\n", '"': '"', "\\": "\\"}[source[i + 1]]; i += 2
+                else: text += source[i]; i += 1
+            i += 1
+            yield start, i, parts + [text]
+        else: i += 1
+
+
+def texts():
+    r"""Apple's name for each text, with the file it is in. \(drive.name) becomes %@ and a whole number becomes %lld."""
+    found = {}
+    for path in sorted(p for folder in FOLDERS for p in (ROOT / folder).rglob("*.swift")):
+        if path.name in HIDDEN_FILES: continue
+        source = path.read_text()
+        for start, _, parts in strings(source):
+            before = source[source.rfind("\n", 0, start) + 1:start]
+            if not any(re.search(r"[A-Za-z]", p) for p in parts[::2]) or HIDDEN.search(before): continue
+            key = "".join(p if i % 2 == 0 else "%lld" if NUMBER.search(p) else "%@" for i, p in enumerate(parts))
+            found.setdefault(key, path.relative_to(ROOT).as_posix())
+    return found
+
+
+def blanks(text):
+    """The blanks in order, so "%2$@ %1$@" counts the same as "%@ %@"."""
+    found = re.findall(r"%(?:(\d)\$)?(@|lld)", text)
+    return sorted((int(place or i + 1), kind) for i, (place, kind) in enumerate(found))
+
+
+def store_problems(page):
+    page = {name: unicodedata.normalize("NFC", text) if isinstance(text, str) else text for name, text in page.items()}
+    found = [f"{name} has {len(page[name])} characters, {limit} fit" for name, limit in LIMITS.items() if len(page[name]) > limit]
+    keywords = page["keywords"].lower().split(",")
+    used = re.findall(r"\w+", (page["name"] + " " + page["subtitle"]).lower())
+    return found + [f"keyword {word} is used twice" for word in keywords if keywords.count(word) > 1 or word in used or word != word.strip()]
+
+
+def check():
+    wrong = []
+    wanted = set(texts())
+    catalog = json.loads(CATALOG.read_text())["strings"]
+    wrong += [f"not in the catalog: {key!r}" for key in wanted - set(catalog)]
+    wrong += [f"no longer in the app: {key!r}" for key in set(catalog) - wanted]
+    for name in (CATALOG, PLIST):
+        for key, entry in json.loads(name.read_text())["strings"].items():
+            for language in LANGUAGES:
+                words = entry["localizations"].get(language, {}).get("stringUnit", {}).get("value", "")
+                if not words: wrong.append(f"{language}: nothing for {key!r}")
+                elif name == CATALOG and blanks(words) != blanks(key): wrong.append(f"{language}: other blanks in {words!r}")
+    # Permission texts live in project.yml, and the English ones have to be the same here.
+    project = (ROOT / "project.yml").read_text()
+    for key, entry in json.loads(PLIST.read_text())["strings"].items():
+        if f"{key}: {entry['localizations']['en']['stringUnit']['value']}\n" not in project: wrong.append(f"project.yml has another English text for {key}")
+    pages = sorted(STORE.glob("*.json"))
+    for path in pages: wrong += [f"{path.stem} store page: {problem}" for problem in store_problems(json.loads(path.read_text()))]
+    print("\n".join(wrong) or f"{len(pages)} store pages fit. {len(wanted)} texts, all in {len(LANGUAGES)} languages")
+    return bool(wrong)
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["check"]: sys.exit(check())
+    for key, path in texts().items(): print(f"{path}\t{key!r}")

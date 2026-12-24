@@ -64,10 +64,11 @@ final class Model {
     /// "Keep going" after the app saved a drive on its own: the same drive carries on.
     func keepGoing() {
         guard let saved, let tracker = lastTracker else { return }
+        // The saved drive goes only once the one that carries on is written down.
+        guard recorder.carryOn(tracker) else { return trouble = say("There is no room left on this iPhone to save the drive. Make some room, then open Roadprint again.") }
         delete(saved.id)
         self.saved = nil
         lastTracker = nil
-        recorder.carryOn(tracker)
     }
 
     var canKeepGoing: Bool { lastTracker != nil }

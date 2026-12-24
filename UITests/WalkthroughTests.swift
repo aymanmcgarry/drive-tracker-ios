@@ -55,6 +55,7 @@ final class WalkthroughTests: XCTestCase {
     func testARealDrive() {
         app.resetAuthorizationStatus(for: .location)
         move(0...0)
+        let opened = Date()
         open("-freshStart")
         XCTAssertTrue(app.buttons["Start a drive"].waitForExistence(timeout: 20))
         keep("01-first-open", after: 4)
@@ -66,6 +67,7 @@ final class WalkthroughTests: XCTestCase {
         keep("02-allow-location")
         phone.buttons["Allow While Using App"].tap()
         XCTAssertTrue(app.buttons["End drive"].waitForExistence(timeout: 10))
+        XCTAssertLessThan(Date().timeIntervalSince(opened), 120, "a new person has to be recording within two minutes")
         move(1...2)
         keep("04-recording", after: 2)
         move(3...14)

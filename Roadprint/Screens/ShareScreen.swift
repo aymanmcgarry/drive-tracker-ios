@@ -3,7 +3,7 @@ import SwiftUI
 
 /// Makes one picture of a drive. Home is hidden unless the person turns that off.
 struct ShareScreen: View {
-    static let colors: [(name: String, color: Color)] = [("Green", .signGreen), ("Blue", .signBlue), ("Brown", .signBrown), ("Red", .signRed), ("Orange", Color(red: 0.88, green: 0.45, blue: 0))]
+    static let colors: [(name: LocalizedStringKey, color: Color)] = [("Green", .signGreen), ("Blue", .signBlue), ("Brown", .signBrown), ("Red", .signRed), ("Orange", Color(red: 0.88, green: 0.45, blue: 0))]
 
     @Environment(Model.self) private var model
     @Environment(\.dismiss) private var dismiss

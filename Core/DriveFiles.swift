@@ -16,11 +16,16 @@ struct DriveFiles {
     func load() -> [Drive] {
         let files = (try? FileManager.default.contentsOfDirectory(at: drives, includingPropertiesForKeys: nil)) ?? []
         let reader = JSONDecoder()
+        // A file that can't be read stays where it is, so a later update can still open it.
         return files.filter { $0.pathExtension == "json" }
             .compactMap { try? reader.decode(Drive.self, from: Data(contentsOf: $0)) }
     }
 
-    func save(_ drive: Drive) throws { try JSONEncoder().encode(drive).write(to: file(drive.id), options: .atomic) }
+    func save(_ drive: Drive) throws {
+        var drive = drive
+        drive.format = Drive.format
+        try JSONEncoder().encode(drive).write(to: file(drive.id), options: .atomic)
+    }
     func delete(_ id: UUID) throws { try FileManager.default.removeItem(at: file(id)) }
     private func file(_ id: UUID) -> URL { drives.appendingPathComponent(id.uuidString + ".json") }
 
@@ -33,9 +38,9 @@ struct DriveFiles {
 
     // MARK: The drive being recorded
 
-    /// The first line is the start time. Every line after it is one point: time, latitude, longitude.
+    /// The first line is the format and the start time. Every line after it is one point: time, latitude, longitude.
     func beginCurrent(_ tracker: DriveTracker) throws {
-        let text = "\(tracker.started.timeIntervalSince1970)\n" + tracker.points.map(line).joined()
+        let text = "\(Drive.format),\(tracker.started.timeIntervalSince1970)\n" + tracker.points.map(line).joined()
         try text.write(to: current, atomically: true, encoding: .utf8)
     }
 
@@ -51,7 +56,7 @@ struct DriveFiles {
         guard let text = try? String(contentsOf: current, encoding: .utf8) else { return nil }
         let finished = text.hasSuffix("\n") ? text : text.split(separator: "\n", omittingEmptySubsequences: false).dropLast().joined(separator: "\n")
         let lines = finished.split(separator: "\n")
-        guard let first = lines.first, let start = Double(first) else { return nil }
+        guard let first = lines.first?.split(separator: ","), let start = first.last.flatMap({ Double($0) }) else { return nil }
         let points = lines.dropFirst().compactMap { line -> DriveTracker.Point? in
             let parts = line.split(separator: ",").compactMap { Double($0) }
             guard parts.count == 3 else { return nil }

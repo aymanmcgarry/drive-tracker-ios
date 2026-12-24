@@ -112,6 +112,36 @@ final class RecorderTests: XCTestCase {
         XCTAssertEqual(model.saved?.by, .interrupted)
     }
 
+    func testSwitchingPreciseLocationOffMidDriveSavesWhatThereIs() throws {
+        let model = try makeModel()
+        model.recorder.carryOn(DriveTracker(started: time))
+        drive(model.recorder, seconds: 300)
+        model.recorder.endIfForbidden(.authorizedWhenInUse, isPrecise: false)
+        XCTAssertFalse(model.recorder.isRecording)
+        XCTAssertEqual(model.recorder.problem, .notPrecise)
+        XCTAssertEqual(model.drives.count, 1)
+    }
+
+    /// A full phone can't save. The drive waits, a new start doesn't write over it, and it is saved once there is room.
+    func testAFullPhoneLosesNothing() throws {
+        let model = try makeModel()
+        model.recorder.carryOn(DriveTracker(started: time))
+        drive(model.recorder, seconds: 300)
+        let place = folder.appending(path: "drives"), hidden = folder.appending(path: "hidden")
+        try FileManager.default.moveItem(at: place, to: hidden) // now saving fails, like on a full phone
+        model.recorder.end()
+        XCTAssertNotNil(model.trouble)
+        XCTAssertTrue(model.drives.isEmpty)
+        time += 3600
+        model.recorder.start()
+        XCTAssertFalse(model.recorder.isRecording)
+        XCTAssertNotNil(model.files.readCurrent())
+        try FileManager.default.moveItem(at: hidden, to: place)
+        model.recorder.start()
+        XCTAssertEqual(try XCTUnwrap(model.drives.first).meters, 5980, accuracy: 30)
+        XCTAssertNil(model.files.readCurrent())
+    }
+
     func testStrangeNames() throws {
         let model = try makeModel()
         model.recorder.carryOn(DriveTracker(started: time))

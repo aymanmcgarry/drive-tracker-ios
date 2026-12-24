@@ -40,6 +40,8 @@ final class Recorder: NSObject {
     /// Explains location the first time, then starts.
     func start() {
         guard !isRecording else { return }
+        // A drive that couldn't be saved, because the phone was full, comes first. Starting would write over it.
+        if files.readCurrent() != nil { return recover() }
         if manager.authorizationStatus == .notDetermined { return isExplaining = true }
         wantsToStart = true
         proceed()
@@ -112,10 +114,12 @@ final class Recorder: NSObject {
         finish(ended, end: ended.lastTime, by: .parked)
     }
 
-    /// Location was switched off during a drive. Nothing more can be drawn, so what there is gets saved.
-    func endIfForbidden(_ status: CLAuthorizationStatus) {
-        guard let tracker, status == .denied || status == .restricted else { return }
-        problem = .off
+    /// Location, or its precise setting, was switched off during a drive. Nothing more can be drawn, so what there is gets saved.
+    func endIfForbidden(_ status: CLAuthorizationStatus, isPrecise: Bool = true) {
+        guard let tracker else { return }
+        let isOff = status == .denied || status == .restricted
+        guard isOff || !isPrecise else { return }
+        problem = isOff ? .off : .notPrecise
         finish(tracker, end: tracker.lastTime, by: .interrupted)
     }
 
@@ -135,8 +139,13 @@ final class Recorder: NSObject {
 
     // MARK: Carrying on
 
-    func carryOn(_ old: DriveTracker) {
-        begin(DriveTracker(started: old.started, points: old.points, now: now()))
+    /// Says no when the phone is too full to write the drive down.
+    @discardableResult
+    func carryOn(_ old: DriveTracker) -> Bool {
+        let tracker = DriveTracker(started: old.started, points: old.points, now: now())
+        guard (try? files.beginCurrent(tracker)) != nil else { return false }
+        begin(tracker)
+        return true
     }
 
     /// After a crash or an empty battery: carry on if it was just now, otherwise save what there is.
@@ -169,7 +178,7 @@ extension Recorder: CLLocationManagerDelegate {
         Task { @MainActor in
             if [.authorizedWhenInUse, .authorizedAlways].contains(self.manager.authorizationStatus), self.problem == .off { self.problem = nil }
             if self.manager.authorizationStatus != .notDetermined { self.proceed() }
-            self.endIfForbidden(self.manager.authorizationStatus)
+            self.endIfForbidden(self.manager.authorizationStatus, isPrecise: self.manager.accuracyAuthorization == .fullAccuracy)
         }
     }
 

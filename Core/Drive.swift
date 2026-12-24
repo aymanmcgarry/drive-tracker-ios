@@ -2,6 +2,10 @@ import Foundation
 
 /// A finished drive, as it is kept on the phone.
 struct Drive: Codable, Identifiable, Equatable, Hashable {
+    /// Goes up when the way drives are kept changes. Every update has to open the files of all earlier formats.
+    static let format = 1
+    /// The format this drive was written in. Missing in drives from test builds before there were formats.
+    var format: Int? = Drive.format
     var id = UUID()
     var name: String
     /// True until the places along the way have been looked up, which needs internet.
