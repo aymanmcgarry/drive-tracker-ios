@@ -7,13 +7,21 @@ struct RouteShape: Shape {
     /// Fits a path into a square, with north up. At most 30 points, to stay small on the Lock Screen.
     static func points(_ path: [Spot]) -> [Double] {
         guard path.count > 1, let first = path.first else { return [] }
-        let step = max(1, Double(path.count - 1) / 29)
-        let few = stride(from: 0, through: Double(path.count - 1) + 0.01, by: step).map { path[min(path.count - 1, Int($0.rounded()))] }
+        let last = path.count - 1
+        let few: [Spot] = last < 30 ? path : (0..<30).map { path[Int((Double($0 * last) / 29).rounded())] }
         let squeeze = cos(first.latitude * .pi / 180)
-        let x = few.map { $0.longitude * squeeze }, y = few.map { -$0.latitude }
-        let size = max(x.max()! - x.min()!, y.max()! - y.min()!, 0.0001)
-        let left = (x.min()! + x.max()! - size) / 2, top = (y.min()! + y.max()! - size) / 2
-        return zip(x, y).flatMap { [(($0 - left) / size * 1000).rounded() / 1000, (($1 - top) / size * 1000).rounded() / 1000] }
+        let x: [Double] = few.map { $0.longitude * squeeze }
+        let y: [Double] = few.map { -$0.latitude }
+        let width = x.max()! - x.min()!, height = y.max()! - y.min()!
+        let size = max(width, height, 0.0001)
+        let left = x.min()! - (size - width) / 2, top = y.min()! - (size - height) / 2
+        func thousandths(_ value: Double) -> Double { (value * 1000).rounded() / 1000 }
+        var points: [Double] = []
+        for index in few.indices {
+            points.append(thousandths((x[index] - left) / size))
+            points.append(thousandths((y[index] - top) / size))
+        }
+        return points
     }
 
     func path(in rect: CGRect) -> SwiftUI.Path {
