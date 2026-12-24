@@ -5,7 +5,7 @@ import Foundation
 /// Road data © OpenStreetMap contributors.
 ///
 /// `-demo 21` opens the app with 21 drives. `-freshStart` opens it empty. `-parked` shows a drive the app saved by itself,
-/// and `-cutOff` one that was still going when the phone turned off.
+/// and `-cutOff` one that was still going when the phone turned off. `-inKilometers` is for the Australian and Canadian store pictures.
 enum Demo {
     private struct Sample {
         var name: String, day: Int, minutes: Double, line: String
@@ -23,7 +23,7 @@ enum Demo {
         if let index = arguments.firstIndex(of: "-demo"), let count = Int(arguments[index + 1]) { drives(count).forEach { try? files.save($0) } }
         if arguments.contains("-cutOff") { try? files.beginCurrent(unfinished()) }
         let preferences = Preferences(store)
-        preferences.distance = .miles
+        preferences.distance = arguments.contains("-inKilometers") ? .kilometers : .miles
         let model = Model(files: files, preferences: preferences)
         if arguments.contains("-parked") { model.recorder.onFinish(unfinished(), unfinished().lastTime, .parked) }
         return model

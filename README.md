@@ -2,7 +2,7 @@
 
 Name: Roadquilt (called Roadprint until December 24, 2026, when an app with that name turned up in the App Store). Press one button, drive, and the route is drawn on a map of everywhere the car has been.
 
-**State:** built, not on the App Store. On December 24 the price changed from one payment to $4.99 a month with monthly road posters. The rules in `Core/` pass their tests. The new screens still have to pass the Mac check, and nothing has been tried in a real car yet. `design/app-screens.jpg` shows the version before this change.
+**State:** built, not on the App Store. On December 24 the price changed from one payment to $4.99 a month with monthly road posters. The rules in `Core/` pass their tests. Every walk through the app passes on a simulated iPhone 17 (iOS 27.2); the last fixes are being checked again. Nothing has been tried in a real car yet. `design/app-screens.jpg` shows the version before this change.
 
 ## How it is put together
 
@@ -12,11 +12,15 @@ Name: Roadquilt (called Roadprint until December 24, 2026, when an app with that
 - `project.yml`: the Xcode project is made from this with `xcodegen generate`
 - Mac check: Actions, Check, Run workflow. By hand only. It goes through a list of iPhones and an iPad (`ci/devices.sh`), and makes sure the customer version holds no test data (`ci/customer-version.sh`). Results land on `check-results-26` and `check-results-27`
 - Test launches: `-freshStart`, `-demo 21`, `-parked`, `-cutOff` (debug builds only)
+- The road sign: `Core/RoadSign.swift` and `Screens/SignScreen.swift`, the farthest places the person drove to. None of the drive trackers we compared on December 24, 2026 states this on its store page
+- Before the first drive an example drive, sign and poster can be opened with "Look around first" (`Look/ExampleDrive.swift`). It is part of the app for everyone, not test code
+- Starting and ending with the car: `Shared/StartDriveIntent.swift` and `App/DriveShortcuts.swift`, set up by the person in Apple's Shortcuts app
 - Plan: `roadquilt.allroads.month`, "All Roads", $4.99 a month, no trial. It opens drives older than the latest 10 and lets people share road posters. When it ends, older drives turn gray, stay saved and can still be exported
 - Road posters: `Roadquilt/Posters/`, one file per style, drawn without any map. Version 1.0 has Highway sign and Night drive. Each month's update adds one: move its file from `Later/` into `Roadquilt/Posters/` and put it first in `PosterStyle.all`. `Later/` is only built into the tests, never into the app (`ci/customer-version.sh` checks). Five are waiting there. The app never locks anything by date and never lists what is coming
 - The price screen opens by itself once ever: `Core/PriceMoment.swift`. Not within three minutes of driving, not with the plan, not without a price
 - Languages: `Translations/` holds nine. Spanish (Latin America), Portuguese (Brazil), Japanese and German come with the first update after four weeks, French, Spanish (Spain), Italian, Korean and Traditional Chinese with the next one. `project.yml` leaves them out, so version 1.0 is English only and `ci/customer-version.sh` fails if one gets in. `translated.yml` makes the app with them, for the test `iPhone 17@27.2=languages` and for those updates (take out the languages that aren't due yet). Everything is marked "needs review": a fluent reader has to read the payment texts before release
 - Store pages: `docs/store/`, one file per language, each with search words from that country's own App Store. `ci/texts.py check` also checks Apple's length limits there
+- Store pictures: the screens come from `iPhone 18 Pro Max@27.2=store`, and `design/store-pictures/make.js` puts the captions on them
 - `docs/promises.md`: why people come back, what happens when something interrupts a drive, how drives are kept, and which test covers it
 
 ## Design

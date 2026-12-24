@@ -1,8 +1,8 @@
 # What the app promises, and what checks it
 
-**Why someone comes back next week:** they are about to drive somewhere, and one press adds that road to the map of everywhere their car has been.
+**Why someone comes back next week:** they are about to drive somewhere, and one press adds that road to the map of everywhere their car has been. A farther place than before also moves onto their road sign.
 
-**The first two minutes:** the first screen shows an example drive on a map and one button. A real drive takes longer than two minutes, so the first real step is recording. `testARealDrive` fails if a new person isn't recording within two minutes of opening the app.
+**The first two minutes:** the first screen shows an example drive on a map and one button. "Look around first" opens an example drive, road sign and poster without driving (`testLookingAroundWithoutDriving`). A real drive takes longer than two minutes, so the first real step is recording. `testARealDrive` fails if a new person isn't recording within two minutes of opening the app.
 
 ## When something gets in the way
 

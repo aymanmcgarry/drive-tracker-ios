@@ -13,7 +13,7 @@ final class StorePictures: XCTestCase {
         store.clearTransactions()
     }
 
-    private func open(_ arguments: String...) {
+    private func open(_ arguments: [String]) {
         app.launchArguments = arguments
         app.launch()
     }
@@ -35,41 +35,47 @@ final class StorePictures: XCTestCase {
         add(shot)
     }
 
-    func testOwnDrives() {
-        open("-demo", "10")
+    func testMiles() { ownDrives("mi") }
+    func testKilometers() { ownDrives("km", "-inKilometers") }
+
+    private func ownDrives(_ unit: String, _ extra: String...) {
+        open(["-demo", "10"] + extra)
         see("10 drives")
         app.descendants(matching: .any)["card"].firstMatch.tap()
         tap("Got it")
         XCTAssertTrue(app.buttons["Start a drive"].waitForExistence(timeout: 5))
-        keep("1-map")
+        keep("1-map-\(unit)")
         tap("Your road sign")
         see("The farthest places")
-        keep("3-sign")
+        keep("3-sign-\(unit)")
         tap("Close")
         tap("Road posters")
         see("Poster of")
         tap("Highway sign")
-        keep("6-poster")
+        keep("6-poster-\(unit)")
         tap("Close")
         tap("Settings")
         tap("Privacy and terms")
         see("There are no ads")
-        keep("4-privacy")
-        open("-demo", "10")
+        keep("4-privacy-\(unit)")
+        open(["-demo", "10"] + extra)
         see("Mount Tamalpais")
         app.buttons.matching(NSPredicate(format: "label CONTAINS 'Highway 1 loop'")).firstMatch.tap()
         see("Average")
-        keep("5b-drive")
+        keep("5b-drive-\(unit)")
         tap("Share")
         see("Picture of")
-        keep("5-share")
+        keep("5-share-\(unit)")
     }
 
     /// Along Highway 1 by Muir Beach, one reading a second.
-    func testOnTheWay() {
+    func testOnTheWayInMiles() { onTheWay("mi") }
+    func testOnTheWayInKilometers() { onTheWay("km", "-inKilometers") }
+
+    private func onTheWay(_ unit: String, _ extra: String...) {
         app.resetAuthorizationStatus(for: .location)
         go(Self.road[0])
-        open("-freshStart")
+        open(["-freshStart"] + extra)
         tap("Start a drive")
         tap("Continue")
         let allow = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons["Allow While Using App"]
@@ -79,7 +85,7 @@ final class StorePictures: XCTestCase {
             go(spot)
             Thread.sleep(forTimeInterval: 1)
         }
-        keep("2-recording")
+        keep("2-recording-\(unit)")
     }
 
     private func go(_ spot: (Double, Double)) {
