@@ -33,7 +33,7 @@ struct PayScreen: View {
                     planSign
                     HStack(spacing: 150) { post; post }.frame(maxWidth: .infinity)
                     Button(action: buy) {
-                        if isBusy { ProgressView().tint(.white) } else { Text("Start for \(price) a month") }
+                        if isBusy { ProgressView().tint(.white) } else { Text("Subscribe for \(price) a month") }
                     }
                     .buttonStyle(.road(.ink, .white, height: 60)).disabled(isBusy)
                 }

@@ -102,7 +102,7 @@ final class WalkthroughTests: XCTestCase {
         tap("Save")
         tap("Done")
         XCTAssertTrue(app.descendants(matching: .any)["card"].firstMatch.waitForExistence(timeout: 5))
-        XCTAssertFalse(app.buttons["Start for $4.99 a month"].waitForExistence(timeout: 3), "no prices right after driving")
+        XCTAssertFalse(app.buttons["Subscribe for $4.99 a month"].waitForExistence(timeout: 3), "no prices right after driving")
         keep("12a-first-drive-on-the-map", after: 3)
         app.descendants(matching: .any)["card"].firstMatch.tap()
         XCTAssertTrue(app.buttons["Got it"].waitForExistence(timeout: 5))
@@ -129,12 +129,12 @@ final class WalkthroughTests: XCTestCase {
         keep("08-saved-for-you", after: 4)
         // The price opens by itself after the first drive, and never a second time.
         tap("Looks right")
-        XCTAssertTrue(app.buttons["Start for $4.99 a month"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons["Subscribe for $4.99 a month"].waitForExistence(timeout: 15))
         keep("16b-price-once", after: 2)
         tap("Not now")
         XCTAssertTrue(text("1 drive").waitForExistence(timeout: 5))
         lookAtADrive(" mi")
-        XCTAssertFalse(app.buttons["Start for $4.99 a month"].waitForExistence(timeout: 5), "only once")
+        XCTAssertFalse(app.buttons["Subscribe for $4.99 a month"].waitForExistence(timeout: 5), "only once")
         open("-freshStart", "-cutOff")
         XCTAssertTrue(app.buttons["Looks right"].waitForExistence(timeout: 20))
         keep("08b-cut-off", after: 3)
@@ -146,11 +146,11 @@ final class WalkthroughTests: XCTestCase {
         XCTAssertTrue(text("3 drives").waitForExistence(timeout: 20))
         Thread.sleep(forTimeInterval: 3)
         lookAtADrive("Mount Tamalpais")
-        XCTAssertTrue(app.buttons["Start for $4.99 a month"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons["Subscribe for $4.99 a month"].waitForExistence(timeout: 15))
         tap("Close")
         XCTAssertTrue(app.buttons["Start a drive"].waitForExistence(timeout: 5))
         lookAtADrive("Mount Tamalpais")
-        XCTAssertFalse(app.buttons["Start for $4.99 a month"].waitForExistence(timeout: 5), "only once")
+        XCTAssertFalse(app.buttons["Subscribe for $4.99 a month"].waitForExistence(timeout: 5), "only once")
     }
 
     private func lookAtADrive(_ name: String) {
@@ -187,12 +187,12 @@ final class WalkthroughTests: XCTestCase {
         XCTAssertTrue(text("11 older drives").waitForExistence(timeout: 20))
         keep("15b-more-gray", after: 4)
         app.descendants(matching: .any)["card"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["Start for $4.99 a month"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons["Subscribe for $4.99 a month"].waitForExistence(timeout: 15))
         XCTAssertTrue(text("Renews every month until you cancel").exists)
         XCTAssertTrue(text("and 9 more").exists)
         for link in ["Restore", "Terms", "Privacy"] { XCTAssertTrue(text(link).exists, "no \(link)") }
         keep("16-paid-screen")
-        tap("Start for $4.99 a month")
+        tap("Subscribe for $4.99 a month")
         XCTAssertTrue(text("All 21 drives are open").waitForExistence(timeout: 20))
         keep("17-every-road-green", after: 4)
         tap("Settings")
@@ -212,7 +212,7 @@ final class WalkthroughTests: XCTestCase {
     func testWhenThePlanEnds() throws {
         open("-demo", "21")
         app.descendants(matching: .any)["card"].firstMatch.tap()
-        tap("Start for $4.99 a month")
+        tap("Subscribe for $4.99 a month")
         XCTAssertTrue(text("All 21 drives are open").waitForExistence(timeout: 20))
         app.descendants(matching: .any)["card"].firstMatch.tap()
         try store.expireSubscription(productIdentifier: "roadquilt.allroads.month")
@@ -234,7 +234,7 @@ final class WalkthroughTests: XCTestCase {
         XCTAssertTrue(text("Poster of December, Highway sign").waitForExistence(timeout: 10))
         keep("19b-another-style")
         tap("Share poster")
-        XCTAssertTrue(app.buttons["Start for $4.99 a month"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons["Subscribe for $4.99 a month"].waitForExistence(timeout: 15))
     }
 
     func testSettings() {

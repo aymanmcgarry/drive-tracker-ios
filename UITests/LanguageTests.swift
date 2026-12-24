@@ -85,7 +85,7 @@ final class LanguageTests: XCTestCase {
         see("%lld older drives are gray. They’re saved, but free opens your latest 10.")
         try picture("05-map")
         app.descendants(matching: .any)["card"].firstMatch.tap()
-        see("Start for %@ a month")
+        see("Subscribe for %@ a month")
         try picture("06-pay")
         press("Not now")
         press("Road posters")
