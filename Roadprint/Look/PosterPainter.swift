@@ -115,7 +115,7 @@ struct PosterPainter {
         fill(.signRed, 0, 0, width, 96)
         text(content.name, 24, 66, 46, .white, within: 235)
         text(content.year, 336, 65, 24, .white, .right, face: .bold)
-        let lead = month.lead(), wide = 312.0 / 7, weeks = (lead + month.days + 6) / 7, tall = min(58, 318 / CGFloat(weeks))
+        let lead = month.lead(), wide: CGFloat = 312 / 7, weeks = (lead + month.days + 6) / 7, tall = min(58, 318 / CGFloat(weeks))
         let names = Calendar.current.veryShortStandaloneWeekdaySymbols, first = Calendar.current.firstWeekday - 1
         for day in 0..<7 { text(names[(first + day) % 7], 24 + wide * (CGFloat(day) + 0.5), 122, 14, .quiet, .middle, face: .bold) }
         let onDay = Dictionary(grouping: content.month.drives) { Month.calendar().component(.day, from: $0.start) }

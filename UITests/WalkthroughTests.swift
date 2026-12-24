@@ -204,9 +204,7 @@ final class WalkthroughTests: XCTestCase {
         tap("Road posters")
         XCTAssertTrue(text("New this month: Mileposts").waitForExistence(timeout: 20))
         keep("19b-posters-in-june")
-        let strip = app.buttons["Mileposts"].firstMatch
         for name in ["Sunset", "Road work", "Calendar", "Trail board", "Night drive", "Highway sign"] {
-            if !app.buttons[name].firstMatch.isHittable { strip.exists && strip.isHittable ? strip.swipeLeft() : app.buttons["Road work"].firstMatch.swipeLeft() }
             tap(name)
             XCTAssertTrue(text("Poster of December, \(name)").waitForExistence(timeout: 10))
         }
