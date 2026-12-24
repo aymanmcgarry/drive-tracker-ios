@@ -1,5 +1,6 @@
 // Puts the captions of docs/store/<page>.json on the App Store screens.
 // node make.js <folder with store-*.png> <out folder> <page> [page...]   Output: 1320 x 2868, one JPG a picture.
+// No phone frame: Apple's frames may not be cropped or covered, and here the screen runs off the edge and a road sign stands in front.
 // Needs Playwright. The screens come from the "store" list in ci/devices.sh (UITests/StorePictures.swift).
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '../..'), fonts = root + '/Roadquilt/Resources/Fonts';
@@ -25,7 +26,7 @@ body{width:1320px;height:2868px;background:${yellow};font-family:Sign;color:#fff
 h1{font-size:138px;line-height:1.08;font-weight:normal;letter-spacing:-.01em;text-wrap:balance}
 p{font-size:52px;line-height:1;margin-top:14px}
 .post{position:absolute;width:34px;background:#6b6f73}
-#screen{position:absolute;left:115px;top:640px;width:1090px;border-radius:92px;overflow:hidden;box-shadow:0 0 0 10px #16130c}
+#screen{position:absolute;left:115px;top:640px;width:1090px;border-radius:92px;overflow:hidden}
 #screen img{display:block;width:100%}
 #places{position:absolute;left:190px;width:940px;bottom:170px;background:${green};box-shadow:0 24px 60px rgba(0,0,0,.35)}
 #places>div{padding:44px 54px 30px;font-size:98px;line-height:1.32}
