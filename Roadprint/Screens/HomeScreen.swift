@@ -140,6 +140,6 @@ struct DriveRow: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
-        .accessibilityHint(isGray ? "Saved. Opens with the whole map" : "Opens this drive")
+        .accessibilityHint(isGray ? "Saved. Opens with your older drives" : "Opens this drive")
     }
 }

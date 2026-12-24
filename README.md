@@ -10,7 +10,7 @@ Working name: Roadprint. Press one button, drive, and the route is drawn on a ma
 - `Roadprint/`: the app (SwiftUI, iOS 18 and later). `Recording/Recorder.swift` listens to the GPS
 - `Widgets/`: the miles on the Lock Screen and the Lock Screen button
 - `project.yml`: the Xcode project is made from this with `xcodegen generate`
-- Mac check: Actions, Check, Run workflow. By hand only. Results land on the `check-results` branch, or `check-results-small` when a kind of iPhone is named
+- Mac check: Actions, Check, Run workflow. By hand only. Results land on the `check-results` branch, or `check-results-iphone-se-3rd-generation` and so on when a device is named
 - Test launches: `-freshStart`, `-demo 21`, `-parked`, `-cutOff` (debug builds only)
 - Purchase: `roadprint.map.once`, $34.99 paid once. No subscription
 

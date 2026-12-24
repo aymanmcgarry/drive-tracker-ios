@@ -1,73 +1,81 @@
 import Observation
 import StoreKit
 
-/// One price, paid once, opens every drive on the map. Apple handles the rest.
+/// Sells one thing: older drives, open for good.
 @MainActor
 @Observable
 final class Purchases {
-    enum Shelf { case loading, ready, failed }
-    enum Outcome: Equatable { case bought, cancelled, waiting, failed(String) }
+    nonisolated static let olderDrives = "roadprint.map.once"
 
-    nonisolated static let mapID = "roadprint.map.once"
+    /// What the sales screen can offer right now.
+    enum Offer {
+        case asking
+        case unreachable
+        case forSale(Product)
+    }
 
+    /// How a tap on the buy button ended. A note is something to tell the person.
+    enum Ending: Equatable {
+        case opened
+        case changedMind
+        case note(String)
+    }
+
+    private(set) var offer = Offer.asking
     private(set) var isPaid = false
-    private(set) var map: Product?
-    private(set) var shelf: Shelf = .loading
-    /// True until Apple has told us once what this person owns.
-    private(set) var isChecking = true
-
-    @ObservationIgnored private var updates: Task<Void, Never>?
+    @ObservationIgnored private var listener: Task<Void, Never>?
 
     init() {
-        updates = Task { [weak self] in
-            for await result in Transaction.updates {
-                if case .verified(let transaction) = result { await transaction.finish() }
-                await self?.refresh()
-            }
+        // A parent's approval or a refund can arrive at any time.
+        listener = Task { [weak self] in
+            for await news in Transaction.updates { await self?.settle(news) }
         }
     }
 
-    deinit { updates?.cancel() }
+    deinit { listener?.cancel() }
+
+    var price: String {
+        if case .forSale(let product) = offer { product.displayPrice } else { "" }
+    }
 
     func load() async {
         await refresh()
-        shelf = .loading
-        do {
-            map = try await Product.products(for: [Self.mapID]).first
-            shelf = map != nil ? .ready : .failed
-        } catch { shelf = .failed }
+        offer = .asking
+        let found = try? await Product.products(for: [Self.olderDrives])
+        offer = found?.first.map(Offer.forSale) ?? .unreachable
     }
 
+    /// Asks the iPhone for the last receipt. It works without a signal.
     func refresh() async {
-        var found = false
-        for await result in Transaction.currentEntitlements {
-            guard case .verified(let transaction) = result, transaction.revocationDate == nil else { continue }
-            if transaction.productID == Self.mapID { found = true }
+        if case .verified(let receipt)? = await Transaction.latest(for: Self.olderDrives) {
+            isPaid = receipt.revocationDate == nil
+        } else {
+            isPaid = false
         }
-        isPaid = found
-        isChecking = false
     }
 
-    func buy(_ product: Product) async -> Outcome {
-        do {
-            switch try await product.purchase() {
-            case .success(.verified(let transaction)):
-                await transaction.finish()
-                await refresh()
-                return .bought
-            case .success(.unverified):
-                return .failed("Apple couldn’t confirm this purchase. Your map isn’t open yet. Try Restore in a minute.")
-            case .userCancelled: return .cancelled
-            case .pending: return .waiting
-            @unknown default: return .cancelled
-            }
-        } catch { return .failed("The purchase didn’t go through. Try again in a moment.") }
+    func buy() async -> Ending {
+        guard case .forSale(let product) = offer else { return .changedMind }
+        guard let answer = try? await product.purchase() else {
+            return .note("The purchase didn’t go through. Try again in a moment.")
+        }
+        if case .success(let receipt) = answer {
+            await settle(receipt)
+            return isPaid ? .opened : .note("Apple couldn’t confirm this purchase. Your older drives aren’t open yet. Try Restore in a minute.")
+        }
+        if case .pending = answer { return .note("This purchase is waiting for approval. Your older drives open as soon as it comes through.") }
+        return .changedMind
     }
 
-    /// Returns true when something was found.
+    /// For a new iPhone. Says whether a purchase was found.
     func restore() async -> Bool {
         try? await AppStore.sync()
         await refresh()
         return isPaid
+    }
+
+    private func settle(_ receipt: VerificationResult<Transaction>) async {
+        if case .verified(let good) = receipt { await good.finish() }
+        await refresh()
     }
 }

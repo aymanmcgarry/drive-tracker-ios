@@ -27,7 +27,7 @@ struct SettingsScreen: View {
                     Sign(color: .signGreen) {
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
-                                Text("Whole map").font(.road(27))
+                                Text("Older drives").font(.road(27))
                                 Text(planNote).font(.road(16.5, .bold))
                             }
                             Spacer()
@@ -59,7 +59,7 @@ struct SettingsScreen: View {
                         ShareLink(item: export) { rowBody("Export all drives, free") { chevron } }.buttonStyle(.plain)
                     }
                     tapRow("Restore purchase") {
-                        Task { message = await model.purchases.restore() ? "Your whole map is open." : "No purchase was found for this Apple Account." }
+                        Task { message = await model.purchases.restore() ? "Your older drives are open." : "No purchase was found for this Apple Account." }
                     }
                     if let email = AppInfo.supportEmail { tapRow("Help and contact") { openURL(URL(string: "mailto:\(email)")!) } }
                     tapRow("Privacy and terms") { sheet = .privacy }
@@ -174,7 +174,7 @@ struct PrivacyScreen: View {
                 Text("To draw the map and suggest a name, the iPhone asks Apple for map pictures and for the towns at the start, the farthest point and the end of a drive. Apple’s privacy policy covers that.")
                 Text("Purchases are handled by Apple. We don’t see your name or your card.")
                 Text("There are no ads and no trackers.")
-                Text("The whole map is one payment. It is not a subscription, and nothing renews.")
+                Text("Opening your older drives is one payment. It is not a subscription, and nothing renews.")
                 Link("Terms of use", destination: AppInfo.termsURL).font(.road(18)).foregroundStyle(Color.signBlue)
                 Text("The example drive on the first screen is made up. Its road data is © OpenStreetMap contributors. Letters: Overpass, SIL Open Font License.").font(.road(15, .semibold)).foregroundStyle(Color.quiet)
             }

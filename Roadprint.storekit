@@ -8,13 +8,13 @@
       "internalID": "6700000011",
       "localizations": [
         {
-          "description": "Every drive on your map, for good",
-          "displayName": "Whole map, paid once",
+          "description": "Every older drive, open for good",
+          "displayName": "Older drives, paid once",
           "locale": "en_US"
         }
       ],
       "productID": "roadprint.map.once",
-      "referenceName": "Whole map, once",
+      "referenceName": "Older drives, once",
       "type": "NonConsumable"
     }
   ],

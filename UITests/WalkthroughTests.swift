@@ -147,7 +147,7 @@ final class WalkthroughTests: XCTestCase {
         XCTAssertTrue(text("9 drives").waitForExistence(timeout: 5))
     }
 
-    func testFromTheEleventhDriveToTheWholeMap() {
+    func testFromTheEleventhDriveToEveryDrive() {
         open("-demo", "11")
         XCTAssertTrue(text("turned gray").waitForExistence(timeout: 20))
         keep("15-eleventh-drive", after: 5)
@@ -155,10 +155,10 @@ final class WalkthroughTests: XCTestCase {
         XCTAssertTrue(text("11 older drives").waitForExistence(timeout: 20))
         keep("15b-more-gray", after: 4)
         app.descendants(matching: .any)["card"].firstMatch.tap()
-        XCTAssertTrue(text("Open my whole map, $34.99").waitForExistence(timeout: 15))
+        XCTAssertTrue(text("Open older drives, $34.99").waitForExistence(timeout: 15))
         XCTAssertTrue(text("and 8 more").exists)
         keep("16-paid-screen")
-        text("Open my whole map, $34.99").tap()
+        text("Open older drives, $34.99").tap()
         XCTAssertTrue(text("All 21 drives are open").waitForExistence(timeout: 20))
         keep("17-every-road-green", after: 4)
         tap("Settings")

@@ -35,7 +35,7 @@ targets:
         UIBackgroundModes: [location]
         UILaunchScreen: { UIColorName: LaunchWhite }
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
-        UIRequiredDeviceCapabilities: [arm64, gps]
+        UIRequiredDeviceCapabilities: [arm64]
         UIAppFonts: &fonts [Overpass-SemiBold.ttf, Overpass-Bold.ttf, Overpass-ExtraBold.ttf]
         NSLocationWhenInUseUsageDescription: Your location draws your drives on the map. It stays on this iPhone.
         NSLocationTemporaryUsageDescriptionDictionary:

@@ -9,30 +9,30 @@ struct PayScreen: View {
     @State private var message: String?
     @State private var isReading = false
 
-    private var price: String { model.purchases.map?.displayPrice ?? "" }
+    private var price: String { model.purchases.price }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(alignment: .top) {
-                    Text("Open the whole map").font(.road(44)).minimumScaleFactor(0.7).lineLimit(2)
+                    Text("Open all your older drives").font(.road(44)).minimumScaleFactor(0.7).lineLimit(2)
                     Spacer(minLength: 8)
                     CornerButton(symbol: "xmark", name: "Close", color: .ink, ink: .signYellow) { dismiss() }
                 }
                 .padding(.bottom, 20)
-                switch model.purchases.shelf {
-                case .loading: ProgressView().tint(.ink).frame(maxWidth: .infinity, minHeight: 260)
-                case .failed:
+                switch model.purchases.offer {
+                case .asking: ProgressView().tint(.ink).frame(maxWidth: .infinity, minHeight: 260)
+                case .unreachable:
                     VStack(spacing: 14) {
                         Text("Prices come from the App Store, and it can’t be reached right now.").font(.road(18, .bold)).multilineTextAlignment(.center)
                         Button("Try again") { Task { await model.purchases.load() } }.buttonStyle(.road(.ink, .white))
                     }
                     .frame(maxWidth: .infinity, minHeight: 260)
-                case .ready:
+                case .forSale:
                     mileageSign
                     HStack(spacing: 150) { post; post }.frame(maxWidth: .infinity)
                     Button(action: buy) {
-                        if isBusy { ProgressView().tint(.white) } else { Text("Open my whole map, \(price)") }
+                        if isBusy { ProgressView().tint(.white) } else { Text("Open older drives, \(price)") }
                     }
                     .buttonStyle(.road(.ink, .white, height: 60)).disabled(isBusy)
                 }
@@ -79,7 +79,7 @@ struct PayScreen: View {
             Sign(color: .signGreen) {
                 VStack(alignment: .leading, spacing: 0) {
                     if gray.isEmpty {
-                        Text("Every road you drive, however old").font(.road(23, .bold))
+                        Text("Every drive you record, however old").font(.road(23, .bold))
                     } else {
                         VStack(spacing: 7) {
                             ForEach(shown) { drive in
@@ -108,16 +108,13 @@ struct PayScreen: View {
     private var post: some View { Color.signGray.frame(width: 12, height: 40) }
 
     private func buy() {
-        guard let map = model.purchases.map else { return }
         isBusy = true
         Task {
-            let outcome = await model.purchases.buy(map)
-            isBusy = false
-            switch outcome {
-            case .bought: finish()
-            case .cancelled: break
-            case .waiting: message = "This purchase is waiting for approval. Your map opens as soon as it comes through."
-            case .failed(let why): message = why
+            defer { isBusy = false }
+            switch await model.purchases.buy() {
+            case .opened: finish()
+            case .changedMind: break
+            case .note(let words): message = words
             }
         }
     }

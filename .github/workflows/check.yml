@@ -49,9 +49,10 @@ jobs:
         run: xcrun xcresulttool export attachments --path out.xcresult --output-path pictures || true
       - name: Save logs and screenshots on the check-results branch
         if: always()
+        env: { DEVICE: "${{ inputs.device }}" }
         run: |
           mkdir -p "$RUNNER_TEMP/r" && cp -r pictures "$RUNNER_TEMP/r/" 2>/dev/null || true
           cp ./*.log "$RUNNER_TEMP/r/" 2>/dev/null || true
-          cd "$RUNNER_TEMP/r" && git init -q -b "check-results${{ inputs.device && '-small' }}" && git add -A
+          cd "$RUNNER_TEMP/r" && git init -q -b "check-results$(echo "$DEVICE" | tr "[:upper:]" "[:lower:]" | sed -E "s/[^a-z0-9]+/-/g; s/-$//; s/^(.)/-\1/")" && git add -A
           git -c user.name=check -c user.email=check@users.noreply.github.com commit -qm "Results of ${{ github.sha }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD
