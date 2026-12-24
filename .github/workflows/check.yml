@@ -7,7 +7,7 @@ on:
         description: "26 is Xcode 26.2 with older iPhones, 27 is Xcode 27 with the newest"
         type: choice
         options: [both, "26", "27"]
-        default: both
+        default: "26"
       only:
         description: "Tests to run on every device, like RoadprintUITests/WalkthroughTests/testARealDrive. Empty runs each device's own list"
         default: ""
@@ -20,6 +20,7 @@ jobs:
   check:
     strategy:
       fail-fast: false
+      max-parallel: 1
       matrix:
         xcode: ${{ fromJSON(inputs.where == 'both' && '["26", "27"]' || format('["{0}"]', inputs.where)) }}
     runs-on: ${{ matrix.xcode == '26' && 'macos-15' || 'xcode-27' }}
