@@ -51,16 +51,20 @@ final class LanguageTests: XCTestCase {
         (app.buttons.matching(identifier: name).allElementsBoundByIndex.last { $0.isHittable } ?? app.buttons[name].firstMatch).tap()
     }
 
-    private func picture(_ name: String, isAppleAsking: Bool = false) throws {
+    private func picture(_ name: String, isAppleAsking: Bool = false) {
         Thread.sleep(forTimeInterval: 2)
         let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         shot.name = "screen-\(language)-\(name)"
         shot.lifetime = .keepAlways
         add(shot)
         guard !isAppleAsking else { return } // the check can't reach the app behind Apple's question
-        try app.performAccessibilityAudit(for: .textClipped) { issue in
-            if let element = issue.element, element.elementType != .map { self.problems.append("\(name): [\(element.label)] \(element.frame)") }
-            return true
+        do {
+            try app.performAccessibilityAudit(for: .textClipped) { issue in
+                if let element = issue.element, element.elementType != .map { self.problems.append("\(name): [\(element.label)] \(element.frame)") }
+                return true
+            }
+        } catch {
+            problems.append("\(name): not checked, \(error.localizedDescription)") // go on, so one run shows every screen
         }
     }
 
@@ -72,54 +76,60 @@ final class LanguageTests: XCTestCase {
         app.resetAuthorizationStatus(for: .location)
         open(locale, "-freshStart")
         see("Start a drive")
-        try picture("01-first-open")
+        picture("01-first-open")
         press("Start a drive")
         see("Continue")
-        try picture("02-why-location")
+        picture("02-why-location")
         press("Continue")
-        try picture("03-allow-location", isAppleAsking: true)
+        picture("03-allow-location", isAppleAsking: true)
+        // Apple's question stays on top even when the app opens again, so it needs an answer. Then the choice is cleared.
+        let no = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons.matching(NSPredicate(format: "label BEGINSWITH 'Don'")).firstMatch
+        XCTAssertTrue(no.waitForExistence(timeout: 10), "Apple didn't ask")
+        no.tap()
+        XCTAssertTrue(no.waitForNonExistence(timeout: 10), "Apple's question is still there")
+        app.resetAuthorizationStatus(for: .location)
 
         open(locale, "-freshStart", "-parked")
         see("Keep going")
-        try picture("04-saved-for-you")
+        picture("04-saved-for-you")
         open(locale, "-demo", "21")
         see("%lld older drives are gray. They’re saved, but free opens your latest 10.")
-        try picture("05-map")
+        picture("05-map")
         app.descendants(matching: .any)["card"].firstMatch.tap()
         see("Subscribe for %@ a month")
-        try picture("06-pay")
+        picture("06-pay")
         press("Not now")
         press("Your road sign")
         see("The farthest places you drove to, and how far each one is from where you set off.")
-        try picture("06b-road-sign")
+        picture("06b-road-sign")
         press("Close")
         press("Road posters")
         see("Share poster")
-        try picture("07-posters")
+        picture("07-posters")
         press("Close")
         press("Settings")
         see("Export all drives, free")
-        try picture("08-settings")
+        picture("08-settings")
         press("Add the Lock Screen button")
         see("Got it")
-        try picture("09-lock-screen-tip")
+        picture("09-lock-screen-tip")
         press("Got it")
         press("Start with your car")
         see("Got it")
-        try picture("09b-car-tip")
+        picture("09b-car-tip")
         press("Got it")
         press("Privacy and terms")
         see("There are no ads and no trackers.")
-        try picture("10-privacy")
+        picture("10-privacy")
         open(locale, "-demo", "10")
         let row = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Mount Tamalpais'")).firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 20))
         row.tap()
         see("Rename")
-        try picture("11-a-drive")
+        picture("11-a-drive")
         press("Share")
         see("Share picture")
-        try picture("12-share")
-        XCTAssertTrue(problems.isEmpty, "cut off:\n" + problems.joined(separator: "\n"))
+        picture("12-share")
+        XCTAssertTrue(problems.isEmpty, "cut off or not checked:\n" + problems.joined(separator: "\n"))
     }
 }
