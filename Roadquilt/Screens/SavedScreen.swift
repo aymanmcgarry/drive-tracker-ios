@@ -84,7 +84,7 @@ struct RenameSheet: View {
             isTyping = true
         }
         .presentationDetents([.height(210)])
-        .presentationBackground(.white)
+        .sheetLook(.white)
         .presentationCornerRadius(26)
     }
 

@@ -73,11 +73,15 @@ final class Purchases {
     }
 
     /// Asks the iPhone for the last receipt and how it stands with Apple. The receipt also works without a signal.
-    func refresh() async {
+    /// Right after a purchase the iPhone can still hand out the receipt or the standing of an earlier month, so the new receipt goes first.
+    func refresh(new: Transaction? = nil) async {
         defer { hasLooked = true }
-        guard case .verified(let receipt)? = await Transaction.latest(for: Self.monthly) else { return plan = .none }
+        var latest: Transaction?
+        if case .verified(let receipt)? = await Transaction.latest(for: Self.monthly) { latest = receipt }
+        guard let receipt = [new, latest].compactMap({ $0 }).max(by: { $0.purchaseDate < $1.purchaseDate }) else { return plan = .none }
         group = receipt.subscriptionGroupID ?? ""
-        let status = await receipt.subscriptionStatus
+        var status = await receipt.subscriptionStatus
+        if case .verified(let about)? = status?.transaction, about.purchaseDate < receipt.purchaseDate { status = nil }
         var renewal: Product.SubscriptionInfo.RenewalInfo?
         if case .verified(let info)? = status?.renewalInfo { renewal = info }
         plan = Self.plan(paidUntil: receipt.expirationDate ?? .distantPast, isRefunded: receipt.revocationDate != nil,
@@ -113,7 +117,8 @@ final class Purchases {
     }
 
     private func settle(_ receipt: VerificationResult<Transaction>) async {
-        if case .verified(let good) = receipt { await good.finish() }
-        await refresh()
+        guard case .verified(let good) = receipt else { return await refresh() }
+        await good.finish()
+        await refresh(new: good)
     }
 }

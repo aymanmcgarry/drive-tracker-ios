@@ -16,7 +16,7 @@ struct RoadquiltApp: App {
                 .environment(model)
                 .preferredColorScheme(.light)
                 .tint(.signBlue)
-                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                .signLetters()
         }
     }
 }

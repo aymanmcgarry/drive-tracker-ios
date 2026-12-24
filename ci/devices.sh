@@ -3,6 +3,7 @@
 # The full round before a submission:
 #   Xcode 26: iPhone 17@26.2=all  iPhone SE (3rd generation)@26.2=screens  iPhone 16@18=drive
 #   Xcode 27: iPhone 17@27.2=all  iPhone 18 Pro Max@27.2=screens  iPad (A16)@27.2=screens  iPhone Duo@27.2=screens  iPhone 17@27.2=taps
+#   Screens for the App Store pictures: iPhone 18 Pro Max@27.2=store
 #   With the translations in the app, in a run of its own: iPhone 17@27.2=languages
 failed=0
 IFS=';' read -ra list <<< "$DEVICES"
@@ -14,6 +15,7 @@ for entry in "${list[@]}"; do
     screens) tests="RoadquiltUITests/WalkthroughTests RoadquiltUITests/CheckupTests" ;;
     drive) tests="RoadquiltTests/RecorderTests RoadquiltUITests/WalkthroughTests" ;;
     languages) tests="RoadquiltUITests/LanguageTests" ;;
+    store) tests="RoadquiltUITests/StorePictures" ;;
     taps) tests="RoadquiltUITests/RandomTapTests" ;;
   esac
   tests=${ONLY:-$tests}
@@ -33,6 +35,9 @@ print(next((r['identifier'] for r in reversed(json.load(sys.stdin)['runtimes']) 
   fi
   echo "== $device ($set_name)"
   only=(); for test in $tests; do only+=("-only-testing:$test"); done
+  # The first launch on a new simulator can't reach the pretend store. This one doesn't count.
+  case $set_name in all|screens|languages|store) xcodebuild test-without-building -project Roadquilt.xcodeproj -scheme Roadquilt -destination "id=$id" -derivedDataPath build \
+    -only-testing:RoadquiltTests/PurchaseTests/testOnePriceAMonthAndNothingBoughtYet > "$folder/warm-up.log" 2>&1 || true ;; esac
   # A stuck simulator must not eat the results: ask Xcode to stop after 35 minutes, and it still writes its report.
   (sleep 2100; pkill -INT -f "xcodebuild test-without-building") > /dev/null 2>&1 & watch=$!
   xcodebuild test-without-building -project Roadquilt.xcodeproj -scheme Roadquilt -destination "id=$id" -derivedDataPath build "${only[@]}" \

@@ -24,6 +24,14 @@ extension ButtonStyle where Self == RoadButton {
     static func road(_ color: Color, _ text: Color, height: CGFloat = 58) -> RoadButton { .init(color: color, text: text, height: height) }
 }
 
+extension View {
+    /// Letters grow with the phone's setting until this size. Above it, words on signs would be cut off.
+    /// A sheet doesn't take this over from the screen under it, so every sheet asks for it.
+    func signLetters() -> some View { dynamicTypeSize(...DynamicTypeSize.xxxLarge) }
+
+    func sheetLook(_ color: Color) -> some View { signLetters().presentationBackground(color) }
+}
+
 /// The small square buttons in the corners.
 struct CornerButton: View {
     var symbol: String
@@ -98,6 +106,7 @@ struct MapAndSigns<Below: View>: View {
         }
         .foregroundStyle(Color.ink)
         .background(.white)
+        .signLetters()
     }
 
     private var lapped: some View {

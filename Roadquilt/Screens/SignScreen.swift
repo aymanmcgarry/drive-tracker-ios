@@ -37,7 +37,7 @@ struct SignScreen: View {
         .foregroundStyle(Color.ink)
         .padding(.horizontal, 18).padding(.top, 14).padding(.bottom, 12)
         .background(.white)
-        .presentationBackground(.white)
+        .sheetLook(.white)
         .task {
             places = SignPlace.farthest(model.drives)
             await PlaceNames.towns(for: places) { towns[$0] = $1 }

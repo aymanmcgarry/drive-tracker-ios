@@ -218,8 +218,9 @@ final class WalkthroughTests: XCTestCase {
         tap("Subscribe for $4.99 a month")
         XCTAssertTrue(text("All 21 drives are open").waitForExistence(timeout: 20))
         app.descendants(matching: .any)["card"].firstMatch.tap()
-        try store.expireSubscription(productIdentifier: "roadquilt.allroads.month")
         XCUIDevice.shared.press(.home)
+        for sale in store.allTransactions() { try store.disableAutoRenewForTransaction(identifier: sale.identifier) }
+        try store.expireSubscription(productIdentifier: "roadquilt.allroads.month")
         Thread.sleep(forTimeInterval: 3)
         app.activate()
         XCTAssertTrue(text("Your plan ended").waitForExistence(timeout: 20))

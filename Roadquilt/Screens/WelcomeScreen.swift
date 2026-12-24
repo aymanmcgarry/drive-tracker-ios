@@ -6,7 +6,7 @@ struct WelcomeScreen: View {
     var body: some View {
         MapAndSigns(map: .init(lines: [ExampleDrive.line], canMove: false), lap: 64) {
             Sign(color: .signGreen) {
-                Text("Everywhere\nyou have\ndriven").font(.road(46)).minimumScaleFactor(0.7)
+                Text("Everywhere\nyou have\ndriven").font(.road(46)).lineLimit(3).minimumScaleFactor(0.7)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 14).padding(.top, 16).padding(.bottom, 34)
                     .overlay(alignment: .bottomTrailing) {

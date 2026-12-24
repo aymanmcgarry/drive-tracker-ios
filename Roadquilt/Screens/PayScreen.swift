@@ -39,22 +39,22 @@ struct PayScreen: View {
                 }
                 Text(promise).font(.road(17, .semibold)).fixedSize(horizontal: false, vertical: true).padding(.top, 16)
                 HStack {
-                    Button("Not now") { dismiss() }
+                    Button { dismiss() } label: { small("Not now") }
                     Spacer()
-                    Button("Restore", action: restore)
+                    Button(action: restore) { small("Restore") }
                     Spacer()
-                    Link("Terms", destination: AppInfo.termsURL)
+                    Link(destination: AppInfo.termsURL) { small("Terms") }
                     Spacer()
-                    Button("Privacy") { isReading = true }
+                    Button { isReading = true } label: { small("Privacy") }
                 }
-                .font(.road(14, .bold)).frame(minHeight: 44).padding(.horizontal, 6).padding(.top, 12)
+                .padding(.top, 12)
             }
             .padding(.horizontal, 18).padding(.top, 24).padding(.bottom, 10)
         }
         .scrollBounceBehavior(.basedOnSize)
         .foregroundStyle(Color.ink)
         .background(Color.signYellow)
-        .presentationBackground(Color.signYellow)
+        .sheetLook(Color.signYellow)
         .onChange(of: price, initial: true) { if !price.isEmpty { model.preferences.sawPrice = true } }
         .sheet(isPresented: $isReading) { PrivacyScreen() }
         .alert(message ?? "", isPresented: .init(get: { message != nil }, set: { if !$0 { message = nil } })) { Button("OK") {} }
@@ -127,6 +127,11 @@ struct PayScreen: View {
         guard let month = RoadMonth.all(model.drives.isEmpty ? [ExampleDrive.drive] : model.drives).first else { return }
         let content = PosterContent(month, distance: model.preferences.distance, hidesEnds: model.preferences.hidesEnds)
         poster = PosterPainter.image(.newest, content, scale: 1.5)
+    }
+
+    /// Small words, with enough room around them for a finger.
+    private func small(_ name: LocalizedStringKey) -> some View {
+        Text(name).font(.road(14, .bold)).padding(.horizontal, 6).frame(minWidth: 44, minHeight: 44).contentShape(.rect)
     }
 
     private var post: some View { Color.signGray.frame(width: 12, height: 40) }

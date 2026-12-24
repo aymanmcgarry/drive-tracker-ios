@@ -70,7 +70,7 @@ struct EndSheet: View {
         .padding(.horizontal, 18).padding(.top, 28).padding(.bottom, 12)
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
         .presentationDetents([.height(height)])
-        .presentationBackground(.white)
+        .sheetLook(.white)
         .presentationCornerRadius(26)
     }
 }

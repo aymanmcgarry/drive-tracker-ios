@@ -54,7 +54,7 @@ struct PostersScreen: View {
         }
         .foregroundStyle(Color.ink)
         .background(.white)
-        .presentationBackground(.white)
+        .sheetLook(.white)
         .sheet(isPresented: $isPaying) { PayScreen() }
         .task(id: "\(roadMonth?.id ?? 0) \(preferences.hidesEnds) \(model.drives.count)") { paint(roadMonth, all: true) }
         .onChange(of: style?.id) { paint(roadMonth, all: false) }

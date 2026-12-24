@@ -35,7 +35,8 @@ enum Demo {
             let path = Path.decode(sample.line)
             let start = calendar.date(byAdding: .day, value: sample.day - 1, to: december)!.addingTimeInterval(Double(-index * 60))
             var drive = Drive(name: sample.name, start: start, end: start + sample.minutes * 60, meters: Path.length(path), path: path, color: index)
-            drive.hasOwnName = true
+            // Road names came with the drive, so the road sign looks up the town. The others the person typed.
+            drive.hasOwnName = !["Highway 1 loop", "Lighthouse road", "Muir Woods Road", "To work", "To the airport", "Work, the long way"].contains(sample.name)
             return drive
         }
     }

@@ -37,6 +37,10 @@ final class CheckupTests: XCTestCase {
             let element = issue.element
             // Town and road names belong to Apple's map.
             if element == nil || element!.elementType == .map { return true }
+            // Letters stop growing at a size where signs still fit (signLetters). testTheLargestLetters shows that size.
+            if issue.compactDescription.contains("partially unsupported") { return true }
+            // "Lock Screen button" is what Apple calls the thing this row is about.
+            if element!.label == "Add the Lock Screen button" { return true }
             if ["Legal", "Maps", "Apple Maps"].contains(element!.label) { return true }
             if mapFrame.contains(element!.frame), element!.elementType == .other { return true }
             self.problems.append("\(screen): \(issue.compactDescription) [\(element!.label)] \(element!.frame)")
@@ -160,7 +164,15 @@ final class CheckupTests: XCTestCase {
         phone.buttons["Don’t Allow"].tap()
         press("Open Settings")
         let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
-        let location = settings.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Location'")).firstMatch
+        func row(_ name: String) -> XCUIElement { settings.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", name)).firstMatch }
+        let location = row("Location")
+        if !location.waitForExistence(timeout: 10) {
+            // A simulator can open Settings at the top and not at our page. Then walk there: Apps, Roadquilt.
+            for name in ["Apps", "Roadquilt"] {
+                for _ in 0..<6 where !(row(name).exists && row(name).isHittable) { settings.swipeUp() }
+                row(name).tap()
+            }
+        }
         XCTAssertTrue(location.waitForExistence(timeout: 20))
         location.tap()
         let allow = settings.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'While Using'")).firstMatch

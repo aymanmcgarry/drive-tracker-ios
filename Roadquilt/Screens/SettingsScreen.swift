@@ -79,7 +79,7 @@ struct SettingsScreen: View {
         }
         .foregroundStyle(Color.ink)
         .background(.white)
-        .presentationBackground(.white)
+        .sheetLook(.white)
         .sheet(item: $sheet) { sheet in
             switch sheet {
             case .paywall: PayScreen()
@@ -201,7 +201,7 @@ struct StepsScreen: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .foregroundStyle(Color.ink)
-        .presentationBackground(.white)
+        .sheetLook(.white)
     }
 }
 
@@ -233,6 +233,6 @@ struct PrivacyScreen: View {
             .padding(.horizontal, 24).padding(.vertical, 24)
         }
         .foregroundStyle(Color.ink)
-        .presentationBackground(.white)
+        .sheetLook(.white)
     }
 }

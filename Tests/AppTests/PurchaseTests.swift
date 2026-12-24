@@ -10,12 +10,29 @@ final class PurchaseTests: XCTestCase {
     private var till: Purchases!
 
     override func setUp() async throws {
-        shelf = try SKTestSession(configurationFileNamed: "Roadquilt")
-        shelf.resetToDefaultState()
-        shelf.disableDialogs = true
-        shelf.clearTransactions()
-        till = Purchases()
-        await till.load()
+        // On a simulator that has just started, the pretend store takes a while to open.
+        let limit = Date.now + 40
+        repeat {
+            shelf = try SKTestSession(configurationFileNamed: "Roadquilt")
+            shelf.resetToDefaultState()
+            shelf.disableDialogs = true
+            shelf.clearTransactions()
+            till = Purchases()
+            await till.load()
+            if case .forSale = till.offer { return }
+            try await Task.sleep(for: .seconds(2))
+        } while Date.now < limit
+        throw StoreClosed()
+    }
+
+    private struct StoreClosed: Error {}
+
+    /// The person cancels, and then the last paid day passes.
+    private func letThePlanEnd() async throws {
+        for sale in shelf.allTransactions() { try? shelf.disableAutoRenewForTransaction(identifier: sale.identifier) }
+        try shelf.expireSubscription(productIdentifier: Purchases.monthly)
+        try await wait { !till.isPaid }
+        XCTAssertEqual(till.plan, .ended, "the pretend store says \(shelf.allTransactions().map { "\($0.purchaseDate) to \(String(describing: $0.expirationDate))" })")
     }
 
     func testOnePriceAMonthAndNothingBoughtYet() throws {
@@ -60,9 +77,7 @@ final class PurchaseTests: XCTestCase {
 
     func testWhenThePlanEndsItCanBeStartedAgain() async throws {
         _ = await till.buy()
-        try shelf.expireSubscription(productIdentifier: Purchases.monthly)
-        try await wait { !till.isPaid }
-        XCTAssertEqual(till.plan, .ended)
+        try await letThePlanEnd()
         let again = await till.buy()
         XCTAssertEqual(again, .opened)
     }
@@ -104,8 +119,7 @@ final class PurchaseTests: XCTestCase {
         model.notePlan()
         XCTAssertTrue(model.list.gray.isEmpty)
         XCTAssertFalse(model.planJustEnded)
-        try shelf.expireSubscription(productIdentifier: Purchases.monthly)
-        try await wait { !till.isPaid }
+        try await letThePlanEnd()
         XCTAssertTrue(model.planJustEnded, "the person is told once")
         XCTAssertEqual(model.list.gray.count, 2)
         XCTAssertEqual(files.load().count, 12)
