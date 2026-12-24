@@ -24,6 +24,8 @@ final class Model {
     /// The drive that was just finished, until the person closes it.
     private(set) var saved: Saved?
     private(set) var justPaid = false
+    /// The price screen should open by itself as soon as the map is back.
+    var priceIsDue = false
     var trouble: String?
 
     /// Kept while "Keep going" can still be tapped.
@@ -69,6 +71,12 @@ final class Model {
     }
 
     var canKeepGoing: Bool { lastTracker != nil }
+
+    /// The person looked at the finished drive and said it looks right.
+    func approveSaved() {
+        priceIsDue = saved.map { $0.by != .interrupted && isPriceMoment(after: $0.id) } ?? false
+        closeSaved()
+    }
 
     func closeSaved() {
         saved = nil
@@ -128,6 +136,15 @@ final class Model {
     }
 
     // MARK: Paying
+
+    /// Whether closing this drive is the one time the price screen opens by itself.
+    func isPriceMoment(after id: UUID, now: Date = .now) -> Bool {
+        guard let drive = drive(id) else { return false }
+        return PriceMoment.isNow(
+            alreadySeen: preferences.sawPrice, hasPlan: !purchases.hasLooked || purchases.plan != .none || preferences.hadPlan,
+            hasPrice: !purchases.price.isEmpty, isRecording: recorder.isRecording, driveEnded: drive.end, now: now
+        )
+    }
 
     func didPay() { justPaid = true }
     func notePlan() { if purchases.isPaid { preferences.hadPlan = true } }

@@ -55,6 +55,7 @@ struct PayScreen: View {
         .foregroundStyle(Color.ink)
         .background(Color.signYellow)
         .presentationBackground(Color.signYellow)
+        .onChange(of: price, initial: true) { if !price.isEmpty { model.preferences.sawPrice = true } }
         .sheet(isPresented: $isReading) { PrivacyScreen() }
         .alert(message ?? "", isPresented: .init(get: { message != nil }, set: { if !$0 { message = nil } })) { Button("OK") {} }
     }

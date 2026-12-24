@@ -20,6 +20,8 @@ struct HomeScreen: View {
     @Environment(Model.self) private var model
     @State private var sheet: Sheet?
     @State private var isManaging = false
+    /// The drive that was opened last, until its screen is closed.
+    @State private var opened: UUID?
     /// Lines are worked out only when the drives change.
     @State private var lines: [RoadMap.Line] = []
 
@@ -71,7 +73,7 @@ struct HomeScreen: View {
         }
         .foregroundStyle(Color.ink)
         .background(.white)
-        .sheet(item: $sheet) { sheet in
+        .sheet(item: $sheet, onDismiss: closed) { sheet in
             switch sheet {
             case .drive(let id): DriveScreen(id: id)
             case .paywall: PayScreen()
@@ -81,7 +83,12 @@ struct HomeScreen: View {
             }
         }
         .manageSubscriptionsSheet(isPresented: $isManaging, subscriptionGroupID: model.purchases.group)
-        .onAppear(perform: draw)
+        .onAppear {
+            draw()
+            guard model.priceIsDue else { return }
+            model.priceIsDue = false
+            sheet = .paywall
+        }
         .onChange(of: list) { draw() }
     }
 
@@ -126,9 +133,20 @@ struct HomeScreen: View {
 
     private func open(_ id: UUID) {
         guard let drive = model.drive(id) else { return }
-        guard model.list.isGray(drive) else { return sheet = .drive(id) }
+        guard model.list.isGray(drive) else { return show(id) }
         // Someone whose payment failed has a plan already. Buying a second time wouldn't help.
         if model.purchases.plan == .paymentFailed(stillOpen: false) { isManaging = true } else { sheet = .paywall }
+    }
+
+    private func show(_ id: UUID) {
+        opened = id
+        sheet = .drive(id)
+    }
+
+    private func closed() {
+        guard let id = opened else { return }
+        opened = nil
+        if model.isPriceMoment(after: id) { sheet = .paywall }
     }
 
     private func draw() {

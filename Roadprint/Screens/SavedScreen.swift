@@ -30,7 +30,7 @@ struct SavedScreen: View {
                 NumberSign(rows: drive.rows(distance, withSpeed: false)).padding(.top, 8)
                 Text(by == .parked ? "The time you sat still is not counted." : "The app was closed, or the phone or its location was turned off.").note().padding(.vertical, 22)
                 HStack(spacing: 10) {
-                    Button("Looks right") { model.closeSaved() }.buttonStyle(.road)
+                    Button("Looks right") { model.approveSaved() }.buttonStyle(.road)
                     if model.canKeepGoing { Button("Keep going") { model.keepGoing() }.buttonStyle(.road(.paper, .ink)) }
                 }
             }
@@ -41,7 +41,9 @@ struct SavedScreen: View {
 
     /// Apple's own rating question, after a drive that went well and never early on. Apple decides whether it really shows.
     private func done() {
-        if [5, 25, 100].contains(model.drives.count) { askForRating() }
+        guard [5, 25, 100].contains(model.drives.count) else { return model.approveSaved() }
+        // Never together with the price screen.
+        askForRating()
         model.closeSaved()
     }
 

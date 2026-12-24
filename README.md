@@ -14,6 +14,7 @@ Working name: Roadprint. Press one button, drive, and the route is drawn on a ma
 - Test launches: `-freshStart`, `-demo 21`, `-parked`, `-cutOff` (debug builds only)
 - Plan: `roadprint.allroads.month`, "All Roads", $4.99 a month, no trial. It opens drives older than the latest 10 and lets people share road posters. When it ends, older drives turn gray, stay saved and can still be exported
 - Road posters: `Roadprint/Posters/`, one file per style, drawn without any map. Version 1.0 has Highway sign and Night drive. Each month's update adds one: move its file from `Later/` into `Roadprint/Posters/` and put it first in `PosterStyle.all`. `Later/` is only built into the tests, never into the app (`ci/customer-version.sh` checks). Five are waiting there. The app never locks anything by date and never lists what is coming
+- The price screen opens by itself once ever: `Core/PriceMoment.swift`. Not within three minutes of driving, not with the plan, not without a price
 - `docs/testers.md`: a dated record of in-house and outside testing and what changed because of it. Never a name, and nothing made up
 
 ## Design

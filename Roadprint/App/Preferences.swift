@@ -17,6 +17,9 @@ final class Preferences {
     /// The person had the plan the last time the app looked. Used to say once that it ended.
     var hadPlan: Bool { didSet { store.set(hadPlan, forKey: "hadPlan") } }
 
+    /// The price screen has been up, by itself or after a tap.
+    var sawPrice: Bool { didSet { store.set(sawPrice, forKey: "sawPrice") } }
+
     init(_ store: UserDefaults = .standard) {
         self.store = store
         let usual: Distance = Locale.current.measurementSystem == .metric ? .kilometers : .miles
@@ -25,6 +28,7 @@ final class Preferences {
         lookedAround = store.bool(forKey: "lookedAround")
         closedLockScreenTip = store.bool(forKey: "closedLockScreenTip")
         knownGray = store.string(forKey: "knownGray") ?? ""
+        sawPrice = store.bool(forKey: "sawPrice")
         hadPlan = store.bool(forKey: "hadPlan")
     }
 }
