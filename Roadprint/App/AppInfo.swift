@@ -1,9 +1,9 @@
 import Foundation
 
-/// Facts about the app that are filled in before it goes on the App Store.
+/// The pages about the app on our website.
 enum AppInfo {
     static let name = "Roadprint"
-    static let termsURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
-    /// The Help and contact row stays hidden until there is an address to write to.
-    static let supportEmail: String? = nil
+    static let termsURL = URL(string: "https://jobcatcherapp.com/terms")!
+    static let privacyURL = URL(string: "https://jobcatcherapp.com/privacy/roadprint")!
+    static let helpURL = URL(string: "https://jobcatcherapp.com/support/roadprint")!
 }

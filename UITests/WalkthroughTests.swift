@@ -171,6 +171,7 @@ final class WalkthroughTests: XCTestCase {
         tap("Settings")
         XCTAssertTrue(text("Export all drives, free").waitForExistence(timeout: 10))
         keep("18-settings")
+        XCTAssertTrue(text("Help and contact").exists)
         tap("Privacy and terms")
         keep("18c-privacy")
         tap("Close")

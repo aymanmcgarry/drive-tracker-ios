@@ -61,7 +61,7 @@ struct SettingsScreen: View {
                     tapRow("Restore purchase") {
                         Task { message = await model.purchases.restore() ? "Your older drives are open." : "No purchase was found for this Apple Account." }
                     }
-                    if let email = AppInfo.supportEmail { tapRow("Help and contact") { openURL(URL(string: "mailto:\(email)")!) } }
+                    tapRow("Help and contact") { openURL(AppInfo.helpURL) }
                     tapRow("Privacy and terms") { sheet = .privacy }
                     Button { isDeleting = true } label: { Text("Delete everything").font(.road(18, .bold)).foregroundStyle(Color(red: 0.77, green: 0.13, blue: 0.06)).frame(maxWidth: .infinity, minHeight: 56, alignment: .leading) }
                 }
@@ -175,7 +175,11 @@ struct PrivacyScreen: View {
                 Text("Purchases are handled by Apple. We don’t see your name or your card.")
                 Text("There are no ads and no trackers.")
                 Text("Opening your older drives is one payment. It is not a subscription, and nothing renews.")
-                Link("Terms of use", destination: AppInfo.termsURL).font(.road(18)).foregroundStyle(Color.signBlue)
+                VStack(alignment: .leading, spacing: 0) {
+                    Link("Full privacy policy", destination: AppInfo.privacyURL).frame(minHeight: 44)
+                    Link("Terms of use", destination: AppInfo.termsURL).frame(minHeight: 44)
+                }
+                .font(.road(18)).foregroundStyle(Color.signBlue)
                 Text("The example drive on the first screen is made up. Its road data is © OpenStreetMap contributors. Letters: Overpass, SIL Open Font License.").font(.road(15, .semibold)).foregroundStyle(Color.quiet)
             }
             .font(.road(18, .semibold)).lineSpacing(3)
