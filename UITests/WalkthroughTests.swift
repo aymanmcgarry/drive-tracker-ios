@@ -1,0 +1,183 @@
+import CoreLocation
+import StoreKitTest
+import XCTest
+
+/// Walks through the app like a person and keeps a picture of every step.
+final class WalkthroughTests: XCTestCase {
+    private var app: XCUIApplication!
+    private var store: SKTestSession!
+    private let phone = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+
+    override func setUpWithError() throws {
+        continueAfterFailure = false
+        store = try SKTestSession(configurationFileNamed: "Roadprint")
+        store.resetToDefaultState()
+        store.clearTransactions()
+        store.disableDialogs = true
+        app = XCUIApplication()
+    }
+
+    private func open(_ arguments: String...) {
+        app.launchArguments = arguments
+        app.launch()
+    }
+
+    private func keep(_ name: String, after wait: TimeInterval = 1.5) {
+        Thread.sleep(forTimeInterval: wait)
+        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        shot.name = "screen-\(name)"
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+
+    private func tap(_ name: String) {
+        let button = app.buttons[name].firstMatch
+        XCTAssertTrue(button.waitForExistence(timeout: 10), "no \(name) button")
+        button.tap()
+    }
+
+    private func text(_ part: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", part)).firstMatch
+    }
+
+    /// Moves the phone along a real road, one reading a second.
+    private func move(_ range: ClosedRange<Int>) {
+        for step in range {
+            let share = Double(step) / 60
+            let spot = CLLocationCoordinate2D(latitude: 37.8078 + 0.0262 * share, longitude: -122.4750 - 0.0050 * share)
+            XCUIDevice.shared.location = XCUILocation(location: CLLocation(coordinate: spot, altitude: 0, horizontalAccuracy: 5, verticalAccuracy: 5, course: 350, speed: 28, timestamp: Date()))
+            Thread.sleep(forTimeInterval: 1)
+        }
+    }
+
+    /// The whole thing for real: permission, GPS, a locked phone, ending, renaming, sharing.
+    func testARealDrive() {
+        app.resetAuthorizationStatus(for: .location)
+        move(0...0)
+        open("-freshStart")
+        XCTAssertTrue(app.buttons["Start a drive"].waitForExistence(timeout: 20))
+        keep("01-first-open", after: 4)
+        tap("Start a drive")
+        XCTAssertTrue(phone.buttons["Allow While Using App"].waitForExistence(timeout: 10))
+        keep("02-allow-location")
+        phone.buttons["Allow While Using App"].tap()
+        XCTAssertTrue(app.buttons["End drive"].waitForExistence(timeout: 10))
+        move(1...2)
+        keep("04-recording", after: 2)
+        move(3...14)
+        keep("06-on-the-way")
+
+        // The phone is locked for part of the drive. It has to keep counting.
+        let before = Double(app.staticTexts.allElementsBoundByIndex.compactMap { Double($0.label) }.first ?? 0)
+        XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton"))
+        move(15...34)
+        XCUIDevice.shared.press(.home)
+        keep("05-phone-locked", after: 2)
+        phone.swipeUp()
+        app.activate()
+        XCTAssertTrue(app.buttons["End drive"].waitForExistence(timeout: 10))
+        keep("06b-after-unlocking")
+        move(35...40)
+        tap("End drive")
+        XCTAssertTrue(app.buttons["End and save"].waitForExistence(timeout: 5))
+        XCTAssertTrue(text("miles,").exists)
+        keep("07-end")
+        tap("End and save")
+        XCTAssertTrue(app.buttons["Share this drive"].waitForExistence(timeout: 10))
+        keep("09-saved", after: 5)
+        // 40 of the 60 steps is about 1.2 miles. Losing the locked part would leave far less.
+        let miles = app.staticTexts.allElementsBoundByIndex.compactMap { label in label.label.hasPrefix("Miles") ? Double(label.label.split(separator: " ").last!.trimmingCharacters(in: .letters)) : nil }.first
+        XCTAssertGreaterThan(miles ?? 0, 0.9, "before locking: \(before)")
+
+        tap("Rename")
+        XCTAssertTrue(app.textFields["Drive name"].waitForExistence(timeout: 5))
+        keep("10-rename")
+        app.textFields["Drive name"].typeText(" home")
+        tap("Save")
+        tap("Done")
+        XCTAssertTrue(app.descendants(matching: .any)["card"].firstMatch.waitForExistence(timeout: 5))
+        keep("12a-first-drive-on-the-map", after: 3)
+        app.descendants(matching: .any)["card"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Got it"].waitForExistence(timeout: 5))
+        keep("13-lock-screen-button")
+    }
+
+    func testSayingNoToLocation() {
+        app.resetAuthorizationStatus(for: .location)
+        open("-freshStart")
+        tap("Start a drive")
+        XCTAssertTrue(phone.buttons["Don’t Allow"].waitForExistence(timeout: 10))
+        phone.buttons["Don’t Allow"].tap()
+        XCTAssertTrue(app.buttons["Open Settings"].waitForExistence(timeout: 10))
+        keep("03-location-off", after: 3)
+        tap("Look around first")
+        XCTAssertTrue(app.buttons["Start a drive"].waitForExistence(timeout: 5))
+        keep("03b-look-around", after: 3)
+    }
+
+    func testSavedByItself() {
+        open("-freshStart", "-parked")
+        XCTAssertTrue(app.buttons["Keep going"].waitForExistence(timeout: 20))
+        keep("08-saved-for-you", after: 4)
+        tap("Looks right")
+        XCTAssertTrue(app.buttons["Start a drive"].waitForExistence(timeout: 5))
+        open("-freshStart", "-cutOff")
+        XCTAssertTrue(app.buttons["Looks right"].waitForExistence(timeout: 20))
+        keep("08b-cut-off", after: 3)
+    }
+
+    func testTenDrivesAndSharing() {
+        open("-demo", "10")
+        XCTAssertTrue(text("10 drives").waitForExistence(timeout: 20))
+        keep("12-your-map", after: 5)
+        text("Mount Tamalpais").tap()
+        XCTAssertTrue(app.buttons["Delete"].waitForExistence(timeout: 5))
+        keep("14-old-drive", after: 4)
+        tap("Share")
+        XCTAssertTrue(text("Picture of").waitForExistence(timeout: 30))
+        keep("11-share")
+        tap("Red")
+        app.switches.firstMatch.switches.firstMatch.tap()
+        XCTAssertTrue(text("Picture of").waitForExistence(timeout: 30))
+        keep("11b-share-red-with-ends", after: 3)
+        tap("Close")
+        tap("Delete")
+        app.alerts.buttons["Delete"].tap()
+        XCTAssertTrue(text("9 drives").waitForExistence(timeout: 5))
+    }
+
+    func testFromTheEleventhDriveToTheWholeMap() {
+        open("-demo", "11")
+        XCTAssertTrue(text("turned gray").waitForExistence(timeout: 20))
+        keep("15-eleventh-drive", after: 5)
+        open("-demo", "21")
+        XCTAssertTrue(text("11 older drives").waitForExistence(timeout: 20))
+        keep("15b-more-gray", after: 4)
+        app.descendants(matching: .any)["card"].firstMatch.tap()
+        XCTAssertTrue(text("Open my whole map, $14.99").waitForExistence(timeout: 15))
+        keep("16-paid-screen")
+        text("$34.99 once").tap()
+        XCTAssertTrue(text("Open my whole map, $34.99").waitForExistence(timeout: 5))
+        keep("16b-paid-once")
+        text("$14.99 a year").tap()
+        text("Open my whole map, $14.99").tap()
+        XCTAssertTrue(text("All 21 drives are open").waitForExistence(timeout: 20))
+        keep("17-every-road-green", after: 4)
+        tap("Settings")
+        XCTAssertTrue(text("Tap to manage your yearly plan").waitForExistence(timeout: 5))
+        keep("18b-settings-paid")
+    }
+
+    func testSettings() {
+        open("-demo", "21")
+        tap("Settings")
+        XCTAssertTrue(text("Export all drives, free").waitForExistence(timeout: 10))
+        keep("18-settings")
+        tap("Privacy and terms")
+        keep("18c-privacy")
+        tap("Close")
+        tap("Delete everything")
+        app.alerts.buttons["Delete everything"].tap()
+        XCTAssertTrue(text("No account").waitForExistence(timeout: 5))
+    }
+}

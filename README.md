@@ -2,7 +2,19 @@
 
 Working name: Roadprint. Press one button, drive, and the route is drawn on a map of everywhere the car has been.
 
-**State:** price ($14.99 a year or $34.99 once) and look 4 "Road signs" approved. No app code until the logo and steps are approved.
+**State:** being built. Look 4 "Road signs", logo D, the 18 steps and the price ($14.99 a year or $34.99 once) are approved. Not on the App Store, and not yet tried in a real car.
+
+## How it is put together
+
+- `Core/`: the rules, with nothing from Apple's screens in them. Test them anywhere: `swift test`
+- `Roadprint/`: the app (SwiftUI, iOS 18 and later). `Recording/Recorder.swift` listens to the GPS
+- `Widgets/`: the miles on the Lock Screen and the Lock Screen button
+- `project.yml`: the Xcode project is made from this with `xcodegen generate`
+- Mac check: Actions, Check, Run workflow. By hand only. Results land on the `check-results` branch
+- Test launches: `-freshStart`, `-demo 21`, `-parked`, `-cutOff` (debug builds only)
+- Purchases: `roadprint.map.yearly` and `roadprint.map.once`
+
+## Design
 
 - Plan: https://claude.ai/artifact/AqMj5qukhZpeCD4qBFbeGf
 - Design page: https://claude.ai/artifact/1MZLAS68mKCmm9QBpe3sEy

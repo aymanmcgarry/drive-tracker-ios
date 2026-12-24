@@ -1,0 +1,22 @@
+import AppIntents
+import Observation
+
+/// The Lock Screen button. It opens the app, and the app starts recording.
+struct StartDriveIntent: AppIntent {
+    static let title: LocalizedStringResource = "Start a drive"
+    static let description = IntentDescription("Opens Roadprint and starts recording.")
+    static let openAppWhenRun = true
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        StartRequest.shared.isWaiting = true
+        return .result()
+    }
+}
+
+@MainActor
+@Observable
+final class StartRequest {
+    static let shared = StartRequest()
+    var isWaiting = false
+}

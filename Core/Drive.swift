@@ -1,0 +1,98 @@
+import Foundation
+
+/// A finished drive, as it is kept on the phone.
+struct Drive: Codable, Identifiable, Equatable, Hashable {
+    var id = UUID()
+    var name: String
+    /// True until the places along the way have been looked up, which needs internet.
+    var needsName = false
+    var start: Date
+    var end: Date
+    var meters: Double
+    var line: String
+    /// Which sign color the drive has in the list.
+    var color: Int
+
+    var path: [Spot] { Path.decode(line) }
+    var seconds: TimeInterval { max(0, end.timeIntervalSince(start)) }
+    var metersPerSecond: Double { seconds > 0 ? meters / seconds : 0 }
+
+    init(id: UUID = UUID(), name: String, needsName: Bool = false, start: Date, end: Date, meters: Double, path: [Spot], color: Int) {
+        self.id = id
+        self.name = name
+        self.needsName = needsName
+        self.start = start
+        self.end = end
+        self.meters = meters
+        self.line = Path.encode(Path.simplify(path, tolerance: 3))
+        self.color = color
+    }
+
+    init(_ tracker: DriveTracker, end: Date, color: Int, calendar: Calendar = .current) {
+        self.init(name: DriveName.plain(tracker.started, calendar: calendar), needsName: true, start: tracker.started,
+                  end: max(end, tracker.lastTime), meters: tracker.meters, path: tracker.points.map(\.spot), color: color)
+    }
+}
+
+/// What free opens: the latest ten drives. Older ones stay saved and turn gray.
+struct DriveList: Equatable {
+    static let freeDrives = 10
+
+    /// Newest first.
+    private(set) var drives: [Drive]
+    var isPaid: Bool
+
+    init(_ drives: [Drive], isPaid: Bool) {
+        self.drives = drives.sorted { $0.start > $1.start }
+        self.isPaid = isPaid
+    }
+
+    var open: [Drive] { isPaid ? drives : Array(drives.prefix(Self.freeDrives)) }
+    var gray: [Drive] { isPaid ? [] : Array(drives.dropFirst(Self.freeDrives)) }
+    var meters: Double { drives.reduce(0) { $0 + $1.meters } }
+
+    func isGray(_ drive: Drive) -> Bool { gray.contains { $0.id == drive.id } }
+
+    mutating func put(_ drive: Drive) {
+        drives.removeAll { $0.id == drive.id }
+        drives.append(drive)
+        drives.sort { $0.start > $1.start }
+    }
+
+    mutating func remove(_ id: UUID) { drives.removeAll { $0.id == id } }
+}
+
+enum DriveName {
+    /// Used until there is internet to look up places, like "Saturday morning drive".
+    static func plain(_ date: Date, calendar: Calendar = .current) -> String {
+        let day = calendar.weekdaySymbols[calendar.component(.weekday, from: date) - 1]
+        let part: String
+        switch calendar.component(.hour, from: date) {
+        case 4..<12: part = "morning"
+        case 12..<17: part = "afternoon"
+        case 17..<21: part = "evening"
+        default: part = "night"
+        }
+        return "\(day) \(part) drive"
+    }
+
+    /// The three spots worth looking up: start, the farthest point from it, and the end.
+    static func spots(_ path: [Spot]) -> (start: Spot, far: Spot, end: Spot)? {
+        guard let start = path.first, let end = path.last,
+              let far = path.max(by: { start.meters(to: $0) < start.meters(to: $1) }) else { return nil }
+        return (start, far, end)
+    }
+
+    static func from(start: String?, far: String?, end: String?, isLoop: Bool) -> String? {
+        if isLoop { return (far ?? end).map { "\($0) loop" } }
+        guard let end else { return nil }
+        guard let start, start != end else { return "Around \(end)" }
+        return "\(start) to \(end)"
+    }
+
+    static func isLoop(_ path: [Spot]) -> Bool {
+        guard let ends = spots(path) else { return false }
+        let gap = ends.start.meters(to: ends.end)
+        return gap < 1600 && ends.start.meters(to: ends.far) > gap * 2
+    }
+}

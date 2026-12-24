@@ -1,0 +1,145 @@
+import SwiftUI
+
+/// The map of every drive, with the list underneath.
+struct HomeScreen: View {
+    enum Sheet: Identifiable {
+        case drive(UUID), paywall, settings, lockScreen
+
+        var id: String {
+            switch self {
+            case .drive(let id): id.uuidString
+            case .paywall: "paywall"
+            case .settings: "settings"
+            case .lockScreen: "lockScreen"
+            }
+        }
+    }
+
+    @Environment(Model.self) private var model
+    @State private var sheet: Sheet?
+    /// Lines are worked out only when the drives change.
+    @State private var lines: [RoadMap.Line] = []
+
+    var body: some View {
+        let list = model.list, distance = model.preferences.distance
+        VStack(spacing: 0) {
+            RoadMap(lines: lines.isEmpty && list.drives.isEmpty ? [ExampleDrive.line] : lines, isThick: list.drives.count < 2) { open($0) }
+                .frame(minHeight: 180, maxHeight: .infinity)
+                .ignoresSafeArea(edges: .top)
+                .overlay(alignment: .top) {
+                    HStack(alignment: .top) {
+                        Sign(color: .signGreen, radius: 15) {
+                            VStack(alignment: .leading, spacing: 0) {
+                                Text("\(distance.number(list.meters)) \(distance.word)").font(.road(28))
+                                Text(list.drives.count == 1 ? "1 drive" : "\(list.drives.count) drives").font(.road(17, .bold))
+                            }
+                            .lineLimit(1).padding(.leading, 6).padding(.trailing, 26).padding(.vertical, 3)
+                        }
+                        .accessibilityElement(children: .combine)
+                        Spacer()
+                        CornerButton(symbol: "slider.horizontal.3", name: "Settings") { sheet = .settings }.padding(.top, 8)
+                    }
+                    .padding(.horizontal, 18).padding(.top, 8)
+                }
+            VStack(spacing: 0) {
+                ScrollView {
+                    LazyVStack(spacing: 7) {
+                        cards(list)
+                        ForEach(list.drives) { drive in
+                            DriveRow(drive: drive, isGray: list.isGray(drive), distance: distance) { open(drive.id) }
+                        }
+                        if list.drives.isEmpty {
+                            Text("This is an example. Your own drives will show here.").note(.quiet).multilineTextAlignment(.center).padding(.vertical, 26)
+                        }
+                    }
+                    .padding(.top, 8).padding(.bottom, 4)
+                }
+                .scrollBounceBehavior(.basedOnSize)
+                .frame(height: list.drives.isEmpty ? 110 : 222)
+                Button("Start a drive") { model.recorder.start() }.buttonStyle(.road).padding(.top, 8).padding(.bottom, 12)
+            }
+            .padding(.horizontal, 18)
+            .background(.white)
+            .layoutPriority(1)
+        }
+        .foregroundStyle(Color.ink)
+        .background(.white)
+        .sheet(item: $sheet) { sheet in
+            switch sheet {
+            case .drive(let id): DriveScreen(id: id)
+            case .paywall: PayScreen()
+            case .settings: SettingsScreen()
+            case .lockScreen: LockScreenTip()
+            }
+        }
+        .onAppear(perform: draw)
+        .onChange(of: list) { draw() }
+    }
+
+    /// At most one card, the most useful one.
+    @ViewBuilder
+    private func cards(_ list: DriveList) -> some View {
+        if model.justPaid {
+            card("All \(list.drives.count) drives are open", symbol: "checkmark") { model.closePaidNote() }
+        } else if let newest = list.gray.first, newest.id.uuidString != model.preferences.knownGray {
+            card(list.gray.count == 1 ? "\(newest.name) turned gray. It’s saved, but free opens your latest 10." : "\(list.gray.count) older drives are gray. They’re saved, but free opens your latest 10.", symbol: "road.lanes") {
+                model.preferences.knownGray = newest.id.uuidString
+                sheet = .paywall
+            }
+        } else if !list.drives.isEmpty, !model.preferences.closedLockScreenTip {
+            card("Start with one press. Add the Lock Screen button.", symbol: "lock.fill") {
+                model.preferences.closedLockScreenTip = true
+                sheet = .lockScreen
+            }
+        }
+    }
+
+    private func card(_ text: String, symbol: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 12) {
+                Image(systemName: symbol).font(.system(size: 20, weight: .bold)).frame(width: 30)
+                Text(text).font(.road(16.5, .bold)).multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
+                Image(systemName: symbol == "checkmark" ? "xmark" : "chevron.right").font(.system(size: 14, weight: .bold))
+            }
+            .padding(.horizontal, 14).padding(.vertical, 12).frame(minHeight: 60)
+            .background(Color.signYellow, in: .rect(cornerRadius: 13))
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("card")
+    }
+
+    private func open(_ id: UUID) {
+        guard let drive = model.drive(id) else { return }
+        sheet = model.list.isGray(drive) ? .paywall : .drive(id)
+    }
+
+    private func draw() {
+        let list = model.list
+        // The whole map is seen from far away, so small bends can go.
+        lines = list.drives.map { .init(id: $0.id, path: Path.simplify($0.path, tolerance: 12), isGray: list.isGray($0)) }
+    }
+}
+
+struct DriveRow: View {
+    var drive: Drive
+    var isGray: Bool
+    var distance: Distance
+    var action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Sign(color: isGray ? .signGray : drive.signColor, radius: 13, line: 2.5) {
+                HStack(spacing: 10) {
+                    Text(drive.name).frame(maxWidth: .infinity, alignment: .leading)
+                    if isGray { Image(systemName: "lock.fill").font(.system(size: 14, weight: .bold)) }
+                    Text("\(distance.number(drive.meters)) \(distance.short)").monospacedDigit().layoutPriority(1)
+                }
+                .font(.road(20)).lineLimit(1).minimumScaleFactor(0.7)
+                .padding(.horizontal, 9).frame(minHeight: 46)
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityHint(isGray ? "Saved. Opens with the whole map" : "Opens this drive")
+    }
+}

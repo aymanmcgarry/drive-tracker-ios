@@ -1,0 +1,166 @@
+import CoreLocation
+import Observation
+import UIKit
+
+/// Listens to the GPS while a drive is on, also with the phone locked, and hands over the finished drive.
+@MainActor
+@Observable
+final class Recorder: NSObject {
+    enum Problem: Equatable { case off, notPrecise }
+
+    private(set) var tracker: DriveTracker?
+    var problem: Problem?
+    var isRecording: Bool { tracker != nil }
+
+    @ObservationIgnored var onFinish: (DriveTracker, Date, Model.SavedBy) -> Void = { _, _, _ in }
+    @ObservationIgnored var distance: () -> Distance = { .miles }
+    @ObservationIgnored var now: () -> Date = { Date() }
+
+    @ObservationIgnored private let files: DriveFiles
+    @ObservationIgnored private let manager = CLLocationManager()
+    @ObservationIgnored private let live = LiveMiles()
+    @ObservationIgnored private var wantsToStart = false
+    @ObservationIgnored private var clock: Timer?
+
+    init(files: DriveFiles) {
+        self.files = files
+        super.init()
+        manager.delegate = self
+        manager.activityType = .automotiveNavigation
+        manager.desiredAccuracy = kCLLocationAccuracyBest
+        manager.distanceFilter = 8
+        manager.pausesLocationUpdatesAutomatically = false
+    }
+
+    // MARK: Start and end
+
+    /// Asks for location the first time, then starts.
+    func start() {
+        guard !isRecording else { return }
+        wantsToStart = true
+        proceed()
+    }
+
+    private func proceed() {
+        guard wantsToStart else { return }
+        switch manager.authorizationStatus {
+        case .notDetermined: manager.requestWhenInUseAuthorization()
+        case .denied, .restricted: stopAsking(.off)
+        default:
+            if manager.accuracyAuthorization == .fullAccuracy { return begin(DriveTracker(started: now())) }
+            manager.requestTemporaryFullAccuracyAuthorization(withPurposeKey: "Draw") { [weak self] _ in
+                Task { @MainActor in
+                    guard let self, self.wantsToStart else { return }
+                    if self.manager.accuracyAuthorization == .fullAccuracy { self.begin(DriveTracker(started: self.now())) } else { self.stopAsking(.notPrecise) }
+                }
+            }
+        }
+    }
+
+    private func stopAsking(_ problem: Problem) {
+        wantsToStart = false
+        self.problem = problem
+    }
+
+    private func begin(_ tracker: DriveTracker) {
+        wantsToStart = false
+        problem = nil
+        self.tracker = tracker
+        try? files.beginCurrent(tracker)
+        listen()
+        live.begin(tracker, distance())
+    }
+
+    private func listen() {
+        // Only allowed with the location background mode, which the app declares.
+        manager.allowsBackgroundLocationUpdates = true
+        manager.showsBackgroundLocationIndicator = true
+        manager.startUpdatingLocation()
+        clock?.invalidate()
+        clock = .scheduledTimer(withTimeInterval: 30, repeats: true) { [weak self] _ in
+            Task { @MainActor in self?.checkParked() }
+        }
+    }
+
+    func end() {
+        guard let tracker else { return }
+        // Someone who ends the drive a while after parking shouldn't have that time counted.
+        let sat = now().timeIntervalSince(tracker.lastTime)
+        finish(tracker, end: sat < DriveTracker.parkingTime ? now() : tracker.lastTime, by: .you)
+    }
+
+    func throwAway() {
+        stop()
+        files.dropCurrent()
+    }
+
+    func checkParked() {
+        guard let tracker, tracker.hasParked(at: now()) else { return }
+        let ended = tracker.endedWhereParked()
+        finish(ended, end: ended.lastTime, by: .parked)
+    }
+
+    private func finish(_ tracker: DriveTracker, end: Date, by: Model.SavedBy) {
+        stop()
+        onFinish(tracker, end, by)
+    }
+
+    private func stop() {
+        manager.stopUpdatingLocation()
+        manager.allowsBackgroundLocationUpdates = false
+        clock?.invalidate()
+        clock = nil
+        tracker = nil
+        live.end()
+    }
+
+    // MARK: Carrying on
+
+    func carryOn(_ old: DriveTracker) {
+        begin(DriveTracker(started: old.started, points: old.points, now: now()))
+    }
+
+    /// After a crash or an empty battery: carry on if it was just now, otherwise save what there is.
+    func recover() {
+        guard let old = files.readCurrent() else { return live.clearLeftovers() }
+        let tracker = DriveTracker(started: old.started, points: old.points)
+        let allowed = [.authorizedWhenInUse, .authorizedAlways].contains(manager.authorizationStatus)
+        if allowed, !tracker.hasParked(at: now()) {
+            live.clearLeftovers()
+            begin(tracker)
+        } else {
+            live.clearLeftovers()
+            let ended = tracker.endedWhereParked()
+            onFinish(ended, ended.lastTime, .interrupted)
+        }
+    }
+
+    func take(_ fix: Fix) {
+        guard var tracker else { return }
+        guard let point = tracker.take(fix) else { return checkParked() }
+        self.tracker = tracker
+        try? files.addToCurrent(point)
+        live.update(tracker, distance())
+        checkParked()
+    }
+}
+
+extension Recorder: CLLocationManagerDelegate {
+    nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        Task { @MainActor in
+            if [.authorizedWhenInUse, .authorizedAlways].contains(self.manager.authorizationStatus), self.problem == .off { self.problem = nil }
+            if self.manager.authorizationStatus != .notDetermined { self.proceed() }
+        }
+    }
+
+    nonisolated func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        let fixes = locations.map {
+            Fix(spot: Spot(latitude: $0.coordinate.latitude, longitude: $0.coordinate.longitude), time: $0.timestamp,
+                accuracy: $0.horizontalAccuracy, speed: $0.speed >= 0 ? $0.speed : nil)
+        }
+        Task { @MainActor in fixes.forEach(self.take) }
+    }
+
+    /// Losing the signal for a moment is normal. The phone keeps trying.
+    nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {}
+}

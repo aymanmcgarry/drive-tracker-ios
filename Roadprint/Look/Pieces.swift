@@ -1,0 +1,126 @@
+import SwiftUI
+
+/// The big buttons.
+struct RoadButton: ButtonStyle {
+    var color: Color = .signYellow
+    var text: Color = .ink
+    var height: CGFloat = 58
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.road(height > 60 ? 21 : 19))
+            .lineLimit(1).minimumScaleFactor(0.7)
+            .foregroundStyle(text)
+            .padding(.horizontal, 12)
+            .frame(maxWidth: .infinity, minHeight: height)
+            .background(color, in: .rect(cornerRadius: 14))
+            .opacity(configuration.isPressed ? 0.8 : 1)
+            .contentShape(.rect)
+    }
+}
+
+extension ButtonStyle where Self == RoadButton {
+    static var road: RoadButton { .init() }
+    static func road(_ color: Color, _ text: Color, height: CGFloat = 58) -> RoadButton { .init(color: color, text: text, height: height) }
+}
+
+/// The small square buttons in the corners.
+struct CornerButton: View {
+    var symbol: String
+    var name: LocalizedStringKey
+    var color: Color = .white
+    var ink: Color = .ink
+    var action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: symbol).font(.system(size: 18, weight: .bold)).foregroundStyle(ink)
+                .frame(width: 44, height: 44)
+                .background(color, in: .rect(cornerRadius: 12))
+                .shadow(color: .black.opacity(color == .white ? 0.14 : 0), radius: 6, y: 3)
+        }
+        .accessibilityLabel(name)
+    }
+}
+
+/// Miles, hours and speed, like the distances on a highway sign.
+struct NumberSign: View {
+    var rows: [(String, String)]
+
+    var body: some View {
+        Sign(color: .signGreen) {
+            VStack(spacing: 8) {
+                ForEach(rows, id: \.0) { name, number in
+                    HStack {
+                        Text(name)
+                        Spacer()
+                        Text(number).monospacedDigit()
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+            }
+            .font(.road(25, .bold)).lineLimit(1).minimumScaleFactor(0.7)
+            .padding(.horizontal, 14).padding(.vertical, 13)
+        }
+    }
+}
+
+/// A brown sign with a drive's name, like the ones that point to parks.
+struct NameSign: View {
+    var name: String
+    var note: LocalizedStringKey?
+
+    var body: some View {
+        Sign(color: .signBrown) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(name).font(.road(31)).lineLimit(note == nil ? 2 : 1).minimumScaleFactor(0.55)
+                if let note { Text(note).font(.road(16.5, .semibold)).fixedSize(horizontal: false, vertical: true) }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 11).padding(.vertical, 12)
+        }
+    }
+}
+
+/// A map on top and signs below, with the first sign lapping over the map.
+struct MapAndSigns<Below: View>: View {
+    var map: RoadMap
+    var lap: CGFloat = 40
+    @ViewBuilder var below: Below
+
+    var body: some View {
+        VStack(spacing: 0) {
+            lapped.frame(minHeight: 150, maxHeight: .infinity).ignoresSafeArea(edges: .top)
+            VStack(alignment: .leading, spacing: 0) { below }
+                .padding(.horizontal, 18).padding(.bottom, 12)
+                .padding(.top, -lap)
+                .layoutPriority(1)
+        }
+        .foregroundStyle(Color.ink)
+        .background(.white)
+    }
+
+    private var lapped: some View {
+        var map = map
+        map.coveredBottom = lap + 4
+        return map
+    }
+}
+
+extension View {
+    /// The one-line notes under signs.
+    func note(_ color: Color = .ink) -> some View {
+        font(.road(17, .semibold)).foregroundStyle(color).padding(.horizontal, 6).fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+extension Drive {
+    func rows(_ distance: Distance, withSpeed: Bool = true) -> [(String, String)] {
+        let rows = [(distance == .miles ? "Miles" : "Kilometers", distance.number(meters)), ("Hours", Clock.hours(seconds))]
+        return withSpeed ? rows + [("Average \(distance.speedWord)", distance.speed(metersPerSecond))] : rows
+    }
+
+    var day: String { start.formatted(.dateTime.weekday(.wide).month(.wide).day()) }
+    var signColor: Color { [.signGreen, .signBrown, .signBlue][abs(color) % 3] }
+    var mapLine: RoadMap.Line { .init(id: id, path: path) }
+}

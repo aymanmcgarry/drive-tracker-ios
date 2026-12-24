@@ -1,0 +1,145 @@
+import CoreLocation
+import Observation
+import SwiftUI
+
+/// Everything the screens show: the drives, the recording and the purchase.
+@MainActor
+@Observable
+final class Model {
+    enum SavedBy: Equatable {
+        case you, parked, interrupted
+    }
+
+    struct Saved: Equatable {
+        var id: UUID
+        var by: SavedBy
+    }
+
+    let preferences: Preferences
+    let purchases: Purchases
+    let recorder: Recorder
+    @ObservationIgnored let files: DriveFiles
+
+    private(set) var drives: [Drive] = []
+    /// The drive that was just finished, until the person closes it.
+    private(set) var saved: Saved?
+    private(set) var justPaid = false
+    var trouble: String?
+
+    /// Kept while "Keep going" can still be tapped.
+    @ObservationIgnored private var lastTracker: DriveTracker?
+    @ObservationIgnored private var isNaming = false
+
+    var list: DriveList { DriveList(drives, isPaid: purchases.isPaid) }
+
+    init(files: DriveFiles, preferences: Preferences, purchases: Purchases? = nil, recorder: Recorder? = nil) {
+        self.files = files
+        self.preferences = preferences
+        self.purchases = purchases ?? Purchases()
+        self.recorder = recorder ?? Recorder(files: files)
+        drives = files.load()
+        self.recorder.distance = { [preferences] in preferences.distance }
+        self.recorder.onFinish = { [weak self] tracker, end, by in self?.finish(tracker, end: end, by: by) }
+        self.recorder.recover()
+    }
+
+    // MARK: Drives
+
+    func drive(_ id: UUID) -> Drive? { drives.first { $0.id == id } }
+
+    private func finish(_ tracker: DriveTracker, end: Date, by: SavedBy) {
+        guard !tracker.isTooShort else { return files.dropCurrent() }
+        let drive = Drive(tracker, end: end, color: drives.count % 3)
+        guard keep(drive) else { return }
+        files.dropCurrent()
+        lastTracker = tracker
+        saved = Saved(id: drive.id, by: by)
+        Task { await nameDrives() }
+    }
+
+    /// "Keep going" after the app saved a drive on its own: the same drive carries on.
+    func keepGoing() {
+        guard let saved, let tracker = lastTracker else { return }
+        delete(saved.id)
+        self.saved = nil
+        lastTracker = nil
+        recorder.carryOn(tracker)
+    }
+
+    var canKeepGoing: Bool { lastTracker != nil }
+
+    func closeSaved() {
+        saved = nil
+        lastTracker = nil
+    }
+
+    func rename(_ id: UUID, to name: String) {
+        guard var drive = drive(id) else { return }
+        let clean = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !clean.isEmpty else { return }
+        drive.name = String(clean.prefix(40))
+        drive.needsName = false
+        keep(drive)
+    }
+
+    func delete(_ id: UUID) {
+        do {
+            try files.delete(id)
+            drives.removeAll { $0.id == id }
+        } catch { trouble = "This drive couldn’t be deleted. Try again in a moment." }
+    }
+
+    func deleteEverything() {
+        do {
+            try files.deleteEverything()
+            closeSaved()
+            preferences.lookedAround = false
+        } catch { trouble = "Some drives couldn’t be deleted. Try again in a moment." }
+        drives = files.load()
+    }
+
+    @discardableResult
+    private func keep(_ drive: Drive) -> Bool {
+        do { try files.save(drive) } catch {
+            trouble = "There is no room left on this iPhone to save the drive. Make some room, then open Roadprint again."
+            return false
+        }
+        var list = list
+        list.put(drive)
+        drives = list.drives
+        return true
+    }
+
+    /// Looks up the places a drive passed. Without internet the plain name stays and this tries again later.
+    func nameDrives() async {
+        guard !isNaming else { return }
+        isNaming = true
+        defer { isNaming = false }
+        for drive in list.drives.filter(\.needsName).prefix(5) {
+            guard let name = await PlaceNames.name(for: drive.path) else { return }
+            guard var fresh = self.drive(drive.id), fresh.needsName else { continue }
+            fresh.name = name
+            fresh.needsName = false
+            keep(fresh)
+        }
+    }
+
+    // MARK: Paying
+
+    func didPay() { justPaid = true }
+    func closePaidNote() { justPaid = false }
+
+    // MARK: Starting up
+
+    static func make() -> Model {
+        #if DEBUG
+        if let demo = Demo.model() { return demo }
+        #endif
+        let folder = URL.applicationSupportDirectory.appending(path: "Roadprint")
+        // Without its folder the app has nowhere to keep drives, and nothing else can work.
+        let files = try! DriveFiles(folder: folder)
+        // Drives have to be written while the phone is locked in a pocket.
+        try? FileManager.default.setAttributes([.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication], ofItemAtPath: folder.path)
+        return Model(files: files, preferences: Preferences())
+    }
+}
