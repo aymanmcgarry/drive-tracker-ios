@@ -19,6 +19,7 @@ def tg(): return f'<div style="width:54px;height:32px;border-radius:16px;backgro
 def mp4(n,tot,cnt,top,body): return P(m(n,top)+sign(18,64,200,86,G,T(tot,14,9,28,850,'#fff')+T(cnt,15,43,17,700,'#fff'),15)+sq('gear')+sq('gear',y=128).replace(ic('gear'),art)+f'<div class="a" style="left:0;right:0;top:{top}px;bottom:0;background:#fff;padding:7px 18px">{body}</div>')
 l4=L4()
 l4[3]=mp4('h21','286 miles','21 drives',516,ls(DR[:3],[G,BR,B])+bi('Start a drive',st='margin-top:12px'))  # look sheet shows the paid map
+l4[4]=ONE
 saved=l4[2]
 live4=f'<div class="a" style="left:14px;right:14px;top:584px;background:{B};border-radius:28px;padding:5px;color:#fff;font-family:Ovp"><div style="border:3px solid #fff;border-radius:23px;padding:14px 18px"><div class="f sb"><div class="f" style="gap:10px;font-weight:750;font-size:17px">{icon(LG,30)}Recording your drive</div><div style="font-size:17px;font-weight:700">41 min</div></div><div class="f sb" style="margin-top:10px"><div style="font-size:46px;font-weight:850;letter-spacing:-1.2px;line-height:1.1">19.8 miles</div>{glyph(smooth(RT["coast"],1000,3)[:331],54,"#fff",4,5)}</div></div></div>'
 def lk(b): return lock(b)
