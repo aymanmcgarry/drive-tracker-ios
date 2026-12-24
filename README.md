@@ -2,11 +2,11 @@
 
 Working name: Roadprint. Press one button, drive, and the route is drawn on a map of everywhere the car has been.
 
-**State:** designs only. No app code until the look, logo, price and plan are approved.
+**State:** price ($14.99 a year or $34.99 once) and look 4 "Road signs" approved. No app code until the logo and steps are approved.
 
 - Plan: https://claude.ai/artifact/AqMj5qukhZpeCD4qBFbeGf
 - Design page: https://claude.ai/artifact/1MZLAS68mKCmm9QBpe3sEy
-- `design/five-looks.jpg`, `design/five-logos.jpg`, `design/every-step.jpg`, `design/paywall.png`
+- `design/five-looks.jpg`, `design/five-logos.jpg`, `design/every-step-road-signs.jpg` (current), `design/paywall.png`
 - `design/logos/`: the five logos as SVG
 - `design/source/`: scripts that draw the mockups (their paths point at `/tmp/w`)
 
