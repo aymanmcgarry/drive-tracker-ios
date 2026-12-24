@@ -116,8 +116,8 @@ extension View {
 
 extension Drive {
     func rows(_ distance: Distance, withSpeed: Bool = true) -> [(String, String)] {
-        let rows = [(distance == .miles ? "Miles" : "Kilometers", distance.number(meters)), ("Hours", Clock.hours(seconds))]
-        return withSpeed ? rows + [("Average \(distance.speedWord)", distance.speed(metersPerSecond))] : rows
+        let rows = [(distance == .miles ? say("Miles") : say("Kilometers"), distance.number(meters)), (say("Hours"), Clock.hours(seconds))]
+        return withSpeed ? rows + [(say("Average \(distance.speedWord)"), distance.speed(metersPerSecond))] : rows
     }
 
     var day: String { start.formatted(.dateTime.weekday(.wide).month(.wide).day()) }

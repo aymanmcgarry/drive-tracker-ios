@@ -23,6 +23,7 @@ Working name: Roadprint. Press one button, drive, and the route is drawn on a ma
 
 ## Rules
 
+- Ready for translation: sentences made in code go through `say(…)` (`Core/Say.swift`), the rest are SwiftUI texts. Spanish (Mexico), Portuguese (Brazil) and Japanese come with the first real update.
 - No server, no account, no outside packages. Apple's built-in maps only.
 - "While Using" location only, never "Always". Never show or share top speed.
 - Mac builds are started by hand, a few at a time.

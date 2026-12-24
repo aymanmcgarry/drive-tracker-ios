@@ -4,9 +4,9 @@ enum Distance: String, CaseIterable {
     case miles, kilometers
 
     var meters: Double { self == .miles ? 1609.344 : 1000 }
-    var word: String { self == .miles ? "miles" : "km" }
-    var short: String { self == .miles ? "mi" : "km" }
-    var speedWord: String { self == .miles ? "mph" : "km/h" }
+    var word: String { self == .miles ? say("miles") : say("km") }
+    var short: String { self == .miles ? say("mi") : say("km") }
+    var speedWord: String { self == .miles ? say("mph") : say("km/h") }
 
     /// 19.8, or 286 from a hundred up.
     func number(_ length: Double, locale: Locale = .current) -> String {
@@ -29,7 +29,7 @@ enum Clock {
     /// 2 hours 14 minutes
     static func words(_ seconds: TimeInterval) -> String {
         let minutes = Int((seconds / 60).rounded()), h = minutes / 60, m = minutes % 60
-        let hours = h == 1 ? "1 hour" : "\(h) hours", rest = m == 1 ? "1 minute" : "\(m) minutes"
+        let hours = h == 1 ? say("1 hour") : say("\(h) hours"), rest = m == 1 ? say("1 minute") : say("\(m) minutes")
         if h == 0 { return rest }
         return m == 0 ? hours : "\(hours) \(rest)"
     }

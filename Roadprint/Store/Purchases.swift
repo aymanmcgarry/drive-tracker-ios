@@ -95,13 +95,13 @@ final class Purchases {
     func buy() async -> Ending {
         guard case .forSale(let product) = offer else { return .changedMind }
         guard let answer = try? await product.purchase() else {
-            return .note("The purchase didn’t go through. Try again in a moment.")
+            return .note(say("The purchase didn’t go through. Try again in a moment."))
         }
         if case .success(let receipt) = answer {
             await settle(receipt)
-            return isPaid ? .opened : .note("Apple couldn’t confirm this purchase. Your plan hasn’t started yet. Try Restore in a minute.")
+            return isPaid ? .opened : .note(say("Apple couldn’t confirm this purchase. Your plan hasn’t started yet. Try Restore in a minute."))
         }
-        if case .pending = answer { return .note("This purchase is waiting for approval. Your plan starts as soon as it comes through.") }
+        if case .pending = answer { return .note(say("This purchase is waiting for approval. Your plan starts as soon as it comes through.")) }
         return .changedMind
     }
 

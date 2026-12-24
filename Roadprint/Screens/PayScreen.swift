@@ -61,9 +61,9 @@ struct PayScreen: View {
 
     private var promise: String {
         switch model.list.gray.count {
-        case 0: "Free always opens your latest 10 drives. Older ones stay saved."
-        case 1: "Free always opens your latest 10 drives. Your older one stays saved."
-        case let gray: "Free always opens your latest 10 drives. Your \(gray) older ones stay saved."
+        case 0: say("Free always opens your latest 10 drives. Older ones stay saved.")
+        case 1: say("Free always opens your latest 10 drives. Your older one stays saved.")
+        case let gray: say("Free always opens your latest 10 drives. Your \(gray) older ones stay saved.")
         }
     }
 
@@ -109,29 +109,29 @@ struct PayScreen: View {
 
     private var olderTitle: String {
         switch model.list.gray.count {
-        case 0: "Every drive, however old"
-        case 1: "Your older drive"
-        case let gray: "Your \(gray) older drives"
+        case 0: say("Every drive, however old")
+        case 1: say("Your older drive")
+        case let gray: say("Your \(gray) older drives")
         }
     }
 
     private var olderNames: String {
         let gray = model.list.gray
-        if gray.isEmpty { return "Free opens your latest 10. The plan opens them all." }
+        if gray.isEmpty { return say("Free opens your latest 10. The plan opens them all.") }
         if gray.count <= 3 { return gray.map(\.name).formatted(.list(type: .and)) }
-        return "\(gray[0].name), \(gray[1].name) and \(gray.count - 2) more"
+        return say("\(gray[0].name), \(gray[1].name) and \(gray.count - 2) more")
     }
 
     /// Promises a new style every month only while there is one.
     private var posterTitle: String {
         let isRunning = PosterStyle.new(in: model.month) != nil || !PosterStyle.coming(after: model.month).isEmpty
-        return isRunning ? "A new road poster style every month" : "Road posters in \(PosterStyle.allCases.count) styles"
+        return isRunning ? say("A new road poster style every month") : say("Road posters in \(PosterStyle.allCases.count) styles")
     }
 
     private var posterNews: String {
-        if let new = PosterStyle.new(in: model.month) { return "Made from your own drives. New now: \(new.name)." }
-        if let next = PosterStyle.coming(after: model.month).first { return "Made from your own drives. \(next.name) comes in \(next.opens!.name)." }
-        return "Made from your own drives."
+        if let new = PosterStyle.new(in: model.month) { return say("Made from your own drives. New now: \(new.name).") }
+        if let next = PosterStyle.coming(after: model.month).first { return say("Made from your own drives. \(next.name) comes in \(next.opens!.name).") }
+        return say("Made from your own drives.")
     }
 
     private func paintPoster() {
@@ -156,7 +156,7 @@ struct PayScreen: View {
 
     private func restore() {
         Task {
-            if await model.purchases.restore() { finish() } else { message = "No running plan was found for this Apple Account." }
+            if await model.purchases.restore() { finish() } else { message = say("No running plan was found for this Apple Account.") }
         }
     }
 

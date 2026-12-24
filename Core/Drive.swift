@@ -70,14 +70,12 @@ enum DriveName {
     /// Used until there is internet to look up places, like "Saturday morning drive".
     static func plain(_ date: Date, calendar: Calendar = .current) -> String {
         let day = calendar.weekdaySymbols[calendar.component(.weekday, from: date) - 1]
-        let part: String
-        switch calendar.component(.hour, from: date) {
-        case 4..<12: part = "morning"
-        case 12..<17: part = "afternoon"
-        case 17..<21: part = "evening"
-        default: part = "night"
+        return switch calendar.component(.hour, from: date) {
+        case 4..<12: say("\(day) morning drive")
+        case 12..<17: say("\(day) afternoon drive")
+        case 17..<21: say("\(day) evening drive")
+        default: say("\(day) night drive")
         }
-        return "\(day) \(part) drive"
     }
 
     /// The three spots worth looking up: start, the farthest point from it, and the end.
@@ -88,10 +86,10 @@ enum DriveName {
     }
 
     static func from(start: String?, far: String?, end: String?, isLoop: Bool) -> String? {
-        if isLoop { return (far ?? end).map { "\($0) loop" } }
+        if isLoop { return (far ?? end).map { say("\($0) loop") } }
         guard let end else { return nil }
-        guard let start, start != end else { return "Around \(end)" }
-        return "\(start) to \(end)"
+        guard let start, start != end else { return say("Around \(end)") }
+        return say("\(start) to \(end)")
     }
 
     static func isLoop(_ path: [Spot]) -> Bool {

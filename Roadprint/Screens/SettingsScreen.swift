@@ -63,7 +63,7 @@ struct SettingsScreen: View {
                         ShareLink(item: export) { rowBody("Export all drives, free") { chevron } }.buttonStyle(.plain)
                     }
                     tapRow("Restore purchase") {
-                        Task { message = await model.purchases.restore() ? "Your plan is running. Your older drives are open." : "No running plan was found for this Apple Account." }
+                        Task { message = await model.purchases.restore() ? say("Your plan is running. Your older drives are open.") : say("No running plan was found for this Apple Account.") }
                     }
                     tapRow("Help and contact") { openURL(AppInfo.helpURL) }
                     tapRow("Privacy and terms") { sheet = .privacy }
@@ -100,10 +100,10 @@ struct SettingsScreen: View {
     private var planNote: String {
         func day(_ date: Date) -> String { date.formatted(.dateTime.month(.wide).day()) }
         return switch model.purchases.plan {
-        case .renews(let date): "Renews \(day(date))"
-        case .open(let date): "Open until \(day(date))"
-        case .paymentFailed: "Your payment didn’t go through. Tap to fix it."
-        case .none, .ended: "Free opens your latest 10 drives"
+        case .renews(let date): say("Renews \(day(date))")
+        case .open(let date): say("Open until \(day(date))")
+        case .paymentFailed: say("Your payment didn’t go through. Tap to fix it.")
+        case .none, .ended: say("Free opens your latest 10 drives")
         }
     }
 

@@ -93,7 +93,7 @@ final class Model {
         do {
             try files.delete(id)
             drives.removeAll { $0.id == id }
-        } catch { trouble = "This drive couldn’t be deleted. Try again in a moment." }
+        } catch { trouble = say("This drive couldn’t be deleted. Try again in a moment.") }
     }
 
     func deleteEverything() {
@@ -101,14 +101,14 @@ final class Model {
             try files.deleteEverything()
             closeSaved()
             preferences.lookedAround = false
-        } catch { trouble = "Some drives couldn’t be deleted. Try again in a moment." }
+        } catch { trouble = say("Some drives couldn’t be deleted. Try again in a moment.") }
         drives = files.load()
     }
 
     @discardableResult
     private func keep(_ drive: Drive) -> Bool {
         do { try files.save(drive) } catch {
-            trouble = "There is no room left on this iPhone to save the drive. Make some room, then open Roadprint again."
+            trouble = say("There is no room left on this iPhone to save the drive. Make some room, then open Roadprint again.")
             return false
         }
         var list = list

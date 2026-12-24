@@ -18,7 +18,7 @@ struct PosterContent {
     }
 
     var total: String { "\(distance.number(month.meters)) \(distance.word)" }
-    var count: String { month.drives.count == 1 ? "1 drive" : "\(month.drives.count) drives" }
+    var count: String { month.drives.count == 1 ? say("1 drive") : say("\(month.drives.count) drives") }
     var name: String { month.month.name }
     var year: String { String(month.month.year) }
 }
@@ -68,8 +68,8 @@ struct PosterPainter {
         text(content.year, 328, 71, 24, .white, .right, face: .bold)
         roads(.white, 4, CGRect(x: 42, y: 100, width: 276, height: 262))
         fill(.white, 32, 392, 296, 3)
-        let rows = [(content.distance == .miles ? "Miles" : "Kilometers", content.distance.number(content.month.meters)),
-                    ("Drives", String(content.month.drives.count)), ("Hours", Clock.hours(content.month.seconds))]
+        let rows = [(content.distance == .miles ? say("Miles") : say("Kilometers"), content.distance.number(content.month.meters)),
+                    (say("Drives"), String(content.month.drives.count)), (say("Hours"), Clock.hours(content.month.seconds))]
         for (index, row) in rows.enumerated() {
             let y = 434 + CGFloat(index) * 34
             text(row.0, 32, y, 30, .white, face: .bold)
@@ -84,7 +84,7 @@ struct PosterPainter {
         roads(shade(0x23262E), 10, place)
         roads(.signYellow, 1.8, place, dash: [7, 6])
         text(content.total, 24, 62, 42, .signYellow, within: 312)
-        text("after \(content.count)", 24, 88, 19, .white, face: .bold)
+        text(say("after \(content.count)"), 24, 88, 19, .white, face: .bold)
         text(content.name, 24, 496, 34, .white, within: 250)
         text(content.year, 24, 518, 16, shade(0xB9BDC6), face: .bold)
         logo(296, 478, 40)
@@ -156,7 +156,7 @@ struct PosterPainter {
         roads(.ink, 4, CGRect(x: 101, y: 157, width: 158, height: 158))
         text(content.name.uppercased(), 24, 456, 40, .ink, within: 240)
         text(content.year, 336, 455, 24, .ink, .right, face: .bold)
-        text("Road work done: \(content.total)", 24, 484, 19, .ink, within: 312, face: .bold)
+        text(say("Road work done: \(content.total)"), 24, 484, 19, .ink, within: 312, face: .bold)
     }
 
     private func sunset() {
@@ -172,7 +172,7 @@ struct PosterPainter {
         for (index, y) in [CGFloat(300), 322, 342, 359].enumerated() { fill(index == 0 ? shade(0xC93A4B) : dusk, 60, y, 240, 5 + CGFloat(index) * 1.5) }
         roads(night, 5, CGRect(x: 55, y: 72, width: 250, height: 250))
         text(content.name, 24, 436, 48, shade(0xFFD166), within: 312)
-        text("\(content.total) on the road", 24, 466, 20, sun, within: 312, face: .bold)
+        text(say("\(content.total) on the road"), 24, 466, 20, sun, within: 312, face: .bold)
         text(content.year, 24, 510, 18, shade(0xFFB347), face: .bold)
         logo(296, 480, 40)
     }
@@ -188,7 +188,7 @@ struct PosterPainter {
         }
         text(content.name, 24, 56, 40, .ink, within: 235)
         text(content.year, 336, 55, 22, .ink, .right, face: .bold)
-        text("\(content.total), one after another", 24, 84, 17, .ink, within: 312, face: .bold)
+        text(say("\(content.total), one after another"), 24, 84, 17, .ink, within: 312, face: .bold)
         // The longest drives get a sign each, with the distance of the whole month so far.
         let longest = Set(content.month.drives.sorted { $0.meters > $1.meters }.prefix(7).map(\.id))
         var sum = 0.0, signs: [(name: String, meters: Double)] = []

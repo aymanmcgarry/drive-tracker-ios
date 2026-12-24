@@ -9,13 +9,13 @@ enum PosterStyle: String, CaseIterable, Identifiable {
 
     var name: String {
         switch self {
-        case .guideSign: "Highway sign"
-        case .nightDrive: "Night drive"
-        case .trailBoard: "Trail board"
-        case .calendar: "Calendar"
-        case .roadWork: "Road work"
-        case .sunset: "Sunset"
-        case .mileposts: "Mileposts"
+        case .guideSign: say("Highway sign")
+        case .nightDrive: say("Night drive")
+        case .trailBoard: say("Trail board")
+        case .calendar: say("Calendar")
+        case .roadWork: say("Road work")
+        case .sunset: say("Sunset")
+        case .mileposts: say("Mileposts")
         }
     }
 

@@ -1,8 +1,10 @@
+import StoreKit
 import SwiftUI
 
 /// Right after a drive, whether the person ended it or the app did.
 struct SavedScreen: View {
     @Environment(Model.self) private var model
+    @Environment(\.requestReview) private var askForRating
     var drive: Drive
     var by: Model.SavedBy
     @State private var isSharing = false
@@ -22,9 +24,9 @@ struct SavedScreen: View {
                 }
                 .padding(.vertical, 6)
                 Button("Share this drive") { isSharing = true }.buttonStyle(.road)
-                Button("Done") { model.closeSaved() }.buttonStyle(.road(.white, .ink, height: 48)).padding(.top, 4)
+                Button("Done", action: done).buttonStyle(.road(.white, .ink, height: 48)).padding(.top, 4)
             } else {
-                NameSign(name: "Saved for you", note: by == .parked ? "You parked at \(time), so it ends there." : "Recording stopped at \(time).")
+                NameSign(name: say("Saved for you"), note: by == .parked ? "You parked at \(time), so it ends there." : "Recording stopped at \(time).")
                 NumberSign(rows: drive.rows(distance, withSpeed: false)).padding(.top, 8)
                 Text(by == .parked ? "The time you sat still is not counted." : "The app was closed, or the phone or its location was turned off.").note().padding(.vertical, 22)
                 HStack(spacing: 10) {
@@ -35,6 +37,12 @@ struct SavedScreen: View {
         }
         .sheet(isPresented: $isSharing) { ShareScreen(drive: drive) }
         .sheet(isPresented: $isRenaming) { RenameSheet(drive: drive) }
+    }
+
+    /// Apple's own rating question, after a drive that went well and never early on. Apple decides whether it really shows.
+    private func done() {
+        if [5, 25, 100].contains(model.drives.count) { askForRating() }
+        model.closeSaved()
     }
 
     private var time: String { drive.end.formatted(date: .omitted, time: .shortened) }

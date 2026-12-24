@@ -89,21 +89,21 @@ struct HomeScreen: View {
     @ViewBuilder
     private func cards(_ list: DriveList) -> some View {
         if model.justPaid {
-            card("All \(list.drives.count) drives are open", symbol: "checkmark") { model.closePaidNote() }
+            card(say("All \(list.drives.count) drives are open"), symbol: "checkmark") { model.closePaidNote() }
         } else if model.purchases.plan == .paymentFailed(stillOpen: false) {
-            card("Your payment didn’t go through, so older drives are gray. Tap to fix it.", symbol: "creditcard") { isManaging = true }
+            card(say("Your payment didn’t go through, so older drives are gray. Tap to fix it."), symbol: "creditcard") { isManaging = true }
         } else if model.planJustEnded {
-            card(list.gray.isEmpty ? "Your plan ended. All your drives are still saved." : "Your plan ended. Older drives are gray again, and still saved.", symbol: "road.lanes") {
+            card(list.gray.isEmpty ? say("Your plan ended. All your drives are still saved.") : say("Your plan ended. Older drives are gray again, and still saved."), symbol: "road.lanes") {
                 model.preferences.hadPlan = false
                 if !list.gray.isEmpty { sheet = .paywall }
             }
         } else if let newest = list.gray.first, newest.id.uuidString != model.preferences.knownGray {
-            card(list.gray.count == 1 ? "\(newest.name) turned gray. It’s saved, but free opens your latest\u{a0}10." : "\(list.gray.count) older drives are gray. They’re saved, but free opens your latest 10.", symbol: "road.lanes") {
+            card(list.gray.count == 1 ? say("\(newest.name) turned gray. It’s saved, but free opens your latest\u{a0}10.") : say("\(list.gray.count) older drives are gray. They’re saved, but free opens your latest 10."), symbol: "road.lanes") {
                 model.preferences.knownGray = newest.id.uuidString
                 sheet = .paywall
             }
         } else if !list.drives.isEmpty, !model.preferences.closedLockScreenTip {
-            card("Start with one press. Add the Lock Screen button.", symbol: "lock.fill") {
+            card(say("Start with one press. Add the Lock Screen button."), symbol: "lock.fill") {
                 model.preferences.closedLockScreenTip = true
                 sheet = .lockScreen
             }

@@ -95,16 +95,16 @@ struct PostersScreen: View {
 
     /// What is new and what comes next, by name.
     private var news: String {
-        if let new = PosterStyle.new(in: model.month) { return "New this month: \(new.name)" }
-        if let next = PosterStyle.coming(after: model.month).first { return "Coming in \(next.opens!.name): \(next.name)" }
-        return "Styles"
+        if let new = PosterStyle.new(in: model.month) { return say("New this month: \(new.name)") }
+        if let next = PosterStyle.coming(after: model.month).first { return say("Coming in \(next.opens!.name): \(next.name)") }
+        return say("Styles")
     }
 
     private var styles: some View {
         ScrollView(.horizontal) {
             HStack(alignment: .top, spacing: 12) {
                 ForEach(PosterStyle.open(in: model.month)) { item in
-                    Button { style = item } label: { tile(item, note: item == PosterStyle.new(in: model.month) ? "New" : " ") }
+                    Button { style = item } label: { tile(item, note: item == PosterStyle.new(in: model.month) ? say("New") : " ") }
                         .accessibilityLabel(item.name).accessibilityAddTraits(item == shown ? .isSelected : [])
                 }
                 ForEach(PosterStyle.coming(after: model.month)) { item in
