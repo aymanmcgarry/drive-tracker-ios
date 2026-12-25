@@ -5559,66 +5559,66 @@
         }
       }
     },
-    "Made from your own drives. The newest is %@.": {
+    "Made from your own drives.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "مصنوعة من رحلاتك أنت. الأحدث: ⁨%@⁩."
+            "value": "مصنوعة من رحلاتك أنت."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Aus deinen eigenen Fahrten gemacht. Neuester Stil: %@."
+            "value": "Aus deinen eigenen Fahrten gemacht."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Hecho con tus propios viajes. El más nuevo es %@."
+            "value": "Hecho con tus propios viajes."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Hecho con tus propios viajes. El más nuevo es %@."
+            "value": "Hecho con tus propios viajes."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Faite à partir de vos propres trajets. Le dernier style : %@."
+            "value": "Faite à partir de vos propres trajets."
           }
         },
         "it": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Fatto con i tuoi viaggi. Il più nuovo è %@."
+            "value": "Fatto con i tuoi viaggi."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "あなたのドライブから作ります。最新は「%@」です。"
+            "value": "あなたのドライブから作ります。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "내 드라이브로 만들어요. 최신 디자인: ‘%@’"
+            "value": "내 드라이브로 만들어요."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Feito com seus próprios trajetos. O mais novo é %@."
+            "value": "Feito com seus próprios trajetos."
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "用你自己的行程製作。最新的是「%@」。"
+            "value": "用你自己的行程製作。"
           }
         }
       }

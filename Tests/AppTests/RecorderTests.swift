@@ -39,6 +39,23 @@ final class RecorderTests: XCTestCase {
     }
 
     /// The Shortcuts action, for when the phone leaves the car.
+    /// Only the average. A top speed would invite people to beat it, so it is not shown and not even kept.
+    func testTopSpeedIsNeverShownOrKept() throws {
+        let model = try makeModel()
+        model.recorder.carryOn(DriveTracker(started: time))
+        drive(model.recorder, seconds: 300)
+        time += 1
+        model.recorder.take(Fix(spot: Spot(latitude: 37.8 + 6040 / 111_195, longitude: -122.45), time: time, accuracy: 5, speed: 61.7)) // 138 mph for a second
+        model.recorder.end()
+        let drive = try XCTUnwrap(model.drives.first)
+        XCTAssertEqual(drive.rows(.miles).map(\.0), ["Miles", "Hours", "Average mph"])
+        XCTAssertEqual(try XCTUnwrap(Double(drive.rows(.miles)[2].1)), 45, accuracy: 2)
+        for file in try FileManager.default.subpathsOfDirectory(atPath: folder.path) {
+            let words = (try? String(contentsOf: folder.appending(path: file), encoding: .utf8)) ?? ""
+            XCTAssertFalse(words.lowercased().contains("speed") || words.contains("61.7"), "\(file) keeps a speed")
+        }
+    }
+
     func testTheShortcutEndsTheDriveAndSavesIt() async throws {
         let model = try makeModel()
         StartRequest.shared.end = { model.recorder.end() }

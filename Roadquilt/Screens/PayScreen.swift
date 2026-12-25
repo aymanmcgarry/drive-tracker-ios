@@ -85,7 +85,7 @@ struct PayScreen: View {
                 VStack(alignment: .leading, spacing: 0) {
                     part(olderTitle, olderNames)
                     HStack(spacing: 14) {
-                        part(say("A new road poster style every month"), say("Made from your own drives. The newest is \(PosterStyle.newest.name)."))
+                        part(say("A new road poster style every month"), say("Made from your own drives."))
                         if let poster {
                             Image(uiImage: poster).resizable().frame(width: 74, height: 111).clipShape(.rect(cornerRadius: 4))
                                 .overlay { RoundedRectangle(cornerRadius: 4).strokeBorder(.white, lineWidth: 2) }
@@ -127,10 +127,13 @@ struct PayScreen: View {
         return say("\(gray[0].name), \(gray[1].name) and \(gray.count - 2) more")
     }
 
+    /// A bright one. The dark ones can't be made out this small, and a person has to see what they would pay for.
+    static let posterStyle = PosterStyle.highwaySign
+
     private func paintPoster() {
         guard let month = RoadMonth.all(model.drives.isEmpty ? [ExampleDrive.drive] : model.drives).first else { return }
         let content = PosterContent(month, distance: model.preferences.distance, hidesEnds: model.preferences.hidesEnds)
-        poster = PosterPainter.image(.newest, content, scale: 1.5)
+        poster = PosterPainter.image(Self.posterStyle, content, scale: 1.5)
     }
 
     /// Small words, with enough room around them for a finger.

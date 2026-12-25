@@ -55,6 +55,7 @@ struct RenameSheet: View {
     @Environment(\.dismiss) private var dismiss
     var drive: Drive
     @State private var name = ""
+    @State private var picked: TextSelection?
     @FocusState private var isTyping: Bool
 
     var body: some View {
@@ -68,7 +69,7 @@ struct RenameSheet: View {
             }
             .font(.road(18, .bold)).frame(minHeight: 44).padding(.horizontal, 6)
             Sign(color: .signBrown, radius: 16) {
-                TextField("", text: $name, prompt: Text("Name").foregroundStyle(.white.opacity(0.6)))
+                TextField("", text: $name, selection: $picked, prompt: Text("Name").foregroundStyle(.white.opacity(0.6)))
                     .font(.road(27)).tint(.white).focused($isTyping).submitLabel(.done).onSubmit(save)
                     .padding(.horizontal, 10).padding(.vertical, 12)
                     .accessibilityLabel("Drive name")
@@ -83,6 +84,8 @@ struct RenameSheet: View {
             name = drive.name
             isTyping = true
         }
+        // The whole name is picked, so typing replaces the suggestion.
+        .onChange(of: isTyping) { if isTyping { picked = TextSelection(range: name.startIndex..<name.endIndex) } }
         .presentationDetents([.height(210)])
         .sheetLook(.white)
         .presentationCornerRadius(26)

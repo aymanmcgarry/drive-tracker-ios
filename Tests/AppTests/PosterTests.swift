@@ -33,6 +33,20 @@ final class PosterTests: XCTestCase {
         XCTAssertEqual(seen.count, styles.count, "every style looks different")
     }
 
+    /// The price page shows a poster as small as a stamp, and a person has to see what they would pay for.
+    func testThePosterOnThePricePageCanBeMadeOut() throws {
+        let month = try content(Demo.drives(21))
+        func brightness(_ style: PosterStyle) throws -> Double {
+            let picture = try XCTUnwrap(PosterPainter.image(style, month, scale: 1).cgImage)
+            var gray = [UInt8](repeating: 0, count: 74 * 111)
+            let small = try XCTUnwrap(CGContext(data: &gray, width: 74, height: 111, bitsPerComponent: 8, bytesPerRow: 74, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: 0))
+            small.draw(picture, in: CGRect(x: 0, y: 0, width: 74, height: 111))
+            return gray.reduce(0) { $0 + Double($1) } / Double(gray.count) / 255
+        }
+        XCTAssertGreaterThan(try brightness(PayScreen.posterStyle), 0.25)
+        XCTAssertLessThan(try brightness(.nightDrive), 0.25, "the dark one would fail")
+    }
+
     func testOddMonthsStillDraw() throws {
         let day = Month(year: 2027, month: 5).first, spot = Spot(latitude: 41.88, longitude: -87.63)
         func drive(_ name: String, _ north: Double, meters: Double) -> Drive {

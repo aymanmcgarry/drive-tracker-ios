@@ -112,6 +112,7 @@ def check():
                     same = blanks(words) == blanks(key) or (form in ("zero", "one", "two") and not blanks(words))
                     if not words: wrong.append(f"{language}: nothing for {key!r}")
                     elif name == CATALOG and not same: wrong.append(f"{language}: other blanks in {words!r}")
+    wrong += [f"top speed is never shown: {key!r}" for key in wanted if re.search(r"(?i)fastest|(top|max\w*|highest|peak) speed", key)]
     # Permission texts live in project.yml, and the English ones have to be the same here.
     project = (ROOT / "project.yml").read_text()
     for key, entry in json.loads(PLIST.read_text())["strings"].items():

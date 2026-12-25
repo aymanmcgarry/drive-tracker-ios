@@ -18,6 +18,10 @@
 | The plan ends | Older drives turn gray. They stay saved, and export and delete stay free | `PurchaseTests` |
 | Low Power Mode, a long drive on a warm phone | Times come from the clock, never from counting. A simulator can't show heat or battery | A real iPhone, still to do |
 
+## What it never shows
+
+Top speed. A drive has an average only, and no speed is written down: `testTopSpeedIsNeverShownOrKept`, and `ci/texts.py check` fails if a text about it gets in.
+
 ## How drives are kept
 
 - One file for each drive, in the app's own folder on the phone, and in the phone's own backup. No server.

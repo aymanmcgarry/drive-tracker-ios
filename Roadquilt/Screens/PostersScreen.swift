@@ -10,6 +10,7 @@ struct PostersScreen: View {
     @State private var picture: UIImage?
     @State private var small: [String: UIImage] = [:]
     @State private var isPaying = false
+    @State private var room: CGFloat = 0
 
     /// Before the first drive, the example stands in.
     private var months: [RoadMonth] { RoadMonth.all(model.drives.isEmpty ? [ExampleDrive.drive] : model.drives) }
@@ -40,6 +41,7 @@ struct PostersScreen: View {
                 }
             }
             .scrollBounceBehavior(.basedOnSize)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { room = $0 }
             Group {
                 if !model.purchases.isPaid {
                     Button { isPaying = true } label: { Label("Share poster", systemImage: "lock.fill") }.buttonStyle(.road)
@@ -65,6 +67,9 @@ struct PostersScreen: View {
         return PosterContent(month, distance: model.preferences.distance, hidesEnds: true).roads.isEmpty
     }
 
+    /// Smaller where the switch below would be cut in half by the button.
+    private var posterHeight: CGFloat { min(330, max(230, room - 400)) }
+
     private func preview(_ month: RoadMonth?) -> some View {
         Group {
             if let picture, let month {
@@ -72,7 +77,7 @@ struct PostersScreen: View {
                     .accessibilityLabel("Poster of \(month.month.name), \(shown.name)")
             } else { Color.paper.aspectRatio(2 / 3, contentMode: .fit) }
         }
-        .clipShape(.rect(cornerRadius: 6)).frame(height: 330).shadow(color: .black.opacity(0.24), radius: 12, y: 6)
+        .clipShape(.rect(cornerRadius: 6)).frame(height: posterHeight).shadow(color: .black.opacity(0.24), radius: 12, y: 6)
         .frame(maxWidth: .infinity)
     }
 
