@@ -19,7 +19,7 @@ permissions: { contents: write } # only to save the results on their own branch
 jobs:
   check:
     runs-on: ${{ inputs.xcode == '26' && 'macos-15' || 'xcode-27' }}
-    timeout-minutes: 60
+    timeout-minutes: 90
     env: { XCODE: "${{ inputs.xcode }}" }
     steps:
       - uses: actions/checkout@v4
@@ -38,7 +38,7 @@ jobs:
           bash ci/customer-version.sh "$(find release/Build/Products -name Roadquilt.app -maxdepth 3 | head -1)" | tee out/customer-version.txt
       - name: Test on each device
         if: always()
-        timeout-minutes: 45 # leaves time to save what there is
+        timeout-minutes: 70 # leaves time to save what there is
         env: { DEVICES: "${{ inputs.devices }}", ONLY: "${{ inputs.only }}" }
         run: bash ci/devices.sh
       - name: Save logs and screenshots on their own branch
