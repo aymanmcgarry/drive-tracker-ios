@@ -110,6 +110,26 @@ final class WalkthroughTests: XCTestCase {
         keep("13-lock-screen-button")
     }
 
+    private func probe(_ extra: String?, settle: Bool) {
+        app.resetAuthorizationStatus(for: .location)
+        if !settle { move(0...0) }
+        app.launchArguments = ["-freshStart"] + (extra.map { [$0] } ?? [])
+        app.launch()
+        tap("Start a drive")
+        tap("Continue")
+        XCTAssertTrue(phone.buttons["Allow While Using App"].waitForExistence(timeout: 10))
+        phone.buttons["Allow While Using App"].tap()
+        XCTAssertTrue(app.buttons["End drive"].waitForExistence(timeout: 10))
+        for part in 0..<4 {
+            move((part * 5 + 1)...(part * 5 + 5))
+            print("PROBE-RESULT", extra ?? "new", settle, part, text("PROBE").label)
+        }
+        keep("probe")
+    }
+    func testProbeNew() { probe(nil, settle: false) }
+    func testProbeOldFilter() { probe("-oldFilter", settle: false) }
+    func testProbeNewWithoutFirstPlace() { probe(nil, settle: true) }
+
     func testSayingNoToLocation() {
         app.resetAuthorizationStatus(for: .location)
         open("-freshStart")

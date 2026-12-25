@@ -10,6 +10,9 @@ final class Recorder: NSObject {
 
     private(set) var tracker: DriveTracker?
     var problem: Problem?
+    var seen = ""
+    var got = 0
+    var errors = 0
     var isRecording: Bool { tracker != nil }
 
     @ObservationIgnored var onFinish: (DriveTracker, Date, Model.SavedBy) -> Void = { _, _, _ in }
@@ -31,7 +34,8 @@ final class Recorder: NSObject {
         manager.delegate = self
         manager.activityType = .automotiveNavigation
         manager.desiredAccuracy = kCLLocationAccuracyBest
-        manager.distanceFilter = 8
+        // Every reading, because the iPhone may stop a locked phone's updates when a distance is set. DriveTracker skips the small steps.
+        manager.distanceFilter = CommandLine.arguments.contains("-oldFilter") ? 8 : kCLDistanceFilterNone
         manager.pausesLocationUpdatesAutomatically = false
     }
 
@@ -187,9 +191,9 @@ extension Recorder: CLLocationManagerDelegate {
             Fix(spot: Spot(latitude: $0.coordinate.latitude, longitude: $0.coordinate.longitude), time: $0.timestamp,
                 accuracy: $0.horizontalAccuracy, speed: $0.speed >= 0 ? $0.speed : nil)
         }
-        Task { @MainActor in fixes.forEach(self.take) }
+        Task { @MainActor in self.got += fixes.count; self.seen = "got \(self.got) errors \(self.errors) last \(fixes.last!.spot.latitude) \(fixes.last!.speed ?? -1) \(fixes.last!.accuracy) \(fixes.last!.time)"; fixes.forEach(self.take) }
     }
 
     /// Losing the signal for a moment is normal. The phone keeps trying.
-    nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {}
+    nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) { let words = "\(error)"; Task { @MainActor in self.errors += 1; self.seen += " E\(self.errors) " + words } }
 }

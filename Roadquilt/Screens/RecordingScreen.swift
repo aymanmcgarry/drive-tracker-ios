@@ -35,6 +35,7 @@ struct RecordingScreen: View {
                     }
                     .padding(.top, 20)
                 }
+                Text(verbatim: "PROBE " + model.recorder.seen)
                 Text("Lock your phone. It keeps recording.").note().padding(.vertical, 20)
                 Button("End drive") { isEnding = true }.buttonStyle(.road(.signRed, .white, height: 70))
             }
