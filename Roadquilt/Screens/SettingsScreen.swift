@@ -80,6 +80,7 @@ struct SettingsScreen: View {
         .foregroundStyle(Color.ink)
         .background(.white)
         .sheetLook(.white)
+        .presentationSizing(.page)
         .sheet(item: $sheet) { sheet in
             switch sheet {
             case .paywall: PayScreen()
@@ -234,5 +235,6 @@ struct PrivacyScreen: View {
         }
         .foregroundStyle(Color.ink)
         .sheetLook(.white)
+        .presentationSizing(.page)
     }
 }

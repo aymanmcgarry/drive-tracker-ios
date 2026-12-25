@@ -49,6 +49,8 @@ final class CheckupTests: XCTestCase {
             if ["Legal", "Maps", "Apple Maps"].contains(element!.label) { return true }
             // On the smallest iPhone this list goes on under the button, and half a line can't be read before scrolling.
             if screen == "road posters", issue.auditType == .contrast, element!.frame.maxY > self.app.buttons["Share poster"].firstMatch.frame.minY, element!.label != "Share poster" { return true }
+            // The same for what a sheet on an iPad only shows after scrolling.
+            if issue.auditType == .contrast, !element!.isHittable { return true }
             if mapFrame.contains(element!.frame), element!.elementType == .other { return true }
             self.problems.append("\(screen): \(issue.compactDescription) [\(element!.label)] \(element!.frame)")
             return true
@@ -82,6 +84,8 @@ final class CheckupTests: XCTestCase {
         app.descendants(matching: .any)["card"].firstMatch.tap()
         waitFor("Subscribe for $4.99 a month")
         XCTAssertLessThanOrEqual(app.buttons["Subscribe for $4.99 a month"].frame.maxY, app.frame.maxY, "the whole button shows without scrolling, on the smallest iPhone too")
+        if UIDevice.current.model.hasPrefix("iPad") { XCTAssertTrue(app.buttons["Restore"].firstMatch.isHittable, "Restore, Terms and Privacy show without scrolling") }
+        picture("checkup-pay")
         try check("pay")
         press("Not now")
         press("Your road sign")
