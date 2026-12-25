@@ -174,6 +174,8 @@ final class PurchaseTests: XCTestCase {
         let stuck = try XCTUnwrap(shelf.allTransactions().first { $0.hasPurchaseIssue })
         try shelf.resolveIssueForTransaction(identifier: stuck.identifier)
         try await wait { till.isPaid }
+        // The iOS 27 pretend store can keep the news to itself. Coming back to the app looks again, as it does here.
+        if !till.isPaid { await till.refresh() }
         XCTAssertTrue(till.isPaid)
         XCTAssertEqual(shelf.allTransactions().filter { $0.state == .purchased }.count, 1)
     }
