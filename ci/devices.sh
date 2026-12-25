@@ -5,7 +5,7 @@
 #   Xcode 27: iPhone 17@27.2=all  iPhone 18 Pro Max@27.2=screens  iPad (A16)@27.2=screens  iPhone Duo@27.2=screens  iPhone 17@27.2=taps
 #   Screens for the App Store pictures: iPhone 18 Pro Max@27.2=store
 #   With the translations in the app, in runs of their own: iPhone 17@27.2=languages  iPhone 17@26.2=arabic  iPhone SE (3rd generation)@26.2=arabic  iPhone 17@27.2=arabic
-failed=0
+failed=0; began=$SECONDS
 IFS=';' read -ra list <<< "$DEVICES"
 for entry in "${list[@]}"; do
   set_name=${entry##*=}; [ "$set_name" = "$entry" ] && set_name=all
@@ -41,8 +41,9 @@ print(next((r['identifier'] for r in reversed(json.load(sys.stdin)['runtimes']) 
   # The first launch on a new simulator can't reach the pretend store. This one doesn't count.
   case $set_name in drive|taps) ;; *) xcodebuild test-without-building -project Roadquilt.xcodeproj -scheme Roadquilt -destination "id=$id" -derivedDataPath build \
     -only-testing:RoadquiltTests/PurchaseTests/testOnePriceAMonthAndNothingBoughtYet > "$folder/warm-up.log" 2>&1 || true ;; esac
-  # A stuck simulator must not eat the results: ask Xcode to stop after 35 minutes, and it still writes its report.
-  (sleep 2100; pkill -INT -f "xcodebuild test-without-building") > /dev/null 2>&1 & watch=$!
+  # The whole step has 45 minutes, and what isn't exported by then is lost. So ask Xcode to stop after 40 in all, and it still writes its report.
+  left=$((2400 - SECONDS + began)); [ $left -gt 60 ] || { echo "NO TIME LEFT for $device"; failed=1; break; }
+  (sleep $left; pkill -INT -f "xcodebuild test-without-building") > /dev/null 2>&1 & watch=$!
   xcodebuild test-without-building -project Roadquilt.xcodeproj -scheme Roadquilt -destination "id=$id" -derivedDataPath build "${only[@]}" "${spoken[@]}" \
     -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 480 -maximum-test-execution-time-allowance 600 \
     -resultBundlePath "$folder.xcresult" 2>&1 | tee "$folder/test.log" | grep -E "error:|Test Case.*(passed|failed)|\*\*"

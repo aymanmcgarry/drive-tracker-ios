@@ -55,7 +55,11 @@ final class CheckupTests: XCTestCase {
 
     private func waitFor(_ part: String) {
         let found = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", part)).firstMatch
-        XCTAssertTrue(found.waitForExistence(timeout: 20), "never saw \(part)")
+        // A picture of the map comes from Apple's servers, and the app itself gives up after 20 seconds.
+        if !found.waitForExistence(timeout: 30) {
+            picture("failed-\(part)")
+            XCTFail("never saw \(part)")
+        }
     }
 
     func testEveryScreenPassesApplesCheck() throws {

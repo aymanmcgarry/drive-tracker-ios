@@ -90,8 +90,15 @@ struct ShareScreen: View {
         let style = MKStandardMapConfiguration()
         style.pointOfInterestFilter = .excludingAll
         options.preferredConfiguration = style
+        let snapshotter = MKMapSnapshotter(options: options)
+        // Apple can keep trying for a long time on a bad connection. Better to say so and offer another try.
+        let patience = Task {
+            try await Task.sleep(for: .seconds(20))
+            snapshotter.cancel()
+        }
+        defer { patience.cancel() }
         do {
-            let shot = try await MKMapSnapshotter(options: options).start()
+            let shot = try await snapshotter.start()
             guard !Task.isCancelled else { return }
             self.shot = shot
             paint()
