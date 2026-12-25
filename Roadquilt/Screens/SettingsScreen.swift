@@ -218,7 +218,7 @@ struct PrivacyScreen: View {
                 }
                 Text("Your drives stay on this iPhone, and in your iPhone backup if you make one. We have no server and no account, and we never see where you go.")
                 Text("Location is used only while you record a drive.")
-                Text("To draw the map and suggest a name, the iPhone asks Apple for map pictures and for the towns at the start, the farthest point and the end of a drive. Apple’s privacy policy covers that.")
+                Text("To draw the map and suggest a name, the iPhone asks Apple for map pictures and for the towns at the start, the farthest point and the end of a drive. If you open Your road sign, it asks for the towns of the farthest places you drove to. Apple’s privacy policy covers that.")
                 Text("Payments are handled by Apple. We don’t see your name or your card.")
                 Text("There are no ads and no trackers.")
                 Text("All Roads is a monthly plan. It renews until you cancel, which you can do any time under Manage plan in Settings. When it ends, older drives turn gray again. They are never deleted, and you can still export them.")

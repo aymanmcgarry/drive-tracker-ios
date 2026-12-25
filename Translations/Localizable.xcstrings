@@ -9513,60 +9513,60 @@
         }
       }
     },
-    "To draw the map and suggest a name, the iPhone asks Apple for map pictures and for the towns at the start, the farthest point and the end of a drive. Apple’s privacy policy covers that.": {
+    "To draw the map and suggest a name, the iPhone asks Apple for map pictures and for the towns at the start, the farthest point and the end of a drive. If you open Your road sign, it asks for the towns of the farthest places you drove to. Apple’s privacy policy covers that.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Um die Karte zu zeichnen und einen Namen vorzuschlagen, fragt das iPhone bei Apple nach Kartenbildern und nach den Orten am Start, am entferntesten Punkt und am Ende einer Fahrt. Dafür gilt die Datenschutzrichtlinie von Apple."
+            "value": "Um die Karte zu zeichnen und einen Namen vorzuschlagen, fragt das iPhone bei Apple nach Kartenbildern und nach den Orten am Start, am entferntesten Punkt und am Ende einer Fahrt. Wenn du „Dein Straßenschild“ öffnest, fragt es nach den Orten der entferntesten Ziele, zu denen du gefahren bist. Dafür gilt die Datenschutzrichtlinie von Apple."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Para dibujar el mapa y sugerir un nombre, el iPhone le pide a Apple imágenes del mapa y los lugares del inicio, del punto más lejano y del final de un viaje. Eso lo cubre la política de privacidad de Apple."
+            "value": "Para dibujar el mapa y sugerir un nombre, el iPhone le pide a Apple imágenes del mapa y los lugares del inicio, del punto más lejano y del final de un viaje. Si abres «Tu señal de carretera», pide las localidades de los lugares más lejanos a los que has conducido. Eso lo cubre la política de privacidad de Apple."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Para dibujar el mapa y sugerir un nombre, el iPhone le pide a Apple imágenes del mapa y los lugares del inicio, del punto más lejano y del final de un viaje. Eso lo cubre la política de privacidad de Apple."
+            "value": "Para dibujar el mapa y sugerir un nombre, el iPhone le pide a Apple imágenes del mapa y los lugares del inicio, del punto más lejano y del final de un viaje. Si abres “Tu letrero de carretera”, pide las localidades de los lugares más lejanos a los que manejaste. Eso lo cubre la política de privacidad de Apple."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Pour dessiner la carte et suggérer un nom, l’iPhone demande à Apple des images de carte et les villes au départ, au point le plus éloigné et à l’arrivée d’un trajet. La politique de confidentialité d’Apple s’y applique."
+            "value": "Pour dessiner la carte et suggérer un nom, l’iPhone demande à Apple des images de carte et les villes au départ, au point le plus éloigné et à l’arrivée d’un trajet. Si vous ouvrez « Votre panneau routier », il demande les villes des endroits les plus lointains où vous avez roulé. La politique de confidentialité d’Apple s’y applique."
           }
         },
         "it": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Per disegnare la mappa e suggerire un nome, iPhone chiede ad Apple le immagini della mappa e le località di partenza, del punto più lontano e di arrivo di un viaggio. Vale l’informativa sulla privacy di Apple."
+            "value": "Per disegnare la mappa e suggerire un nome, iPhone chiede ad Apple le immagini della mappa e le località di partenza, del punto più lontano e di arrivo di un viaggio. Se apri “Il tuo cartello stradale”, chiede le località dei posti più lontani che hai raggiunto in auto. Vale l’informativa sulla privacy di Apple."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "地図の表示と名前の提案のため、iPhoneは地図の画像と、出発地・最も遠い地点・到着地の地名をAppleに問い合わせます。これにはAppleのプライバシーポリシーが適用されます。"
+            "value": "地図の表示と名前の提案のため、iPhoneは地図の画像と、出発地・最も遠い地点・到着地の地名をAppleに問い合わせます。「あなたの道路標識」を開くと、車で行ったいちばん遠い場所の地名も問い合わせます。これにはAppleのプライバシーポリシーが適用されます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "지도를 그리고 이름을 제안하기 위해 iPhone은 지도 이미지와 드라이브의 출발지, 가장 먼 지점, 도착지의 지명을 Apple에 요청해요. 여기에는 Apple의 개인정보 처리방침이 적용돼요."
+            "value": "지도를 그리고 이름을 제안하기 위해 iPhone은 지도 이미지와 드라이브의 출발지, 가장 먼 지점, 도착지의 지명을 Apple에 요청해요. ‘나만의 도로 표지판’을 열면 운전해서 간 가장 먼 곳들의 지명도 요청해요. 여기에는 Apple의 개인정보 처리방침이 적용돼요."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Para desenhar o mapa e sugerir um nome, o iPhone pede à Apple imagens do mapa e os lugares do início, do ponto mais distante e do fim de um trajeto. Isso é regido pela política de privacidade da Apple."
+            "value": "Para desenhar o mapa e sugerir um nome, o iPhone pede à Apple imagens do mapa e os lugares do início, do ponto mais distante e do fim de um trajeto. Se você abrir “Sua placa de estrada”, ele pede as cidades dos lugares mais distantes aonde você dirigiu. Isso é regido pela política de privacidade da Apple."
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "為了繪製地圖和建議名稱，iPhone 會向 Apple 要求地圖影像，以及行程起點、最遠點和終點的地名。這部分適用 Apple 的隱私權政策。"
+            "value": "為了繪製地圖和建議名稱，iPhone 會向 Apple 要求地圖影像，以及行程起點、最遠點和終點的地名。如果你開啟「你的路牌」，iPhone 也會要求你開車去過最遠地方的地名。這部分適用 Apple 的隱私權政策。"
           }
         }
       }
