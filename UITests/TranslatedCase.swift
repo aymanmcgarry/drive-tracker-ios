@@ -114,6 +114,12 @@ class TranslatedCase: XCTestCase {
         element.children.forEach { look($0, screen, whole) }
     }
 
+    /// The sign and the buttons at the top of the map share one row, whatever the words are.
+    func checkTheTop() {
+        let sign = app.descendants(matching: .any)["total"].firstMatch.frame, button = app.buttons[say("Settings")].firstMatch.frame
+        if sign.insetBy(dx: -4, dy: 0).intersects(button) || button.minX < 10 || button.maxX > app.frame.maxX - 10 { problems.append("top of the map: \(sign) \(button)") }
+    }
+
     func done() {
         XCTAssertTrue(problems.isEmpty, "\(problems.count) problems:\n" + problems.joined(separator: "\n"))
     }
@@ -139,6 +145,7 @@ class TranslatedCase: XCTestCase {
         open("-demo", "21")
         see("%lld older drives are gray. They’re saved, but free opens your latest 10.")
         picture("05-map")
+        checkTheTop()
         app.descendants(matching: .any)["card"].firstMatch.tap()
         see("Subscribe for %@ a month")
         picture("06-pay")

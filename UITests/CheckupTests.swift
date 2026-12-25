@@ -122,6 +122,8 @@ final class CheckupTests: XCTestCase {
         open(.largest, "-demo", "21")
         waitFor("11 older drives")
         picture("large-15-map")
+        XCTAssertFalse(app.descendants(matching: .any)["total"].firstMatch.frame.insetBy(dx: -4, dy: 0).intersects(app.buttons["Settings"].frame), "the sign and the buttons need room")
+        XCTAssertLessThanOrEqual(app.buttons["Settings"].frame.maxX, app.frame.maxX - 10)
         XCTAssertTrue(app.buttons["Start a drive"].isHittable)
         app.descendants(matching: .any)["card"].firstMatch.tap()
         waitFor("Subscribe for $4.99 a month")

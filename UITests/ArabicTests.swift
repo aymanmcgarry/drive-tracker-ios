@@ -196,6 +196,7 @@ final class ArabicTests: TranslatedCase {
         open("-demo", "21", largest[0], largest[1])
         see("%lld older drives are gray. They’re saved, but free opens your latest 10.")
         picture("73-large-map")
+        checkTheTop()
         app.descendants(matching: .any)["card"].firstMatch.tap()
         see("Subscribe for %@ a month")
         picture("74-large-pay")

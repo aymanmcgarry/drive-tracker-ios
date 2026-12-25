@@ -27,6 +27,33 @@ struct HomeScreen: View {
     /// Lines are worked out only when the drives change.
     @State private var lines: [RoadMap.Line] = []
 
+    /// Where everything else is, with a word under each picture.
+    private var menu: some View {
+        VStack(spacing: 0) {
+            menuButton("slider.horizontal.3", "Settings", name: "Settings") { sheet = .settings }
+            Color.paper.frame(height: 1)
+            menuButton("signpost.right.fill", "Road sign", name: "Your road sign") { sheet = .sign }
+            Color.paper.frame(height: 1)
+            menuButton("photo.artframe", "Posters", name: "Road posters") { sheet = .posters }
+        }
+        .fixedSize() // as wide as the longest word
+        .background(.white, in: .rect(cornerRadius: 12))
+        .shadow(color: .black.opacity(0.14), radius: 6, y: 3)
+        .dynamicTypeSize(...DynamicTypeSize.xLarge) // any larger, and it would push the sign beside it away
+    }
+
+    private func menuButton(_ symbol: String, _ word: LocalizedStringKey, name: LocalizedStringKey, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack(spacing: 2) {
+                Image(systemName: symbol).font(.system(size: 17, weight: .bold)).frame(height: 20)
+                Text(word).font(.road(12, .bold)).lineLimit(1)
+            }
+            .padding(.horizontal, 7).frame(minWidth: 56, maxWidth: .infinity, minHeight: 48).contentShape(.rect)
+        }
+        .buttonStyle(.plain).foregroundStyle(Color.ink)
+        .accessibilityLabel(name)
+    }
+
     var body: some View {
         let list = model.list, distance = model.preferences.distance
         VStack(spacing: 0) {
@@ -40,16 +67,11 @@ struct HomeScreen: View {
                                 Text("\(distance.number(list.meters)) \(distance.word)").font(.road(28))
                                 Text(list.drives.count == 1 ? "1 drive" : "\(list.drives.count) drives").font(.road(17, .bold))
                             }
-                            .lineLimit(1).padding(.leading, 6).padding(.trailing, 26).padding(.vertical, 3)
+                            .lineLimit(1).minimumScaleFactor(0.7).padding(.leading, 6).padding(.trailing, 26).padding(.vertical, 3)
                         }
-                        .accessibilityElement(children: .combine)
-                        Spacer()
-                        VStack(spacing: 10) {
-                            CornerButton(symbol: "slider.horizontal.3", name: "Settings") { sheet = .settings }
-                            CornerButton(symbol: "signpost.right.fill", name: "Your road sign") { sheet = .sign }
-                            CornerButton(symbol: "photo.artframe", name: "Road posters") { sheet = .posters }
-                        }
-                        .padding(.top, 8)
+                        .accessibilityElement(children: .combine).accessibilityIdentifier("total")
+                        Spacer(minLength: 8)
+                        menu.padding(.top, 4)
                     }
                     .padding(.horizontal, 18).padding(.top, 8)
                 }
