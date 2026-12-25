@@ -22,7 +22,7 @@ struct PostersScreen: View {
         VStack(spacing: 0) {
             Text("Road posters").font(.road(21)).frame(maxWidth: .infinity, minHeight: 44)
                 .overlay(alignment: .leading) { CornerButton(symbol: "xmark", name: "Close", color: .ink, ink: .signYellow) { dismiss() } }
-                .padding(.horizontal, 18).padding(.top, 14)
+                .padding(.horizontal, 18).padding(.top, 14).belowWindowButtons()
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     preview(roadMonth).padding(.vertical, 16)

@@ -49,7 +49,7 @@ struct ShareScreen: View {
             }
         }
         .foregroundStyle(Color.ink)
-        .padding(.horizontal, 18).padding(.top, 14).padding(.bottom, 12)
+        .padding(.horizontal, 18).padding(.top, 14).padding(.bottom, 12).belowWindowButtons()
         .background(.white)
         .signLetters()
         .task(id: "\(preferences.hidesEnds) \(attempt)") { await photograph() }

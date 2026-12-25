@@ -73,7 +73,7 @@ struct HomeScreen: View {
                         Spacer(minLength: 8)
                         menu.padding(.top, 4)
                     }
-                    .padding(.horizontal, 18).padding(.top, 8)
+                    .padding(.horizontal, 18).padding(.top, 8).belowWindowButtons()
                 }
             VStack(spacing: 0) {
                 ScrollView {

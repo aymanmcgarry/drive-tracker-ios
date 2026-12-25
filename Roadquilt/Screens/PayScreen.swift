@@ -48,7 +48,7 @@ struct PayScreen: View {
                 }
                 .padding(.top, 12)
             }
-            .padding(.horizontal, 18).padding(.top, 24).padding(.bottom, 10)
+            .padding(.horizontal, 18).padding(.top, 24).padding(.bottom, 10).belowWindowButtons()
         }
         .scrollBounceBehavior(.basedOnSize)
         .foregroundStyle(Color.ink)

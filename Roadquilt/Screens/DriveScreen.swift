@@ -25,7 +25,7 @@ struct DriveScreen: View {
                     square("trash", "Delete") { isDeleting = true }
                 }
             }
-            .overlay(alignment: .topLeading) { CornerButton(symbol: "chevron.backward", name: "Back") { dismiss() }.padding(18) }
+            .overlay(alignment: .topLeading) { CornerButton(symbol: "chevron.backward", name: "Back") { dismiss() }.padding(18).belowWindowButtons() }
             .sheet(item: $sheet) { if $0 == .share { ShareScreen(drive: drive) } else { RenameSheet(drive: drive) } }
             .alert("Delete this drive?", isPresented: $isDeleting) {
                 Button("Delete", role: .destructive) {
@@ -60,7 +60,7 @@ struct ExampleScreen: View {
             Text("This is an example. Your own drives will show here.").note(.quiet).padding(.vertical, 20)
             Button("Share") { isSharing = true }.buttonStyle(.road)
         }
-        .overlay(alignment: .topLeading) { CornerButton(symbol: "chevron.backward", name: "Back") { dismiss() }.padding(18) }
+        .overlay(alignment: .topLeading) { CornerButton(symbol: "chevron.backward", name: "Back") { dismiss() }.padding(18).belowWindowButtons() }
         .sheet(isPresented: $isSharing) { ShareScreen(drive: drive) }
     }
 }

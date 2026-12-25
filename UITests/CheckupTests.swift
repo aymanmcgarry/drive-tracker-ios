@@ -32,6 +32,11 @@ final class CheckupTests: XCTestCase {
 
     private func check(_ screen: String) throws {
         Thread.sleep(forTimeInterval: 2)
+        if #available(iOS 26, *), UIDevice.current.model.hasPrefix("iPad") {
+            // Apple's window buttons sit in the top left corner there.
+            let corner = [app.buttons["Close"], app.buttons["Back"], app.descendants(matching: .any)["total"]].map(\.firstMatch).filter { $0.exists && $0.isHittable }
+            for one in corner where one.frame.minY - app.frame.minY < 40 { problems.append("\(screen): \(one.label) is under the window buttons") }
+        }
         let map = app.maps.firstMatch, mapFrame = map.exists ? map.frame : .null
         try app.performAccessibilityAudit { issue in
             let element = issue.element

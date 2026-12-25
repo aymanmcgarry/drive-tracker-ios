@@ -75,7 +75,7 @@ struct SettingsScreen: View {
                 .padding(.horizontal, 6)
                 Text("Your drives are stored on this iPhone. We can’t see them.").note(.quiet).padding(.top, 18)
             }
-            .padding(.horizontal, 18).padding(.top, 20).padding(.bottom, 16)
+            .padding(.horizontal, 18).padding(.top, 20).padding(.bottom, 16).belowWindowButtons()
         }
         .foregroundStyle(Color.ink)
         .background(.white)
@@ -197,7 +197,7 @@ struct StepsScreen: View {
                 if let note { Text(note).font(.road(16.5, .semibold)).foregroundStyle(Color.quiet).padding(.bottom, 8) }
                 Button("Got it") { dismiss() }.buttonStyle(.road).padding(.top, 10)
             }
-            .padding(.horizontal, 18).padding(.vertical, 24)
+            .padding(.horizontal, 18).padding(.vertical, 24).belowWindowButtons()
         }
         .scrollBounceBehavior(.basedOnSize)
         .foregroundStyle(Color.ink)
@@ -230,7 +230,7 @@ struct PrivacyScreen: View {
                 Text("The example drive on the first screen is made up. Its road data is © OpenStreetMap contributors. Letters: Overpass, SIL Open Font License.").font(.road(15, .semibold)).foregroundStyle(Color.quiet)
             }
             .font(.road(18, .semibold)).lineSpacing(3)
-            .padding(.horizontal, 24).padding(.vertical, 24)
+            .padding(.horizontal, 24).padding(.vertical, 24).belowWindowButtons()
         }
         .foregroundStyle(Color.ink)
         .sheetLook(.white)

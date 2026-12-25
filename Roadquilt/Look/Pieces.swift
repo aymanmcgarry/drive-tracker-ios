@@ -32,6 +32,20 @@ extension View {
     func sheetLook(_ color: Color) -> some View { signLetters().presentationBackground(color) }
 }
 
+/// On an iPad with iOS 26 or later an iPhone app opens in a window, and Apple's three window buttons cover its top left corner.
+enum WindowButtons {
+    /// An iPhone app on an iPad is told it runs on a phone, so the model has to say it.
+    @MainActor static let room: CGFloat = {
+        if #available(iOS 26, *), UIDevice.current.model.hasPrefix("iPad") { return 34 }
+        return 0
+    }()
+}
+
+extension View {
+    /// For everything that starts in the top left corner.
+    func belowWindowButtons() -> some View { padding(.top, WindowButtons.room) }
+}
+
 /// The small square buttons in the corners.
 struct CornerButton: View {
     var symbol: String
