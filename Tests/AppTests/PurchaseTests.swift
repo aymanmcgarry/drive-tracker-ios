@@ -22,7 +22,11 @@ final class PurchaseTests: XCTestCase {
             if case .forSale = till.offer {
                 // What the test before this one bought can take a moment to go away.
                 try await wait { till.plan == .none }
-                return
+                // On iOS 27 it can even come in after that. Only start from a shelf that stays empty.
+                try await Task.sleep(for: .seconds(1.5))
+                await till.refresh()
+                if till.plan == .none { return }
+                continue
             }
             try await Task.sleep(for: .seconds(2))
         } while Date.now < limit
