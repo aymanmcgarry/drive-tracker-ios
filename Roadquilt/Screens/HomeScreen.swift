@@ -30,11 +30,11 @@ struct HomeScreen: View {
     /// Where everything else is, with a word under each picture.
     private var menu: some View {
         VStack(spacing: 0) {
-            menuButton("slider.horizontal.3", "Settings", name: "Settings") { sheet = .settings }
+            menuButton(symbol: "slider.horizontal.3", "Settings", name: "Settings") { sheet = .settings }
             Color.paper.frame(height: 1)
-            menuButton("signpost.right.fill", "Road sign", name: "Your road sign") { sheet = .sign }
+            menuButton(symbol: "signpost.right.fill", "Road sign", name: "Your road sign") { sheet = .sign }
             Color.paper.frame(height: 1)
-            menuButton("photo.artframe", "Posters", name: "Road posters") { sheet = .posters }
+            menuButton(symbol: "photo.artframe", "Posters", name: "Road posters") { sheet = .posters }
         }
         .fixedSize() // as wide as the longest word
         .background(.white, in: .rect(cornerRadius: 12))
@@ -42,7 +42,7 @@ struct HomeScreen: View {
         .dynamicTypeSize(...DynamicTypeSize.xLarge) // any larger, and it would push the sign beside it away
     }
 
-    private func menuButton(_ symbol: String, _ word: LocalizedStringKey, name: LocalizedStringKey, action: @escaping () -> Void) -> some View {
+    private func menuButton(symbol: String, _ word: LocalizedStringKey, name: LocalizedStringKey, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             VStack(spacing: 2) {
                 Image(systemName: symbol).font(.system(size: 17, weight: .bold)).frame(height: 20)
