@@ -82,7 +82,7 @@ struct PostersScreen: View {
                 ForEach(months) { item in
                     let isPicked = item.month == picked
                     Button { month = item.month } label: {
-                        Text(item.month.year == Month(.now).year ? item.month.name : "\(item.month.name) \(String(item.month.year))").font(.road(16, .bold))
+                        Text(item.month.year == Month(.now).year ? item.month.name : "\(item.month.name) \(item.month.year.plain())").font(.road(16, .bold))
                             .foregroundStyle(isPicked ? .white : Color.ink)
                             .padding(.horizontal, 16).frame(minHeight: 44)
                             .background(isPicked ? Color.signGreen : .paper, in: .rect(cornerRadius: 11))

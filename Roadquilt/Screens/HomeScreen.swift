@@ -128,7 +128,7 @@ struct HomeScreen: View {
             HStack(spacing: 12) {
                 Image(systemName: symbol).font(.system(size: 20, weight: .bold)).frame(width: 30)
                 Text(text).font(.road(16.5, .bold)).multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
-                Image(systemName: symbol == "checkmark" ? "xmark" : "chevron.right").font(.system(size: 14, weight: .bold))
+                Image(systemName: symbol == "checkmark" ? "xmark" : "chevron.forward").font(.system(size: 14, weight: .bold))
             }
             .padding(.horizontal, 14).padding(.vertical, 12).frame(minHeight: 60)
             .background(Color.signYellow, in: .rect(cornerRadius: 13))

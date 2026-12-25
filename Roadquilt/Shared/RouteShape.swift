@@ -3,6 +3,8 @@ import SwiftUI
 /// A small drawing of a route.
 struct RouteShape: Shape {
     var points: [Double]
+    /// A route keeps east on the right in every language.
+    var layoutDirectionBehavior: LayoutDirectionBehavior { .fixed }
 
     /// Fits a path into a square, with north up. At most 30 points, to stay small on the Lock Screen.
     static func points(_ path: [Spot]) -> [Double] {

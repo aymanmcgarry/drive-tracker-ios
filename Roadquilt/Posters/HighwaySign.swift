@@ -13,7 +13,7 @@ extension PosterPainter {
         roads(.white, 4, CGRect(x: 42, y: 100, width: 276, height: 262))
         fill(.white, 32, 392, 296, 3)
         let rows = [(content.distance == .miles ? say("Miles") : say("Kilometers"), content.distance.number(content.month.meters)),
-                    (say("Drives"), String(content.month.drives.count)), (say("Hours"), Clock.hours(content.month.seconds))]
+                    (say("Drives"), content.month.drives.count.plain()), (say("Hours"), Clock.hours(content.month.seconds))]
         for (index, row) in rows.enumerated() {
             let y = 434 + CGFloat(index) * 34
             text(row.0, 32, y, 30, .white, face: .bold)

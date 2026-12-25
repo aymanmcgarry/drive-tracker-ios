@@ -1,4 +1,4 @@
-# The app with the nine languages in Translations in it: `xcodegen generate --spec translated.yml`
+# The app with the ten languages in Translations in it: `xcodegen generate --spec translated.yml`
 # Version 1.0 is made from project.yml and has English only. To release the languages, move these lines there.
 include: [project.yml]
 targets:

@@ -16,6 +16,9 @@ final class PosterTests: XCTestCase {
         XCTAssertEqual(Month(edge, zone: utc), Month(year: 2027, month: 2))
         XCTAssertEqual(Month(edge, zone: TimeZone(identifier: "America/Chicago")!), Month(year: 2027, month: 1))
         XCTAssertEqual(Month(year: 2028, month: 2).days, 29)
+        // An iPhone set to another calendar still gets the month that is drawn.
+        XCTAssertEqual(Month(year: 2026, month: 12).name(in: Locale(identifier: "en_US@calendar=islamic-umalqura")), "December")
+        XCTAssertEqual(Month(year: 2026, month: 12).name(in: Locale(identifier: "ar_SA@calendar=islamic-umalqura")), "ديسمبر")
         XCTAssertEqual(Month(year: 2026, month: 12).lead(firstWeekday: 1), 2)
         XCTAssertEqual(Month(year: 2026, month: 12).lead(firstWeekday: 2), 1)
         XCTAssertLessThan(Month(year: 2026, month: 12), Month(year: 2027, month: 1))

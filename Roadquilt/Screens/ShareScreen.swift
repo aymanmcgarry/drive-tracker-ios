@@ -147,5 +147,6 @@ struct SharePicture: View {
             .padding(9).frame(height: 94)
         }
         .frame(width: 360, height: 450).background(.white)
+        .environment(\.layoutDirection, Reading.direction)
     }
 }

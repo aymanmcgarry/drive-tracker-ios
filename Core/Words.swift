@@ -28,11 +28,16 @@ enum Distance: String, CaseIterable {
     }
 }
 
+extension Int {
+    /// In the digits the person's iPhone uses, without a comma. For years, days and counts.
+    func plain(_ locale: Locale = .current) -> String { formatted(.number.grouping(.never).locale(locale)) }
+}
+
 enum Clock {
     /// 2:14
-    static func hours(_ seconds: TimeInterval) -> String {
+    static func hours(_ seconds: TimeInterval, locale: Locale = .current) -> String {
         let minutes = Int((seconds / 60).rounded())
-        return String(format: "%d:%02d", minutes / 60, minutes % 60)
+        return "\((minutes / 60).plain(locale)):\((minutes % 60).formatted(.number.precision(.integerLength(2)).locale(locale)))"
     }
 
     /// 2 hours 14 minutes
@@ -40,7 +45,7 @@ enum Clock {
         let minutes = Int((seconds / 60).rounded()), h = minutes / 60, m = minutes % 60
         let hours = h == 1 ? say("1 hour") : say("\(h) hours"), rest = m == 1 ? say("1 minute") : say("\(m) minutes")
         if h == 0 { return rest }
-        return m == 0 ? hours : "\(hours) \(rest)"
+        return m == 0 ? hours : together(hours, rest)
     }
 }
 

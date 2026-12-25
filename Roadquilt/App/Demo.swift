@@ -30,7 +30,7 @@ enum Demo {
     }
 
     static func drives(_ count: Int) -> [Drive] {
-        let calendar = Calendar.current, december = calendar.date(from: .init(year: 2026, month: 12, day: 1, hour: 14))!
+        let calendar = Month.calendar(), december = calendar.date(from: .init(year: 2026, month: 12, day: 1, hour: 14))!
         return samples.prefix(count).enumerated().map { index, sample in
             let path = Path.decode(sample.line)
             let start = calendar.date(byAdding: .day, value: sample.day - 1, to: december)!.addingTimeInterval(Double(-index * 60))

@@ -4,17 +4,19 @@
 #   Xcode 26: iPhone 17@26.2=all  iPhone SE (3rd generation)@26.2=screens  iPhone 16@18=drive
 #   Xcode 27: iPhone 17@27.2=all  iPhone 18 Pro Max@27.2=screens  iPad (A16)@27.2=screens  iPhone Duo@27.2=screens  iPhone 17@27.2=taps
 #   Screens for the App Store pictures: iPhone 18 Pro Max@27.2=store
-#   With the translations in the app, in a run of its own: iPhone 17@27.2=languages
+#   With the translations in the app, in runs of their own: iPhone 17@27.2=languages  iPhone 17@26.2=arabic  iPhone SE (3rd generation)@26.2=arabic  iPhone 17@27.2=arabic
 failed=0
 IFS=';' read -ra list <<< "$DEVICES"
 for entry in "${list[@]}"; do
   set_name=${entry##*=}; [ "$set_name" = "$entry" ] && set_name=all
   device=${entry%%=*}; name=${device%@*}; version=${device#*@}
+  spoken=()
   case $set_name in
     all) tests="RoadquiltTests RoadquiltUITests/WalkthroughTests RoadquiltUITests/CheckupTests" ;;
     screens) tests="RoadquiltUITests/WalkthroughTests RoadquiltUITests/CheckupTests" ;;
     drive) tests="RoadquiltTests/RecorderTests RoadquiltUITests/WalkthroughTests" ;;
     languages) tests="RoadquiltUITests/LanguageTests" ;;
+    arabic) tests="RoadquiltUITests/ArabicTests RoadquiltTests/PosterTests"; spoken=(-testLanguage ar -testRegion SA) ;; # the posters are drawn in Arabic too
     store) tests="RoadquiltUITests/StorePictures" ;;
     taps) tests="RoadquiltUITests/RandomTapTests" ;;
     *) tests=${set_name//+/ } ;; # tests by name with + between them, to repeat what failed
@@ -41,7 +43,7 @@ print(next((r['identifier'] for r in reversed(json.load(sys.stdin)['runtimes']) 
     -only-testing:RoadquiltTests/PurchaseTests/testOnePriceAMonthAndNothingBoughtYet > "$folder/warm-up.log" 2>&1 || true ;; esac
   # A stuck simulator must not eat the results: ask Xcode to stop after 35 minutes, and it still writes its report.
   (sleep 2100; pkill -INT -f "xcodebuild test-without-building") > /dev/null 2>&1 & watch=$!
-  xcodebuild test-without-building -project Roadquilt.xcodeproj -scheme Roadquilt -destination "id=$id" -derivedDataPath build "${only[@]}" \
+  xcodebuild test-without-building -project Roadquilt.xcodeproj -scheme Roadquilt -destination "id=$id" -derivedDataPath build "${only[@]}" "${spoken[@]}" \
     -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 480 -maximum-test-execution-time-allowance 600 \
     -resultBundlePath "$folder.xcresult" 2>&1 | tee "$folder/test.log" | grep -E "error:|Test Case.*(passed|failed)|\*\*"
   [ "${PIPESTATUS[0]}" = 0 ] || failed=1

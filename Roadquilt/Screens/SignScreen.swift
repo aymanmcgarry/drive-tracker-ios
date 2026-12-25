@@ -102,5 +102,6 @@ struct SignPicture: View {
         .padding(.horizontal, 20)
         .frame(width: 360, height: 450).background(Color.signYellow)
         .environment(\.dynamicTypeSize, .large)
+        .environment(\.layoutDirection, Reading.direction)
     }
 }

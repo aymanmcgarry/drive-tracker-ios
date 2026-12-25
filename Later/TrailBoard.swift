@@ -22,6 +22,6 @@ extension PosterPainter {
             roads(.signBrown, 3, CGRect(x: x + 13, y: y + 12, width: wide - 26, height: tall - 44), only: [board.path])
             text(content.distance.number(board.drive.meters), x + wide / 2, y + tall - 9, 15, .signBrown, .middle, within: wide - 10)
         }
-        text("\(content.total), \(content.count)", 180, 500, 23, cream, .middle, within: 300)
+        text(say("\(content.total), \(content.count)"), 180, 500, 23, cream, .middle, within: 300)
     }
 }

@@ -8,16 +8,19 @@ import json, re, sys, unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LANGUAGES = ["es-419", "pt-BR", "ja", "de", "fr", "es", "it", "ko", "zh-Hant"]
+LANGUAGES = ["es-419", "pt-BR", "ja", "de", "fr", "es", "it", "ko", "zh-Hant", "ar"]
+FORMS = {"ar": {"zero", "one", "two", "few", "many", "other"}} # languages with more ways to count than 1 and 2 have all of them in the catalog
+# How two texts are put together. The English way fits everyone but Arabic, which has its own comma and "and".
+JOINERS = {"%@, %@", "%@ %@, %@", "%@, %@ %@", "hours and minutes"}
 CATALOG = ROOT / "Translations/Localizable.xcstrings"
-STORE_PAGES = ["en-US", "en-GB", "en-AU", "en-CA", "es-MX", "pt-BR", "ja", "de-DE", "fr-FR", "es-ES", "it", "ko", "zh-Hant"]
+STORE_PAGES = ["en-US", "en-GB", "en-AU", "en-CA", "es-MX", "pt-BR", "ja", "de-DE", "fr-FR", "es-ES", "it", "ko", "zh-Hant", "ar-SA"]
 PLIST = ROOT / "Translations/InfoPlist.xcstrings"
 STORE = ROOT / "docs/store"
 LIMITS = {"name": 30, "subtitle": 30, "keywords": 100, "description": 4000, "plan name": 30, "plan description": 45} # Apple's
 FOLDERS = ["Core", "Roadquilt", "Widgets", "Later"]
 # What stands before a text that nobody sees, such as a file name or the name of a symbol. Anything else needs a translation.
 HIDDEN = re.compile(r"""(symbol|systemName|systemImage|id|forKey|withPurposeKey|reuseIdentifier|kind|separator|joined|of|with|path|string|format|static let \w+|let\smonthly
-    |accessibilityIdentifier|appendingPathComponent|hasSuffix|\.custom|pathExtension\s==|uuidString\s\+|symbol\s==|square)\s*[:(=]?\s*\(?$
+    |accessibilityIdentifier|appendingPathComponent|localized|hasSuffix|\.custom|pathExtension\s==|uuidString\s\+|symbol\s==|square)\s*[:(=]?\s*\(?$
     |symbol\s==\s"checkmark"\s\?\s("xmark"\s:\s)?$|case\s[.\w,\s]+:\s?$|\b(heavy|bold|name)\s=\s$|default:\s$|out\s\+=\s$|out\s=\s$|let\stext\s=\s$|return\sout\s\+\s$""", re.X)
 # ExampleDrive has place names only. DriveShortcuts reuses texts from elsewhere, and what people say to Siri is English until languages go live.
 HIDDEN_FILES = {"Demo.swift", "DriveFiles.swift", "AppInfo.swift", "Signs.swift", "ExampleDrive.swift", "DriveShortcuts.swift"}
@@ -76,6 +79,13 @@ def blanks(text):
     return sorted((int(place or i + 1), kind) for i, (place, kind) in enumerate(found))
 
 
+def spoken(entry, language):
+    """The translations of one text: usually one, or one for each way of counting."""
+    local = entry["localizations"].get(language, {})
+    counted = local.get("variations", {}).get("plural", {})
+    return {form: one["stringUnit"]["value"] for form, one in counted.items()} or {"": local.get("stringUnit", {}).get("value", "")}
+
+
 def store_problems(page):
     page = {name: unicodedata.normalize("NFC", text) if isinstance(text, str) else text for name, text in page.items()}
     found = [f"{name} has {len(page[name])} characters, {limit} fit" for name, limit in LIMITS.items() if len(page[name]) > limit]
@@ -89,13 +99,19 @@ def check():
     wanted = set(texts())
     catalog = json.loads(CATALOG.read_text())["strings"]
     wrong += [f"not in the catalog: {key!r}" for key in wanted - set(catalog)]
-    wrong += [f"no longer in the app: {key!r}" for key in set(catalog) - wanted]
+    wrong += [f"no longer in the app: {key!r}" for key in set(catalog) - wanted - JOINERS]
     for name in (CATALOG, PLIST):
         for key, entry in json.loads(name.read_text())["strings"].items():
+            if key in JOINERS: continue
             for language in LANGUAGES:
-                words = entry["localizations"].get(language, {}).get("stringUnit", {}).get("value", "")
-                if not words: wrong.append(f"{language}: nothing for {key!r}")
-                elif name == CATALOG and blanks(words) != blanks(key): wrong.append(f"{language}: other blanks in {words!r}")
+                forms = spoken(entry, language)
+                if language in FORMS and name == CATALOG and "%lld" in key and "%@" not in key and set(forms) != FORMS[language]:
+                    wrong.append(f"{language}: not every way of counting for {key!r}")
+                for form, words in forms.items():
+                    # "One drive" and "two drives" are words in Arabic, so the number can be left out there.
+                    same = blanks(words) == blanks(key) or (form in ("zero", "one", "two") and not blanks(words))
+                    if not words: wrong.append(f"{language}: nothing for {key!r}")
+                    elif name == CATALOG and not same: wrong.append(f"{language}: other blanks in {words!r}")
     # Permission texts live in project.yml, and the English ones have to be the same here.
     project = (ROOT / "project.yml").read_text()
     for key, entry in json.loads(PLIST.read_text())["strings"].items():

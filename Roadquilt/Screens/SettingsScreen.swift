@@ -33,7 +33,7 @@ struct SettingsScreen: View {
                                 Text(planNote).font(.road(16.5, .bold))
                             }
                             Spacer()
-                            Image(systemName: "chevron.right").font(.system(size: 19, weight: .heavy))
+                            Image(systemName: "chevron.forward").font(.system(size: 19, weight: .heavy))
                         }
                         .padding(.horizontal, 10).padding(.vertical, 9)
                     }
@@ -127,7 +127,7 @@ struct SettingsScreen: View {
         export = url
     }
 
-    private var chevron: some View { Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold)) }
+    private var chevron: some View { Image(systemName: "chevron.forward").font(.system(size: 14, weight: .bold)) }
 
     private func rowBody(_ name: LocalizedStringKey, @ViewBuilder _ end: () -> some View) -> some View {
         HStack {

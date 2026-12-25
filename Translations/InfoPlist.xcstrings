@@ -3,6 +3,12 @@
   "strings": {
     "Draw": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "موقعك الدقيق يُظهر الطريق الذي سلكته. مثلًا، طريق الساحل وليس الطريق السريع بجانبه. يبقى على ⁨iPhone⁩ هذا."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -67,6 +73,12 @@
     },
     "NSLocationWhenInUseUsageDescription": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "أثناء تسجيل رحلة، يرسم موقعك خطها على خريطتك ويقيس المسافة التي قطعتها. مثلًا، رحلة يوم الجمعة على طول الساحل. يبقى على ⁨iPhone⁩ هذا."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -131,6 +143,12 @@
     },
     "NSPhotoLibraryAddUsageDescription": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "عند الضغط على «حفظ الصورة»، يُضاف الملصق أو صورة المشاركة التي أنشأتها إلى صورك. مثلًا، ملصق الطريق لشهر ديسمبر. لا يمكن لـ ⁨Roadquilt⁩ رؤية صورك الأخرى."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",

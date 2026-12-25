@@ -24,6 +24,12 @@ extension Font {
     }
 }
 
+/// Which side the app's language starts on. Pictures made in code don't know it by themselves.
+enum Reading {
+    static let isFromTheRight = Locale.Language(identifier: Bundle.main.preferredLocalizations.first ?? "en").characterDirection == .rightToLeft
+    static var direction: LayoutDirection { isFromTheRight ? .rightToLeft : .leftToRight }
+}
+
 /// A road sign: a colored plate with a white line inside its edge.
 struct Sign<Content: View>: View {
     var color: Color
@@ -44,6 +50,9 @@ struct Sign<Content: View>: View {
 
 /// The winding road on the app icon and the Lock Screen button.
 struct WindingRoad: Shape {
+    /// The logo looks the same in every language.
+    var layoutDirectionBehavior: LayoutDirectionBehavior { .fixed }
+
     func path(in rect: CGRect) -> SwiftUI.Path {
         func at(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: rect.midX + x * rect.width, y: rect.minY + y * rect.height) }
         return SwiftUI.Path { path in

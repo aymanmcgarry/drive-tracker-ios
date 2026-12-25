@@ -10,7 +10,7 @@ struct WelcomeScreen: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 14).padding(.top, 16).padding(.bottom, 34)
                     .overlay(alignment: .bottomTrailing) {
-                        Image(systemName: "arrow.up.right").font(.system(size: 38, weight: .bold)).padding(12).accessibilityHidden(true)
+                        Image(systemName: "arrow.up.forward").font(.system(size: 38, weight: .bold)).padding(12).accessibilityHidden(true)
                     }
             }
             Text("Your last 10 drives are free. No account.").note().padding(.top, 18).padding(.bottom, 16)

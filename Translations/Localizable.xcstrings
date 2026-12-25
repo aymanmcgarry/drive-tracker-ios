@@ -1,8 +1,24 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ %@, %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "⁨%@⁩ ⁨%@⁩، ⁨%@⁩"
+          }
+        }
+      }
+    },
     "%@ a month": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "⁨%@⁩ شهريًا"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -61,6 +77,12 @@
     },
     "%@ afternoon drive": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "رحلة بعد ظهر ⁨%@⁩"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -119,6 +141,12 @@
     },
     "%@ evening drive": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "رحلة مساء ⁨%@⁩"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -177,6 +205,12 @@
     },
     "%@ loop": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "جولة عبر ⁨%@⁩"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -235,6 +269,12 @@
     },
     "%@ morning drive": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "رحلة صباح ⁨%@⁩"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -293,6 +333,12 @@
     },
     "%@ night drive": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "رحلة ليل ⁨%@⁩"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -351,6 +397,12 @@
     },
     "%@ on the road": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "⁨%@⁩ على الطريق"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -409,6 +461,12 @@
     },
     "%@ to %@": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "من ⁨%@⁩ إلى ⁨%@⁩"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -467,6 +525,12 @@
     },
     "%@ turned gray. It’s saved, but free opens your latest 10.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "أصبحت ⁨%@⁩ رمادية. الرحلة محفوظة، لكن النسخة المجانية تفتح آخر عشر رحلات."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -523,8 +587,34 @@
         }
       }
     },
+    "%@, %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "⁨%@⁩، ⁨%@⁩"
+          }
+        }
+      }
+    },
+    "%@, %@ %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "⁨%@⁩، ⁨%@⁩ ⁨%@⁩"
+          }
+        }
+      }
+    },
     "%@, %@ and %lld more": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "⁨%@⁩ و⁨%@⁩ (+%lld)"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -583,6 +673,12 @@
     },
     "%@, one after another": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "المجموع: ⁨%@⁩"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -641,6 +737,48 @@
     },
     "%lld drives": {
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "لا رحلات"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "رحلة واحدة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "رحلتان"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "%lld رحلات"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "%lld رحلة"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "%lld رحلة"
+                }
+              }
+            }
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -699,6 +837,48 @@
     },
     "%lld hours": {
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "%lld ساعة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "ساعة واحدة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "ساعتان"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "%lld ساعات"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "%lld ساعة"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "%lld ساعة"
+                }
+              }
+            }
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -757,6 +937,48 @@
     },
     "%lld minutes": {
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "%lld دقيقة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "دقيقة واحدة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "دقيقتان"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "%lld دقائق"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "%lld دقيقة"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "%lld دقيقة"
+                }
+              }
+            }
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -815,6 +1037,48 @@
     },
     "%lld older drives are gray. They’re saved, but free opens your latest 10.": {
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "لا رحلات رمادية. كل رحلاتك محفوظة، لكن النسخة المجانية تفتح آخر عشر رحلات."
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "رحلة أقدم واحدة أصبحت رمادية. إنها محفوظة، لكن النسخة المجانية تفتح آخر عشر رحلات."
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "رحلتان أقدم أصبحتا رماديتين. إنهما محفوظتان، لكن النسخة المجانية تفتح آخر عشر رحلات."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "%lld رحلات أقدم أصبحت رمادية. إنها محفوظة، لكن النسخة المجانية تفتح آخر عشر رحلات."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "%lld رحلة أقدم أصبحت رمادية. إنها محفوظة، لكن النسخة المجانية تفتح آخر عشر رحلات."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "%lld رحلة أقدم أصبحت رمادية. إنها محفوظة، لكن النسخة المجانية تفتح آخر عشر رحلات."
+                }
+              }
+            }
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -873,6 +1137,12 @@
     },
     "1 drive": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "رحلة واحدة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -931,6 +1201,12 @@
     },
     "1 hour": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ساعة واحدة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -989,6 +1265,12 @@
     },
     "1 minute": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "دقيقة واحدة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -1047,6 +1329,12 @@
     },
     "A drive to the beach becomes a line on your map.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "رحلة إلى الشاطئ تصبح خطًا على خريطتك."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -1105,6 +1393,12 @@
     },
     "A new road poster style every month": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تصميم جديد لملصق الطريق كل شهر"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -1163,6 +1457,12 @@
     },
     "Add the Lock Screen button": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "إضافة زر شاشة القفل"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -1221,6 +1521,12 @@
     },
     "Add the button once. After that, one press starts a drive.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "أضف الزر مرة واحدة. بعدها تكفي ضغطة واحدة لبدء رحلة."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -1279,6 +1585,48 @@
     },
     "All %lld drives are open": {
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "كل رحلاتك مفتوحة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "رحلتك مفتوحة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "رحلتاك مفتوحتان"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "كل رحلاتك مفتوحة (%lld)"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "كل رحلاتك مفتوحة (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "كل رحلاتك مفتوحة (%lld)"
+                }
+              }
+            }
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -1337,6 +1685,12 @@
     },
     "All Roads": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "كل الطرق"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -1395,6 +1749,12 @@
     },
     "All Roads is a monthly plan. It renews until you cancel, which you can do any time under Manage plan in Settings. When it ends, older drives turn gray again. They are never deleted, and you can still export them.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«كل الطرق» اشتراك شهري. يتجدد حتى تلغيه، ويمكنك إلغاؤه في أي وقت من «إدارة الاشتراك» في الإعدادات. عندما ينتهي، تعود الرحلات الأقدم رمادية. لا تُحذف أبدًا، ويمكنك تصديرها دائمًا."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -1453,6 +1813,12 @@
     },
     "Apple couldn’t confirm this purchase. Your plan hasn’t started yet. Try Restore in a minute.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تعذّر على ⁨Apple⁩ تأكيد عملية الشراء هذه. لم يبدأ اشتراكك بعد. جرّب «استعادة» بعد دقيقة."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -1511,6 +1877,12 @@
     },
     "Around %@": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "في محيط ⁨%@⁩"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -1569,6 +1941,12 @@
     },
     "Average %@": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "المتوسط (⁨%@⁩)"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -1627,6 +2005,12 @@
     },
     "Back": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "رجوع"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -1685,6 +2069,12 @@
     },
     "Blue": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "أزرق"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -1743,6 +2133,12 @@
     },
     "Brown": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "بني"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -1801,6 +2197,12 @@
     },
     "Calendar": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تقويم"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -1859,6 +2261,12 @@
     },
     "Cancel": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "إلغاء"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -1917,6 +2325,12 @@
     },
     "Close": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "إغلاق"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -1975,6 +2389,12 @@
     },
     "Continue": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "متابعة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -2033,6 +2453,12 @@
     },
     "Cuts the first and last 800 m": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "يُخفي أول ثمانمئة متر وآخرها"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -2091,6 +2517,12 @@
     },
     "Cuts the first and last 800 m of every drive": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "يُخفي أول ثمانمئة متر وآخرها من كل رحلة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -2149,6 +2581,12 @@
     },
     "Cuts the first and last half mile": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "يُخفي أول نصف ميل وآخره"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -2207,6 +2645,12 @@
     },
     "Cuts the first and last half mile of every drive": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "يُخفي أول نصف ميل وآخره من كل رحلة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -2265,6 +2709,12 @@
     },
     "Delete": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "حذف"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -2323,6 +2773,12 @@
     },
     "Delete every drive?": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "هل تريد حذف كل الرحلات؟"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -2381,6 +2837,12 @@
     },
     "Delete everything": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "حذف كل شيء"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -2439,6 +2901,12 @@
     },
     "Delete this drive?": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "هل تريد حذف هذه الرحلة؟"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -2497,6 +2965,12 @@
     },
     "Distance": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "المسافة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -2555,6 +3029,12 @@
     },
     "Done": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تم"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -2613,6 +3093,12 @@
     },
     "Drive name": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "اسم الرحلة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -2671,6 +3157,12 @@
     },
     "Drives": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "الرحلات"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -2729,6 +3221,12 @@
     },
     "End and save": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "إنهاء وحفظ"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -2787,6 +3285,12 @@
     },
     "End drive": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "إنهاء الرحلة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -2845,6 +3349,12 @@
     },
     "End this drive?": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "هل تريد إنهاء هذه الرحلة؟"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -2903,6 +3413,12 @@
     },
     "Ends the drive and saves it.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ينهي الرحلة ويحفظها."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -2961,6 +3477,12 @@
     },
     "Every drive, however old": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "كل رحلة، مهما كانت قديمة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -3019,6 +3541,12 @@
     },
     "Everywhere\nyou have\ndriven": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "كل مكان\nوصلت إليه\nبسيارتك"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -3077,6 +3605,12 @@
     },
     "Export all drives, free": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تصدير كل الرحلات، مجانًا"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -3135,6 +3669,12 @@
     },
     "Free always opens your latest 10 drives. Older ones stay saved.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "النسخة المجانية تفتح دائمًا آخر عشر رحلات. الرحلات الأقدم تبقى محفوظة."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -3193,6 +3733,48 @@
     },
     "Free always opens your latest 10 drives. Your %lld older ones stay saved.": {
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "النسخة المجانية تفتح دائمًا آخر عشر رحلات. الرحلات الأقدم تبقى محفوظة."
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "النسخة المجانية تفتح دائمًا آخر عشر رحلات. رحلتك الأقدم تبقى محفوظة."
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "النسخة المجانية تفتح دائمًا آخر عشر رحلات. رحلتاك الأقدم تبقيان محفوظتين."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "النسخة المجانية تفتح دائمًا آخر عشر رحلات. رحلاتك الأقدم (%lld) تبقى محفوظة."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "النسخة المجانية تفتح دائمًا آخر عشر رحلات. رحلاتك الأقدم (%lld) تبقى محفوظة."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "النسخة المجانية تفتح دائمًا آخر عشر رحلات. رحلاتك الأقدم (%lld) تبقى محفوظة."
+                }
+              }
+            }
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -3251,6 +3833,12 @@
     },
     "Free always opens your latest 10 drives. Your older one stays saved.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "النسخة المجانية تفتح دائمًا آخر عشر رحلات. رحلتك الأقدم تبقى محفوظة."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -3309,6 +3897,12 @@
     },
     "Free opens your latest 10 drives": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "النسخة المجانية تفتح آخر عشر رحلات"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -3367,6 +3961,12 @@
     },
     "Free opens your latest 10. The plan opens them all.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "النسخة المجانية تفتح آخر عشر رحلات. الاشتراك يفتحها كلها."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -3425,6 +4025,12 @@
     },
     "Full privacy policy": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "سياسة الخصوصية الكاملة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -3483,6 +4089,12 @@
     },
     "Got it": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "حسنًا"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -3541,6 +4153,12 @@
     },
     "Green": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "أخضر"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -3599,6 +4217,12 @@
     },
     "Help and contact": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "المساعدة والتواصل"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -3657,6 +4281,12 @@
     },
     "Hide start and stop when sharing": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "إخفاء البداية والنهاية عند المشاركة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -3715,6 +4345,12 @@
     },
     "Hide where I start and stop": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "إخفاء مكان البداية والنهاية"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -3773,6 +4409,12 @@
     },
     "Highway sign": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لوحة الطريق السريع"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -3831,6 +4473,12 @@
     },
     "Hours": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "الساعات"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -3889,6 +4537,12 @@
     },
     "If your iPhone is locked, it can ask you to unlock it first. Do that before you drive off.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "إذا كان ⁨iPhone⁩ مقفلًا، فقد يطلب منك فتح القفل أولًا. افعل ذلك قبل أن تنطلق."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -3947,6 +4601,12 @@
     },
     "In Settings, under Location, turn on Precise Location.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "في الإعدادات، ضمن «الموقع»، شغّل «الموقع الدقيق»."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -4005,6 +4665,12 @@
     },
     "It can’t be brought back.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لا يمكن استرجاعها."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -4063,6 +4729,12 @@
     },
     "Keep all your roads open": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "أبقِ كل طرقك مفتوحة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -4121,6 +4793,12 @@
     },
     "Keep going": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "متابعة التسجيل"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -4179,6 +4857,12 @@
     },
     "Keep it": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "إبقاء الرحلة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -4237,6 +4921,12 @@
     },
     "Keep recording": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "متابعة التسجيل"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -4295,6 +4985,12 @@
     },
     "Keep them": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "إبقاء الرحلات"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -4353,6 +5049,12 @@
     },
     "Kilometers": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "كيلومتر"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -4411,6 +5113,12 @@
     },
     "Location\nis off": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "الموقع\nمتوقف"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -4469,6 +5177,12 @@
     },
     "Location is\nnot exact": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "الموقع\nغير دقيق"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -4527,6 +5241,12 @@
     },
     "Location is used only while you record a drive.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "يُستخدم الموقع فقط أثناء تسجيل رحلة."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -4585,6 +5305,12 @@
     },
     "Lock your iPhone, then touch and hold the Lock Screen.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "اقفل ⁨iPhone⁩، ثم المس شاشة القفل مطولًا."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -4643,6 +5369,12 @@
     },
     "Lock your phone. It keeps recording.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "اقفل هاتفك. سيستمر التسجيل."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -4701,6 +5433,12 @@
     },
     "Look around first": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "إلقاء نظرة أولًا"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -4759,6 +5497,12 @@
     },
     "Looks right": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تبدو صحيحة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -4817,6 +5561,12 @@
     },
     "Made from your own drives. The newest is %@.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "مصنوعة من رحلاتك أنت. الأحدث: ⁨%@⁩."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -4875,6 +5625,12 @@
     },
     "Make a second one for when your car disconnects, with End drive.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "أنشئ تحكمًا تلقائيًا ثانيًا لانقطاع الاتصال بسيارتك، واختر فيه «إنهاء الرحلة»."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -4933,6 +5689,12 @@
     },
     "Manage plan": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "إدارة الاشتراك"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -4991,6 +5753,12 @@
     },
     "Map of your drives": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "خريطة رحلاتك"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -5049,6 +5817,12 @@
     },
     "Mileposts": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "علامات المسافة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -5107,6 +5881,12 @@
     },
     "Miles": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ميل"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -5165,6 +5945,12 @@
     },
     "Name": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "الاسم"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -5223,6 +6009,12 @@
     },
     "Name this drive": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تسمية هذه الرحلة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -5281,6 +6073,12 @@
     },
     "New": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "جديد"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -5339,6 +6137,12 @@
     },
     "Night drive": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "قيادة ليلية"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -5397,6 +6201,12 @@
     },
     "No running plan was found for this Apple Account.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لم يُعثر على اشتراك نشط لحساب ⁨Apple⁩ هذا."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -5455,6 +6265,12 @@
     },
     "Not now": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ليس الآن"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -5513,6 +6329,12 @@
     },
     "OK": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "موافق"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -5571,6 +6393,12 @@
     },
     "Open Settings": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "فتح الإعدادات"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -5629,6 +6457,12 @@
     },
     "Open the Shortcuts app and tap Automation.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "افتح تطبيق الاختصارات واضغط على «التحكم التلقائي»."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -5687,6 +6521,12 @@
     },
     "Open until %@": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "مفتوح حتى ⁨%@⁩"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -5745,6 +6585,12 @@
     },
     "Opens Roadquilt and starts recording.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "يفتح ⁨Roadquilt⁩ ويبدأ التسجيل."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -5803,6 +6649,12 @@
     },
     "Opens this drive": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "يفتح هذه الرحلة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -5861,6 +6713,12 @@
     },
     "Orange": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "برتقالي"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -5919,6 +6777,12 @@
     },
     "Payments are handled by Apple. We don’t see your name or your card.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تتولى ⁨Apple⁩ عمليات الدفع. نحن لا نرى اسمك ولا بطاقتك."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -5977,6 +6841,12 @@
     },
     "Pick Run Immediately, then add Start a drive from Roadquilt.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "اختر التشغيل فورًا، ثم أضف «بدء رحلة» من ⁨Roadquilt⁩."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -6035,6 +6905,12 @@
     },
     "Picture of %@": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "صورة ⁨%@⁩"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -6093,6 +6969,12 @@
     },
     "Poster of %@, %@": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ملصق ⁨%@⁩، ⁨%@⁩"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -6151,6 +7033,12 @@
     },
     "Prices come from the App Store, and it can’t be reached right now.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تأتي الأسعار من ⁨App Store⁩، ولا يمكن الوصول إليه الآن."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -6209,6 +7097,12 @@
     },
     "Privacy": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "الخصوصية"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -6267,6 +7161,12 @@
     },
     "Privacy and terms": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "الخصوصية والشروط"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -6325,6 +7225,12 @@
     },
     "Put your phone away\nand drive.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ضع هاتفك جانبًا\nوانطلق."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -6383,6 +7289,12 @@
     },
     "Recording": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "جارٍ التسجيل"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -6441,6 +7353,12 @@
     },
     "Recording stopped at %@.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "توقف التسجيل في الساعة ⁨%@⁩."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -6499,6 +7417,12 @@
     },
     "Recording your drive": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "جارٍ تسجيل رحلتك"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -6557,6 +7481,12 @@
     },
     "Red": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "أحمر"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -6615,6 +7545,12 @@
     },
     "Rename": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "إعادة تسمية"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -6673,6 +7609,12 @@
     },
     "Renames this drive": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "يعيد تسمية هذه الرحلة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -6731,6 +7673,12 @@
     },
     "Renews %@": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "يتجدد في ⁨%@⁩"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -6789,6 +7737,12 @@
     },
     "Renews every month until you cancel.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "يتجدد كل شهر حتى تلغيه."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -6847,6 +7801,12 @@
     },
     "Restore": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "استعادة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -6905,6 +7865,12 @@
     },
     "Restore purchase": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "استعادة الشراء"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -6963,6 +7929,12 @@
     },
     "Road poster": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ملصق الطريق"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -7021,6 +7993,12 @@
     },
     "Road posters": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ملصقات الطريق"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -7079,6 +8057,12 @@
     },
     "Road work": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "أعمال الطريق"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -7137,6 +8121,12 @@
     },
     "Road work done: %@": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "الطريق المقطوع: ⁨%@⁩"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -7195,6 +8185,12 @@
     },
     "Save": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "حفظ"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -7253,6 +8249,12 @@
     },
     "Saved for you": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "حفظناها لك"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -7311,6 +8313,12 @@
     },
     "Saved. Opens with your older drives": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "محفوظة. تُفتح مع رحلاتك الأقدم"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -7369,6 +8377,12 @@
     },
     "Send feedback": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "إرسال ملاحظات"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -7427,6 +8441,12 @@
     },
     "Settings": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "الإعدادات"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -7485,6 +8505,12 @@
     },
     "Share": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "مشاركة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -7543,6 +8569,12 @@
     },
     "Share picture": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "مشاركة الصورة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -7601,6 +8633,12 @@
     },
     "Share poster": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "مشاركة الملصق"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -7659,6 +8697,12 @@
     },
     "Share this drive": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "مشاركة هذه الرحلة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -7717,6 +8761,12 @@
     },
     "Some drives couldn’t be deleted. Try again in a moment.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تعذّر حذف بعض الرحلات. حاول مرة أخرى بعد قليل."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -7775,6 +8825,12 @@
     },
     "Something went wrong": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "حدث خطأ ما"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -7833,6 +8889,12 @@
     },
     "Start a drive": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "بدء رحلة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -7891,6 +8953,12 @@
     },
     "Start from the Lock Screen": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "البدء من شاشة القفل"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -7949,6 +9017,12 @@
     },
     "Start with one press. Add the Lock Screen button.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ابدأ بضغطة واحدة. أضف زر شاشة القفل."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -8007,6 +9081,12 @@
     },
     "Start with your car": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "البدء مع سيارتك"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -8065,6 +9145,12 @@
     },
     "Stop without saving": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "إيقاف دون حفظ"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -8123,6 +9209,12 @@
     },
     "Style": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "التصميم"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -8181,6 +9273,12 @@
     },
     "Subscribe for %@ a month": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "الاشتراك مقابل ⁨%@⁩ شهريًا"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -8239,6 +9337,12 @@
     },
     "Suggested from the places you passed.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "اسم مقترح من الأماكن التي مررت بها."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -8297,6 +9401,12 @@
     },
     "Sunset": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "غروب"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -8355,6 +9465,12 @@
     },
     "Tap Customize, then Lock Screen.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "اضغط على «تخصيص»، ثم «شاشة القفل»."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -8413,6 +9529,12 @@
     },
     "Tap the minus on the flashlight or camera button.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "اضغط على علامة الناقص على زر المصباح اليدوي أو الكاميرا."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -8471,6 +9593,12 @@
     },
     "Tap the plus, search for Roadquilt and pick Start a drive.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "اضغط على علامة الزائد، وابحث عن ⁨Roadquilt⁩، واختر «بدء رحلة»."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -8529,6 +9657,12 @@
     },
     "Tap the plus, then pick CarPlay, or Bluetooth and your car.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "اضغط على علامة الزائد، ثم اختر ⁨CarPlay⁩، أو ⁨Bluetooth⁩ وسيارتك."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -8587,6 +9721,12 @@
     },
     "Terms": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "الشروط"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -8645,6 +9785,12 @@
     },
     "Terms of use": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "شروط الاستخدام"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -8703,6 +9849,12 @@
     },
     "The app was closed, or the phone or its location was turned off.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "أُغلق التطبيق، أو أُوقف تشغيل الهاتف أو موقعه."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -8761,6 +9913,12 @@
     },
     "The example drive on the first screen is made up. Its road data is © OpenStreetMap contributors. Letters: Overpass, SIL Open Font License.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "الرحلة التوضيحية في الشاشة الأولى من صنعنا. بيانات طرقها © مساهمو ⁨OpenStreetMap⁩. الخط: ⁨Overpass⁩، برخصة ⁨SIL Open Font License⁩."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -8819,6 +9977,12 @@
     },
     "The farthest places you drove to, and how far each one is from where you set off.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "أبعد الأماكن التي وصلت إليها بسيارتك، وبُعد كل منها عن نقطة انطلاقك."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -8877,6 +10041,12 @@
     },
     "The map picture needs internet.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تحتاج صورة الخريطة إلى الإنترنت."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -8935,6 +10105,12 @@
     },
     "The purchase didn’t go through. Try again in a moment.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لم تكتمل عملية الشراء. حاول مرة أخرى بعد قليل."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -8993,6 +10169,12 @@
     },
     "The time you sat still is not counted.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لا يُحتسب الوقت الذي كنت متوقفًا فيه."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -9051,6 +10233,12 @@
     },
     "There are no ads and no trackers.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لا إعلانات ولا أدوات تتبع."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -9109,6 +10297,12 @@
     },
     "There is no room left on this iPhone to save the drive. Make some room, then open Roadquilt again.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لا توجد مساحة كافية على ⁨iPhone⁩ لحفظ الرحلة. وفّر بعض المساحة، ثم افتح ⁨Roadquilt⁩ مجددًا."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -9167,6 +10361,12 @@
     },
     "There is nothing to save yet.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لا يوجد ما يُحفظ بعد."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -9225,6 +10425,12 @@
     },
     "These drives are too short to hide your home. Turn this off to draw them.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "هذه الرحلات أقصر من أن نخفي منزلك فيها. أوقف هذا الخيار لرسمها."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -9283,6 +10489,12 @@
     },
     "This drive couldn’t be deleted. Try again in a moment.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تعذّر حذف هذه الرحلة. حاول مرة أخرى بعد قليل."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -9341,6 +10553,12 @@
     },
     "This drive is too short to hide your home. Turn off the switch below to share it anyway.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "هذه الرحلة أقصر من أن نخفي منزلك فيها. أوقف الخيار أدناه لمشاركتها على أي حال."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -9399,6 +10617,12 @@
     },
     "This is an example. Your own drives will show here.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "هذا مثال. ستظهر رحلاتك أنت هنا."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -9457,6 +10681,12 @@
     },
     "This purchase is waiting for approval. Your plan starts as soon as it comes through.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "عملية الشراء هذه بانتظار الموافقة. يبدأ اشتراكك فور اكتمالها."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -9515,6 +10745,12 @@
     },
     "To draw the map and suggest a name, the iPhone asks Apple for map pictures and for the towns at the start, the farthest point and the end of a drive. If you open Your road sign, it asks for the towns of the farthest places you drove to. Apple’s privacy policy covers that.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لرسم الخريطة واقتراح اسم، يطلب ⁨iPhone⁩ من ⁨Apple⁩ صور الخرائط وأسماء البلدات عند بداية الرحلة وأبعد نقطة فيها ونهايتها. وإذا فتحت «لوحة طريقك»، يطلب أسماء بلدات أبعد الأماكن التي وصلت إليها بسيارتك. تنطبق على ذلك سياسة خصوصية ⁨Apple⁩."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -9573,6 +10809,12 @@
     },
     "Trail board": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لوحة الدرب"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -9631,6 +10873,12 @@
     },
     "Try again": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "إعادة المحاولة"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -9689,6 +10937,12 @@
     },
     "Turn it on in Settings, under Location.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "شغّله في الإعدادات، ضمن «الموقع»."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -9747,6 +11001,12 @@
     },
     "Used only while you record. It stays on this iPhone.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "يُستخدم فقط أثناء التسجيل. يبقى على ⁨iPhone⁩ هذا."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -9805,6 +11065,12 @@
     },
     "We need it to draw your drive.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "نحتاج إليه لرسم رحلتك."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -9863,6 +11129,12 @@
     },
     "You have barely moved": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "بالكاد تحركت"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -9921,6 +11193,12 @@
     },
     "You parked at %@, so it ends there.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "أوقفت سيارتك في الساعة ⁨%@⁩، لذلك تنتهي الرحلة هناك."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -9979,6 +11257,48 @@
     },
     "Your %lld older drives": {
       "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "رحلاتك الأقدم"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "رحلتك الأقدم"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "رحلتاك الأقدم"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "رحلاتك الأقدم (%lld)"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "رحلاتك الأقدم (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "رحلاتك الأقدم (%lld)"
+                }
+              }
+            }
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -10037,6 +11357,12 @@
     },
     "Your drives and the map can’t be brought back.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لا يمكن استرجاع رحلاتك ولا الخريطة."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -10095,6 +11421,12 @@
     },
     "Your drives and the map can’t be brought back. This doesn’t cancel your plan. Do that under Manage plan.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لا يمكن استرجاع رحلاتك ولا الخريطة. هذا لا يلغي اشتراكك. يمكنك إلغاؤه من «إدارة الاشتراك»."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -10153,6 +11485,12 @@
     },
     "Your drives are stored on this iPhone. We can’t see them.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "رحلاتك مخزنة على ⁨iPhone⁩ هذا. لا يمكننا رؤيتها."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -10211,6 +11549,12 @@
     },
     "Your drives stay on this iPhone, and in your iPhone backup if you make one. We have no server and no account, and we never see where you go.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تبقى رحلاتك على ⁨iPhone⁩ هذا، وفي النسخة الاحتياطية من ⁨iPhone⁩ إذا أنشأت واحدة. ليس لدينا خادم ولا حسابات، ولا نرى أبدًا أين تذهب."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -10269,6 +11613,12 @@
     },
     "Your iPhone can start a drive when it connects to your car.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "يمكن لـ ⁨iPhone⁩ بدء رحلة عند اتصاله بسيارتك."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -10327,6 +11677,12 @@
     },
     "Your last 10 drives are free. No account.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "آخر عشر رحلات مجانًا. بلا حساب."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -10385,6 +11741,12 @@
     },
     "Your location\ndraws the line": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "موقعك\nيرسم الخط"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -10443,6 +11805,12 @@
     },
     "Your older drive": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "رحلتك الأقدم"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -10501,6 +11869,12 @@
     },
     "Your payment didn’t go through, so older drives are gray. Tap to fix it.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لم تتم عملية الدفع، لذلك أصبحت الرحلات الأقدم رمادية. اضغط لحل المشكلة."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -10559,6 +11933,12 @@
     },
     "Your payment didn’t go through. Tap to fix it.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لم تتم عملية الدفع. اضغط لحل المشكلة."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -10617,6 +11997,12 @@
     },
     "Your plan ended. All your drives are still saved.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "انتهى اشتراكك. كل رحلاتك ما زالت محفوظة."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -10675,6 +12061,12 @@
     },
     "Your plan ended. Older drives are gray again, and still saved.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "انتهى اشتراكك. الرحلات الأقدم رمادية من جديد، وما زالت محفوظة."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -10733,6 +12125,12 @@
     },
     "Your plan is running.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "اشتراكك نشط."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -10791,6 +12189,12 @@
     },
     "Your plan is running. Your older drives are open.": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "اشتراكك نشط. رحلاتك الأقدم مفتوحة."
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -10849,6 +12253,12 @@
     },
     "Your road sign": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لوحة طريقك"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -10907,6 +12317,12 @@
     },
     "after %@": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "المجموع: ⁨%@⁩"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -10963,8 +12379,24 @@
         }
       }
     },
+    "hours and minutes": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "⁨%@⁩ و⁨%@⁩"
+          }
+        }
+      }
+    },
     "km": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "كم"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -11023,6 +12455,12 @@
     },
     "km/h": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "كم/س"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -11081,6 +12519,12 @@
     },
     "mi": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ميل"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -11139,6 +12583,12 @@
     },
     "miles": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ميل"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",
@@ -11197,6 +12647,12 @@
     },
     "mph": {
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ميل/س"
+          }
+        },
         "de": {
           "stringUnit": {
             "state": "needs_review",

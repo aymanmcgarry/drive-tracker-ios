@@ -212,6 +212,8 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(Distance.kilometers.number(12_345_000, locale: german), "12.345")
         XCTAssertEqual(Clock.hours(2 * 3600 + 14 * 60), "2:14")
         XCTAssertEqual(Clock.hours(38 * 60), "0:38")
+        XCTAssertEqual(Clock.hours(2 * 3600 + 5 * 60, locale: Locale(identifier: "ar_SA")), "٢:٠٥", "the same digits as everything beside it")
+        XCTAssertEqual(2026.plain(Locale(identifier: "en_US")), "2026")
         XCTAssertEqual(Clock.words(2 * 3600 + 14 * 60), "2 hours 14 minutes")
         XCTAssertEqual(Clock.words(60), "1 minute")
         XCTAssertEqual(Clock.words(3600), "1 hour")

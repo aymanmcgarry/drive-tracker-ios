@@ -24,8 +24,12 @@ struct Month: Hashable, Comparable, Identifiable {
     var first: Date { Month.calendar().date(from: DateComponents(year: year, month: month, day: 1, hour: 12))! }
     var days: Int { Month.calendar().range(of: .day, in: .month, for: first)!.count }
     /// With a capital letter in every language, because it stands alone on a poster.
-    var name: String {
-        let name = first.formatted(.dateTime.month(.wide))
+    var name: String { name(in: .autoupdatingCurrent) }
+    func name(in locale: Locale) -> String {
+        // The same calendar as everywhere here, or an iPhone set to the Islamic calendar would name another month.
+        var style = Date.FormatStyle.dateTime.month(.wide).locale(locale)
+        style.calendar = Month.calendar()
+        let name = first.formatted(style)
         return name.prefix(1).uppercased() + name.dropFirst()
     }
 

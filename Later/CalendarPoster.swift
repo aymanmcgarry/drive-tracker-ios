@@ -21,7 +21,7 @@ extension PosterPainter {
             let paths = content.roads.filter { road in onDay[day]?.contains { $0.id == road.drive.id } ?? false }.map(\.path)
             if onDay[day] != nil { fill(.signRed, x + 2, y + 2, wide - 4, tall - 4, radius: 7) }
             if paths.isEmpty {
-                text(String(day), x + wide / 2, y + tall / 2 + 5, 14, onDay[day] == nil ? faint : .white, .middle, face: .bold)
+                text(day.plain(), x + wide / 2, y + tall / 2 + 5, 14, onDay[day] == nil ? faint : .white, .middle, face: .bold)
             } else {
                 roads(.white, 2.2, CGRect(x: x + 9, y: y + 9, width: wide - 18, height: tall - 18), only: paths)
             }
