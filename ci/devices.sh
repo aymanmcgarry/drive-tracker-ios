@@ -44,6 +44,10 @@ print(next((r['identifier'] for r in reversed(json.load(sys.stdin)['runtimes']) 
   # The whole step has 45 minutes, and what isn't exported by then is lost. So ask Xcode to stop after 40 in all, and it still writes its report.
   left=$((2400 - SECONDS + began)); [ $left -gt 60 ] || { echo "NO TIME LEFT for $device"; failed=1; break; }
   (sleep $left; pkill -INT -f "xcodebuild test-without-building") > /dev/null 2>&1 & watch=$!
+  # The iOS 18 simulator only moves this way. Over the Golden Gate at 35 meters a second while testARealDrive runs.
+  : > "$folder/test.log"
+  [[ $version != 18* ]] || (for _ in {1..1200}; do grep -q "testARealDrive]' started" "$folder/test.log" && break; sleep 1; done
+    sleep 5; xcrun simctl location "$id" start --speed=35 --interval=1 37.8078,-122.4750 37.8340,-122.4800 37.8900,-122.5160) > "$folder/route.txt" 2>&1 &
   xcodebuild test-without-building -project Roadquilt.xcodeproj -scheme Roadquilt -destination "id=$id" -derivedDataPath build "${only[@]}" "${spoken[@]}" \
     -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 480 -maximum-test-execution-time-allowance 600 \
     -resultBundlePath "$folder.xcresult" 2>&1 | tee "$folder/test.log" | grep -E "error:|Test Case.*(passed|failed)|\*\*"

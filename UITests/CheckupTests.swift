@@ -47,6 +47,8 @@ final class CheckupTests: XCTestCase {
             // "Lock Screen button" is what Apple calls the thing this row is about.
             if element!.label == "Add the Lock Screen button" { return true }
             if ["Legal", "Maps", "Apple Maps"].contains(element!.label) { return true }
+            // On the smallest iPhone this list goes on under the button, and half a line can't be read before scrolling.
+            if screen == "road posters", issue.auditType == .contrast, element!.frame.maxY > app.buttons["Share poster"].firstMatch.frame.minY, element!.label != "Share poster" { return true }
             if mapFrame.contains(element!.frame), element!.elementType == .other { return true }
             self.problems.append("\(screen): \(issue.compactDescription) [\(element!.label)] \(element!.frame)")
             return true

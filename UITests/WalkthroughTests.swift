@@ -44,6 +44,9 @@ final class WalkthroughTests: XCTestCase {
     /// Moves the phone along a real road, one reading a second.
     private func move(_ range: ClosedRange<Int>) {
         for step in range {
+            // The iOS 18 simulator hands over the first place set from here and none after it, also to Apple's own live updates.
+            // There ci/devices.sh drives a route from outside instead.
+            guard #available(iOS 26, *) else { Thread.sleep(forTimeInterval: 1); continue }
             let share = Double(step) / 60
             let spot = CLLocationCoordinate2D(latitude: 37.8078 + 0.0262 * share, longitude: -122.4750 - 0.0050 * share)
             XCUIDevice.shared.location = XCUILocation(location: CLLocation(coordinate: spot, altitude: 0, horizontalAccuracy: 5, verticalAccuracy: 5, course: 350, speed: 28, timestamp: Date()))
