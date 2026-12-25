@@ -112,7 +112,7 @@ struct MapAndSigns<Below: View>: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            lapped.frame(minHeight: 150, maxHeight: .infinity).ignoresSafeArea(edges: .top)
+            lapped.frame(minHeight: 150, maxHeight: .infinity).ignoresSafeArea(edges: [.top, .horizontal])
             VStack(alignment: .leading, spacing: 0) { below }
                 .padding(.horizontal, 18).padding(.bottom, 12)
                 .padding(.top, -lap)

@@ -59,7 +59,7 @@ struct HomeScreen: View {
         VStack(spacing: 0) {
             RoadMap(lines: lines.isEmpty && list.drives.isEmpty ? [ExampleDrive.line] : lines, isThick: list.drives.count < 2) { if list.drives.isEmpty { sheet = .example } else { open($0) } }
                 .frame(minHeight: 180, maxHeight: .infinity)
-                .ignoresSafeArea(edges: .top)
+                .ignoresSafeArea(edges: [.top, .horizontal]) // the clock of an iPhone Duo is at the side
                 .overlay(alignment: .top) {
                     HStack(alignment: .top) {
                         Sign(color: .signGreen, radius: 15) {

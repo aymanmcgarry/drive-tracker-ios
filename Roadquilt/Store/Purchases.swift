@@ -91,6 +91,8 @@ final class Purchases {
     /// The rule behind the plan, apart from the store so every case can be tested.
     nonisolated static func plan(paidUntil: Date, isRefunded: Bool, state: Product.SubscriptionInfo.RenewalState?, renews: Bool, now: Date) -> Plan {
         if isRefunded || state == .revoked { return .ended }
+        // On iOS 27 a purchase that a parent refused still comes with a good receipt. Only its state, 0, says it never counted.
+        if let state, ![.subscribed, .expired, .inBillingRetryPeriod, .inGracePeriod, .revoked].contains(state) { return .none }
         if state == .inGracePeriod { return .paymentFailed(stillOpen: true) }
         if paidUntil > now, state != .expired { return renews ? .renews(paidUntil) : .open(until: paidUntil) }
         return state == .inBillingRetryPeriod ? .paymentFailed(stillOpen: false) : .ended

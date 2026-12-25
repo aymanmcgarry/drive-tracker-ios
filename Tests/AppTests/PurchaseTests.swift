@@ -22,7 +22,7 @@ final class PurchaseTests: XCTestCase {
             if case .forSale = till.offer {
                 // What the test before this one bought can take a moment to go away.
                 try await wait { till.plan == .none }
-                // On iOS 27 it can even come in after that. Only start from a shelf that stays empty.
+                // Only start from a shelf that stays empty.
                 try await Task.sleep(for: .seconds(1.5))
                 await till.refresh()
                 if till.plan == .none { return }
@@ -116,6 +116,7 @@ final class PurchaseTests: XCTestCase {
         XCTAssertEqual(plan(earlier, nil), .ended)
         XCTAssertEqual(plan(later, .revoked), .ended)
         XCTAssertEqual(plan(later, .subscribed, refunded: true), .ended)
+        XCTAssertEqual(plan(later, .init(rawValue: 0)), .none, "a parent said no")
     }
 
     /// Nothing a person made may disappear with the plan.
@@ -163,9 +164,12 @@ final class PurchaseTests: XCTestCase {
         XCTAssertEqual(till.plan, .none, "nothing is open while the parent decides")
         let request = try XCTUnwrap(shelf.allTransactions().first { $0.pendingAskToBuyConfirmation })
         try shelf.declineAskToBuyTransaction(identifier: request.identifier)
-        try await Task.sleep(for: .seconds(1))
-        await till.refresh()
-        XCTAssertEqual(till.plan, .none)
+        // iOS 27 can hand out a receipt for it anyway, sometimes a little later.
+        for _ in 1...6 {
+            try await Task.sleep(for: .seconds(1))
+            await till.refresh()
+            XCTAssertEqual(till.plan, .none)
+        }
     }
 
     /// Apple sometimes stops a purchase to ask for something first, like new terms.
