@@ -1,0 +1,18 @@
+# GitHub drops a check when no Mac comes free in time. This asks again, at most 8 times. A check that really ran is left alone.
+name: Again
+on:
+  workflow_run:
+    workflows: [Check]
+    types: [completed]
+permissions: { actions: write }
+jobs:
+  again:
+    if: ${{ github.event.workflow_run.conclusion != 'success' && github.event.workflow_run.run_attempt < 9 }}
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: "${{ github.token }}", RUN: "repos/${{ github.repository }}/actions/runs/${{ github.event.workflow_run.id }}" }
+    steps:
+      - name: Start it again if it never got a Mac
+        run: |
+          name=$(gh api "$RUN/jobs" -q '.jobs[0].runner_name // ""')
+          if [ -n "$name" ]; then echo "It ran on $name. Nothing to do."; exit 0; fi
+          gh api -X POST "$RUN/rerun-failed-jobs"
