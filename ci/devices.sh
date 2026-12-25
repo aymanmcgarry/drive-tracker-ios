@@ -44,6 +44,8 @@ print(next((r['identifier'] for r in reversed(json.load(sys.stdin)['runtimes']) 
   # The whole step has 45 minutes, and what isn't exported by then is lost. So ask Xcode to stop after 40 in all, and it still writes its report.
   left=$((2400 - SECONDS + began)); [ $left -gt 60 ] || { echo "NO TIME LEFT for $device"; failed=1; break; }
   (sleep $left; pkill -INT -f "xcodebuild test-without-building") > /dev/null 2>&1 & watch=$!
+  : > "$folder/test.log"
+  [[ $set_name != *ProbeUI* ]] || (until grep -q "testDRoute]' started" "$folder/test.log"; do sleep 1; done; sleep 8; xcrun simctl location "$id" start --speed=28 --interval=1 37.8078,-122.475 37.83,-122.48 37.86,-122.49 >> "$folder/route.txt" 2>&1) > /dev/null 2>&1 &
   xcodebuild test-without-building -project Roadquilt.xcodeproj -scheme Roadquilt -destination "id=$id" -derivedDataPath build "${only[@]}" "${spoken[@]}" \
     -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 480 -maximum-test-execution-time-allowance 600 \
     -resultBundlePath "$folder.xcresult" 2>&1 | tee "$folder/test.log" | grep -E "error:|Test Case.*(passed|failed)|\*\*"

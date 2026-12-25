@@ -10,6 +10,10 @@ final class Recorder: NSObject {
 
     private(set) var tracker: DriveTracker?
     var problem: Problem?
+    var got = 0
+    var errors = 0
+    let plain = PlainProbe()
+    var live2 = 0
     var isRecording: Bool { tracker != nil }
 
     @ObservationIgnored var onFinish: (DriveTracker, Date, Model.SavedBy) -> Void = { _, _, _ in }
@@ -88,8 +92,13 @@ final class Recorder: NSObject {
 
     private func listen() {
         // Only allowed with the location background mode, which the app declares.
-        manager.allowsBackgroundLocationUpdates = true
-        manager.showsBackgroundLocationIndicator = true
+        let words = CommandLine.arguments
+        if words.contains("-simple") { manager.activityType = .other; manager.pausesLocationUpdatesAutomatically = true } else {
+            manager.allowsBackgroundLocationUpdates = true
+            manager.showsBackgroundLocationIndicator = true
+        }
+        if words.contains("-plain") { plain.go() }
+        if words.contains("-live") { Task { for try await _ in CLLocationUpdate.liveUpdates() { self.live2 += 1 } } }
         manager.startUpdatingLocation()
         clock?.invalidate()
         clock = .scheduledTimer(withTimeInterval: 30, repeats: true) { [weak self] _ in
@@ -188,9 +197,18 @@ extension Recorder: CLLocationManagerDelegate {
             Fix(spot: Spot(latitude: $0.coordinate.latitude, longitude: $0.coordinate.longitude), time: $0.timestamp,
                 accuracy: $0.horizontalAccuracy, speed: $0.speed >= 0 ? $0.speed : nil)
         }
-        Task { @MainActor in fixes.forEach(self.take) }
+        Task { @MainActor in self.got += fixes.count; fixes.forEach(self.take) }
     }
 
     /// Losing the signal for a moment is normal. The phone keeps trying.
+    nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) { Task { @MainActor in self.errors += 1 } }
+}
+
+@MainActor @Observable
+final class PlainProbe: NSObject, CLLocationManagerDelegate {
+    var got = 0
+    @ObservationIgnored let manager = CLLocationManager()
+    func go() { manager.delegate = self; manager.startUpdatingLocation() }
+    nonisolated func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) { Task { @MainActor in self.got += 1 } }
     nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {}
 }

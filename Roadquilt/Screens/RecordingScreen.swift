@@ -35,6 +35,7 @@ struct RecordingScreen: View {
                     }
                     .padding(.top, 20)
                 }
+                if CommandLine.arguments.contains("-probe") { Text(verbatim: "PROBE got \(model.recorder.got) errors \(model.recorder.errors) plain \(model.recorder.plain.got) live \(model.recorder.live2) meters \(tracker.meters)") }
                 Text("Lock your phone. It keeps recording.").note().padding(.vertical, 20)
                 Button("End drive") { isEnding = true }.buttonStyle(.road(.signRed, .white, height: 70))
             }
