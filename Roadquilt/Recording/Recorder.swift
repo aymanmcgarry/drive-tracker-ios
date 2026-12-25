@@ -31,7 +31,8 @@ final class Recorder: NSObject {
         manager.delegate = self
         manager.activityType = .automotiveNavigation
         manager.desiredAccuracy = kCLLocationAccuracyBest
-        manager.distanceFilter = 8
+        // Every reading. Apple's advice for recording with the phone locked is to set no distance. DriveTracker skips the small steps.
+        manager.distanceFilter = kCLDistanceFilterNone
         manager.pausesLocationUpdatesAutomatically = false
     }
 

@@ -7,6 +7,7 @@ struct ShareScreen: View {
 
     @Environment(Model.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.displayScale) private var displayScale
     var drive: Drive
     @State private var color = 0
     @State private var shot: MKMapSnapshotter.Snapshot?
@@ -86,7 +87,9 @@ struct ShareScreen: View {
         let options = MKMapSnapshotter.Options()
         options.mapRect = box
         options.size = SharePicture.map
-        options.traitCollection = UITraitCollection { $0.displayScale = 3; $0.userInterfaceStyle = .light }
+        // The phone's own sharpness. Apple refuses any other ("Invalid content scale"), and an iPhone SE or iPad has 2, not 3.
+        let sharpness = displayScale
+        options.traitCollection = UITraitCollection { $0.displayScale = sharpness; $0.userInterfaceStyle = .light }
         let style = MKStandardMapConfiguration()
         style.pointOfInterestFilter = .excludingAll
         options.preferredConfiguration = style

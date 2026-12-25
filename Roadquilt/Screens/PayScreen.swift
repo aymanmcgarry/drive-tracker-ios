@@ -20,7 +20,7 @@ struct PayScreen: View {
                     Spacer(minLength: 8)
                     CornerButton(symbol: "xmark", name: "Close", color: .ink, ink: .signYellow) { dismiss() }
                 }
-                .padding(.bottom, 20)
+                .padding(.bottom, 12)
                 switch model.purchases.offer {
                 case .asking: ProgressView().tint(.ink).frame(maxWidth: .infinity, minHeight: 260)
                 case .unreachable:
@@ -141,7 +141,7 @@ struct PayScreen: View {
         Text(name).font(.road(14, .bold)).padding(.horizontal, 6).frame(minWidth: 44, minHeight: 44).contentShape(.rect)
     }
 
-    private var post: some View { Color.signGray.frame(width: 12, height: 40) }
+    private var post: some View { Color.signGray.frame(width: 12, height: 22) }
 
     private func buy() {
         isBusy = true

@@ -74,6 +74,7 @@ final class CheckupTests: XCTestCase {
         try check("map")
         app.descendants(matching: .any)["card"].firstMatch.tap()
         waitFor("Subscribe for $4.99 a month")
+        XCTAssertLessThanOrEqual(app.buttons["Subscribe for $4.99 a month"].frame.maxY, app.frame.maxY, "the whole button shows without scrolling, on the smallest iPhone too")
         try check("pay")
         press("Not now")
         press("Your road sign")
