@@ -16,7 +16,7 @@ struct PayScreen: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(alignment: .top) {
-                    Text("Keep all your roads open").font(.road(44)).minimumScaleFactor(0.7).lineLimit(2)
+                    Text("Keep all your roads open").font(.road(44)).minimumScaleFactor(0.7).lineLimit(3)
                     Spacer(minLength: 8)
                     CornerButton(symbol: "xmark", name: "Close", color: .ink, ink: .signYellow) { dismiss() }
                 }
@@ -38,14 +38,13 @@ struct PayScreen: View {
                     .buttonStyle(.road(.ink, .white, height: 60)).disabled(isBusy)
                 }
                 Text(promise).font(.road(17, .semibold)).fixedSize(horizontal: false, vertical: true).padding(.top, 16)
-                HStack {
-                    Button { dismiss() } label: { small("Not now") }
-                    Spacer()
-                    Button(action: restore) { small("Restore") }
-                    Spacer()
-                    Link(destination: AppInfo.termsURL) { small("Terms") }
-                    Spacer()
-                    Button { isReading = true } label: { small("Privacy") }
+                // In one row, or in two where the words are long.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 0) { notNow; Spacer(minLength: 0); restoreLink; Spacer(minLength: 0); terms; Spacer(minLength: 0); privacy }
+                    VStack(spacing: 0) {
+                        HStack(spacing: 0) { notNow; Spacer(minLength: 0); restoreLink }
+                        HStack(spacing: 0) { terms; Spacer(minLength: 0); privacy }
+                    }
                 }
                 .padding(.top, 12)
             }
@@ -59,6 +58,11 @@ struct PayScreen: View {
         .sheet(isPresented: $isReading) { PrivacyScreen() }
         .alert(message ?? "", isPresented: .init(get: { message != nil }, set: { if !$0 { message = nil } })) { Button("OK") {} }
     }
+
+    private var notNow: some View { Button { dismiss() } label: { small("Not now") } }
+    private var restoreLink: some View { Button(action: restore) { small("Restore") } }
+    private var terms: some View { Link(destination: AppInfo.termsURL) { small("Terms") } }
+    private var privacy: some View { Button { isReading = true } label: { small("Privacy") } }
 
     private var promise: String {
         switch model.list.gray.count {

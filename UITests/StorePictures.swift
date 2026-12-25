@@ -68,6 +68,15 @@ final class StorePictures: XCTestCase {
         keep("5-share-\(unit)")
     }
 
+    /// The picture App Store Connect asks for with the plan. No caption goes on it.
+    func testPricePage() {
+        open(["-demo", "21"])
+        see("11 older drives")
+        app.descendants(matching: .any)["card"].firstMatch.tap()
+        see("Subscribe for $4.99 a month")
+        keep("7-price")
+    }
+
     /// Along Highway 1 by Muir Beach, one reading a second.
     func testOnTheWayInMiles() { onTheWay("mi") }
     func testOnTheWayInKilometers() { onTheWay("km", "-inKilometers") }

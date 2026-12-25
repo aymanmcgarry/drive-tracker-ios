@@ -97,13 +97,13 @@ struct PostersScreen: View {
 
     private var styles: some View {
         ScrollView(.horizontal) {
-            HStack(alignment: .top, spacing: 12) {
+            HStack(alignment: .top, spacing: 4) {
                 ForEach(PosterStyle.all) { item in
                     Button { style = item } label: { tile(item) }
                         .accessibilityLabel(item.name).accessibilityAddTraits(item == shown ? .isSelected : [])
                 }
             }
-            .buttonStyle(.plain).padding(.horizontal, 18)
+            .buttonStyle(.plain).padding(.horizontal, 10)
         }
         .scrollIndicators(.hidden)
     }
@@ -115,10 +115,10 @@ struct PostersScreen: View {
             }
             .frame(width: 70, height: 105).clipShape(.rect(cornerRadius: 6))
             .padding(4).overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(Color.ink, lineWidth: item == shown ? 3 : 0) }
-            Text(item.name).font(.road(14, .bold)).foregroundStyle(Color.ink)
-            Text(item == .newest ? "New" : " ").font(.road(14, .semibold)).foregroundStyle(Color.quiet)
+            Text(item.name).font(.road(14, .bold)).foregroundStyle(Color.ink).lineLimit(2).multilineTextAlignment(.center)
+            Text(item == .newest ? "New" : " ").font(.road(14, .semibold)).foregroundStyle(Color.quiet).lineLimit(1)
         }
-        .lineLimit(1).minimumScaleFactor(0.8).frame(width: 92)
+        .minimumScaleFactor(0.8).frame(width: 108) // a word like "Autobahnschild" stays in one piece
     }
 
     private func paint(_ month: RoadMonth?, all: Bool) {
