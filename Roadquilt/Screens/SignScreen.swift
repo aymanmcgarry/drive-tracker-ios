@@ -74,11 +74,11 @@ struct DistanceSign: View {
                 }
                 .font(.road(34)).padding(.horizontal, 14).padding(.vertical, 18)
             }
-            HStack(spacing: 150) {
+            HStack(spacing: 130) {
                 ForEach(0..<2, id: \.self) { _ in Color.signGray.frame(width: 12, height: 56) }
             }
             .frame(maxWidth: .infinity)
-            .overlay(alignment: .topTrailing) { Text(distance.word).font(.road(18, .bold)).foregroundStyle(Color.ink).padding(.top, 8).padding(.trailing, 20) }
+            .overlay(alignment: .topTrailing) { Text(distance.word).font(.road(18, .bold)).foregroundStyle(Color.ink).padding(.top, 8).padding(.trailing, 10) }
             .accessibilityHidden(true)
         }
     }

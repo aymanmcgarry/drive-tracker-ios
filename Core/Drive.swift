@@ -23,6 +23,14 @@ struct Drive: Codable, Identifiable, Equatable, Hashable {
     var seconds: TimeInterval { max(0, end.timeIntervalSince(start)) }
     var metersPerSecond: Double { seconds > 0 ? meters / seconds : 0 }
 
+    /// "Saturday, December 19", and with the year once that year is over.
+    var day: String { day() }
+    func day(now: Date = .now, locale: Locale = .autoupdatingCurrent, calendar: Calendar = .current) -> String {
+        var style = Date.FormatStyle(locale: locale, calendar: calendar, timeZone: calendar.timeZone).weekday(.wide).month(.wide).day()
+        if !calendar.isDate(start, equalTo: now, toGranularity: .year) { style = style.year() }
+        return start.formatted(style)
+    }
+
     init(id: UUID = UUID(), name: String, needsName: Bool = false, start: Date, end: Date, meters: Double, path: [Spot], color: Int) {
         self.id = id
         self.name = name

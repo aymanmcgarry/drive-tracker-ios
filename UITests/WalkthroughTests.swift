@@ -192,6 +192,16 @@ final class WalkthroughTests: XCTestCase {
         open("-demo", "11")
         XCTAssertTrue(text("turned gray").waitForExistence(timeout: 20))
         keep("15-eleventh-drive", after: 5)
+        // The gray one can go without paying.
+        let gray = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Point Reyes' AND label CONTAINS ' mi'")).firstMatch
+        for _ in 0..<8 where !(gray.exists && gray.isHittable) { app.scrollViews.firstMatch.swipeUp() }
+        gray.press(forDuration: 1.2)
+        tap("Delete")
+        XCTAssertTrue(app.alerts.buttons["Delete"].waitForExistence(timeout: 5))
+        keep("15a-delete-a-gray-drive")
+        app.alerts.buttons["Delete"].tap()
+        XCTAssertTrue(text("10 drives").waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Subscribe for $4.99 a month"].exists, "deleting is free")
         open("-demo", "21")
         XCTAssertTrue(text("11 older drives").waitForExistence(timeout: 20))
         keep("15b-more-gray", after: 4)
@@ -211,7 +221,7 @@ final class WalkthroughTests: XCTestCase {
         tap("Close")
         tap("Road posters")
         XCTAssertTrue(text("Poster of December").waitForExistence(timeout: 20))
-        tap("November")
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'November'")).firstMatch.tap() // "November 2026" once that year is over
         XCTAssertTrue(text("Poster of November").waitForExistence(timeout: 10))
         tap("Share poster")
         keep("19c-sending-a-poster", after: 4)

@@ -96,8 +96,11 @@ final class Model {
 
     func delete(_ id: UUID) {
         do {
+            let knewGray = list.gray.first?.id.uuidString == preferences.knownGray
             try files.delete(id)
             drives.removeAll { $0.id == id }
+            // Someone who tidies up isn't told about the same gray drives again.
+            if knewGray { preferences.knownGray = list.gray.first?.id.uuidString ?? "" }
         } catch { trouble = say("This drive couldn’t be deleted. Try again in a moment.") }
     }
 

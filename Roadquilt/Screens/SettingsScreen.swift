@@ -136,7 +136,7 @@ struct SettingsScreen: View {
             Spacer(minLength: 8)
             end()
         }
-        .frame(minHeight: 55).contentShape(.rect)
+        .padding(.vertical, 7).frame(minHeight: 55).contentShape(.rect)
         .overlay(alignment: .bottom) { Color.ink.opacity(0.15).frame(height: 1) }
     }
 

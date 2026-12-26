@@ -143,7 +143,6 @@ extension Drive {
         return withSpeed ? rows + [(say("Average \(distance.speedWord)"), distance.speed(metersPerSecond))] : rows
     }
 
-    var day: String { start.formatted(.dateTime.weekday(.wide).month(.wide).day()) }
     var signColor: Color { [.signGreen, .signBrown, .signBlue][abs(color) % 3] }
     var mapLine: RoadMap.Line { .init(id: id, path: path) }
 }

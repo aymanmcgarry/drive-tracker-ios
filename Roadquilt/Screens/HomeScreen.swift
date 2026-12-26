@@ -22,6 +22,8 @@ struct HomeScreen: View {
     @Environment(Model.self) private var model
     @State private var sheet: Sheet?
     @State private var isManaging = false
+    /// The drive to delete, while the app asks if that is right.
+    @State private var deleting: UUID?
     /// The drive that was opened last, until its screen is closed.
     @State private var opened: UUID?
     /// Lines are worked out only when the drives change.
@@ -81,6 +83,9 @@ struct HomeScreen: View {
                         cards(list)
                         ForEach(list.drives) { drive in
                             DriveRow(drive: drive, isGray: list.isGray(drive), distance: distance) { open(drive.id) }
+                                // Also for gray drives. Nobody should have to pay to get rid of an old one.
+                                .contentShape(.contextMenuPreview, .rect(cornerRadius: 13))
+                                .contextMenu { Button(role: .destructive) { deleting = drive.id } label: { Label("Delete", systemImage: "trash") } }
                         }
                         if list.drives.isEmpty {
                             DriveRow(drive: ExampleDrive.drive, isGray: false, distance: distance) { sheet = .example }
@@ -110,6 +115,10 @@ struct HomeScreen: View {
             case .lockScreen: LockScreenTip()
             }
         }
+        .alert("Delete this drive?", isPresented: .init(get: { deleting != nil }, set: { if !$0 { deleting = nil } }), presenting: deleting) { id in
+            Button("Delete", role: .destructive) { model.delete(id) }
+            Button("Keep it", role: .cancel) {}
+        } message: { _ in Text("It can’t be brought back.") }
         .manageSubscriptionsSheet(isPresented: $isManaging, subscriptionGroupID: model.purchases.group)
         .onAppear {
             draw()
