@@ -56,9 +56,10 @@ struct HomeScreen: View {
     }
 
     var body: some View {
-        let list = model.list, distance = model.preferences.distance
+        let list = model.list, distance = model.preferences.distance, drawn = lines.of(list)
         VStack(spacing: 0) {
-            RoadMap(lines: list.drives.isEmpty ? [ExampleDrive.line] : lines.of(list), isThick: list.drives.count < 2) { if list.drives.isEmpty { sheet = .example } else { open($0) } }
+            RoadMap(lines: list.drives.isEmpty ? [ExampleDrive.line] : drawn, isThick: list.drives.count < 2) { if list.drives.isEmpty { sheet = .example } else { open($0) } }
+                .id(lines.version)
                 .frame(minHeight: 180, maxHeight: .infinity)
                 .ignoresSafeArea(edges: [.top, .horizontal]) // the clock of an iPhone Duo is at the side
                 .overlay(alignment: .top) {

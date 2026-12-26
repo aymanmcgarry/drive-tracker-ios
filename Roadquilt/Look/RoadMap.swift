@@ -18,14 +18,16 @@ struct RoadMap: UIViewRepresentable {
     }
 
     /// Remembers the lines, so they are worked out only when the drives or the plan change.
-    /// Not with onChange: on a slow iPhone the map then stayed one change behind, still gray after someone had paid.
     @MainActor
     final class Lines {
         private var list: DriveList?
         private var lines: [Line] = []
+        /// Goes up with every change, and the map starts afresh with it. Apple's map doesn't always redraw when lines are swapped
+        /// while it isn't moving: older roads stayed gray after someone had paid.
+        private(set) var version = 0
 
         func of(_ new: DriveList) -> [Line] {
-            if new != list { (list, lines) = (new, Line.all(new)) }
+            if new != list { (list, lines, version) = (new, Line.all(new), version + 1) }
             return lines
         }
     }

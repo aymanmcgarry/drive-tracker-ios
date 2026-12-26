@@ -18,7 +18,7 @@ final class WalkthroughTests: XCTestCase {
     }
 
     override func tearDownWithError() throws {
-        if testRun?.hasSucceeded == false { keep("failed", after: 0) }
+        if testRun?.failureCount ?? 0 > 0 { keep("failed", after: 0) }
     }
 
     private func open(_ arguments: String...) {
@@ -220,6 +220,7 @@ final class WalkthroughTests: XCTestCase {
         keep("15a-delete-a-gray-drive")
         app.alerts.buttons["Delete"].tap()
         XCTAssertTrue(text("10 drives").waitForExistence(timeout: 5))
+        waitForGray({ $0 < 25 }, "the deleted road is off the map too")
         XCTAssertFalse(app.buttons["Subscribe for $4.99 a month"].exists, "deleting is free")
         open("-demo", "21")
         XCTAssertTrue(text("11 older drives").waitForExistence(timeout: 20))
@@ -305,7 +306,7 @@ final class WalkthroughTests: XCTestCase {
         XCTAssertTrue(isRight(gray), "\(message): \(gray)")
     }
 
-    /// The roads turn green with the plan and gray without it, every time. The map was sometimes one change behind.
+    /// The roads turn green with the plan and gray without it, every time. Apple's map sometimes kept the old lines.
     func testTheMapFollowsThePlan() throws {
         open("-demo", "21")
         XCTAssertTrue(text("11 older drives").waitForExistence(timeout: 20))
@@ -368,20 +369,18 @@ final class WalkthroughTests: XCTestCase {
         open("-demo", "21")
         app.descendants(matching: .any)["card"].firstMatch.tap()
         XCTAssertTrue(app.buttons["Subscribe for $4.99 a month"].waitForExistence(timeout: 20))
-        store.timeRate = .oneRenewalEveryThirtySeconds
         store.billingGracePeriodIsEnabled = false
         store.shouldEnterBillingRetryOnRenewal = true
         tap("Subscribe for $4.99 a month")
         XCTAssertTrue(text("All 21 drives are open").waitForExistence(timeout: 20))
         app.descendants(matching: .any)["card"].firstMatch.tap()
         let refused = text("so older drives are gray. Tap to fix it.")
-        for _ in 0..<9 where !refused.exists {
-            XCUIDevice.shared.press(.home)
-            Thread.sleep(forTimeInterval: 8)
-            app.activate()
-            _ = refused.waitForExistence(timeout: 3)
-        }
-        XCTAssertTrue(refused.exists)
+        XCUIDevice.shared.press(.home)
+        try store.forceRenewalOfSubscription(productIdentifier: "roadquilt.allroads.month")
+        Thread.sleep(forTimeInterval: 3)
+        app.activate()
+        XCTAssertTrue(refused.waitForExistence(timeout: 20))
+        waitForGray({ $0 > 60 }, "gray until it is fixed")
         keep("17c-card-refused")
         tap("Settings")
         XCTAssertTrue(text("Your payment didn’t go through. Tap to fix it.").waitForExistence(timeout: 5))
