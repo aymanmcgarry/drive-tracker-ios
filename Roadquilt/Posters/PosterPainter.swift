@@ -2,27 +2,6 @@ import CoreText
 import SwiftUI
 import UIKit
 
-/// What a poster shows: one month, with the roads already cut near home when the person wants that.
-struct PosterContent {
-    var month: RoadMonth
-    var distance: Distance
-    /// Drives that can be drawn. A short one is left out when its ends are hidden, but it still counts.
-    var roads: [(drive: Drive, path: [Spot])]
-
-    init(_ month: RoadMonth, distance: Distance, hidesEnds: Bool) {
-        self.month = month
-        self.distance = distance
-        roads = month.drives.compactMap { drive in
-            drive.sharedPath(hidesEnds: hidesEnds).map { (drive, $0) }
-        }
-    }
-
-    var total: String { "\(distance.number(month.meters)) \(distance.word)" }
-    var count: String { month.drives.count == 1 ? say("1 drive") : say("\(month.drives.count) drives") }
-    var name: String { month.month.name }
-    var year: String { month.month.year.plain() }
-}
-
 /// Draws the road posters on a sheet of 360 by 540, by hand and without a map.
 struct PosterPainter {
     static let size = CGSize(width: 360, height: 540)

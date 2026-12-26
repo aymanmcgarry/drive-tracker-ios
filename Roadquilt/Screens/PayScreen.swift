@@ -135,7 +135,8 @@ struct PayScreen: View {
 
     private func restore() {
         Task {
-            if await model.purchases.restore() { finish() } else { message = say("No running plan was found for this Apple Account.") }
+            let plan = await model.purchases.restore()
+            if plan.isPaid { finish() } else { message = plan.restoreNote }
         }
     }
 

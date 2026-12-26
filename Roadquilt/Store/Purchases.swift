@@ -105,11 +105,11 @@ final class Purchases {
         return .changedMind
     }
 
-    /// For a new iPhone. Says whether a running plan was found.
-    func restore() async -> Bool {
+    /// For a new iPhone. Says how the plan stands afterwards.
+    func restore() async -> Plan {
         try? await AppStore.sync()
         await refresh()
-        return isPaid
+        return plan
     }
 
     private func settle(_ receipt: VerificationResult<Transaction>) async {

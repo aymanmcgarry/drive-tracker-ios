@@ -7,6 +7,8 @@ enum SavedBy: Equatable {
 
 /// What the screens say about one drive.
 extension Drive {
+    static func count(_ count: Int) -> String { count == 1 ? say("1 drive") : say("\(count) drives") }
+
     func rows(_ distance: Distance, withSpeed: Bool = true) -> [(String, String)] {
         let rows = [(distance == .miles ? say("Miles") : say("Kilometers"), distance.number(meters)), (say("Hours"), Clock.hours(seconds))]
         return withSpeed ? rows + [(say("Average \(distance.speedWord)"), distance.speed(metersPerSecond))] : rows

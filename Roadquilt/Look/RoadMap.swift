@@ -10,6 +10,11 @@ struct RoadMap: UIViewRepresentable {
 
         /// Enough to notice a change without comparing every point.
         static func == (a: Line, b: Line) -> Bool { a.id == b.id && a.isGray == b.isGray && a.path.count == b.path.count }
+
+        /// Every drive. The whole map is seen from far away, so small bends can go.
+        static func all(_ list: DriveList) -> [Line] {
+            list.drives.map { Line(id: $0.id, path: Path.simplify($0.path, tolerance: 12), isGray: list.isGray($0)) }
+        }
     }
 
     var lines: [Line]

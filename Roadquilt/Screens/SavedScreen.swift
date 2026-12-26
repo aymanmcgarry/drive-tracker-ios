@@ -41,7 +41,7 @@ struct SavedScreen: View {
 
     /// Apple's own rating question, after a drive that went well and never early on. Apple decides whether it really shows.
     private func done() {
-        guard [5, 25, 100].contains(model.drives.count) else { return model.approveSaved() }
+        guard model.isRatingMoment else { return model.approveSaved() }
         // Never together with the price screen.
         askForRating()
         model.closeSaved()

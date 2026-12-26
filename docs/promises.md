@@ -18,6 +18,10 @@
 | The plan ends | Older drives turn gray. They stay saved, and export and delete stay free. Touching and holding a drive in the list deletes it, gray or not | `PurchaseTests`, `testWhenThePlanEnds`, `testFromTheEleventhDriveToEveryDrive`, `testTidyingUpGrayDrives`, `ScreenWordsTests` |
 | Low Power Mode, a long drive on a warm phone | Times come from the clock, never from counting. A simulator can't show heat or battery | A real iPhone, still to do |
 
+## Where the plan, the ten free drives and saving are used
+
+`ci/broken_lines.py` lists every such place in Core and in the app, with the test that watches it. `check` fails when a new place isn't in the list, `core` and `app` break the lines one by one and see that the test fails. The screens only pass taps on to `Model`, and `Model` to `DriveBook` in Core, so nearly everything can be tried without an iPhone.
+
 ## What it never shows
 
 Top speed. A drive has an average only, and no speed is written down: `testTopSpeedIsNeverShownOrKept`, and `ci/texts.py check` fails if a text about it gets in.

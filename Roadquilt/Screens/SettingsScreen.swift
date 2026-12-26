@@ -65,7 +65,7 @@ struct SettingsScreen: View {
                         ShareLink(item: export) { rowBody("Export all drives, free") { chevron } }.buttonStyle(.plain)
                     }
                     tapRow("Restore purchase") {
-                        Task { message = await model.purchases.restore() ? say("Your plan is running. Your older drives are open.") : say("No running plan was found for this Apple Account.") }
+                        Task { message = await model.purchases.restore().restoreNote }
                     }
                     tapRow("Send feedback") { openURL(AppInfo.feedbackURL) { if !$0 { openURL(AppInfo.helpURL) } } }
                     tapRow("Help and contact") { openURL(AppInfo.helpURL) }
@@ -100,18 +100,10 @@ struct SettingsScreen: View {
             }
             Button("Keep them", role: .cancel) {}
         } message: { Text(hasPlan ? "Your drives and the map can’t be brought back. This doesn’t cancel your plan. Do that under Manage plan." : "Your drives and the map can’t be brought back.") }
-        .task(id: model.drives) { writeExport() }
+        .task(id: model.drives) { export = model.export() }
     }
 
     private var hasPlan: Bool { model.purchases.plan.isRunning }
-
-    private func writeExport() {
-        export = nil
-        guard !model.drives.isEmpty else { return }
-        let url = URL.temporaryDirectory.appending(path: "Roadquilt drives.gpx")
-        guard (try? GPX.file(model.list.drives).write(to: url, atomically: true, encoding: .utf8)) != nil else { return }
-        export = url
-    }
 
     private var chevron: some View { Image(systemName: "chevron.forward").font(.system(size: 14, weight: .bold)) }
 

@@ -62,6 +62,7 @@ final class PurchaseTests: XCTestCase {
         XCTAssertEqual(ending, .opened)
         guard case .renews(let day) = till.plan else { return XCTFail("\(till.plan)") }
         XCTAssertEqual(day.timeIntervalSinceNow / 86_400, 30, accuracy: 2)
+        await checkRestore(isOpen: true)
         XCTAssertFalse(till.group.isEmpty, "needed for Manage plan")
 
         let secondLaunch = Purchases()
@@ -84,11 +85,13 @@ final class PurchaseTests: XCTestCase {
         try await wait { if case .open = till.plan { true } else { false } }
         guard case .open = till.plan else { return XCTFail("\(till.plan)") }
         XCTAssertTrue(till.isPaid)
+        await checkRestore(isOpen: true)
     }
 
     func testWhenThePlanEndsItCanBeStartedAgain() async throws {
         _ = await till.buy()
         try await letThePlanEnd()
+        await checkRestore(isOpen: false)
         let again = await till.buy()
         XCTAssertEqual(again, .opened)
     }
@@ -116,6 +119,24 @@ final class PurchaseTests: XCTestCase {
         try await wait(90) { till.plan == .paymentFailed(stillOpen: false) }
         XCTAssertEqual(till.plan, .paymentFailed(stillOpen: false))
         XCTAssertFalse(till.isPaid)
+        await checkRestore(isOpen: false)
+        // Older drives lead to Apple's own page, where the card can be changed, and not to buying a second time.
+        let model = try makeModel()
+        XCTAssertEqual(model.card, .paymentFailed)
+        XCTAssertEqual(model.door(to: try XCTUnwrap(model.list.gray.first).id), .managePlan)
+        try checkExport(model)
+    }
+
+    /// The card is refused, but Apple gives some extra days.
+    func testExtraDaysKeepEverythingOpen() async throws {
+        shelf.timeRate = .oneRenewalEveryThirtySeconds
+        shelf.billingGracePeriodIsEnabled = true
+        shelf.shouldEnterBillingRetryOnRenewal = true
+        _ = await till.buy()
+        try await wait(90) { till.plan == .paymentFailed(stillOpen: true) }
+        XCTAssertEqual(till.plan, .paymentFailed(stillOpen: true))
+        await checkRestore(isOpen: true)
+        XCTAssertTrue(try makeModel().list.gray.isEmpty)
     }
 
     func testARenewalKeepsEverythingOpen() async throws {
@@ -148,39 +169,83 @@ final class PurchaseTests: XCTestCase {
 
     /// Nothing a person made may disappear with the plan.
     func testDrivesTurnGrayAgainButStayAndCanBeExported() async throws {
-        let files = try DriveFiles(folder: URL.temporaryDirectory.appending(path: UUID().uuidString))
-        for drive in Demo.drives(12) { try files.save(drive) }
-        let box = UserDefaults(suiteName: "plan-test")!
-        box.removePersistentDomain(forName: "plan-test")
-        let model = Model(files: files, preferences: Preferences(box), purchases: till)
+        let model = try makeModel(), old = try XCTUnwrap(model.list.gray.first)
         XCTAssertEqual(model.list.gray.count, 2)
+        XCTAssertEqual(model.door(to: old.id), .price)
+        XCTAssertEqual(model.door(to: model.list.drives[0].id), .open)
+        XCTAssertEqual(model.card, .gray(count: 2, newest: old.name))
+        XCTAssertEqual(RoadMap.Line.all(model.list).map(\.isGray), Array(repeating: false, count: 10) + [true, true])
+        XCTAssertFalse(model.preferences.hadPlan)
+        try checkExport(model)
         _ = await till.buy()
         model.notePlan()
+        model.didPay()
+        XCTAssertTrue(model.preferences.hadPlan)
+        XCTAssertEqual(model.card, .planRuns(drives: 12))
+        model.close(.planRuns(drives: 12))
+        XCTAssertEqual(model.card, .lockScreen)
         XCTAssertTrue(model.list.gray.isEmpty)
+        XCTAssertEqual(model.door(to: old.id), .open)
         XCTAssertFalse(model.planJustEnded)
         try await letThePlanEnd()
         XCTAssertTrue(model.planJustEnded, "the person is told once")
+        XCTAssertEqual(model.card, .planEnded(hasGray: true))
         XCTAssertEqual(model.list.gray.count, 2)
-        XCTAssertEqual(files.load().count, 12)
-        XCTAssertEqual(GPX.file(model.list.drives).components(separatedBy: "<trk>").count - 1, 12)
+        XCTAssertEqual(model.door(to: old.id), .price)
+        XCTAssertEqual(model.files.load().count, 12)
+        try checkExport(model)
+        model.close(.planEnded(hasGray: true))
+        XCTAssertFalse(model.planJustEnded)
+    }
+
+    /// Before the app has looked at the receipt it goes by what it knew last time.
+    func testNothingTurnsGrayForABlink() throws {
+        let known = try makeModel().files, box = Preferences(UserDefaults(suiteName: "plan-test")!)
+        box.hadPlan = true
+        let model = Model(files: known, preferences: box, purchases: Purchases())
+        XCTAssertFalse(model.purchases.hasLooked)
+        XCTAssertTrue(model.list.gray.isEmpty)
+        XCTAssertFalse(model.planJustEnded)
+        XCTAssertFalse(model.isPriceMoment(after: model.drives[0].id))
+    }
+
+    func testThePriceOpensByItselfOnlyWhenTheStoreHasOne() async throws {
+        let model = try makeModel(1), id = model.drives[0].id, later = model.drives[0].end + 200
+        XCTAssertTrue(model.isPriceMoment(after: id, now: later))
+        XCTAssertFalse(model.isPriceMoment(after: id, now: later - 100))
+        model.recorder.carryOn(DriveTracker(started: .now))
+        XCTAssertFalse(model.isPriceMoment(after: id, now: later), "not on the road")
+        model.recorder.throwAway()
+        let closed = Model(files: model.files, preferences: model.preferences, purchases: Purchases())
+        await closed.purchases.refresh()
+        XCTAssertFalse(closed.isPriceMoment(after: id, now: later), "no price yet")
+    }
+
+    /// After "Looks right", but not when the drive was cut off, because then something went wrong.
+    func testThePriceIsDueAfterADriveThatWentWell() throws {
+        let drive = Demo.unfinished()
+        for (by, isDue) in [(SavedBy.parked, true), (.you, true), (.interrupted, false)] {
+            let model = try makeModel(0)
+            model.recorder.onFinish(drive, drive.lastTime, by)
+            XCTAssertEqual(model.saved?.by, by)
+            model.approveSaved()
+            XCTAssertEqual(model.priceIsDue, isDue, "\(by)")
+            XCTAssertNil(model.saved)
+        }
     }
 
     /// Gray drives can be deleted without the plan, and tidying up doesn't bring the note about them back.
     func testTidyingUpGrayDrives() throws {
-        let files = try DriveFiles(folder: URL.temporaryDirectory.appending(path: UUID().uuidString))
-        for drive in Demo.drives(13) { try files.save(drive) }
-        let box = UserDefaults(suiteName: "plan-test")!
-        box.removePersistentDomain(forName: "plan-test")
-        let model = Model(files: files, preferences: Preferences(box), purchases: till)
+        let model = try makeModel(13)
         XCTAssertEqual(model.list.gray.count, 3)
         model.delete(model.list.gray[1].id)
         XCTAssertEqual(model.preferences.knownGray, "", "not told yet, so the note still comes")
-        model.preferences.knownGray = model.list.gray[0].id.uuidString
+        model.close(try XCTUnwrap(model.card))
         model.delete(model.list.gray[0].id)
         XCTAssertEqual(model.list.gray.map(\.id.uuidString), [model.preferences.knownGray])
         model.delete(model.list.gray[0].id)
         XCTAssertTrue(model.list.gray.isEmpty)
-        XCTAssertEqual(files.load().count, 10)
+        XCTAssertEqual(model.files.load().count, 10)
     }
 
     /// The pretend store passes news on a moment later.
@@ -255,8 +320,29 @@ final class PurchaseTests: XCTestCase {
         XCTAssertEqual(offline.price, "$4.99")
     }
 
-    func testRestoringWithNothingBought() async {
-        let found = await till.restore()
-        XCTAssertFalse(found)
+    func testRestoringWithNothingBought() async { await checkRestore(isOpen: false) }
+
+    /// What a tap on "Restore purchase" finds, and the sentence that says so.
+    private func checkRestore(isOpen: Bool, line: UInt = #line) async {
+        let plan = await till.restore()
+        XCTAssertEqual(plan, till.plan, line: line)
+        XCTAssertEqual(plan.isPaid, isOpen, "\(plan)", line: line)
+        XCTAssertEqual(plan.restoreNote, isOpen ? "Your plan is running. Your older drives are open." : "No running plan was found for this Apple Account.", line: line)
+    }
+
+    /// The app with 12 drives and a memory of its own, on this till.
+    private func makeModel(_ count: Int = 12) throws -> Model {
+        let files = try DriveFiles(folder: URL.temporaryDirectory.appending(path: UUID().uuidString))
+        for drive in Demo.drives(count) { try files.save(drive) }
+        let box = UserDefaults(suiteName: "plan-test")!
+        box.removePersistentDomain(forName: "plan-test")
+        return Model(files: files, preferences: Preferences(box), purchases: till)
+    }
+
+    /// The file that Settings hands over.
+    private func checkExport(_ model: Model, line: UInt = #line) throws {
+        let words = try String(contentsOf: XCTUnwrap(model.export()), encoding: .utf8)
+        XCTAssertEqual(words.components(separatedBy: "<trk>").count - 1, model.drives.count, line: line)
+        for drive in model.drives { XCTAssertTrue(words.contains("<name>\(drive.name)</name>"), drive.name, line: line) }
     }
 }

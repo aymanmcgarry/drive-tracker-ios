@@ -16,7 +16,8 @@ final class Model {
     let recorder: Recorder
     @ObservationIgnored let files: DriveFiles
 
-    private(set) var drives: [Drive] = []
+    private var book: DriveBook
+    var drives: [Drive] { book.drives }
     /// The drive that was just finished, until the person closes it.
     private(set) var saved: Saved?
     private(set) var justPaid = false
@@ -27,17 +28,21 @@ final class Model {
     /// Kept while "Keep going" can still be tapped.
     @ObservationIgnored private var lastTracker: DriveTracker?
     @ObservationIgnored private var isNaming = false
+    /// Asks Apple. The tests answer themselves.
+    @ObservationIgnored var lookUp: ([Spot]) async -> String? = { await PlaceNames.name(for: $0) }
 
-    /// Until the first look at the receipt, the app goes by what it knew last time, so nothing turns gray for a blink.
-    var list: DriveList { DriveList(drives, isPaid: purchases.hasLooked ? purchases.isPaid : preferences.hadPlan) }
-    var planJustEnded: Bool { preferences.hadPlan && purchases.hasLooked && purchases.plan == .ended }
+    /// Nothing until the first look at the receipt.
+    private var plan: PlanState? { purchases.hasLooked ? purchases.plan : nil }
+    var list: DriveList { book.list(plan) }
+    var planJustEnded: Bool { book.hasJustEnded(plan) }
+    var card: MapCard? { book.card(plan, justPaid: justPaid) }
 
     init(files: DriveFiles, preferences: Preferences, purchases: Purchases? = nil, recorder: Recorder? = nil) {
         self.files = files
         self.preferences = preferences
         self.purchases = purchases ?? Purchases()
         self.recorder = recorder ?? Recorder(files: files)
-        drives = files.load()
+        book = DriveBook(files: files, preferences: preferences)
         self.recorder.distance = { [preferences] in preferences.distance }
         self.recorder.onFinish = { [weak self] tracker, end, by in self?.finish(tracker, end: end, by: by) }
         self.recorder.recover()
@@ -45,13 +50,13 @@ final class Model {
 
     // MARK: Drives
 
-    func drive(_ id: UUID) -> Drive? { drives.first { $0.id == id } }
+    func drive(_ id: UUID) -> Drive? { book.drive(id) }
+    func door(to id: UUID) -> DriveBook.Door? { book.door(to: id, plan: plan) }
+    /// Every drive as one file to send, gray or not.
+    func export() -> URL? { book.export() }
 
     private func finish(_ tracker: DriveTracker, end: Date, by: SavedBy) {
-        guard !tracker.isTooShort else { return files.dropCurrent() }
-        let drive = Drive(tracker, end: end, color: drives.count % 3)
-        guard keep(drive) else { return }
-        files.dropCurrent()
+        guard let drive = keep({ try book.finish(tracker, end: end) }) else { return }
         lastTracker = tracker
         saved = Saved(id: drive.id, by: by)
         Task { await nameDrives() }
@@ -80,45 +85,24 @@ final class Model {
         lastTracker = nil
     }
 
-    func rename(_ id: UUID, to name: String) {
-        guard var drive = drive(id) else { return }
-        let clean = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !clean.isEmpty else { return }
-        drive.name = String(clean.prefix(40))
-        drive.needsName = false
-        drive.hasOwnName = true
-        keep(drive)
-    }
+    func rename(_ id: UUID, to name: String) { _ = keep { try book.rename(id, to: name) } }
 
     func delete(_ id: UUID) {
-        do {
-            let knewGray = list.gray.first?.id.uuidString == preferences.knownGray
-            try files.delete(id)
-            drives.removeAll { $0.id == id }
-            // Someone who tidies up isn't told about the same gray drives again.
-            if knewGray { preferences.knownGray = list.gray.first?.id.uuidString ?? "" }
-        } catch { trouble = say("This drive couldn’t be deleted. Try again in a moment.") }
+        do { try book.delete(id, plan: plan) } catch { trouble = say("This drive couldn’t be deleted. Try again in a moment.") }
     }
 
     func deleteEverything() {
         do {
-            try files.deleteEverything()
+            try book.deleteEverything()
             closeSaved()
-            preferences.lookedAround = false
         } catch { trouble = say("Some drives couldn’t be deleted. Try again in a moment.") }
-        drives = files.load()
     }
 
-    @discardableResult
-    private func keep(_ drive: Drive) -> Bool {
-        do { try files.save(drive) } catch {
+    private func keep<Result>(_ save: () throws -> Result?) -> Result? {
+        do { return try save() } catch {
             trouble = say("There is no room left on this iPhone to save the drive. Make some room, then open Roadquilt again.")
-            return false
+            return nil
         }
-        var list = list
-        list.put(drive)
-        drives = list.drives
-        return true
     }
 
     /// Looks up the places a drive passed. Without internet the plain name stays and this tries again later.
@@ -126,12 +110,9 @@ final class Model {
         guard !isNaming else { return }
         isNaming = true
         defer { isNaming = false }
-        for drive in list.drives.filter(\.needsName).prefix(5) {
-            guard let name = await PlaceNames.name(for: drive.path) else { return }
-            guard var fresh = self.drive(drive.id), fresh.needsName else { continue }
-            fresh.name = name
-            fresh.needsName = false
-            keep(fresh)
+        for drive in book.waitingForNames {
+            guard let name = await lookUp(drive.path) else { return }
+            _ = keep { try book.suggest(name, for: drive.id) }
         }
     }
 
@@ -139,16 +120,16 @@ final class Model {
 
     /// Whether closing this drive is the one time the price screen opens by itself.
     func isPriceMoment(after id: UUID, now: Date = .now) -> Bool {
-        guard let drive = drive(id) else { return false }
-        return PriceMoment.isNow(
-            alreadySeen: preferences.sawPrice, hasPlan: !purchases.hasLooked || purchases.plan != .none || preferences.hadPlan,
-            hasPrice: !purchases.price.isEmpty, isRecording: recorder.isRecording, driveEnded: drive.end, now: now
-        )
+        book.isPriceMoment(after: id, plan: plan, hasPrice: !purchases.price.isEmpty, isRecording: recorder.isRecording, now: now)
     }
 
     func didPay() { justPaid = true }
-    func notePlan() { if purchases.isPaid { preferences.hadPlan = true } }
-    func closePaidNote() { justPaid = false }
+    func notePlan() { book.note(plan) }
+    func close(_ card: MapCard) {
+        justPaid = false
+        book.close(card, plan: plan)
+    }
+    var isRatingMoment: Bool { book.isRatingMoment }
 
     // MARK: Starting up
 

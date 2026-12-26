@@ -283,6 +283,73 @@ final class WalkthroughTests: XCTestCase {
     }
 
     /// The person's own roads as a poster. Looking is free, sharing is part of the plan.
+    /// The two Restore buttons say what they found, and a gray drive looks locked.
+    func testRestoring() {
+        open("-demo", "21")
+        XCTAssertTrue(text("11 older drives").waitForExistence(timeout: 20))
+        XCTAssertTrue(text("284 miles").exists, "gray drives count too")
+        XCTAssertTrue(text("21 drives").exists)
+        app.descendants(matching: .any)["card"].firstMatch.tap()
+        XCTAssertTrue(text("Your 11 older ones stay saved.").waitForExistence(timeout: 10))
+        tap("Restore")
+        XCTAssertTrue(app.alerts.staticTexts["No running plan was found for this Apple Account."].waitForExistence(timeout: 20))
+        keep("16a-nothing-to-restore")
+        app.alerts.buttons["OK"].tap()
+        tap("Not now")
+        let rows = app.buttons.matching(NSPredicate(format: "label CONTAINS ' mi'")), locked = rows.matching(NSPredicate(format: "label CONTAINS[c] 'lock'"))
+        XCTAssertFalse(rows.firstMatch.label.lowercased().contains("lock"), rows.firstMatch.label)
+        for _ in 0..<8 where !(locked.firstMatch.exists && locked.firstMatch.isHittable) { app.scrollViews.firstMatch.swipeUp() }
+        XCTAssertTrue(locked.firstMatch.exists)
+        keep("16b-gray-rows")
+        tap("Settings")
+        tap("Restore purchase")
+        XCTAssertTrue(app.alerts.staticTexts["No running plan was found for this Apple Account."].waitForExistence(timeout: 20))
+        app.alerts.buttons["OK"].tap()
+        // The line about the plan leads to the price, because there is nothing to manage.
+        text("Free opens your latest 10 drives").tap()
+        tap("Subscribe for $4.99 a month")
+        XCTAssertTrue(text("Renews ").waitForExistence(timeout: 20))
+        tap("Restore purchase")
+        XCTAssertTrue(app.alerts.staticTexts["Your plan is running. Your older drives are open."].waitForExistence(timeout: 20))
+        keep("18c-restored")
+        app.alerts.buttons["OK"].tap()
+        let delete = app.buttons["Delete everything"].firstMatch
+        for _ in 0..<4 where !delete.isHittable { app.swipeUp() }
+        delete.tap()
+        XCTAssertTrue(text("This doesn’t cancel your plan.").waitForExistence(timeout: 5))
+    }
+
+    /// The card is refused when the month is over. The way out is Apple's own page, never a second purchase.
+    func testARefusedCard() throws {
+        store.timeRate = .oneRenewalEveryThirtySeconds
+        store.billingGracePeriodIsEnabled = false
+        store.shouldEnterBillingRetryOnRenewal = true
+        open("-demo", "21")
+        app.descendants(matching: .any)["card"].firstMatch.tap()
+        tap("Subscribe for $4.99 a month")
+        XCTAssertTrue(text("All 21 drives are open").waitForExistence(timeout: 20))
+        app.descendants(matching: .any)["card"].firstMatch.tap()
+        let refused = text("so older drives are gray. Tap to fix it.")
+        for _ in 0..<9 where !refused.exists {
+            XCUIDevice.shared.press(.home)
+            Thread.sleep(forTimeInterval: 8)
+            app.activate()
+            _ = refused.waitForExistence(timeout: 3)
+        }
+        XCTAssertTrue(refused.exists)
+        keep("17c-card-refused")
+        tap("Settings")
+        XCTAssertTrue(text("Your payment didn’t go through. Tap to fix it.").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Manage plan"].exists)
+        tap("Close")
+        let gray = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Point Reyes' AND label CONTAINS ' mi'")).firstMatch
+        for _ in 0..<8 where !(gray.exists && gray.isHittable) { app.scrollViews.firstMatch.swipeUp() }
+        gray.tap()
+        keep("17d-manage-at-apple", after: 5)
+        XCTAssertFalse(app.buttons["Subscribe for $4.99 a month"].exists, "they have a plan already")
+        XCTAssertFalse(app.buttons["Rename"].exists, "and the drive stays closed")
+    }
+
     func testRoadPosters() {
         open("-demo", "21")
         tap("Road posters")

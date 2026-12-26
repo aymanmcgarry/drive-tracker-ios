@@ -67,7 +67,7 @@ struct HomeScreen: View {
                         Sign(color: .signGreen, radius: 15) {
                             VStack(alignment: .leading, spacing: 0) {
                                 Text("\(distance.number(list.meters)) \(distance.word)").font(.road(28))
-                                Text(list.drives.count == 1 ? "1 drive" : "\(list.drives.count) drives").font(.road(17, .bold))
+                                Text(Drive.count(list.drives.count)).font(.road(17, .bold))
                             }
                             .lineLimit(1).minimumScaleFactor(0.7).padding(.leading, 6).padding(.trailing, 26).padding(.vertical, 3)
                         }
@@ -80,7 +80,7 @@ struct HomeScreen: View {
             VStack(spacing: 0) {
                 ScrollView {
                     LazyVStack(spacing: 7) {
-                        cards(list)
+                        cards
                         ForEach(list.drives) { drive in
                             DriveRow(drive: drive, isGray: list.isGray(drive), distance: distance) { open(drive.id) }
                                 // Also for gray drives. Nobody should have to pay to get rid of an old one.
@@ -130,26 +130,17 @@ struct HomeScreen: View {
     }
 
     @ViewBuilder
-    private func cards(_ list: DriveList) -> some View {
-        if let pick = MapCard.pick(list, plan: model.purchases.plan, justPaid: model.justPaid, planJustEnded: model.planJustEnded,
-                                   knownGray: model.preferences.knownGray, closedLockScreenTip: model.preferences.closedLockScreenTip) {
-            card(pick.words, symbol: pick.symbol) { tapped(pick, list) }
-        }
+    private var cards: some View {
+        if let card = model.card { self.card(card.words, symbol: card.symbol) { tapped(card) } }
     }
 
-    private func tapped(_ card: MapCard, _ list: DriveList) {
+    private func tapped(_ card: MapCard) {
+        model.close(card)
         switch card {
-        case .planRuns: model.closePaidNote()
+        case .planRuns, .planEnded(hasGray: false): break
         case .paymentFailed: isManaging = true
-        case .planEnded(let hasGray):
-            model.preferences.hadPlan = false
-            if hasGray { sheet = .paywall }
-        case .gray:
-            model.preferences.knownGray = list.gray.first?.id.uuidString ?? ""
-            sheet = .paywall
-        case .lockScreen:
-            model.preferences.closedLockScreenTip = true
-            sheet = .lockScreen
+        case .planEnded(hasGray: true), .gray: sheet = .paywall
+        case .lockScreen: sheet = .lockScreen
         }
     }
 
@@ -168,10 +159,12 @@ struct HomeScreen: View {
     }
 
     private func open(_ id: UUID) {
-        guard let drive = model.drive(id) else { return }
-        guard model.list.isGray(drive) else { return show(id) }
-        // Someone whose payment failed has a plan already. Buying a second time wouldn't help.
-        if model.purchases.plan == .paymentFailed(stillOpen: false) { isManaging = true } else { sheet = .paywall }
+        switch model.door(to: id) {
+        case .open: show(id)
+        case .price: sheet = .paywall
+        case .managePlan: isManaging = true
+        case nil: break
+        }
     }
 
     private func show(_ id: UUID) {
@@ -185,11 +178,7 @@ struct HomeScreen: View {
         if model.isPriceMoment(after: id) { sheet = .paywall }
     }
 
-    private func draw() {
-        let list = model.list
-        // The whole map is seen from far away, so small bends can go.
-        lines = list.drives.map { .init(id: $0.id, path: Path.simplify($0.path, tolerance: 12), isGray: list.isGray($0)) }
-    }
+    private func draw() { lines = RoadMap.Line.all(model.list) }
 }
 
 struct DriveRow: View {

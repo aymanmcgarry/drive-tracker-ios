@@ -14,7 +14,17 @@ final class RecorderTests: XCTestCase {
         let files = try DriveFiles(folder: folder)
         let recorder = Recorder(files: files)
         recorder.now = { [unowned self] in self.time }
-        return Model(files: files, preferences: Preferences(UserDefaults(suiteName: "tests")!), recorder: recorder)
+        let model = Model(files: files, preferences: Preferences(UserDefaults(suiteName: "tests")!), recorder: recorder)
+        model.lookUp = { [unowned self] _ in self.town } // never Apple's servers
+        return model
+    }
+
+    /// What looking up a name finds. Nothing is like having no internet.
+    private var town: String?
+
+    /// Whatever was done, the app shows the same drives after it was closed and opened again, down to the last detail.
+    private func checkKept(_ model: Model, line: UInt = #line) throws {
+        XCTAssertEqual(try makeModel().list.drives, model.list.drives, line: line)
     }
 
     private func drive(_ recorder: Recorder, seconds: Int, from: Double = 0) {
@@ -32,13 +42,15 @@ final class RecorderTests: XCTestCase {
         let drive = try XCTUnwrap(model.drives.first)
         XCTAssertEqual(drive.meters, 5980, accuracy: 30)
         XCTAssertEqual(drive.seconds, 300, accuracy: 1)
+        XCTAssertEqual([drive.start, drive.end], [time - 300, time])
+        XCTAssertTrue(drive.needsName)
+        XCTAssertNil(drive.hasOwnName)
         XCTAssertEqual(model.saved, .init(id: drive.id, by: .you))
         XCTAssertFalse(model.recorder.isRecording)
         XCTAssertNil(model.files.readCurrent())
         XCTAssertEqual(try makeModel().drives, [drive], "still there after closing the app")
     }
 
-    /// The Shortcuts action, for when the phone leaves the car.
     /// Only the average. A top speed would invite people to beat it, so it is not shown and not even kept.
     func testTopSpeedIsNeverShownOrKept() throws {
         let model = try makeModel()
@@ -56,6 +68,7 @@ final class RecorderTests: XCTestCase {
         }
     }
 
+    /// The Shortcuts action, for when the phone leaves the car.
     func testTheShortcutEndsTheDriveAndSavesIt() async throws {
         let model = try makeModel()
         StartRequest.shared.end = { model.recorder.end() }
@@ -90,6 +103,8 @@ final class RecorderTests: XCTestCase {
         model.recorder.end()
         XCTAssertEqual(model.drives.count, 1)
         XCTAssertEqual(try XCTUnwrap(model.drives.first).meters, 11_980, accuracy: 40)
+        XCTAssertEqual(model.drives.first?.start, parked - 300, "still the same drive")
+        try checkKept(model)
     }
 
     func testADeadBatteryLosesNothing() throws {
@@ -120,14 +135,68 @@ final class RecorderTests: XCTestCase {
         model.recorder.carryOn(DriveTracker(started: time))
         drive(model.recorder, seconds: 60)
         model.recorder.end()
-        let id = try XCTUnwrap(model.drives.first?.id)
+        var expected = try XCTUnwrap(model.drives.first)
+        let id = expected.id
         model.rename(id, to: "   ")
-        XCTAssertNotEqual(model.drive(id)?.name, "")
+        XCTAssertEqual(model.drives, [expected])
         model.rename(id, to: "  Coast road ")
-        XCTAssertEqual(model.drive(id)?.name, "Coast road")
-        XCTAssertEqual(model.drive(id)?.needsName, false)
+        expected.name = "Coast road"
+        expected.needsName = false
+        expected.hasOwnName = true // so the road sign says Coast road too
+        XCTAssertEqual(model.drives, [expected])
+        try checkKept(model)
+        XCTAssertEqual(SignPlace.farthest(try makeModel().drives).map(\.ownName), ["Coast road"])
         model.delete(id)
-        XCTAssertTrue(try makeModel().drives.isEmpty)
+        XCTAssertTrue(model.drives.isEmpty)
+        try checkKept(model)
+    }
+
+    /// The drive gets the towns it passed, but a name the person typed stays.
+    func testNamesAreLookedUpLater() async throws {
+        let model = try makeModel()
+        model.recorder.carryOn(DriveTracker(started: time))
+        drive(model.recorder, seconds: 60)
+        model.recorder.end()
+        var expected = try XCTUnwrap(model.drives.first)
+        try await Task.sleep(for: .seconds(0.2)) // the first try, without internet
+        XCTAssertEqual(model.drives, [expected])
+        town = "Sausalito loop"
+        await model.nameDrives()
+        expected.name = "Sausalito loop"
+        expected.needsName = false
+        XCTAssertEqual(model.drives, [expected], "and not kept as the person's own name")
+        try checkKept(model)
+        model.rename(expected.id, to: "Mine")
+        town = "Tiburon"
+        await model.nameDrives()
+        XCTAssertEqual(model.drives.first?.name, "Mine")
+    }
+
+    func testDeletingEverythingLeavesNothing() throws {
+        let model = try makeModel()
+        model.recorder.carryOn(DriveTracker(started: time))
+        drive(model.recorder, seconds: 60)
+        model.recorder.end()
+        model.preferences.lookedAround = true
+        model.deleteEverything()
+        XCTAssertTrue(model.drives.isEmpty)
+        XCTAssertNil(model.saved)
+        XCTAssertNil(model.export())
+        XCTAssertFalse(model.preferences.lookedAround)
+        try checkKept(model)
+    }
+
+    func testTheRatingQuestionComesAfterFiveDrives() throws {
+        let model = try makeModel()
+        var asked: [Bool] = []
+        for _ in 1...6 {
+            time += 3600
+            model.recorder.carryOn(DriveTracker(started: time))
+            drive(model.recorder, seconds: 60)
+            model.recorder.end()
+            asked.append(model.isRatingMoment)
+        }
+        XCTAssertEqual(asked, [false, false, false, false, true, false])
     }
 
     func testSwitchingLocationOffMidDriveSavesWhatThereIs() throws {
@@ -210,7 +279,7 @@ final class RecorderTests: XCTestCase {
             let began = Date.now
             let model = try makeModel()
             let list = model.list
-            let lines = list.drives.map { (Path.simplify($0.path, tolerance: 12), list.isGray($0)) }
+            let lines = RoadMap.Line.all(list)
             XCTAssertEqual(lines.count, 3000)
             took = min(took, Date.now.timeIntervalSince(began))
         }

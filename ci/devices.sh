@@ -4,6 +4,7 @@
 #   Xcode 26: iPhone 17@26.2=all  iPhone SE (3rd generation)@26.2=screens  iPhone 16@18.6=drive  iPhone 16@18.4=RoadquiltUITests/WalkthroughTests/testARealDrive
 #   Xcode 27: iPhone 17@27.2=all  iPhone 18 Pro Max@27.2=screens  iPad (A16)@27.2=screens  iPhone Duo@27.2=screens  iPhone 17@27.2=taps
 #   Screens for the App Store pictures: iPhone 18 Pro Max@27.2=store
+#   Does a test notice every broken line (alone, about an hour, "broken-20" goes on from number 20): iPhone 17@27.2=broken
 #   With the translations in the app, in runs of their own: iPhone 17@27.2=languages  iPhone 17@26.2=arabic  iPhone SE (3rd generation)@26.2=arabic  iPhone 17@27.2=arabic
 failed=0; began=$SECONDS
 IFS=';' read -ra list <<< "$DEVICES"
@@ -37,6 +38,12 @@ print(next((r['identifier'] for r in reversed(json.load(sys.stdin)['runtimes']) 
     id=$(xcrun simctl create "$name" "$name" $runtime) || { echo "NO DEVICE $device"; xcrun simctl list devices available > "$folder/devices.txt"; failed=1; continue; }
   fi
   echo "== $device ($set_name)"
+  # Breaks the app's own lines one by one, from a number on: broken, or broken-20.
+  if [[ $set_name = broken* ]]; then
+    number=${set_name#broken}; number=${number#-}
+    ID=$id python3 ci/broken_lines.py app "${number:-1}" | tee "$folder/test.log"; [ "${PIPESTATUS[0]}" = 0 ] || failed=1
+    continue
+  fi
   only=(); for test in $tests; do only+=("-only-testing:$test"); done
   # The first launch on a new simulator can't reach the pretend store. This one doesn't count.
   case $set_name in drive|taps) ;; *) xcodebuild test-without-building -project Roadquilt.xcodeproj -scheme Roadquilt -destination "id=$id" -derivedDataPath build \

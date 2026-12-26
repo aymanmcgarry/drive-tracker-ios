@@ -9,7 +9,7 @@ on:
         options: ["26", "27"]
         default: "27"
       devices:
-        description: "Name@iOS=list. The lists are all, screens, drive, taps, store, and alone: languages, arabic. The full round is in ci/devices.sh"
+        description: "Name@iOS=list. The lists are all, screens, drive, taps, store, and alone: languages, arabic, broken. The full round is in ci/devices.sh"
         default: "iPhone 17@27.2=all"
       only:
         description: "Only these tests, like RoadquiltUITests/WalkthroughTests/testARealDrive"
