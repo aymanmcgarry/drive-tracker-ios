@@ -27,6 +27,7 @@ jobs:
         env: { SPEC: "${{ (contains(inputs.devices, '=languages') || contains(inputs.devices, '=arabic')) && 'translated.yml' || 'project.yml' }}" }
         run: sudo xcode-select -s "/Applications/Xcode_$XCODE.2.app" && xcodebuild -version && brew install xcodegen --quiet && xcodegen generate --spec "$SPEC"
       - name: Build
+        id: build
         run: |
           set -o pipefail; mkdir -p out
           defaults write com.apple.dt.Xcode IDEBuildingContinueBuildingAfterErrors -bool YES # list every mistake at once
@@ -37,7 +38,7 @@ jobs:
           xcodebuild build -project Roadquilt.xcodeproj -scheme Roadquilt -configuration Release -destination "generic/platform=iOS Simulator" -derivedDataPath release CODE_SIGNING_ALLOWED=NO > out/release.log 2>&1 || { grep error: out/release.log; exit 1; }
           bash ci/customer-version.sh "$(find release/Build/Products -name Roadquilt.app -maxdepth 3 | head -1)" | tee out/customer-version.txt
       - name: Test on each device
-        if: always()
+        if: always() && steps.build.outcome == 'success' # not on half a build
         timeout-minutes: 70 # leaves time to save what there is
         env: { DEVICES: "${{ inputs.devices }}", ONLY: "${{ inputs.only }}" }
         run: bash ci/devices.sh

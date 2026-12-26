@@ -57,7 +57,7 @@ final class WalkthroughTests: XCTestCase {
     /// The whole thing for real: permission, GPS, a locked phone, ending, renaming, sharing.
     func testARealDrive() throws {
         // The iOS 18.5 and 18.6 simulators pass on one place and then nothing. 18.4 passes on the whole route.
-        if #unavailable(iOS 26), #available(iOS 18.5, *) { throw XCTSkip("This simulator doesn't move. Run it on 18.4") }
+        if #available(iOS 26, *) {} else if #available(iOS 18.5, *) { throw XCTSkip("This simulator doesn't move. Run it on 18.4") }
         app.resetAuthorizationStatus(for: .location)
         move(0...0)
         let opened = Date()
