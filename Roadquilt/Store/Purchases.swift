@@ -14,16 +14,7 @@ final class Purchases {
         case forSale(Product)
     }
 
-    /// Where the person stands with the plan.
-    enum Plan: Equatable {
-        case none
-        case renews(Date)
-        /// Cancelled, but paid until this day.
-        case open(until: Date)
-        /// Apple couldn't take the payment. During Apple's extra days everything stays open.
-        case paymentFailed(stillOpen: Bool)
-        case ended
-    }
+    typealias Plan = PlanState
 
     /// How a tap on the buy button ended. A note is something to tell the person.
     enum Ending: Equatable {
@@ -40,12 +31,7 @@ final class Purchases {
     private(set) var hasLooked = false
     @ObservationIgnored private var listeners: [Task<Void, Never>] = []
 
-    var isPaid: Bool {
-        switch plan {
-        case .renews, .open, .paymentFailed(stillOpen: true): true
-        case .none, .paymentFailed(stillOpen: false), .ended: false
-        }
-    }
+    var isPaid: Bool { plan.isPaid }
 
     init() {
         // Renewals, a parent's approval, a refund or a failed payment can arrive at any time.

@@ -13,8 +13,7 @@ struct PosterContent {
         self.month = month
         self.distance = distance
         roads = month.drives.compactMap { drive in
-            let path = hidesEnds ? Path.hidingEnds(drive.path, by: Path.nearHome) : drive.path
-            return path.map { (drive, $0) }
+            drive.sharedPath(hidesEnds: hidesEnds).map { (drive, $0) }
         }
     }
 

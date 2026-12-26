@@ -15,7 +15,7 @@ struct ShareScreen: View {
     @State private var picture: UIImage?
     @State private var attempt = 0
 
-    private var path: [Spot]? { model.preferences.hidesEnds ? Path.hidingEnds(drive.path, by: Path.nearHome) : drive.path }
+    private var path: [Spot]? { drive.sharedPath(hidesEnds: model.preferences.hidesEnds) }
 
     var body: some View {
         @Bindable var preferences = model.preferences

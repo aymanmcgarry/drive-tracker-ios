@@ -6,7 +6,7 @@ struct SavedScreen: View {
     @Environment(Model.self) private var model
     @Environment(\.requestReview) private var askForRating
     var drive: Drive
-    var by: Model.SavedBy
+    var by: SavedBy
     @State private var isSharing = false
     @State private var isRenaming = false
 
@@ -26,7 +26,7 @@ struct SavedScreen: View {
                 Button("Share this drive") { isSharing = true }.buttonStyle(.road)
                 Button("Done", action: done).buttonStyle(.road(.white, .ink, height: 48)).padding(.top, 4)
             } else {
-                NameSign(name: say("Saved for you"), note: by == .parked ? "You parked at \(time), so it ends there." : "Recording stopped at \(time).")
+                NameSign(name: say("Saved for you"), note: drive.savedNote(by))
                 NumberSign(rows: drive.rows(distance, withSpeed: false)).padding(.top, 8)
                 Text(by == .parked ? "The time you sat still is not counted." : "The app was closed, or the phone or its location was turned off.").note().padding(.vertical, 22)
                 HStack(spacing: 10) {
@@ -46,8 +46,6 @@ struct SavedScreen: View {
         askForRating()
         model.closeSaved()
     }
-
-    private var time: String { drive.end.formatted(date: .omitted, time: .shortened) }
 }
 
 struct RenameSheet: View {

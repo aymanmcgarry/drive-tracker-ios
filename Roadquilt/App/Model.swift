@@ -6,10 +6,6 @@ import SwiftUI
 @MainActor
 @Observable
 final class Model {
-    enum SavedBy: Equatable {
-        case you, parked, interrupted
-    }
-
     struct Saved: Equatable {
         var id: UUID
         var by: SavedBy

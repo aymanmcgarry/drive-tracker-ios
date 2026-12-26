@@ -30,7 +30,7 @@ struct SettingsScreen: View {
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("All Roads").font(.road(27))
-                                Text(planNote).font(.road(16.5, .bold))
+                                Text(model.purchases.plan.note()).font(.road(16.5, .bold))
                             }
                             Spacer()
                             Image(systemName: "chevron.forward").font(.system(size: 19, weight: .heavy))
@@ -103,27 +103,7 @@ struct SettingsScreen: View {
         .task(id: model.drives) { writeExport() }
     }
 
-    private var planNote: String {
-        // Paid by the month, so in the calendar those months are from.
-        func day(_ date: Date) -> String {
-            var style = Date.FormatStyle.dateTime.month(.wide).day()
-            style.calendar = Month.calendar()
-            return date.formatted(style)
-        }
-        return switch model.purchases.plan {
-        case .renews(let date): say("Renews \(day(date))")
-        case .open(let date): say("Open until \(day(date))")
-        case .paymentFailed: say("Your payment didn’t go through. Tap to fix it.")
-        case .none, .ended: say("Free opens your latest 10 drives")
-        }
-    }
-
-    private var hasPlan: Bool {
-        switch model.purchases.plan {
-        case .none, .ended: false
-        default: true
-        }
-    }
+    private var hasPlan: Bool { model.purchases.plan.isRunning }
 
     private func writeExport() {
         export = nil

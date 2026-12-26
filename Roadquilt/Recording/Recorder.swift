@@ -12,7 +12,7 @@ final class Recorder: NSObject {
     var problem: Problem?
     var isRecording: Bool { tracker != nil }
 
-    @ObservationIgnored var onFinish: (DriveTracker, Date, Model.SavedBy) -> Void = { _, _, _ in }
+    @ObservationIgnored var onFinish: (DriveTracker, Date, SavedBy) -> Void = { _, _, _ in }
     @ObservationIgnored var distance: () -> Distance = { .miles }
     @ObservationIgnored var now: () -> Date = { Date() }
 
@@ -124,7 +124,7 @@ final class Recorder: NSObject {
         finish(tracker, end: tracker.lastTime, by: .interrupted)
     }
 
-    private func finish(_ tracker: DriveTracker, end: Date, by: Model.SavedBy) {
+    private func finish(_ tracker: DriveTracker, end: Date, by: SavedBy) {
         stop()
         onFinish(tracker, end, by)
     }

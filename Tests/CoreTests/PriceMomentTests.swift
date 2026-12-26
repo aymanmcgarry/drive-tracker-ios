@@ -15,7 +15,7 @@ final class PriceMomentTests: XCTestCase {
         XCTAssertFalse(isNow(plan: true))
         XCTAssertFalse(isNow(price: false), "no signal, so nothing to show")
         XCTAssertFalse(isNow(recording: true))
-        XCTAssertFalse(isNow(after: 60), "the car may still be moving")
+        XCTAssertFalse(isNow(after: 179), "the car may still be moving")
         XCTAssertTrue(isNow(after: 180))
     }
 }

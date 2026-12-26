@@ -129,28 +129,27 @@ struct HomeScreen: View {
         .onChange(of: list) { draw() }
     }
 
-    /// At most one card, the most useful one.
     @ViewBuilder
     private func cards(_ list: DriveList) -> some View {
-        if model.justPaid {
-            card(list.drives.isEmpty ? say("Your plan is running.") : say("All \(list.drives.count) drives are open"), symbol: "checkmark") { model.closePaidNote() }
-        } else if model.purchases.plan == .paymentFailed(stillOpen: false) {
-            card(say("Your payment didn’t go through, so older drives are gray. Tap to fix it."), symbol: "creditcard") { isManaging = true }
-        } else if model.planJustEnded {
-            card(list.gray.isEmpty ? say("Your plan ended. All your drives are still saved.") : say("Your plan ended. Older drives are gray again, and still saved."), symbol: "road.lanes") {
-                model.preferences.hadPlan = false
-                if !list.gray.isEmpty { sheet = .paywall }
-            }
-        } else if let newest = list.gray.first, newest.id.uuidString != model.preferences.knownGray {
-            card(list.gray.count == 1 ? say("\(newest.name) turned gray. It’s saved, but free opens your latest\u{a0}10.") : say("\(list.gray.count) older drives are gray. They’re saved, but free opens your latest 10."), symbol: "road.lanes") {
-                model.preferences.knownGray = newest.id.uuidString
-                sheet = .paywall
-            }
-        } else if !list.drives.isEmpty, !model.preferences.closedLockScreenTip {
-            card(say("Start with one press. Add the Lock Screen button."), symbol: "lock.fill") {
-                model.preferences.closedLockScreenTip = true
-                sheet = .lockScreen
-            }
+        if let pick = MapCard.pick(list, plan: model.purchases.plan, justPaid: model.justPaid, planJustEnded: model.planJustEnded,
+                                   knownGray: model.preferences.knownGray, closedLockScreenTip: model.preferences.closedLockScreenTip) {
+            card(pick.words, symbol: pick.symbol) { tapped(pick, list) }
+        }
+    }
+
+    private func tapped(_ card: MapCard, _ list: DriveList) {
+        switch card {
+        case .planRuns: model.closePaidNote()
+        case .paymentFailed: isManaging = true
+        case .planEnded(let hasGray):
+            model.preferences.hadPlan = false
+            if hasGray { sheet = .paywall }
+        case .gray:
+            model.preferences.knownGray = list.gray.first?.id.uuidString ?? ""
+            sheet = .paywall
+        case .lockScreen:
+            model.preferences.closedLockScreenTip = true
+            sheet = .lockScreen
         }
     }
 

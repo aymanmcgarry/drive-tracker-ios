@@ -90,7 +90,7 @@ struct NumberSign: View {
 /// A brown sign with a drive's name, like the ones that point to parks.
 struct NameSign: View {
     var name: String
-    var note: LocalizedStringKey?
+    var note: String?
 
     var body: some View {
         Sign(color: .signBrown) {
@@ -138,11 +138,6 @@ extension View {
 }
 
 extension Drive {
-    func rows(_ distance: Distance, withSpeed: Bool = true) -> [(String, String)] {
-        let rows = [(distance == .miles ? say("Miles") : say("Kilometers"), distance.number(meters)), (say("Hours"), Clock.hours(seconds))]
-        return withSpeed ? rows + [(say("Average \(distance.speedWord)"), distance.speed(metersPerSecond))] : rows
-    }
-
     var signColor: Color { [.signGreen, .signBrown, .signBlue][abs(color) % 3] }
     var mapLine: RoadMap.Line { .init(id: id, path: path) }
 }
