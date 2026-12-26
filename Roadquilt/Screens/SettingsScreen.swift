@@ -107,7 +107,7 @@ struct SettingsScreen: View {
         func day(_ date: Date) -> String { date.formatted(.dateTime.month(.wide).day()) }
         return switch model.purchases.plan {
         case .renews(let date): say("Renews \(day(date))")
-        case .open(let date): say("Open until \(day(date))")
+        case .open(let date): say("Renews \(day(date))")
         case .paymentFailed: say("Your payment didn’t go through. Tap to fix it.")
         case .none, .ended: say("Free opens your latest 10 drives")
         }

@@ -24,7 +24,7 @@ final class Preferences {
         self.store = store
         let usual: Distance = Locale.current.measurementSystem == .metric ? .kilometers : .miles
         distance = store.string(forKey: "distance").flatMap(Distance.init) ?? usual
-        hidesEnds = store.object(forKey: "hidesEnds") as? Bool ?? true
+        hidesEnds = store.object(forKey: "hideEnds") as? Bool ?? true
         lookedAround = store.bool(forKey: "lookedAround")
         closedLockScreenTip = store.bool(forKey: "closedLockScreenTip")
         knownGray = store.string(forKey: "knownGray") ?? ""

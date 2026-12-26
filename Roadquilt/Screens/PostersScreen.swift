@@ -43,7 +43,7 @@ struct PostersScreen: View {
             .scrollBounceBehavior(.basedOnSize)
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { room = $0 }
             Group {
-                if !model.purchases.isPaid {
+                if model.purchases.plan == .none {
                     Button { isPaying = true } label: { Label("Share poster", systemImage: "lock.fill") }.buttonStyle(.road)
                 } else if let picture {
                     let image = Image(uiImage: picture)

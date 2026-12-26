@@ -47,7 +47,7 @@ struct SavedScreen: View {
         model.closeSaved()
     }
 
-    private var time: String { drive.end.formatted(date: .omitted, time: .shortened) }
+    private var time: String { drive.start.formatted(date: .omitted, time: .shortened) }
 }
 
 struct RenameSheet: View {
