@@ -29,8 +29,8 @@ p{font-size:52px;line-height:1;margin-top:14px}
 .post{position:absolute;width:34px;background:#6b6f73}
 #screen{position:absolute;left:115px;top:640px;width:1090px;border-radius:92px;overflow:hidden}
 #screen img{display:block;width:100%}
-#places{position:absolute;left:150px;width:1020px;bottom:150px;background:${green};box-shadow:0 24px 60px rgba(0,0,0,.35)}
-#places>div{padding:44px 54px 30px;font-size:88px;line-height:1.36;white-space:nowrap}
+#places{position:absolute;left:140px;width:1040px;bottom:126px;background:${green};box-shadow:0 24px 60px rgba(0,0,0,.35)}
+#places>div{padding:86px 64px 72px;font-size:88px;line-height:1.36;white-space:nowrap}
 #places div div{display:flex;justify-content:space-between}
 </style>
 <div class="post" style="left:330px;top:540px;height:140px"></div><div class="post" style="right:330px;top:540px;height:140px"></div>
