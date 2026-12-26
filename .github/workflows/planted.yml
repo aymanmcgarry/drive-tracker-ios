@@ -4,6 +4,13 @@ on: { push: { branches: [claude/planted-bugs] } }
 permissions: { contents: read }
 concurrency: { group: planted, cancel-in-progress: false }
 jobs:
+  rules:
+    runs-on: ubuntu-latest
+    container: swift:6.1-noble
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test
   phone:
     runs-on: macos-15
     timeout-minutes: 90

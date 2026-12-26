@@ -37,7 +37,7 @@ struct PayScreen: View {
                     }
                     .buttonStyle(.road(.ink, .white, height: 60)).disabled(isBusy)
                 }
-                Text(promise).font(.road(17, .semibold)).fixedSize(horizontal: false, vertical: true).padding(.top, 16)
+                Text(model.list.promise).font(.road(17, .semibold)).fixedSize(horizontal: false, vertical: true).padding(.top, 16)
                 // In one row, or in two where the words are long.
                 ViewThatFits(in: .horizontal) {
                     HStack(spacing: 0) { notNow; Spacer(minLength: 0); restoreLink; Spacer(minLength: 0); terms; Spacer(minLength: 0); privacy }
@@ -48,7 +48,7 @@ struct PayScreen: View {
                 }
                 .padding(.top, 12)
             }
-            .padding(.horizontal, 18).padding(.top, 24).padding(.bottom, 10).belowWindowButtons()
+            .padding(.horizontal, 18).padding(.top, 24).padding(.bottom, 10).belowWindowButtons().topRowFirst()
         }
         .scrollBounceBehavior(.basedOnSize)
         .foregroundStyle(Color.ink)
@@ -65,14 +65,6 @@ struct PayScreen: View {
     private var terms: some View { Link(destination: AppInfo.termsURL) { small("Terms") } }
     private var privacy: some View { Button { isReading = true } label: { small("Privacy") } }
 
-    private var promise: String {
-        switch model.list.gray.count {
-        case 0: say("Free always opens your latest 10 drives. Older ones stay saved.")
-        case 1: say("Free always opens your latest 10 drives. Your older one stays saved.")
-        case let gray: say("Free always opens your latest 10 drives. Your \(gray) older ones stay saved.")
-        }
-    }
-
     /// A highway sign with the plan's name on the tab, like an exit number.
     private var planSign: some View {
         VStack(alignment: .trailing, spacing: -5) {
@@ -84,7 +76,7 @@ struct PayScreen: View {
                 .padding(.trailing, 18)
             Sign(color: .signGreen) {
                 VStack(alignment: .leading, spacing: 0) {
-                    part(olderTitle, olderNames)
+                    part(model.list.olderTitle, model.list.olderNames)
                     HStack(spacing: 14) {
                         part(say("A new road poster style every month"), say("Made from your own drives."))
                         if let poster {
@@ -111,21 +103,6 @@ struct PayScreen: View {
             Text(detail).font(.road(16, .semibold))
         }
         .fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity, alignment: .leading)
-    }
-
-    private var olderTitle: String {
-        switch model.list.gray.count {
-        case 0: say("Every drive, however old")
-        case 1: say("Your older drive")
-        case let gray: say("Your \(gray) older drives")
-        }
-    }
-
-    private var olderNames: String {
-        let gray = model.list.gray
-        if gray.isEmpty { return say("Free opens your latest 10. The plan opens them all.") }
-        if gray.count <= 3 { return gray.map(\.name).formatted(.list(type: .and)) }
-        return say("\(gray[0].name), \(gray[1].name) and \(gray.count - 2) more")
     }
 
     /// A bright one. The dark ones can't be made out this small, and a person has to see what they would pay for.

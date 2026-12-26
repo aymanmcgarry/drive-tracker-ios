@@ -26,7 +26,7 @@ struct RecordingScreen: View {
                             }
                             .lineLimit(1).minimumScaleFactor(0.5)
                             TimelineView(.everyMinute) { moment in
-                                Text(Clock.words(max(0, moment.date.timeIntervalSince(tracker.started)))).font(.road(24, .bold))
+                                Text(tracker.timeWords(at: moment.date)).font(.road(24, .bold))
                             }
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -57,7 +57,7 @@ struct EndSheet: View {
         let distance = model.preferences.distance
         VStack(alignment: .leading, spacing: 0) {
             Text(tracker.isTooShort ? "You have barely moved" : "End this drive?").font(.road(32)).minimumScaleFactor(0.7).padding(.horizontal, 6)
-            Text(tracker.isTooShort ? "There is nothing to save yet." : "\(distance.number(tracker.meters)) \(distance.word), \(Clock.words(Date().timeIntervalSince(tracker.started)))")
+            Text(tracker.isTooShort ? "There is nothing to save yet." : "\(distance.number(tracker.meters)) \(distance.word), \(tracker.timeWords(at: .now))")
                 .font(.road(18, .semibold)).foregroundStyle(Color.quiet).padding(.horizontal, 6).padding(.top, 2).padding(.bottom, 20)
             Button(tracker.isTooShort ? "Stop without saving" : "End and save") {
                 dismiss()

@@ -15,7 +15,7 @@
 | The app is closed or the battery dies | Every point is already written down. Opening the app carries on, or saves the drive if it is over | `testADeadBatteryLosesNothing`, `-cutOff` |
 | Location is turned off, or Precise Location is | Saves the drive up to there and says what to turn on | `testSwitchingLocationOffMidDriveSavesWhatThereIs`, `testSwitchingPreciseLocationOffMidDriveSavesWhatThereIs` |
 | The phone is full | Says so. The unfinished drive stays, a new start can't write over it, and it is saved once there is room | `testAFullPhoneLosesNothing` |
-| The plan ends | Older drives turn gray. They stay saved, and export and delete stay free | `PurchaseTests` |
+| The plan ends | Older drives turn gray. They stay saved, and export and delete stay free. Touching and holding a drive in the list deletes it, gray or not | `PurchaseTests`, `testWhenThePlanEnds`, `testFromTheEleventhDriveToEveryDrive`, `testTidyingUpGrayDrives`, `ScreenWordsTests` |
 | Low Power Mode, a long drive on a warm phone | Times come from the clock, never from counting. A simulator can't show heat or battery | A real iPhone, still to do |
 
 ## What it never shows

@@ -1,12 +1,22 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "‏⁨%@⁩ ⁨%@⁩"
+          }
+        }
+      }
+    },
     "%@ %@, %@": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "⁨%@⁩ ⁨%@⁩، ⁨%@⁩"
+            "value": "‏⁨%@⁩ ⁨%@⁩، ⁨%@⁩"
           }
         }
       }
@@ -592,7 +602,7 @@
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "⁨%@⁩، ⁨%@⁩"
+            "value": "‏⁨%@⁩، ⁨%@⁩"
           }
         }
       }
@@ -602,7 +612,7 @@
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "⁨%@⁩، ⁨%@⁩ ⁨%@⁩"
+            "value": "‏⁨%@⁩، ⁨%@⁩ ⁨%@⁩"
           }
         }
       }
@@ -4768,7 +4778,7 @@
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "すべてのドライブをいつでも開ける"
+            "value": "すべての\nドライブを\nいつでも開ける"
           }
         },
         "ko": {
@@ -4786,7 +4796,7 @@
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "隨時開啟你的所有行程"
+            "value": "隨時開啟\n你的所有行程"
           }
         }
       }

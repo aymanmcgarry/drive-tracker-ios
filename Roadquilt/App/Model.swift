@@ -6,10 +6,6 @@ import SwiftUI
 @MainActor
 @Observable
 final class Model {
-    enum SavedBy: Equatable {
-        case you, parked, interrupted
-    }
-
     struct Saved: Equatable {
         var id: UUID
         var by: SavedBy
@@ -90,14 +86,16 @@ final class Model {
         guard !clean.isEmpty else { return }
         drive.name = String(clean.prefix(40))
         drive.needsName = false
-        drive.hasOwnName = true
         keep(drive)
     }
 
     func delete(_ id: UUID) {
         do {
+            let knewGray = list.gray.first?.id.uuidString == preferences.knownGray
             try files.delete(id)
             drives.removeAll { $0.id == id }
+            // Someone who tidies up isn't told about the same gray drives again.
+            if knewGray { preferences.knownGray = list.gray.first?.id.uuidString ?? "" }
         } catch { trouble = say("This drive couldn’t be deleted. Try again in a moment.") }
     }
 

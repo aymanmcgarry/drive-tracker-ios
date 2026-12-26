@@ -22,6 +22,8 @@ struct HomeScreen: View {
     @Environment(Model.self) private var model
     @State private var sheet: Sheet?
     @State private var isManaging = false
+    /// The drive to delete, while the app asks if that is right.
+    @State private var deleting: UUID?
     /// The drive that was opened last, until its screen is closed.
     @State private var opened: UUID?
     /// Lines are worked out only when the drives change.
@@ -81,13 +83,16 @@ struct HomeScreen: View {
                         cards(list)
                         ForEach(list.drives) { drive in
                             DriveRow(drive: drive, isGray: list.isGray(drive), distance: distance) { open(drive.id) }
+                                // Also for gray drives. Nobody should have to pay to get rid of an old one.
+                                .contentShape(.contextMenuPreview, .rect(cornerRadius: 13))
+                                .contextMenu { Button(role: .destructive) { deleting = drive.id } label: { Label("Delete", systemImage: "trash") } }
                         }
                         if list.drives.isEmpty {
                             DriveRow(drive: ExampleDrive.drive, isGray: false, distance: distance) { sheet = .example }
                             Text("This is an example. Your own drives will show here.").note(.quiet).multilineTextAlignment(.center).padding(.vertical, 12)
                         }
                     }
-                    .padding(.top, 8).padding(.bottom, 4)
+                    .padding(.top, 8).padding(.bottom, 4).topRowFirst()
                 }
                 .scrollBounceBehavior(.basedOnSize)
                 .frame(height: list.drives.isEmpty ? 150 : 222)
@@ -110,6 +115,10 @@ struct HomeScreen: View {
             case .lockScreen: LockScreenTip()
             }
         }
+        .alert("Delete this drive?", isPresented: .init(get: { deleting != nil }, set: { if !$0 { deleting = nil } }), presenting: deleting) { id in
+            Button("Delete", role: .destructive) { model.delete(id) }
+            Button("Keep it", role: .cancel) {}
+        } message: { _ in Text("It can’t be brought back.") }
         .manageSubscriptionsSheet(isPresented: $isManaging, subscriptionGroupID: model.purchases.group)
         .onAppear {
             draw()
@@ -120,28 +129,27 @@ struct HomeScreen: View {
         .onChange(of: list) { draw() }
     }
 
-    /// At most one card, the most useful one.
     @ViewBuilder
     private func cards(_ list: DriveList) -> some View {
-        if model.justPaid {
-            card(list.drives.isEmpty ? say("Your plan is running.") : say("All \(list.drives.count) drives are open"), symbol: "checkmark") { model.closePaidNote() }
-        } else if model.purchases.plan == .paymentFailed(stillOpen: false) {
-            card(say("Your payment didn’t go through, so older drives are gray. Tap to fix it."), symbol: "creditcard") { isManaging = true }
-        } else if model.planJustEnded {
-            card(list.gray.isEmpty ? say("Your plan ended. All your drives are still saved.") : say("Your plan ended. Older drives are gray again, and still saved."), symbol: "road.lanes") {
-                model.preferences.hadPlan = false
-                if !list.gray.isEmpty { sheet = .paywall }
-            }
-        } else if let newest = list.gray.first, newest.id.uuidString != model.preferences.knownGray {
-            card(list.gray.count == 1 ? say("\(newest.name) turned gray. It’s saved, but free opens your latest\u{a0}10.") : say("\(list.gray.count) older drives are gray. They’re saved, but free opens your latest 10."), symbol: "road.lanes") {
-                model.preferences.knownGray = newest.id.uuidString
-                sheet = .paywall
-            }
-        } else if !list.drives.isEmpty, !model.preferences.closedLockScreenTip {
-            card(say("Start with one press. Add the Lock Screen button."), symbol: "lock.fill") {
-                model.preferences.closedLockScreenTip = true
-                sheet = .lockScreen
-            }
+        if let pick = MapCard.pick(list, plan: model.purchases.plan, justPaid: model.justPaid, planJustEnded: model.planJustEnded,
+                                   knownGray: model.preferences.knownGray, closedLockScreenTip: model.preferences.closedLockScreenTip) {
+            card(pick.words, symbol: pick.symbol) { tapped(pick, list) }
+        }
+    }
+
+    private func tapped(_ card: MapCard, _ list: DriveList) {
+        switch card {
+        case .planRuns: model.closePaidNote()
+        case .paymentFailed: isManaging = true
+        case .planEnded(let hasGray):
+            model.preferences.hadPlan = false
+            if hasGray { sheet = .paywall }
+        case .gray:
+            model.preferences.knownGray = list.gray.first?.id.uuidString ?? ""
+            sheet = .paywall
+        case .lockScreen:
+            model.preferences.closedLockScreenTip = true
+            sheet = .lockScreen
         }
     }
 
@@ -149,7 +157,7 @@ struct HomeScreen: View {
         Button(action: action) {
             HStack(spacing: 12) {
                 Image(systemName: symbol).font(.system(size: 20, weight: .bold)).frame(width: 30)
-                Text(text).font(.road(16.5, .bold)).lineLimit(1).frame(maxWidth: .infinity, alignment: .leading)
+                Text(text).font(.road(16.5, .bold)).multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
                 Image(systemName: symbol == "checkmark" ? "xmark" : "chevron.forward").font(.system(size: 14, weight: .bold))
             }
             .padding(.horizontal, 14).padding(.vertical, 12).frame(minHeight: 60)

@@ -219,6 +219,18 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(Clock.words(3600), "1 hour")
     }
 
+    /// Which December 19 was it? Only an older year has to be said.
+    func testAnOldDriveSaysItsYear() throws {
+        let calendar = Month.calendar(TimeZone(identifier: "America/Los_Angeles")!), us = Locale(identifier: "en_US")
+        func date(_ year: Int, _ month: Int, _ day: Int) -> Date { calendar.date(from: .init(year: year, month: month, day: day, hour: 14))! }
+        let start = date(2026, 12, 19)
+        let drive = Drive(name: "Coast road", start: start, end: start + 600, meters: 5000, path: [], color: 0)
+        XCTAssertEqual(drive.day(now: date(2026, 12, 31), locale: us, calendar: calendar), "Saturday, December 19")
+        XCTAssertEqual(drive.day(now: date(2027, 1, 1), locale: us, calendar: calendar), "Saturday, December 19, 2026")
+        // Saudi iPhones can count in the Islamic calendar. The posters don't, so the days don't either.
+        XCTAssertTrue(drive.day(now: start, locale: Locale(identifier: "ar_SA@calendar=islamic-umalqura")).contains("ديسمبر"))
+    }
+
     func testNames() {
         var utc = Calendar(identifier: .gregorian)
         utc.timeZone = TimeZone(identifier: "UTC")!

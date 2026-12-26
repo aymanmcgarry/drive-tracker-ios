@@ -138,6 +138,24 @@ final class PurchaseTests: XCTestCase {
         XCTAssertEqual(GPX.file(model.list.drives).components(separatedBy: "<trk>").count - 1, 12)
     }
 
+    /// Gray drives can be deleted without the plan, and tidying up doesn't bring the note about them back.
+    func testTidyingUpGrayDrives() throws {
+        let files = try DriveFiles(folder: URL.temporaryDirectory.appending(path: UUID().uuidString))
+        for drive in Demo.drives(13) { try files.save(drive) }
+        let box = UserDefaults(suiteName: "plan-test")!
+        box.removePersistentDomain(forName: "plan-test")
+        let model = Model(files: files, preferences: Preferences(box), purchases: till)
+        XCTAssertEqual(model.list.gray.count, 3)
+        model.delete(model.list.gray[1].id)
+        XCTAssertEqual(model.preferences.knownGray, "", "not told yet, so the note still comes")
+        model.preferences.knownGray = model.list.gray[0].id.uuidString
+        model.delete(model.list.gray[0].id)
+        XCTAssertEqual(model.list.gray.map(\.id.uuidString), [model.preferences.knownGray])
+        model.delete(model.list.gray[0].id)
+        XCTAssertTrue(model.list.gray.isEmpty)
+        XCTAssertEqual(files.load().count, 10)
+    }
+
     /// The pretend store passes news on a moment later.
     private func wait(until isDone: () -> Bool) async throws {
         let limit = Date.now + 10

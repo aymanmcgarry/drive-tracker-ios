@@ -13,13 +13,12 @@ struct PosterContent {
         self.month = month
         self.distance = distance
         roads = month.drives.compactMap { drive in
-            let path = hidesEnds ? Path.hidingEnds(drive.path, by: Path.nearHome) : drive.path
-            return path.map { (drive, $0) }
+            drive.sharedPath(hidesEnds: hidesEnds).map { (drive, $0) }
         }
     }
 
     var total: String { "\(distance.number(month.meters)) \(distance.word)" }
-    var count: String { month.drives.count == 1 ? say("1 drive") : say("\(month.drives.count) drives") }
+    var count: String { roads.count == 1 ? say("1 drive") : say("\(roads.count) drives") }
     var name: String { month.month.name }
     var year: String { month.month.year.plain() }
 }

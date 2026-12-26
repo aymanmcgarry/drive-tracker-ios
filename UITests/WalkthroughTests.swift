@@ -136,6 +136,7 @@ final class WalkthroughTests: XCTestCase {
         open("-freshStart", "-parked")
         XCTAssertTrue(app.buttons["Keep going"].waitForExistence(timeout: 20))
         keep("08-saved-for-you", after: 4)
+        checkTime("You parked at ")
         // The price opens by itself after the first drive, and never a second time.
         tap("Looks right")
         XCTAssertTrue(app.buttons["Subscribe for $4.99 a month"].waitForExistence(timeout: 15))
@@ -147,6 +148,19 @@ final class WalkthroughTests: XCTestCase {
         open("-freshStart", "-cutOff")
         XCTAssertTrue(app.buttons["Looks right"].waitForExistence(timeout: 20))
         keep("08b-cut-off", after: 3)
+        checkTime("Recording stopped at ")
+    }
+
+    /// The sample drive began a day ago to the minute and took 2 hours 14 minutes. The page has to say when it ended.
+    private func checkTime(_ words: String) {
+        let label = text(words).label.replacingOccurrences(of: "\u{202f}", with: " ")
+        let clock = DateFormatter()
+        clock.locale = Locale(identifier: "en_US")
+        clock.dateFormat = "h:mm a"
+        guard let place = label.range(of: "[0-9]{1,2}:[0-9]{2} [AP]M", options: .regularExpression), let shown = clock.date(from: String(label[place])) else { return XCTFail("no time in \(label)") }
+        let minutes = { (date: Date) in Calendar.current.component(.hour, from: date) * 60 + Calendar.current.component(.minute, from: date) }
+        let off = abs(minutes(shown) - minutes(Date() + 134 * 60)) % 1440
+        XCTAssertLessThan(min(off, 1440 - off), 5, label)
     }
 
     /// Also after opening and closing a finished drive, and also only once.
@@ -175,6 +189,7 @@ final class WalkthroughTests: XCTestCase {
         text("Mount Tamalpais").tap()
         XCTAssertTrue(app.buttons["Delete"].waitForExistence(timeout: 5))
         keep("14-old-drive", after: 4)
+        for part in ["Thursday, December 17", "0:38", "10.7"] { XCTAssertTrue(text(part).exists, "no \(part) on the page of the drive") }
         tap("Share")
         XCTAssertTrue(text("Picture of").waitForExistence(timeout: 30))
         keep("11-share")
@@ -192,6 +207,16 @@ final class WalkthroughTests: XCTestCase {
         open("-demo", "11")
         XCTAssertTrue(text("turned gray").waitForExistence(timeout: 20))
         keep("15-eleventh-drive", after: 5)
+        // The gray one can go without paying.
+        let gray = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Point Reyes' AND label CONTAINS ' mi'")).firstMatch
+        for _ in 0..<8 where !(gray.exists && gray.isHittable) { app.scrollViews.firstMatch.swipeUp() }
+        gray.press(forDuration: 1.2)
+        tap("Delete")
+        XCTAssertTrue(app.alerts.buttons["Delete"].waitForExistence(timeout: 5))
+        keep("15a-delete-a-gray-drive")
+        app.alerts.buttons["Delete"].tap()
+        XCTAssertTrue(text("10 drives").waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Subscribe for $4.99 a month"].exists, "deleting is free")
         open("-demo", "21")
         XCTAssertTrue(text("11 older drives").waitForExistence(timeout: 20))
         keep("15b-more-gray", after: 4)
@@ -211,7 +236,7 @@ final class WalkthroughTests: XCTestCase {
         tap("Close")
         tap("Road posters")
         XCTAssertTrue(text("Poster of December").waitForExistence(timeout: 20))
-        tap("November")
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'November'")).firstMatch.tap() // "November 2026" once that year is over
         XCTAssertTrue(text("Poster of November").waitForExistence(timeout: 10))
         tap("Share poster")
         keep("19c-sending-a-poster", after: 4)
@@ -226,12 +251,35 @@ final class WalkthroughTests: XCTestCase {
         app.descendants(matching: .any)["card"].firstMatch.tap()
         XCUIDevice.shared.press(.home)
         for sale in store.allTransactions() { try store.disableAutoRenewForTransaction(identifier: sale.identifier) }
+        Thread.sleep(forTimeInterval: 3)
+        app.activate()
+        tap("Settings")
+        XCTAssertTrue(text("Open until ").waitForExistence(timeout: 20), "cancelled, but paid until the end of the month")
+        XCTAssertFalse(text("Renews ").exists)
+        XCTAssertTrue(app.buttons["Manage plan"].exists)
+        keep("17a-cancelled")
+        tap("Close")
+        XCUIDevice.shared.press(.home)
         try store.expireSubscription(productIdentifier: "roadquilt.allroads.month")
         Thread.sleep(forTimeInterval: 3)
         app.activate()
         XCTAssertTrue(text("Your plan ended").waitForExistence(timeout: 20))
         XCTAssertTrue(text("21 drives").exists)
         keep("17b-plan-ended", after: 3)
+        // Everything that is paid for is closed again.
+        tap("Road posters")
+        tap("Share poster")
+        XCTAssertTrue(app.buttons["Subscribe for $4.99 a month"].waitForExistence(timeout: 15), "sharing a poster needs a running plan")
+        tap("Not now")
+        tap("Close")
+        let gray = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Point Reyes' AND label CONTAINS ' mi'")).firstMatch
+        for _ in 0..<8 where !(gray.exists && gray.isHittable) { app.scrollViews.firstMatch.swipeUp() }
+        gray.tap()
+        XCTAssertTrue(app.buttons["Subscribe for $4.99 a month"].waitForExistence(timeout: 15), "an older drive needs a running plan")
+        tap("Not now")
+        tap("Settings")
+        XCTAssertTrue(text("Free opens your latest 10 drives").waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Manage plan"].exists)
     }
 
     /// The person's own roads as a poster. Looking is free, sharing is part of the plan.
