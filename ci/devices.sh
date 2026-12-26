@@ -46,13 +46,15 @@ print(next((r['identifier'] for r in reversed(json.load(sys.stdin)['runtimes']) 
   (sleep $left; pkill -INT -f "xcodebuild test-without-building") > /dev/null 2>&1 & watch=$!
   # The iOS 18.4 simulator only moves this way. The 18.5 and 18.6 ones pass on one place and then nothing (on 18.6 to a bare CLLocationManager too). Over the Golden Gate at 35 meters a second while testARealDrive runs.
   : > "$folder/test.log"
+  # Every 10 seconds: how busy the Mac is, and the app's share of it and its memory in KB. Tells a slow Mac from a slow app.
+  (while sleep 10; do echo "$(date +%T) load $(sysctl -n vm.loadavg) app $(ps -axo %cpu=,rss=,comm= | awk '/Roadquilt.app\/Roadquilt$/ {print $1, $2}') top $(ps -axro %cpu=,comm= | head -3 | awk '{n=split($0,a,"/"); print $1, a[n]}' | tr '\n' ',')"; done) > "$folder/busy.txt" 2>&1 & busy=$!
   [[ $version != 18* ]] || (for _ in {1..1200}; do grep -q "testARealDrive]' started" "$folder/test.log" && break; sleep 1; done
     sleep 5; xcrun simctl location "$id" start --speed=35 --interval=1 37.8078,-122.4750 37.8340,-122.4800 37.8900,-122.5160) > "$folder/route.txt" 2>&1 &
   xcodebuild test-without-building -project Roadquilt.xcodeproj -scheme Roadquilt -destination "id=$id" -derivedDataPath build "${only[@]}" "${spoken[@]}" \
     -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 480 -maximum-test-execution-time-allowance 600 \
     -resultBundlePath "$folder.xcresult" 2>&1 | tee "$folder/test.log" | grep -E "error:|Test Case.*(passed|failed)|\*\*"
   [ "${PIPESTATUS[0]}" = 0 ] || failed=1
-  kill $watch 2> /dev/null
+  kill $watch $busy 2> /dev/null
   xcrun xcresulttool export attachments --path "$folder.xcresult" --output-path "$folder/pictures" > /dev/null || true
   find "$folder" -name '*.mp4' -delete
   rm -rf "$folder.xcresult"
