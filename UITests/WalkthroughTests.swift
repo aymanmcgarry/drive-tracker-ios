@@ -17,6 +17,10 @@ final class WalkthroughTests: XCTestCase {
         app = XCUIApplication()
     }
 
+    override func tearDownWithError() throws {
+        if testRun?.hasSucceeded == false { keep("failed", after: 0) }
+    }
+
     private func open(_ arguments: String...) {
         app.launchArguments = arguments
         app.launch()
@@ -296,8 +300,8 @@ final class WalkthroughTests: XCTestCase {
         keep("16a-nothing-to-restore")
         app.alerts.buttons["OK"].tap()
         tap("Not now")
-        let rows = app.buttons.matching(NSPredicate(format: "label CONTAINS ' mi'")), locked = rows.matching(NSPredicate(format: "label CONTAINS[c] 'lock'"))
-        XCTAssertFalse(rows.firstMatch.label.lowercased().contains("lock"), rows.firstMatch.label)
+        let rows = app.buttons.matching(NSPredicate(format: "label CONTAINS ' mi'")), locked = rows.matching(NSPredicate(format: "value == 'Saved. Opens with your older drives'"))
+        XCTAssertEqual(rows.firstMatch.value as? String ?? "", "", "the newest drive is open")
         for _ in 0..<8 where !(locked.firstMatch.exists && locked.firstMatch.isHittable) { app.scrollViews.firstMatch.swipeUp() }
         XCTAssertTrue(locked.firstMatch.exists)
         keep("16b-gray-rows")
@@ -321,11 +325,12 @@ final class WalkthroughTests: XCTestCase {
 
     /// The card is refused when the month is over. The way out is Apple's own page, never a second purchase.
     func testARefusedCard() throws {
+        open("-demo", "21")
+        app.descendants(matching: .any)["card"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Subscribe for $4.99 a month"].waitForExistence(timeout: 20))
         store.timeRate = .oneRenewalEveryThirtySeconds
         store.billingGracePeriodIsEnabled = false
         store.shouldEnterBillingRetryOnRenewal = true
-        open("-demo", "21")
-        app.descendants(matching: .any)["card"].firstMatch.tap()
         tap("Subscribe for $4.99 a month")
         XCTAssertTrue(text("All 21 drives are open").waitForExistence(timeout: 20))
         app.descendants(matching: .any)["card"].firstMatch.tap()

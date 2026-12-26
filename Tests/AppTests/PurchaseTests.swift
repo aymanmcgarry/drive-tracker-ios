@@ -99,8 +99,8 @@ final class PurchaseTests: XCTestCase {
     /// A month that runs out by itself, thirty seconds long here. Then the plan is started again.
     func testStartingAgainAfterTheMonthRanOut() async throws {
         shelf.timeRate = .oneRenewalEveryThirtySeconds
-        _ = await till.buy()
-        XCTAssertTrue(till.isPaid)
+        let first = await till.buy()
+        XCTAssertEqual(first, .opened)
         for sale in shelf.allTransactions() { try shelf.disableAutoRenewForTransaction(identifier: sale.identifier) }
         try await wait(90) { till.plan == .ended }
         XCTAssertEqual(till.plan, .ended)
@@ -129,12 +129,17 @@ final class PurchaseTests: XCTestCase {
 
     /// The card is refused, but Apple gives some extra days.
     func testExtraDaysKeepEverythingOpen() async throws {
-        shelf.timeRate = .oneRenewalEveryThirtySeconds
         shelf.billingGracePeriodIsEnabled = true
         shelf.shouldEnterBillingRetryOnRenewal = true
-        _ = await till.buy()
-        try await wait(90) { till.plan == .paymentFailed(stillOpen: true) }
-        XCTAssertEqual(till.plan, .paymentFailed(stillOpen: true))
+        let ending = await till.buy()
+        XCTAssertEqual(ending, .opened)
+        try shelf.forceRenewalOfSubscription(productIdentifier: Purchases.monthly)
+        var seen: [Purchases.Plan] = []
+        try await wait(30) {
+            if seen.last != till.plan { seen.append(till.plan) }
+            return till.plan == .paymentFailed(stillOpen: true)
+        }
+        XCTAssertEqual(till.plan, .paymentFailed(stillOpen: true), "\(seen)")
         await checkRestore(isOpen: true)
         XCTAssertTrue(try makeModel().list.gray.isEmpty)
     }

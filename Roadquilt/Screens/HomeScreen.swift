@@ -201,6 +201,8 @@ struct DriveRow: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
-        .accessibilityHint(isGray ? "Saved. Opens with your older drives" : "Opens this drive")
+        // Said right after the name, because a hint can be switched off and the lock and the gray can't be heard.
+        .accessibilityValue(isGray ? Text("Saved. Opens with your older drives") : Text(verbatim: ""))
+        .accessibilityHint(isGray ? Text(verbatim: "") : Text("Opens this drive"))
     }
 }
