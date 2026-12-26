@@ -122,8 +122,8 @@ APP = [
 # Lines that need no entry: the example before the first drive, the looks of a gray road, and names without a choice in them.
 PLAIN = [
     "ExampleDrive", "model.drives.isEmpty", "var isGray", "a.isGray == b.isGray", "for isGray in", "$0.isGray == isGray", "isGray ? ", "if isGray {",
-    "var hasPlan", "let list = model.list", ".onChange(of: list)", "private(set) var justPaid", "typealias Plan", "private(set) var plan", "return isPaid ? .opened",
-    "RoadMap.Line.all(model.list)", "\\(model.drives.count)", ".task(id: model.drives)", "case .planRuns, .planEnded(hasGray: false): break", "case .paymentFailed: isManaging = true",
+    "var hasPlan", "let list = model.list", "private(set) var justPaid", "typealias Plan", "private(set) var plan", "return isPaid ? .opened",
+    "\\(model.drives.count)", ".task(id: model.drives)", "case .planRuns, .planEnded(hasGray: false): break", "case .paymentFailed: isManaging = true",
     "PosterContent", "static func plan(", "plan = Self.plan(", "return plan = .none", "switch model.door(to: id)", "func isPriceMoment", "guard model.isRatingMoment else", "restoreLink", "func restore", "let plan = await",
     "func tapped", "func close(", "case .gray: (brush", "return plan", "func all(_ list",
 ]

@@ -26,8 +26,7 @@ struct HomeScreen: View {
     @State private var deleting: UUID?
     /// The drive that was opened last, until its screen is closed.
     @State private var opened: UUID?
-    /// Lines are worked out only when the drives change.
-    @State private var lines: [RoadMap.Line] = []
+    @State private var lines = RoadMap.Lines()
 
     /// Where everything else is, with a word under each picture.
     private var menu: some View {
@@ -59,7 +58,7 @@ struct HomeScreen: View {
     var body: some View {
         let list = model.list, distance = model.preferences.distance
         VStack(spacing: 0) {
-            RoadMap(lines: lines.isEmpty && list.drives.isEmpty ? [ExampleDrive.line] : lines, isThick: list.drives.count < 2) { if list.drives.isEmpty { sheet = .example } else { open($0) } }
+            RoadMap(lines: list.drives.isEmpty ? [ExampleDrive.line] : lines.of(list), isThick: list.drives.count < 2) { if list.drives.isEmpty { sheet = .example } else { open($0) } }
                 .frame(minHeight: 180, maxHeight: .infinity)
                 .ignoresSafeArea(edges: [.top, .horizontal]) // the clock of an iPhone Duo is at the side
                 .overlay(alignment: .top) {
@@ -121,12 +120,10 @@ struct HomeScreen: View {
         } message: { _ in Text("It can’t be brought back.") }
         .manageSubscriptionsSheet(isPresented: $isManaging, subscriptionGroupID: model.purchases.group)
         .onAppear {
-            draw()
             guard model.priceIsDue else { return }
             model.priceIsDue = false
             sheet = .paywall
         }
-        .onChange(of: list) { draw() }
     }
 
     @ViewBuilder
@@ -177,8 +174,6 @@ struct HomeScreen: View {
         opened = nil
         if model.isPriceMoment(after: id) { sheet = .paywall }
     }
-
-    private func draw() { lines = RoadMap.Line.all(model.list) }
 }
 
 struct DriveRow: View {

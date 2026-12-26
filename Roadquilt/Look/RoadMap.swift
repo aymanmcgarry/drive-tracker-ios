@@ -17,6 +17,19 @@ struct RoadMap: UIViewRepresentable {
         }
     }
 
+    /// Remembers the lines, so they are worked out only when the drives or the plan change.
+    /// Not with onChange: on a slow iPhone the map then stayed one change behind, still gray after someone had paid.
+    @MainActor
+    final class Lines {
+        private var list: DriveList?
+        private var lines: [Line] = []
+
+        func of(_ new: DriveList) -> [Line] {
+            if new != list { (list, lines) = (new, Line.all(new)) }
+            return lines
+        }
+    }
+
     var lines: [Line]
     /// Thick for one drive, thin for the whole map.
     var isThick = true

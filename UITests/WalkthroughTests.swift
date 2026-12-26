@@ -287,6 +287,46 @@ final class WalkthroughTests: XCTestCase {
     }
 
     /// The person's own roads as a poster. Looking is free, sharing is part of the plan.
+    /// How much of the map has the gray of closed roads, in ten thousandths. The highways on Apple's map come to about 5, eleven gray drives to 140.
+    private func grayOnTheMap() -> Double {
+        let shot = XCUIScreen.main.screenshot().image.cgImage!, width = shot.width, height = shot.height * 6 / 10
+        var pixels = [UInt8](repeating: 0, count: width * height * 4)
+        let canvas = CGContext(data: &pixels, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
+        canvas.draw(shot, in: CGRect(x: 0, y: height - shot.height, width: width, height: shot.height))
+        func isNear(_ index: Int, _ value: Int) -> Bool { abs(Int(pixels[index]) - value) < 8 }
+        let gray = stride(from: 0, to: pixels.count, by: 4).count(where: { isNear($0, 133) && isNear($0 + 1, 139) && isNear($0 + 2, 137) })
+        return Double(gray) / Double(width * height) * 10_000
+    }
+
+    private func waitForGray(_ isRight: (Double) -> Bool, _ message: String) {
+        let limit = Date.now + 15
+        while !isRight(grayOnTheMap()), Date.now < limit { Thread.sleep(forTimeInterval: 1) }
+        let gray = grayOnTheMap()
+        XCTAssertTrue(isRight(gray), "\(message): \(gray)")
+    }
+
+    /// The roads turn green with the plan and gray without it, every time. The map was sometimes one change behind.
+    func testTheMapFollowsThePlan() throws {
+        open("-demo", "21")
+        XCTAssertTrue(text("11 older drives").waitForExistence(timeout: 20))
+        waitForGray({ $0 > 60 }, "gray before the plan")
+        for round in 1...4 {
+            app.descendants(matching: .any)["card"].firstMatch.tap()
+            tap("Subscribe for $4.99 a month")
+            XCTAssertTrue(text("All 21 drives are open").waitForExistence(timeout: 20))
+            waitForGray({ $0 < 25 }, "green in round \(round)")
+            keep("17e-green-\(round)", after: 0)
+            app.descendants(matching: .any)["card"].firstMatch.tap()
+            XCUIDevice.shared.press(.home)
+            for sale in store.allTransactions() { try? store.disableAutoRenewForTransaction(identifier: sale.identifier) }
+            try store.expireSubscription(productIdentifier: "roadquilt.allroads.month")
+            Thread.sleep(forTimeInterval: 3)
+            app.activate()
+            XCTAssertTrue(text("Your plan ended").waitForExistence(timeout: 20))
+            waitForGray({ $0 > 60 }, "gray again in round \(round)")
+        }
+    }
+
     /// The two Restore buttons say what they found, and a gray drive looks locked.
     func testRestoring() {
         open("-demo", "21")
