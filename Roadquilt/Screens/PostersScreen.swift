@@ -39,6 +39,7 @@ struct PostersScreen: View {
                     }
                     .tint(.signGreen).padding(.horizontal, 24).padding(.vertical, 18)
                 }
+                .topRowFirst()
             }
             .scrollBounceBehavior(.basedOnSize)
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { room = $0 }
@@ -95,7 +96,7 @@ struct PostersScreen: View {
                     .accessibilityAddTraits(isPicked ? .isSelected : [])
                 }
             }
-            .padding(.horizontal, 18)
+            .padding(.horizontal, 18).topRowFirst()
         }
         .scrollIndicators(.hidden)
     }
@@ -108,7 +109,7 @@ struct PostersScreen: View {
                         .accessibilityLabel(item.name).accessibilityAddTraits(item == shown ? .isSelected : [])
                 }
             }
-            .buttonStyle(.plain).padding(.horizontal, 10)
+            .buttonStyle(.plain).padding(.horizontal, 10).topRowFirst()
         }
         .scrollIndicators(.hidden)
     }

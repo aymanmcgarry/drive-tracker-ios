@@ -92,7 +92,7 @@ struct HomeScreen: View {
                             Text("This is an example. Your own drives will show here.").note(.quiet).multilineTextAlignment(.center).padding(.vertical, 12)
                         }
                     }
-                    .padding(.top, 8).padding(.bottom, 4)
+                    .padding(.top, 8).padding(.bottom, 4).topRowFirst()
                 }
                 .scrollBounceBehavior(.basedOnSize)
                 .frame(height: list.drives.isEmpty ? 150 : 222)

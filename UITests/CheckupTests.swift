@@ -169,6 +169,30 @@ final class CheckupTests: XCTestCase {
         picture("large-11-share")
     }
 
+    /// On an iPhone Duo's cover screen a tap on the top row could scroll the page instead. One tap has to be enough everywhere.
+    func testOneTapClosesAScrolledPage() {
+        open(.largest, "-demo", "21")
+        waitFor("11 older drives")
+        app.scrollViews.firstMatch.swipeUp()
+        app.buttons["Road posters"].firstMatch.tap()
+        waitFor("Poster of")
+        app.scrollViews.containing(.staticText, identifier: "Style").firstMatch.swipeUp()
+        app.buttons["Close"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Share poster"].waitForNonExistence(timeout: 5), "road posters stayed open")
+        app.buttons["Your road sign"].firstMatch.tap()
+        waitFor("Point Reyes, ")
+        app.scrollViews.containing(NSPredicate(format: "label CONTAINS 'Point Reyes, '")).firstMatch.swipeUp()
+        app.buttons["Close"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Share"].waitForNonExistence(timeout: 5), "the road sign stayed open")
+        // Here the button scrolls along, so only a little.
+        app.buttons["Settings"].firstMatch.tap()
+        waitFor("Export all drives")
+        let page = app.scrollViews.containing(.staticText, identifier: "Distance").firstMatch
+        page.coordinate(withNormalizedOffset: .init(dx: 0.3, dy: 0.6)).press(forDuration: 0.05, thenDragTo: page.coordinate(withNormalizedOffset: .init(dx: 0.3, dy: 0.57)), withVelocity: .slow, thenHoldForDuration: 0.3)
+        app.buttons["Close"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["Distance"].waitForNonExistence(timeout: 5), "the settings stayed open")
+    }
+
     /// Saying no first, then changing one's mind in Settings.
     func testAllowingLocationLater() throws {
         app.resetAuthorizationStatus(for: .location)

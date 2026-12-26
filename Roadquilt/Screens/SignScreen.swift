@@ -22,7 +22,7 @@ struct SignScreen: View {
                     Text(isExample ? "This is an example. Your own drives will show here." : "The farthest places you drove to, and how far each one is from where you set off.")
                         .note(.quiet).multilineTextAlignment(.center)
                 }
-                .padding(.bottom, 16)
+                .padding(.bottom, 16).topRowFirst()
             }
             .scrollBounceBehavior(.basedOnSize)
             if !isExample {

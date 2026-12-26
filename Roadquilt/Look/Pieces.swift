@@ -46,6 +46,42 @@ extension View {
     func belowWindowButtons() -> some View { padding(.top, WindowButtons.room) }
 }
 
+/// On an iPhone Duo's cover screen the clock is at the side, so the strip where a tap scrolls a page back up lies right over the
+/// top row of buttons. A scrolled page would then take the first tap on Close for itself. There the strip is switched off.
+private struct TopRowFirst: UIViewRepresentable {
+    final class Finder: UIView {
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            look()
+        }
+
+        override func layoutSubviews() {
+            super.layoutSubviews()
+            look()
+        }
+
+        private func look() {
+            guard let window else { return }
+            var above = superview
+            while let view = above, !(view is UIScrollView) { above = view.superview }
+            (above as? UIScrollView)?.scrollsToTop = window.safeAreaInsets.top > 0
+        }
+    }
+
+    func makeUIView(context: Context) -> Finder {
+        let finder = Finder()
+        finder.isUserInteractionEnabled = false
+        return finder
+    }
+
+    func updateUIView(_ finder: Finder, context: Context) { finder.setNeedsLayout() }
+}
+
+extension View {
+    /// For what is inside every scroll view.
+    func topRowFirst() -> some View { background(TopRowFirst().accessibilityHidden(true)) }
+}
+
 /// The small square buttons in the corners.
 struct CornerButton: View {
     var symbol: String
