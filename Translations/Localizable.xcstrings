@@ -1,12 +1,22 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "‏⁨%@⁩ ⁨%@⁩"
+          }
+        }
+      }
+    },
     "%@ %@, %@": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "⁨%@⁩ ⁨%@⁩، ⁨%@⁩"
+            "value": "‏⁨%@⁩ ⁨%@⁩، ⁨%@⁩"
           }
         }
       }
@@ -592,7 +602,7 @@
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "⁨%@⁩، ⁨%@⁩"
+            "value": "‏⁨%@⁩، ⁨%@⁩"
           }
         }
       }
@@ -602,7 +612,7 @@
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "⁨%@⁩، ⁨%@⁩ ⁨%@⁩"
+            "value": "‏⁨%@⁩، ⁨%@⁩ ⁨%@⁩"
           }
         }
       }

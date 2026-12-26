@@ -227,6 +227,8 @@ final class CoreTests: XCTestCase {
         let drive = Drive(name: "Coast road", start: start, end: start + 600, meters: 5000, path: [], color: 0)
         XCTAssertEqual(drive.day(now: date(2026, 12, 31), locale: us, calendar: calendar), "Saturday, December 19")
         XCTAssertEqual(drive.day(now: date(2027, 1, 1), locale: us, calendar: calendar), "Saturday, December 19, 2026")
+        // Saudi iPhones can count in the Islamic calendar. The posters don't, so the days don't either.
+        XCTAssertTrue(drive.day(now: start, locale: Locale(identifier: "ar_SA@calendar=islamic-umalqura")).contains("ديسمبر"))
     }
 
     func testNames() {

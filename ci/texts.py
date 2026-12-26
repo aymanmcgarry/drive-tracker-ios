@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LANGUAGES = ["es-419", "pt-BR", "ja", "de", "fr", "es", "it", "ko", "zh-Hant", "ar"]
 FORMS = {"ar": {"zero", "one", "two", "few", "many", "other"}} # languages with more ways to count than 1 and 2 have all of them in the catalog
 # How two texts are put together. The English way fits everyone but Arabic, which has its own comma and "and".
-JOINERS = {"%@, %@", "%@ %@, %@", "%@, %@ %@", "hours and minutes"}
+JOINERS = {"%@ %@", "%@, %@", "%@ %@, %@", "%@, %@ %@", "hours and minutes"}
 CATALOG = ROOT / "Translations/Localizable.xcstrings"
 STORE_PAGES = ["en-US", "en-GB", "en-AU", "en-CA", "es-MX", "pt-BR", "ja", "de-DE", "fr-FR", "es-ES", "it", "ko", "zh-Hant", "ar-SA"]
 PLIST = ROOT / "Translations/InfoPlist.xcstrings"
@@ -102,6 +102,9 @@ def check():
     wrong += [f"no longer in the app: {key!r}" for key in set(catalog) - wanted - JOINERS]
     for name in (CATALOG, PLIST):
         for key, entry in json.loads(name.read_text())["strings"].items():
+            for words in spoken(entry, "ar").values():
+                # Blanks don't count as Arabic, so a text of blanks alone would run from left to right and put "km" before the number.
+                if words and not re.search(r"[\u0621-\u064a]", words) and not words.startswith("\u200f"): wrong.append(f"ar: reads from the left, start it with U+200F: {words!r}")
             if key in JOINERS: continue
             for language in LANGUAGES:
                 forms = spoken(entry, language)

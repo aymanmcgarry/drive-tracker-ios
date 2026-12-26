@@ -104,7 +104,12 @@ struct SettingsScreen: View {
     }
 
     private var planNote: String {
-        func day(_ date: Date) -> String { date.formatted(.dateTime.month(.wide).day()) }
+        // Paid by the month, so in the calendar those months are from.
+        func day(_ date: Date) -> String {
+            var style = Date.FormatStyle.dateTime.month(.wide).day()
+            style.calendar = Month.calendar()
+            return date.formatted(style)
+        }
         return switch model.purchases.plan {
         case .renews(let date): say("Renews \(day(date))")
         case .open(let date): say("Open until \(day(date))")
