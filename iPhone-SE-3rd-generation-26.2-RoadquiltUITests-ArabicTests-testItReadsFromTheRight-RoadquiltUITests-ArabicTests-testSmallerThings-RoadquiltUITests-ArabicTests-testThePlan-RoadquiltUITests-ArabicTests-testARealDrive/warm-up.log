@@ -1,0 +1,37 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Roadquilt.xcodeproj -scheme Roadquilt -destination id=223EC9CF-EABB-42DE-BEB3-C4F77EDC478F -derivedDataPath build "-only-testing:RoadquiltTests/PurchaseTests/testOnePriceAMonthAndNothingBoughtYet"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:223EC9CF-EABB-42DE-BEB3-C4F77EDC478F, OS:26.2, name:iPhone SE (3rd generation) }
+{ platform:iOS Simulator, arch:x86_64, id:223EC9CF-EABB-42DE-BEB3-C4F77EDC478F, OS:26.2, name:iPhone SE (3rd generation) }
+2026-12-26 16:52:18.785278+0000 Roadquilt[33993:100079] [ResourceManifest] Failed to locate resource named "default.csv"
+2026-12-26 16:52:18.952470+0000 Roadquilt[33993:100079] [API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+2026-12-26 16:52:19.245863+0000 Roadquilt[33993:101619] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-26 16:52:19.386243+0000 Roadquilt[33993:100079] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-26 16:52:19.386902+0000 Roadquilt[33993:100079] Errors found! Invalidating cache...
+2026-12-26 16:52:24.711711+0000 Roadquilt[33993:100079] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-26 16:52:24.711913+0000 Roadquilt[33993:100079] Errors found! Invalidating cache...
+2026-12-26 16:52:39.611799+0000 Roadquilt[33993:100079] [General] CA Telemetry timedout after 20 seconds due to app launch has not reached all responsive milestones
+2026-12-26 16:52:39.624776+0000 Roadquilt[33993:102260] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'Selected tests' started at 2026-12-26 16:52:39.866.
+Test Suite 'RoadquiltTests.xctest' started at 2026-12-26 16:52:39.867.
+Test Suite 'PurchaseTests' started at 2026-12-26 16:52:39.867.
+Test Case '-[RoadquiltTests.PurchaseTests testOnePriceAMonthAndNothingBoughtYet]' started.
+Test Case '-[RoadquiltTests.PurchaseTests testOnePriceAMonthAndNothingBoughtYet]' passed (4.445 seconds).
+Test Suite 'PurchaseTests' passed at 2026-12-26 16:52:44.313.
+	 Executed 1 test, with 0 failures (0 unexpected) in 4.445 (4.446) seconds
+Test Suite 'RoadquiltTests.xctest' passed at 2026-12-26 16:52:44.313.
+	 Executed 1 test, with 0 failures (0 unexpected) in 4.445 (4.447) seconds
+Test Suite 'Selected tests' passed at 2026-12-26 16:52:44.313.
+	 Executed 1 test, with 0 failures (0 unexpected) in 4.445 (4.447) seconds
+2026-12-26 16:53:03.687502+0000 Roadquilt[33993:102258] [Default] Xcode took 19.37 seconds to acknowledge that testing finished.
+2026-12-26 16:53:09.649 xcodebuild[32099:93922] [MT] IDETestOperationsObserverDebug: 174.410 elapsed -- Testing started completed.
+2026-12-26 16:53:09.650 xcodebuild[32099:93922] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 16:53:09.650 xcodebuild[32099:93922] [MT] IDETestOperationsObserverDebug: 174.411 sec, +174.411 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/drive-tracker-ios/drive-tracker-ios/build/Logs/Test/Test-Roadquilt-2026.12.26_16-50-10-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

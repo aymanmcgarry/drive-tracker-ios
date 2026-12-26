@@ -1,0 +1,769 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Roadquilt.xcodeproj -scheme Roadquilt -destination id=223EC9CF-EABB-42DE-BEB3-C4F77EDC478F -derivedDataPath build "-only-testing:RoadquiltUITests/ArabicTests/testItReadsFromTheRight" "-only-testing:RoadquiltUITests/ArabicTests/testSmallerThings" "-only-testing:RoadquiltUITests/ArabicTests/testThePlan" "-only-testing:RoadquiltUITests/ArabicTests/testARealDrive" -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 480 -maximum-test-execution-time-allowance 600 -resultBundlePath out/iPhone-SE-3rd-generation-26.2-RoadquiltUITests-ArabicTests-testItReadsFromTheRight-RoadquiltUITests-ArabicTests-testSmallerThings-RoadquiltUITests-ArabicTests-testThePlan-RoadquiltUITests-ArabicTests-testARealDrive.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/drive-tracker-ios/drive-tracker-ios/out/iPhone-SE-3rd-generation-26.2-RoadquiltUITests-ArabicTests-testItReadsFromTheRight-RoadquiltUITests-ArabicTests-testSmallerThings-RoadquiltUITests-ArabicTests-testThePlan-RoadquiltUITests-ArabicTests-testARealDrive.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:223EC9CF-EABB-42DE-BEB3-C4F77EDC478F, OS:26.2, name:iPhone SE (3rd generation) }
+{ platform:iOS Simulator, arch:x86_64, id:223EC9CF-EABB-42DE-BEB3-C4F77EDC478F, OS:26.2, name:iPhone SE (3rd generation) }
+2026-12-26 16:57:11.761191+0000 RoadquiltUITests-Runner[40339:119341] [Default] Running tests...
+2026-12-26 16:57:11.831792+0000 RoadquiltUITests-Runner[40339:120529] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-26 16:57:11.873848+0000 RoadquiltUITests-Runner[40339:120529] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-26 16:57:23.028.
+Test Suite 'RoadquiltUITests.xctest' started at 2026-12-26 16:57:23.029.
+Test Suite 'ArabicTests' started at 2026-12-26 16:57:23.030.
+Test Case '-[RoadquiltUITests.ArabicTests testARealDrive]' started.
+    t =     0.00s Start Test at 2026-12-26 16:57:23.034
+    t =     1.15s Set Up
+    t =     2.08s Setting simulated location to <+37.80780000,-122.47500000> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/26/26, 4:57:25 PM Greenwich Mean Time
+    t =     3.10s Open app.roadquilt.drives
+    t =     3.10s     Launch app.roadquilt.drives
+    t =    14.19s         Setting up automation session
+    t =    16.57s         Wait for app.roadquilt.drives to idle
+    t =    19.11s Waiting 15.0s for "بدء رحلة" Button to exist
+    t =    20.16s     Checking `Expect predicate `existsNoRetry == 1` for object "بدء رحلة" Button`
+    t =    20.16s         Checking existence of `"بدء رحلة" Button`
+    t =    20.64s Get all elements bound by index for: Elements matching predicate '"بدء رحلة" IN identifiers'
+    t =    20.72s Find the "بدء رحلة" Button
+    t =    20.83s Tap "بدء رحلة" Button
+    t =    20.83s     Wait for app.roadquilt.drives to idle
+    t =    20.83s     Find the "بدء رحلة" Button
+    t =    20.86s     Check for interrupting elements affecting "بدء رحلة" Button
+    t =    20.91s     Synthesize event
+    t =    21.45s     Wait for app.roadquilt.drives to idle
+    t =    21.49s Waiting 15.0s for "متابعة" Button to exist
+    t =    22.51s     Checking `Expect predicate `existsNoRetry == 1` for object "متابعة" Button`
+    t =    22.51s         Checking existence of `"متابعة" Button`
+    t =    22.55s Get all elements bound by index for: Elements matching predicate '"متابعة" IN identifiers'
+    t =    22.57s Find the "متابعة" Button
+    t =    22.64s Tap "متابعة" Button
+    t =    22.64s     Wait for app.roadquilt.drives to idle
+    t =    22.65s     Find the "متابعة" Button
+    t =    22.67s     Check for interrupting elements affecting "متابعة" Button
+    t =    22.70s     Synthesize event
+    t =    23.01s     Wait for app.roadquilt.drives to idle
+    t =    23.01s Waiting 10.0s for Button (First Match) to exist
+    t =    24.04s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    24.04s         Checking existence of `Button (First Match)`
+    t =    24.27s Tap Button (First Match)
+    t =    24.27s     Wait for com.apple.springboard to idle
+    t =    24.27s     Find the Button (First Match)
+    t =    24.34s     Check for interrupting elements affecting "Allow While Using App" Button
+    t =    24.42s     Synthesize event
+    t =    24.74s     Wait for com.apple.springboard to idle
+    t =    25.58s Waiting 10.0s for "Allow While Using App" Button to not exist
+    t =    26.60s     Checking `Expect predicate `existsNoRetry == 0` for object "Allow While Using App" Button`
+    t =    26.60s         Checking existence of `"Allow While Using App" Button`
+    t =    26.74s Waiting 20.0s for Any (First Match) to exist
+    t =    27.80s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    27.80s         Checking existence of `Any (First Match)`
+    t =    30.02s Added attachment named 'screen-ar-21-just-started'
+    t =    30.02s Find the Target Application 'app.roadquilt.drives'
+    t =    30.09s Find the Target Application 'app.roadquilt.drives'
+    t =    32.31s Waiting 15.0s for "إنهاء الرحلة" Button to exist
+    t =    33.35s     Checking `Expect predicate `existsNoRetry == 1` for object "إنهاء الرحلة" Button`
+    t =    33.35s         Checking existence of `"إنهاء الرحلة" Button`
+    t =    33.38s Get all elements bound by index for: Elements matching predicate '"إنهاء الرحلة" IN identifiers'
+    t =    33.40s Find the "إنهاء الرحلة" Button
+    t =    33.46s Tap "إنهاء الرحلة" Button
+    t =    33.46s     Wait for app.roadquilt.drives to idle
+    t =    33.47s     Find the "إنهاء الرحلة" Button
+    t =    33.50s     Check for interrupting elements affecting "إنهاء الرحلة" Button
+    t =    33.58s     Synthesize event
+    t =    33.95s     Wait for app.roadquilt.drives to idle
+    t =    34.38s Waiting 20.0s for Any (First Match) to exist
+    t =    35.43s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    35.43s         Checking existence of `Any (First Match)`
+    t =    37.65s Added attachment named 'screen-ar-22-nothing-to-save'
+    t =    37.65s Find the Target Application 'app.roadquilt.drives'
+    t =    37.69s Find the Target Application 'app.roadquilt.drives'
+    t =    39.67s Find the Any (Descendant with identity binding to AX element pid: 41408, elementOrHash.elementID: 4353278704.34)
+    t =    39.75s Find the "بالكاد تحركت" StaticText
+    t =    39.83s Find the Any (Descendant with identity binding to AX element pid: 41408, elementOrHash.elementID: 4353279136.35)
+    t =    39.98s Find the "لا يوجد ما يُحفظ بعد." StaticText
+    t =    40.08s Waiting 15.0s for "متابعة التسجيل" Button to exist
+    t =    41.17s     Checking `Expect predicate `existsNoRetry == 1` for object "متابعة التسجيل" Button`
+    t =    41.17s         Checking existence of `"متابعة التسجيل" Button`
+    t =    42.03s Get all elements bound by index for: Elements matching predicate '"متابعة التسجيل" IN identifiers'
+    t =    42.07s Find the "متابعة التسجيل" Button
+    t =    42.14s Tap "متابعة التسجيل" Button
+    t =    42.14s     Wait for app.roadquilt.drives to idle
+    t =    42.14s     Find the "متابعة التسجيل" Button
+    t =    42.26s     Check for interrupting elements affecting "متابعة التسجيل" Button
+    t =    42.31s     Synthesize event
+    t =    42.64s     Wait for app.roadquilt.drives to idle
+    t =    42.98s Setting simulated location to <+37.80823667,-122.47508333> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/26/26, 4:58:06 PM Greenwich Mean Time
+    t =    43.99s Setting simulated location to <+37.80867333,-122.47516667> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/26/26, 4:58:07 PM Greenwich Mean Time
+    t =    45.00s Setting simulated location to <+37.80911000,-122.47525000> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/26/26, 4:58:08 PM Greenwich Mean Time
+    t =    46.00s Setting simulated location to <+37.80954667,-122.47533333> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/26/26, 4:58:09 PM Greenwich Mean Time
+    t =    47.01s Setting simulated location to <+37.80998333,-122.47541667> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/26/26, 4:58:10 PM Greenwich Mean Time
+    t =    48.02s Setting simulated location to <+37.81042000,-122.47550000> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/26/26, 4:58:11 PM Greenwich Mean Time
+    t =    49.03s Setting simulated location to <+37.81085667,-122.47558333> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/26/26, 4:58:12 PM Greenwich Mean Time
+    t =    50.05s Setting simulated location to <+37.81129333,-122.47566667> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/26/26, 4:58:13 PM Greenwich Mean Time
+    t =    51.06s Setting simulated location to <+37.81173000,-122.47575000> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/26/26, 4:58:14 PM Greenwich Mean Time
+    t =    52.07s Setting simulated location to <+37.81216667,-122.47583333> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/26/26, 4:58:15 PM Greenwich Mean Time
+    t =    53.08s Setting simulated location to <+37.81260333,-122.47591667> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/26/26, 4:58:16 PM Greenwich Mean Time
+    t =    54.09s Setting simulated location to <+37.81304000,-122.47600000> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/26/26, 4:58:17 PM Greenwich Mean Time
+    t =    55.10s Setting simulated location to <+37.81347667,-122.47608333> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/26/26, 4:58:18 PM Greenwich Mean Time
+    t =    56.11s Setting simulated location to <+37.81391333,-122.47616667> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/26/26, 4:58:19 PM Greenwich Mean Time
+    t =    57.13s Setting simulated location to <+37.81435000,-122.47625000> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/26/26, 4:58:20 PM Greenwich Mean Time
+    t =    58.14s Setting simulated location to <+37.81478667,-122.47633333> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/26/26, 4:58:21 PM Greenwich Mean Time
+    t =    59.15s Setting simulated location to <+37.81522333,-122.47641667> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/26/26, 4:58:22 PM Greenwich Mean Time
+    t =    60.15s Setting simulated location to <+37.81566000,-122.47650000> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/26/26, 4:58:23 PM Greenwich Mean Time
+    t =    61.16s Setting simulated location to <+37.81609667,-122.47658333> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/26/26, 4:58:24 PM Greenwich Mean Time
+    t =    62.16s Setting simulated location to <+37.81653333,-122.47666667> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/26/26, 4:58:25 PM Greenwich Mean Time
+    t =    65.24s Added attachment named 'screen-ar-23-recording'
+    t =    65.24s Find the Target Application 'app.roadquilt.drives'
+    t =    65.28s Find the Target Application 'app.roadquilt.drives'
+    t =    67.08s Pressing lock button
+    t =    67.32s Setting simulated location to <+37.81697000,-122.47675000> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/26/26, 4:58:30 PM Greenwich Mean Time
+    t =    68.35s Setting simulated location to <+37.81740667,-122.47683333> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/26/26, 4:58:31 PM Greenwich Mean Time
+    t =    69.36s Setting simulated location to <+37.81784333,-122.47691667> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/26/26, 4:58:32 PM Greenwich Mean Time
+    t =    70.37s Setting simulated location to <+37.81828000,-122.47700000> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/26/26, 4:58:33 PM Greenwich Mean Time
+    t =    71.39s Setting simulated location to <+37.81871667,-122.47708333> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/26/26, 4:58:34 PM Greenwich Mean Time
+    t =    72.40s Setting simulated location to <+37.81915333,-122.47716667> +/- 5.00m (speed 28.00 mps / course 350.00) @ 12/26/26, 4:58:35 PM Greenwich Mean Time
+    t =    73.41s Pressing Home button
+    t =    76.03s Added attachment named 'screen-ar-24-lock-screen'
+    t =    76.03s Swipe up Application 'com.apple.springboard'
+    t =    76.03s     Wait for com.apple.springboard to idle
+    t =    76.03s     Find the Application 'com.apple.springboard'
+    t =    76.18s     Check for interrupting elements affecting " " Application
+    t =    76.29s     Synthesize event
+    t =    76.73s     Wait for com.apple.springboard to idle
+    t =    79.00s Pressing Home button
+    t =    81.64s Added attachment named 'screen-ar-25-island'
+    t =    81.64s Open app.roadquilt.drives
+    t =    81.64s     Activate app.roadquilt.drives
+    t =    81.66s         Wait for app.roadquilt.drives to idle
+    t =    81.67s Waiting 15.0s for "إنهاء الرحلة" Button to exist
+    t =    82.68s     Checking `Expect predicate `existsNoRetry == 1` for object "إنهاء الرحلة" Button`
+    t =    82.68s         Checking existence of `"إنهاء الرحلة" Button`
+    t =    82.82s Get all elements bound by index for: Elements matching predicate '"إنهاء الرحلة" IN identifiers'
+    t =    82.97s Find the "إنهاء الرحلة" Button
+    t =    83.20s Tap "إنهاء الرحلة" Button
+    t =    83.20s     Wait for app.roadquilt.drives to idle
+    t =    83.22s     Find the "إنهاء الرحلة" Button
+    t =    83.28s     Check for interrupting elements affecting "إنهاء الرحلة" Button
+    t =    83.37s     Synthesize event
+    t =    83.76s     Wait for app.roadquilt.drives to idle
+    t =    84.14s Waiting 20.0s for Any (First Match) to exist
+    t =    85.17s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    85.17s         Checking existence of `Any (First Match)`
+    t =    87.37s Added attachment named 'screen-ar-26-end-this-drive'
+    t =    87.37s Find the Target Application 'app.roadquilt.drives'
+    t =    87.40s Find the Target Application 'app.roadquilt.drives'
+    t =    89.28s Find the Any (Descendant with identity binding to AX element pid: 41408, elementOrHash.elementID: 4350525888.51)
+    t =    89.32s Find the "هل تريد إنهاء هذه الرحلة؟" StaticText
+    t =    89.34s Find the Any (Descendant with identity binding to AX element pid: 41408, elementOrHash.elementID: 4948987216.52)
+    t =    89.39s Find the "‏⁨⁨١٫٣⁩⁩ ⁨⁨كم⁩⁩، ⁨⁨دقيقة واحدة⁩⁩" StaticText
+    t =    89.42s Waiting 15.0s for "إنهاء وحفظ" Button to exist
+    t =    90.47s     Checking `Expect predicate `existsNoRetry == 1` for object "إنهاء وحفظ" Button`
+    t =    90.47s         Checking existence of `"إنهاء وحفظ" Button`
+    t =    90.52s Get all elements bound by index for: Elements matching predicate '"إنهاء وحفظ" IN identifiers'
+    t =    90.55s Find the "إنهاء وحفظ" Button
+    t =    90.61s Tap "إنهاء وحفظ" Button
+    t =    90.61s     Wait for app.roadquilt.drives to idle
+    t =    90.61s     Find the "إنهاء وحفظ" Button
+    t =    90.66s     Check for interrupting elements affecting "إنهاء وحفظ" Button
+    t =    90.69s     Synthesize event
+    t =    91.06s     Wait for app.roadquilt.drives to idle
+    t =    91.20s Waiting 20.0s for Any (First Match) to exist
+    t =    92.26s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    92.26s         Checking existence of `Any (First Match)`
+    t =    98.39s Added attachment named 'screen-ar-27-saved'
+    t =    98.39s Find the Target Application 'app.roadquilt.drives'
+    t =    98.47s Find the Target Application 'app.roadquilt.drives'
+    t =   100.31s Find the Any (Descendant with identity binding to AX element pid: 41408, elementOrHash.elementID: 4809776000.56)
+    t =   100.34s Find the "في محيط ⁨⁨سان فرانسيسكو⁩⁩" Button
+    t =   100.35s Waiting 15.0s for "إعادة تسمية" Button to exist
+    t =   101.37s     Checking `Expect predicate `existsNoRetry == 1` for object "إعادة تسمية" Button`
+    t =   101.38s         Checking existence of `"إعادة تسمية" Button`
+    t =   101.44s Get all elements bound by index for: Elements matching predicate '"إعادة تسمية" IN identifiers'
+    t =   101.47s Find the "إعادة تسمية" Button
+    t =   101.52s Tap "إعادة تسمية" Button
+    t =   101.52s     Wait for app.roadquilt.drives to idle
+    t =   101.52s     Find the "إعادة تسمية" Button
+    t =   101.57s     Check for interrupting elements affecting "إعادة تسمية" Button
+    t =   101.60s     Synthesize event
+    t =   101.91s     Wait for app.roadquilt.drives to idle
+    t =   102.38s Waiting 5.0s for TextField (First Match) to exist
+    t =   103.48s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   103.48s         Checking existence of `TextField (First Match)`
+    t =   106.23s Added attachment named 'screen-ar-28-rename'
+    t =   106.23s Find the Target Application 'app.roadquilt.drives'
+    t =   106.35s Find the Target Application 'app.roadquilt.drives'
+    t =   108.66s Find the Any (Descendant with identity binding to AX element pid: 41408, elementOrHash.elementID: 4952854528.83)
+    t =   108.72s Find the "تسمية هذه الرحلة" StaticText
+    t =   108.77s Find the Any (Descendant with identity binding to AX element pid: 41408, elementOrHash.elementID: 4350996464.86)
+    t =   108.82s Find the "اسم مقترح من الأماكن التي مررت بها." StaticText
+    t =   108.86s Find the Any (Descendant with identity binding to AX element pid: 41408, elementOrHash.elementID: 4382706176.85)
+    t =   108.92s Find the "الاسم" TextField
+    t =   108.97s Waiting 15.0s for "إلغاء" Button to exist
+    t =   110.02s     Checking `Expect predicate `existsNoRetry == 1` for object "إلغاء" Button`
+    t =   110.02s         Checking existence of `"إلغاء" Button`
+    t =   110.12s Get all elements bound by index for: Elements matching predicate '"إلغاء" IN identifiers'
+    t =   110.18s Find the "إلغاء" Button
+    t =   110.26s Tap "إلغاء" Button
+    t =   110.26s     Wait for app.roadquilt.drives to idle
+    t =   110.27s     Find the "إلغاء" Button
+    t =   110.36s     Check for interrupting elements affecting "إلغاء" Button
+    t =   110.45s     Synthesize event
+    t =   110.77s     Wait for app.roadquilt.drives to idle
+    t =   111.26s Waiting 15.0s for "تم" Button to exist
+    t =   112.29s     Checking `Expect predicate `existsNoRetry == 1` for object "تم" Button`
+    t =   112.29s         Checking existence of `"تم" Button`
+    t =   112.42s Get all elements bound by index for: Elements matching predicate '"تم" IN identifiers'
+    t =   112.46s Find the "تم" Button
+    t =   112.50s Tap "تم" Button
+    t =   112.50s     Wait for app.roadquilt.drives to idle
+    t =   112.50s     Find the "تم" Button
+    t =   112.52s     Check for interrupting elements affecting "تم" Button
+    t =   112.57s     Synthesize event
+    t =   112.89s     Wait for app.roadquilt.drives to idle
+    t =   113.08s Waiting 20.0s for Any (First Match) to exist
+    t =   114.13s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   114.13s         Checking existence of `Any (First Match)`
+    t =   116.35s Added attachment named 'screen-ar-29-first-drive'
+    t =   116.35s Find the Target Application 'app.roadquilt.drives'
+    t =   116.47s Find the Target Application 'app.roadquilt.drives'
+    t =   118.59s Find the Any (Descendant with identity binding to AX element pid: 41408, elementOrHash.elementID: 4808924640.180)
+    t =   118.66s Find the "في محيط ⁨⁨سان فرانسيسكو⁩⁩" StaticText
+    t =   118.72s Find the Any (Descendant with identity binding to AX element pid: 41408, elementOrHash.elementID: 4809792896.163)
+    t =   118.79s Find the "‏⁨⁨١٫٣⁩⁩ ⁨⁨كم⁩⁩" StaticText
+    t =   118.82s Find the Any (Descendant with identity binding to AX element pid: 41408, elementOrHash.elementID: 4808925072.181)
+    t =   118.88s Find the "‏⁨⁨١٫٣⁩⁩ ⁨⁨كم⁩⁩" StaticText
+    t =   118.90s Tear Down
+Test Case '-[RoadquiltUITests.ArabicTests testARealDrive]' passed (119.478 seconds).
+Test Case '-[RoadquiltUITests.ArabicTests testItReadsFromTheRight]' started.
+    t =     0.00s Start Test at 2026-12-26 16:59:22.513
+    t =     0.19s Set Up
+    t =     0.28s Open app.roadquilt.drives
+    t =     0.28s     Launch app.roadquilt.drives
+    t =     0.29s         Terminate app.roadquilt.drives:41408
+    t =     4.20s         Setting up automation session
+    t =     6.07s         Wait for app.roadquilt.drives to idle
+    t =     7.97s Waiting 20.0s for Any (First Match) to exist
+    t =     9.03s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     9.03s         Checking existence of `Any (First Match)`
+    t =     9.25s Find the Target Application 'app.roadquilt.drives'
+    t =     9.31s Find the "الإعدادات" Button
+    t =     9.41s Waiting 20.0s for Any (First Match) to exist
+    t =    10.45s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    10.45s         Checking existence of `Any (First Match)`
+    t =    10.52s Tap Any (First Match)
+    t =    10.52s     Wait for app.roadquilt.drives to idle
+    t =    10.53s     Find the Any (First Match)
+    t =    10.71s     Check for interrupting elements affecting "Mount Tamalpais‏، ‏⁨⁨١٠٫٧⁩⁩ ⁨⁨ميل⁩⁩" Button
+    t =    10.80s     Synthesize event
+    t =    11.13s     Wait for app.roadquilt.drives to idle
+    t =    11.20s Find the "رجوع" Button
+    t =    12.17s Waiting 15.0s for "رجوع" Button to exist
+    t =    13.19s     Checking `Expect predicate `existsNoRetry == 1` for object "رجوع" Button`
+    t =    13.19s         Checking existence of `"رجوع" Button`
+    t =    13.34s Get all elements bound by index for: Elements matching predicate '"رجوع" IN identifiers'
+    t =    13.38s Find the "رجوع" Button
+    t =    13.46s Tap "chevron.backward" Button
+    t =    13.46s     Wait for app.roadquilt.drives to idle
+    t =    13.47s     Find the "chevron.backward" Button
+    t =    13.52s     Check for interrupting elements affecting "chevron.backward" Button
+    t =    13.56s     Synthesize event
+    t =    13.89s     Wait for app.roadquilt.drives to idle
+    t =    14.23s Waiting 15.0s for "ليس الآن" Button to exist
+    t =    15.28s     Checking `Expect predicate `existsNoRetry == 1` for object "ليس الآن" Button`
+    t =    15.28s         Checking existence of `"ليس الآن" Button`
+    t =    15.43s Get all elements bound by index for: Elements matching predicate '"ليس الآن" IN identifiers'
+    t =    15.47s Find the "ليس الآن" Button
+    t =    15.54s Tap "ليس الآن" Button
+    t =    15.54s     Wait for app.roadquilt.drives to idle
+    t =    15.55s     Find the "ليس الآن" Button
+    t =    15.70s     Check for interrupting elements affecting "ليس الآن" Button
+    t =    15.76s     Synthesize event
+    t =    15.79s         Scroll element to visible
+    t =    15.80s         Find the "ليس الآن" Button
+    t =    16.01s         Computed hit point {326.75, 635} after scrolling to visible
+    t =    16.32s     Wait for app.roadquilt.drives to idle
+    t =    16.66s Waiting 15.0s for "ملصقات الطريق" Button to exist
+    t =    17.68s     Checking `Expect predicate `existsNoRetry == 1` for object "ملصقات الطريق" Button`
+    t =    17.68s         Checking existence of `"ملصقات الطريق" Button`
+    t =    17.71s Get all elements bound by index for: Elements matching predicate '"ملصقات الطريق" IN identifiers'
+    t =    17.75s Find the "ملصقات الطريق" Button
+    t =    17.80s Tap "ملصقات الطريق" Button
+    t =    17.80s     Wait for app.roadquilt.drives to idle
+    t =    17.81s     Find the "ملصقات الطريق" Button
+    t =    17.84s     Check for interrupting elements affecting "ملصقات الطريق" Button
+    t =    17.88s     Synthesize event
+    t =    18.21s     Wait for app.roadquilt.drives to idle
+    t =    18.28s Waiting 20.0s for Any (First Match) to exist
+    t =    19.32s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    19.32s         Checking existence of `Any (First Match)`
+    t =    19.41s Find the "قيادة ليلية" Button
+    t =    19.63s Find the "لوحة الطريق السريع" Button
+    t =    19.91s Tear Down
+Test Case '-[RoadquiltUITests.ArabicTests testItReadsFromTheRight]' passed (20.575 seconds).
+Test Case '-[RoadquiltUITests.ArabicTests testSmallerThings]' started.
+    t =     0.00s Start Test at 2026-12-26 16:59:43.089
+    t =     0.04s Set Up
+    t =     0.06s Open app.roadquilt.drives
+    t =     0.06s     Launch app.roadquilt.drives
+    t =     0.06s         Terminate app.roadquilt.drives:45268
+    t =     2.86s         Setting up automation session
+    t =     3.68s         Wait for app.roadquilt.drives to idle
+    t =     5.50s Waiting 20.0s for Any (First Match) to exist
+    t =     6.57s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     6.57s         Checking existence of `Any (First Match)`
+    t =     8.78s Added attachment named 'screen-ar-41-cut-off'
+    t =     8.79s Find the Target Application 'app.roadquilt.drives'
+    t =     8.83s Find the Target Application 'app.roadquilt.drives'
+    t =    10.73s Open app.roadquilt.drives
+    t =    10.73s     Launch app.roadquilt.drives
+    t =    10.73s         Terminate app.roadquilt.drives:45767
+    t =    13.16s         Setting up automation session
+    t =    14.12s         Wait for app.roadquilt.drives to idle
+    t =    15.89s Waiting 20.0s for Any (First Match) to exist
+    t =    16.95s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    16.95s         Checking existence of `Any (First Match)`
+    t =    20.16s Added attachment named 'screen-ar-42-eleventh-drive'
+    t =    20.17s Find the Target Application 'app.roadquilt.drives'
+    t =    20.24s Find the Target Application 'app.roadquilt.drives'
+    t =    22.49s Find the Any (Descendant with identity binding to AX element pid: 46219, elementOrHash.elementID: 4924944976.40)
+    t =    22.58s Find the "‏⁨⁨١٧٫٢⁩⁩ ⁨⁨كم⁩⁩" StaticText
+    t =    22.66s Find the "‏⁨⁨١٧٫٢⁩⁩ ⁨⁨كم⁩⁩" StaticText
+    t =    22.75s Find the "‏⁨⁨١٧٫٢⁩⁩ ⁨⁨كم⁩⁩" StaticText
+    t =    22.89s Find the Any (Descendant with identity binding to AX element pid: 46219, elementOrHash.elementID: 4921731392.16)
+    t =    22.98s Find the "‏⁨⁨٢٨٤⁩⁩ ⁨⁨كم⁩⁩" StaticText
+    t =    23.03s Find the "‏⁨⁨٢٨٤⁩⁩ ⁨⁨كم⁩⁩" StaticText
+    t =    23.09s Find the "‏⁨⁨٢٨٤⁩⁩ ⁨⁨كم⁩⁩" StaticText
+    t =    23.12s Find the Any (Descendant with identity binding to AX element pid: 46219, elementOrHash.elementID: 4924940800.38)
+    t =    23.19s Find the "‏⁨⁨٩٥٫٦⁩⁩ ⁨⁨كم⁩⁩" StaticText
+    t =    23.25s Find the "‏⁨⁨٩٥٫٦⁩⁩ ⁨⁨كم⁩⁩" StaticText
+    t =    23.29s Find the "‏⁨⁨٩٥٫٦⁩⁩ ⁨⁨كم⁩⁩" StaticText
+    t =    23.33s Tap "card" Any
+    t =    23.33s     Wait for app.roadquilt.drives to idle
+    t =    23.33s     Find the "card" Any
+    t =    24.14s     Check for interrupting elements affecting "card" Button
+    t =    24.32s     Synthesize event
+    t =    24.78s     Wait for app.roadquilt.drives to idle
+    t =    25.03s Waiting 20.0s for Any (First Match) to exist
+    t =    26.04s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    26.04s         Checking existence of `Any (First Match)`
+    t =    28.32s Added attachment named 'screen-ar-43-pay-for-one'
+    t =    28.32s Find the Target Application 'app.roadquilt.drives'
+    t =    28.39s Find the Target Application 'app.roadquilt.drives'
+    t =    30.42s Waiting 15.0s for "ليس الآن" Button to exist
+    t =    31.46s     Checking `Expect predicate `existsNoRetry == 1` for object "ليس الآن" Button`
+    t =    31.46s         Checking existence of `"ليس الآن" Button`
+    t =    31.63s Get all elements bound by index for: Elements matching predicate '"ليس الآن" IN identifiers'
+    t =    31.70s Find the "ليس الآن" Button
+    t =    31.80s Tap "ليس الآن" Button
+    t =    31.80s     Wait for app.roadquilt.drives to idle
+    t =    31.81s     Find the "ليس الآن" Button
+    t =    31.96s     Check for interrupting elements affecting "ليس الآن" Button
+    t =    32.04s     Synthesize event
+    t =    32.06s         Scroll element to visible
+    t =    32.06s         Find the "ليس الآن" Button
+    t =    32.28s         Computed hit point {326.75, 635} after scrolling to visible
+    t =    32.57s     Wait for app.roadquilt.drives to idle
+    t =    32.94s Waiting 15.0s for "ملصقات الطريق" Button to exist
+    t =    33.98s     Checking `Expect predicate `existsNoRetry == 1` for object "ملصقات الطريق" Button`
+    t =    33.98s         Checking existence of `"ملصقات الطريق" Button`
+    t =    34.06s Get all elements bound by index for: Elements matching predicate '"ملصقات الطريق" IN identifiers'
+    t =    34.19s Find the "ملصقات الطريق" Button
+    t =    34.32s Tap "ملصقات الطريق" Button
+    t =    34.32s     Wait for app.roadquilt.drives to idle
+    t =    34.32s     Find the "ملصقات الطريق" Button
+    t =    34.39s     Check for interrupting elements affecting "ملصقات الطريق" Button
+    t =    34.48s     Synthesize event
+    t =    34.85s     Wait for app.roadquilt.drives to idle
+    t =    34.92s Waiting 15.0s for "لوحة الطريق السريع" Button to exist
+    t =    35.96s     Checking `Expect predicate `existsNoRetry == 1` for object "لوحة الطريق السريع" Button`
+    t =    35.96s         Checking existence of `"لوحة الطريق السريع" Button`
+    t =    36.33s Get all elements bound by index for: Elements matching predicate '"لوحة الطريق السريع" IN identifiers'
+    t =    36.40s Find the "لوحة الطريق السريع" Button
+    t =    36.55s Tap "لوحة الطريق السريع" Button
+    t =    36.55s     Wait for app.roadquilt.drives to idle
+    t =    36.56s     Find the "لوحة الطريق السريع" Button
+    t =    36.64s     Check for interrupting elements affecting "لوحة الطريق السريع" Button
+    t =    36.69s     Synthesize event
+    t =    37.00s     Wait for app.roadquilt.drives to idle
+    t =    39.08s Added attachment named 'screen-ar-44-poster-highway-sign'
+    t =    39.08s Find the Target Application 'app.roadquilt.drives'
+    t =    39.18s Find the Target Application 'app.roadquilt.drives'
+    t =    41.51s Waiting 15.0s for "إغلاق" Button to exist
+    t =    42.53s     Checking `Expect predicate `existsNoRetry == 1` for object "إغلاق" Button`
+    t =    42.53s         Checking existence of `"إغلاق" Button`
+    t =    42.76s Get all elements bound by index for: Elements matching predicate '"إغلاق" IN identifiers'
+    t =    42.99s Find the "إغلاق" Button
+    t =    43.40s Tap "xmark" Button
+    t =    43.40s     Wait for app.roadquilt.drives to idle
+    t =    43.41s     Find the "xmark" Button
+    t =    43.71s     Check for interrupting elements affecting "xmark" Button
+    t =    43.82s     Synthesize event
+    t =    44.19s     Wait for app.roadquilt.drives to idle
+    t =    44.56s Waiting 15.0s for "الإعدادات" Button to exist
+    t =    45.61s     Checking `Expect predicate `existsNoRetry == 1` for object "الإعدادات" Button`
+    t =    45.61s         Checking existence of `"الإعدادات" Button`
+    t =    45.68s Get all elements bound by index for: Elements matching predicate '"الإعدادات" IN identifiers'
+    t =    45.84s Find the "الإعدادات" Button
+    t =    46.11s Tap "الإعدادات" Button
+    t =    46.11s     Wait for app.roadquilt.drives to idle
+    t =    46.12s     Find the "الإعدادات" Button
+    t =    46.19s     Check for interrupting elements affecting "الإعدادات" Button
+    t =    46.27s     Synthesize event
+    t =    46.59s     Wait for app.roadquilt.drives to idle
+    t =    46.66s Waiting 20.0s for Any (First Match) to exist
+    t =    47.70s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    47.70s         Checking existence of `Any (First Match)`
+    t =    50.19s Added attachment named 'screen-ar-45-settings-kilometers'
+    t =    50.19s Find the Target Application 'app.roadquilt.drives'
+    t =    50.31s Find the Target Application 'app.roadquilt.drives'
+    t =    52.86s Waiting 15.0s for "حذف كل شيء" Button to exist
+    t =    53.90s     Checking `Expect predicate `existsNoRetry == 1` for object "حذف كل شيء" Button`
+    t =    53.90s         Checking existence of `"حذف كل شيء" Button`
+    t =    54.11s Get all elements bound by index for: Elements matching predicate '"حذف كل شيء" IN identifiers'
+    t =    54.23s Find the "حذف كل شيء" Button
+    t =    54.47s Tap "حذف كل شيء" Button
+    t =    54.47s     Wait for app.roadquilt.drives to idle
+    t =    54.47s     Find the "حذف كل شيء" Button
+    t =    54.97s     Check for interrupting elements affecting "حذف كل شيء" Button
+    t =    55.07s     Synthesize event
+    t =    55.09s         Scroll element to visible
+    t =    55.09s         Find the "حذف كل شيء" Button
+    t =    55.54s         Computed hit point {187.5, 561.5} after scrolling to visible
+    t =    55.91s     Wait for app.roadquilt.drives to idle
+    t =    56.09s Waiting 5.0s for Alert (First Match) to exist
+    t =    57.11s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    57.11s         Checking existence of `Alert (First Match)`
+    t =    59.28s Added attachment named 'screen-ar-46-delete-everything'
+    t =    59.28s Find the Target Application 'app.roadquilt.drives'
+    t =    59.53s Find the Target Application 'app.roadquilt.drives'
+    t =    61.32s Tap "إبقاء الرحلات" Button
+    t =    61.32s     Wait for app.roadquilt.drives to idle
+    t =    61.33s     Find the "إبقاء الرحلات" Button
+    t =    61.55s     Check for interrupting elements affecting "إبقاء الرحلات" Button
+    t =    61.69s     Synthesize event
+    t =    62.02s     Wait for app.roadquilt.drives to idle
+    t =    62.32s Waiting 15.0s for "إغلاق" Button to exist
+    t =    63.35s     Checking `Expect predicate `existsNoRetry == 1` for object "إغلاق" Button`
+    t =    63.36s         Checking existence of `"إغلاق" Button`
+    t =    63.66s Get all elements bound by index for: Elements matching predicate '"إغلاق" IN identifiers'
+    t =    63.72s Find the "إغلاق" Button
+    t =    63.81s Tap "إغلاق" Button
+    t =    63.81s     Wait for app.roadquilt.drives to idle
+    t =    63.81s     Find the "إغلاق" Button
+    t =    64.04s     Check for interrupting elements affecting "xmark" Button
+    t =    64.09s     Synthesize event
+    t =    64.10s         Scroll element to visible
+    t =    64.11s         Find the "xmark" Button
+    t =    64.64s         Computed hit point {40, 77} after scrolling to visible
+    t =    64.95s     Wait for app.roadquilt.drives to idle
+    t =    65.32s Waiting 20.0s for Any (First Match) to exist
+    t =    66.36s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    66.36s         Checking existence of `Any (First Match)`
+    t =    66.43s Tap Any (First Match)
+    t =    66.43s     Wait for app.roadquilt.drives to idle
+    t =    66.45s     Find the Any (First Match)
+    t =    66.59s     Check for interrupting elements affecting "Mount Tamalpais‏، ‏⁨⁨١٧٫٢⁩⁩ ⁨⁨كم⁩⁩" Button
+    t =    66.86s     Synthesize event
+    t =    67.25s     Wait for app.roadquilt.drives to idle
+    t =    67.69s Waiting 20.0s for Any (First Match) to exist
+    t =    68.74s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    68.74s         Checking existence of `Any (First Match)`
+    t =    69.04s Checking existence of `StaticText (First Match)`
+    t =    71.33s Added attachment named 'screen-ar-47-a-drive-in-kilometers'
+    t =    71.33s Find the Target Application 'app.roadquilt.drives'
+    t =    71.40s Find the Target Application 'app.roadquilt.drives'
+    t =    73.31s Waiting 15.0s for "إعادة تسمية" Button to exist
+    t =    74.33s     Checking `Expect predicate `existsNoRetry == 1` for object "إعادة تسمية" Button`
+    t =    74.33s         Checking existence of `"إعادة تسمية" Button`
+    t =    74.46s Get all elements bound by index for: Elements matching predicate '"إعادة تسمية" IN identifiers'
+    t =    74.51s Find the "إعادة تسمية" Button
+    t =    74.58s Tap "pencil" Button
+    t =    74.58s     Wait for app.roadquilt.drives to idle
+    t =    74.59s     Find the "pencil" Button
+    t =    74.64s     Check for interrupting elements affecting "pencil" Button
+    t =    74.70s     Synthesize event
+    t =    75.03s     Wait for app.roadquilt.drives to idle
+    t =    75.47s Waiting 5.0s for TextField (First Match) to exist
+    t =    76.50s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    76.50s         Checking existence of `TextField (First Match)`
+    t =    77.07s Type ' طريق الساحل' into TextField (First Match)
+    t =    77.07s     Wait for app.roadquilt.drives to idle
+    t =    77.09s     Find the TextField (First Match)
+    t =    77.49s     Check for interrupting elements affecting "الاسم" TextField
+    t =    77.60s     Synthesize event
+    t =    78.03s     Wait for app.roadquilt.drives to idle
+    t =    80.18s Added attachment named 'screen-ar-48-arabic-name'
+    t =    80.18s Find the Target Application 'app.roadquilt.drives'
+    t =    80.29s Find the Target Application 'app.roadquilt.drives'
+    t =    82.46s Find the Any (Descendant with identity binding to AX element pid: 46219, elementOrHash.elementID: 5049522784.269)
+    t =    82.58s Find the "تسمية هذه الرحلة" StaticText
+    t =    82.67s Find the "تسمية هذه الرحلة" StaticText
+    t =    82.75s Find the "تسمية هذه الرحلة" StaticText
+    t =    82.81s Waiting 15.0s for "حفظ" Button to exist
+    t =    83.83s     Checking `Expect predicate `existsNoRetry == 1` for object "حفظ" Button`
+    t =    83.83s         Checking existence of `"حفظ" Button`
+    t =    84.05s Get all elements bound by index for: Elements matching predicate '"حفظ" IN identifiers'
+    t =    84.21s Find the "حفظ" Button
+    t =    84.37s Tap "حفظ" Button
+    t =    84.37s     Wait for app.roadquilt.drives to idle
+    t =    84.37s     Find the "حفظ" Button
+    t =    84.50s     Check for interrupting elements affecting "حفظ" Button
+    t =    84.59s     Synthesize event
+    t =    84.91s     Wait for app.roadquilt.drives to idle
+    t =    87.51s Added attachment named 'screen-ar-49-both-ways-of-writing'
+    t =    87.51s Find the Target Application 'app.roadquilt.drives'
+    t =    87.60s Find the Target Application 'app.roadquilt.drives'
+    t =    89.59s Waiting 15.0s for "مشاركة" Button to exist
+    t =    90.61s     Checking `Expect predicate `existsNoRetry == 1` for object "مشاركة" Button`
+    t =    90.61s         Checking existence of `"مشاركة" Button`
+    t =    90.72s Get all elements bound by index for: Elements matching predicate '"مشاركة" IN identifiers'
+    t =    90.77s Find the "مشاركة" Button
+    t =    90.87s Tap "مشاركة" Button
+    t =    90.87s     Wait for app.roadquilt.drives to idle
+    t =    90.89s     Find the "مشاركة" Button
+    t =    90.96s     Check for interrupting elements affecting "مشاركة" Button
+    t =    91.03s     Synthesize event
+    t =    91.34s     Wait for app.roadquilt.drives to idle
+    t =    91.82s Waiting 20.0s for Any (First Match) to exist
+    t =    92.86s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    92.86s         Checking existence of `Any (First Match)`
+    t =    95.69s Added attachment named 'screen-ar-50-share-in-kilometers'
+    t =    95.69s Find the Target Application 'app.roadquilt.drives'
+    t =    95.75s Find the Target Application 'app.roadquilt.drives'
+    t =    97.79s Waiting 15.0s for "مشاركة" Button to exist
+    t =    98.88s     Checking `Expect predicate `existsNoRetry == 1` for object "مشاركة" Button`
+    t =    98.88s         Checking existence of `"مشاركة" Button`
+    t =    99.01s Get all elements bound by index for: Elements matching predicate '"مشاركة" IN identifiers'
+    t =    99.10s Find the "مشاركة" Button
+    t =    99.19s Tap "مشاركة" Button
+    t =    99.19s     Wait for app.roadquilt.drives to idle
+    t =    99.19s     Find the "مشاركة" Button
+    t =    99.36s     Check for interrupting elements affecting "مشاركة" Button
+    t =    99.46s     Synthesize event
+    t =    99.78s     Wait for app.roadquilt.drives to idle
+    t =   105.33s Added attachment named 'screen-ar-51-sending'
+    t =   105.33s Open app.roadquilt.drives
+    t =   105.33s     Launch app.roadquilt.drives
+    t =   105.33s         Terminate app.roadquilt.drives:46219
+    t =   107.70s         Setting up automation session
+    t =   109.22s         Wait for app.roadquilt.drives to idle
+    t =   111.27s Waiting 20.0s for Any (First Match) to exist
+    t =   112.32s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   112.32s         Checking existence of `Any (First Match)`
+    t =   114.49s Added attachment named 'screen-ar-52-two-drives'
+    t =   114.49s Find the Target Application 'app.roadquilt.drives'
+    t =   114.57s Find the Target Application 'app.roadquilt.drives'
+    t =   116.74s Find the Any (Descendant with identity binding to AX element pid: 49242, elementOrHash.elementID: 5004937936.16)
+    t =   116.86s Find the "‏⁨⁨٧٠٫١⁩⁩ ⁨⁨ميل⁩⁩" StaticText
+    t =   116.95s Find the "‏⁨⁨٧٠٫١⁩⁩ ⁨⁨ميل⁩⁩" StaticText
+    t =   117.00s Find the "‏⁨⁨٧٠٫١⁩⁩ ⁨⁨ميل⁩⁩" StaticText
+    t =   117.08s Find the Any (Descendant with identity binding to AX element pid: 49242, elementOrHash.elementID: 5004961152.35)
+    t =   117.14s Find the "‏⁨⁨٥٩٫٤⁩⁩ ⁨⁨ميل⁩⁩" StaticText
+    t =   117.19s Find the "‏⁨⁨٥٩٫٤⁩⁩ ⁨⁨ميل⁩⁩" StaticText
+    t =   117.32s Find the "‏⁨⁨٥٩٫٤⁩⁩ ⁨⁨ميل⁩⁩" StaticText
+    t =   117.38s Find the Any (Descendant with identity binding to AX element pid: 49242, elementOrHash.elementID: 5004964656.37)
+    t =   117.43s Find the "‏⁨⁨١٠٫٧⁩⁩ ⁨⁨ميل⁩⁩" StaticText
+    t =   117.50s Find the "‏⁨⁨١٠٫٧⁩⁩ ⁨⁨ميل⁩⁩" StaticText
+    t =   117.56s Find the "‏⁨⁨١٠٫٧⁩⁩ ⁨⁨ميل⁩⁩" StaticText
+    t =   117.62s Waiting 20.0s for Any (First Match) to exist
+    t =   118.65s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   118.66s         Checking existence of `Any (First Match)`
+    t =   118.88s Tap Any (First Match)
+    t =   118.88s     Wait for app.roadquilt.drives to idle
+    t =   118.91s     Find the Any (First Match)
+    t =   119.17s     Check for interrupting elements affecting "Mount Tamalpais‏، ‏⁨⁨١٠٫٧⁩⁩ ⁨⁨ميل⁩⁩" Button
+    t =   119.30s     Synthesize event
+    t =   119.69s     Wait for app.roadquilt.drives to idle
+    t =   119.87s Waiting 15.0s for "حذف" Button to exist
+    t =   120.95s     Checking `Expect predicate `existsNoRetry == 1` for object "حذف" Button`
+    t =   120.95s         Checking existence of `"حذف" Button`
+    t =   122.64s Get all elements bound by index for: Elements matching predicate '"حذف" IN identifiers'
+    t =   122.76s Find the "حذف" Button
+    t =   123.04s Tap "trash" Button
+    t =   123.04s     Wait for app.roadquilt.drives to idle
+    t =   123.04s     Find the "trash" Button
+    t =   123.32s     Check for interrupting elements affecting "trash" Button
+    t =   123.38s     Synthesize event
+    t =   123.75s     Wait for app.roadquilt.drives to idle
+    t =   123.78s Waiting 5.0s for Alert (First Match) to exist
+    t =   124.83s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   124.83s         Checking existence of `Alert (First Match)`
+    t =   127.03s Added attachment named 'screen-ar-53-delete-a-drive'
+    t =   127.03s Find the Target Application 'app.roadquilt.drives'
+    t =   127.10s Find the Target Application 'app.roadquilt.drives'
+    t =   128.91s Tap "حذف" Button
+    t =   128.91s     Wait for app.roadquilt.drives to idle
+    t =   128.92s     Find the "حذف" Button
+    t =   128.98s     Check for interrupting elements affecting "حذف" Button
+    t =   129.07s     Synthesize event
+    t =   129.41s     Wait for app.roadquilt.drives to idle
+    t =   129.72s Waiting 20.0s for Any (First Match) to exist
+    t =   130.73s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   130.73s         Checking existence of `Any (First Match)`
+/Users/runner/work/drive-tracker-ios/drive-tracker-ios/UITests/TranslatedCase.swift:127: error: -[RoadquiltUITests.ArabicTests testSmallerThings] : XCTAssertTrue failed - 7 problems:
+42-eleventh-drive: [‏⁨⁨١٧٫٢⁩⁩ ⁨⁨كم⁩⁩] (34.5, 556.75, 66.5, 25.5)
+42-eleventh-drive: [‏⁨⁨٢٨٤⁩⁩ ⁨⁨كم⁩⁩] (264.5, 39.0, 78.5, 35.5)
+42-eleventh-drive: [‏⁨⁨٩٥٫٦⁩⁩ ⁨⁨كم⁩⁩] (34.5, 488.75, 66.5, 25.5)
+48-arabic-name: [تسمية هذه الرحلة] (119.29, 233.22599999999997, 135.46266666666668, 24.412000000000006)
+52-two-drives: [‏⁨⁨٧٠٫١⁩⁩ ⁨⁨ميل⁩⁩] (234.5, 39.0, 108.5, 35.5)
+52-two-drives: [‏⁨⁨٥٩٫٤⁩⁩ ⁨⁨ميل⁩⁩] (34.5, 467.25, 77.5, 25.5)
+52-two-drives: [‏⁨⁨١٠٫٧⁩⁩ ⁨⁨ميل⁩⁩] (34.5, 535.25, 77.5, 25.5)
+    t =   131.43s Tear Down
+Test Case '-[RoadquiltUITests.ArabicTests testSmallerThings]' failed (131.882 seconds).
+Test Case '-[RoadquiltUITests.ArabicTests testThePlan]' started.
+    t =     0.00s Start Test at 2026-12-26 17:01:54.972
+    t =     0.06s Set Up
+    t =     0.15s Open app.roadquilt.drives
+    t =     0.15s     Launch app.roadquilt.drives
+    t =     0.15s         Terminate app.roadquilt.drives:49242
+    t =     3.12s         Setting up automation session
+    t =     5.43s         Wait for app.roadquilt.drives to idle
+    t =     7.66s Tap "card" Any
+    t =     7.66s     Wait for app.roadquilt.drives to idle
+    t =     7.66s     Find the "card" Any
+    t =     9.07s     Check for interrupting elements affecting "card" Button
+    t =     9.36s     Synthesize event
+    t =     9.79s     Wait for app.roadquilt.drives to idle
+    t =    10.01s Waiting 20.0s for Any (First Match) to exist
+    t =    11.02s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    11.02s         Checking existence of `Any (First Match)`
+    t =    13.40s Added attachment named 'screen-ar-61-pay'
+    t =    13.40s Find the Target Application 'app.roadquilt.drives'
+    t =    13.48s Find the Target Application 'app.roadquilt.drives'
+    t =    15.96s Tap Button (First Match)
+    t =    15.96s     Wait for app.roadquilt.drives to idle
+    t =    15.97s     Find the Button (First Match)
+    t =    16.10s     Check for interrupting elements affecting "الاشتراك مقابل ⁨⁨$4.99⁩⁩ شهريًا" Button
+    t =    16.18s     Synthesize event
+    t =    16.55s     Wait for app.roadquilt.drives to idle
+    t =    16.58s Waiting 20.0s for Any (First Match) to exist
+    t =    17.62s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    17.63s         Checking existence of `Any (First Match)`
+    t =    17.85s         Capturing element debug description
+    t =    18.59s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    18.59s         Checking existence of `Any (First Match)`
+    t =    20.77s Added attachment named 'screen-ar-62-everything-open'
+    t =    20.77s Find the Target Application 'app.roadquilt.drives'
+    t =    20.82s Find the Target Application 'app.roadquilt.drives'
+    t =    23.47s Find the Any (Descendant with identity binding to AX element pid: 50451, elementOrHash.elementID: 4535726560.38)
+    t =    23.52s Find the "‏⁨⁨٥٩٫٤⁩⁩ ⁨⁨ميل⁩⁩" StaticText
+    t =    23.55s Find the "‏⁨⁨٥٩٫٤⁩⁩ ⁨⁨ميل⁩⁩" StaticText
+    t =    23.60s Find the "‏⁨⁨٥٩٫٤⁩⁩ ⁨⁨ميل⁩⁩" StaticText
+    t =    23.68s Find the Any (Descendant with identity binding to AX element pid: 50451, elementOrHash.elementID: 4535655696.15)
+    t =    23.71s Find the "‏⁨⁨٢٨٤⁩⁩ ⁨⁨ميل⁩⁩" StaticText
+    t =    23.75s Find the "‏⁨⁨٢٨٤⁩⁩ ⁨⁨ميل⁩⁩" StaticText
+    t =    23.79s Find the "‏⁨⁨٢٨٤⁩⁩ ⁨⁨ميل⁩⁩" StaticText
+    t =    23.83s Find the Any (Descendant with identity binding to AX element pid: 50451, elementOrHash.elementID: 4535730640.40)
+    t =    23.85s Find the "‏⁨⁨١٠٫٧⁩⁩ ⁨⁨ميل⁩⁩" StaticText
+    t =    23.89s Find the "‏⁨⁨١٠٫٧⁩⁩ ⁨⁨ميل⁩⁩" StaticText
+    t =    23.92s Find the "‏⁨⁨١٠٫٧⁩⁩ ⁨⁨ميل⁩⁩" StaticText
+    t =    23.94s Waiting 15.0s for "الإعدادات" Button to exist
+    t =    24.98s     Checking `Expect predicate `existsNoRetry == 1` for object "الإعدادات" Button`
+    t =    24.98s         Checking existence of `"الإعدادات" Button`
+    t =    25.00s Get all elements bound by index for: Elements matching predicate '"الإعدادات" IN identifiers'
+    t =    25.04s Find the "الإعدادات" Button
+    t =    25.09s Tap "الإعدادات" Button
+    t =    25.09s     Wait for app.roadquilt.drives to idle
+    t =    25.10s     Find the "الإعدادات" Button
+    t =    25.14s     Check for interrupting elements affecting "الإعدادات" Button
+    t =    25.17s     Synthesize event
+    t =    25.48s     Wait for app.roadquilt.drives to idle
+    t =    25.60s Waiting 20.0s for Any (First Match) to exist
+    t =    26.64s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    26.64s         Checking existence of `Any (First Match)`
+    t =    28.87s Added attachment named 'screen-ar-63-settings-with-a-plan'
+    t =    28.87s Find the Target Application 'app.roadquilt.drives'
+    t =    29.01s Find the Target Application 'app.roadquilt.drives'
+    t =    31.67s Find the Any (Descendant with identity binding to AX element pid: 50451, elementOrHash.elementID: 4358200592.115)
+    t =    31.74s Find the "يتجدد في ⁨⁨٢٦ يناير⁩⁩" StaticText
+    t =    31.79s Waiting 15.0s for "إغلاق" Button to exist
+    t =    32.83s     Checking `Expect predicate `existsNoRetry == 1` for object "إغلاق" Button`
+    t =    32.83s         Checking existence of `"إغلاق" Button`
+    t =    32.92s Get all elements bound by index for: Elements matching predicate '"إغلاق" IN identifiers'
+    t =    33.00s Find the "إغلاق" Button
+    t =    33.11s Tap "xmark" Button
+    t =    33.11s     Wait for app.roadquilt.drives to idle
+    t =    33.11s     Find the "xmark" Button
+    t =    33.20s     Check for interrupting elements affecting "xmark" Button
+    t =    33.25s     Synthesize event
+    t =    33.57s     Wait for app.roadquilt.drives to idle
+    t =    33.94s Waiting 15.0s for "ملصقات الطريق" Button to exist
+    t =    34.97s     Checking `Expect predicate `existsNoRetry == 1` for object "ملصقات الطريق" Button`
+    t =    34.98s         Checking existence of `"ملصقات الطريق" Button`
+    t =    35.00s Get all elements bound by index for: Elements matching predicate '"ملصقات الطريق" IN identifiers'
+    t =    35.05s Find the "ملصقات الطريق" Button
+    t =    35.17s Tap "ملصقات الطريق" Button
+    t =    35.17s     Wait for app.roadquilt.drives to idle
+    t =    35.18s     Find the "ملصقات الطريق" Button
+    t =    35.25s     Check for interrupting elements affecting "ملصقات الطريق" Button
+    t =    35.32s     Synthesize event
+    t =    35.63s     Wait for app.roadquilt.drives to idle
+    t =    35.74s Waiting 15.0s for "مشاركة الملصق" Button to exist
+    t =    36.77s     Checking `Expect predicate `existsNoRetry == 1` for object "مشاركة الملصق" Button`
+    t =    36.77s         Checking existence of `"مشاركة الملصق" Button`
+    t =    36.96s Get all elements bound by index for: Elements matching predicate '"مشاركة الملصق" IN identifiers'
+    t =    37.04s Find the "مشاركة الملصق" Button
+    t =    37.11s Tap "مشاركة الملصق" Button
+    t =    37.11s     Wait for app.roadquilt.drives to idle
+    t =    37.12s     Find the "مشاركة الملصق" Button
+    t =    37.23s     Check for interrupting elements affecting "مشاركة الملصق" Button
+    t =    37.33s     Synthesize event
+    t =    37.69s     Wait for app.roadquilt.drives to idle
+    t =    44.37s Added attachment named 'screen-ar-64-poster-sending'
+    t =    44.37s Open app.roadquilt.drives
+    t =    44.37s     Launch app.roadquilt.drives
+    t =    44.37s         Terminate app.roadquilt.drives:50451
+    t =    45.84s         Setting up automation session
+    t =    47.79s         Wait for app.roadquilt.drives to idle
+    t =    50.03s Waiting 20.0s for Any (First Match) to exist
+    t =    51.03s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    51.03s         Checking existence of `Any (First Match)`
+    t =    51.09s Pressing Home button
+    t =    54.82s Open app.roadquilt.drives
+    t =    54.82s     Activate app.roadquilt.drives
+    t =    54.86s         Wait for app.roadquilt.drives to idle
+    t =    54.86s Waiting 20.0s for Any (First Match) to exist
+    t =    55.87s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    55.87s         Checking existence of `Any (First Match)`
+    t =    57.96s Added attachment named 'screen-ar-65-after-the-plan'
+    t =    57.96s Find the Target Application 'app.roadquilt.drives'
+    t =    58.03s Find the Target Application 'app.roadquilt.drives'
+    t =    60.13s Find the Any (Descendant with identity binding to AX element pid: 52321, elementOrHash.elementID: 4971782480.41)
+    t =    60.16s Find the "‏⁨⁨١٠٫٧⁩⁩ ⁨⁨ميل⁩⁩" StaticText
+    t =    60.20s Find the "‏⁨⁨١٠٫٧⁩⁩ ⁨⁨ميل⁩⁩" StaticText
+    t =    60.22s Find the "‏⁨⁨١٠٫٧⁩⁩ ⁨⁨ميل⁩⁩" StaticText
+    t =    60.25s Find the Any (Descendant with identity binding to AX element pid: 52321, elementOrHash.elementID: 4971778704.39)
+    t =    60.29s Find the "‏⁨⁨٥٩٫٤⁩⁩ ⁨⁨ميل⁩⁩" StaticText
+    t =    60.31s Find the "‏⁨⁨٥٩٫٤⁩⁩ ⁨⁨ميل⁩⁩" StaticText
+    t =    60.38s Find the "‏⁨⁨٥٩٫٤⁩⁩ ⁨⁨ميل⁩⁩" StaticText
+    t =    60.40s Find the Any (Descendant with identity binding to AX element pid: 52321, elementOrHash.elementID: 4389279920.16)
+    t =    60.42s Find the "‏⁨⁨٢٨٤⁩⁩ ⁨⁨ميل⁩⁩" StaticText
+    t =    60.45s Find the "‏⁨⁨٢٨٤⁩⁩ ⁨⁨ميل⁩⁩" StaticText
+    t =    60.47s Find the "‏⁨⁨٢٨٤⁩⁩ ⁨⁨ميل⁩⁩" StaticText
+/Users/runner/work/drive-tracker-ios/drive-tracker-ios/UITests/TranslatedCase.swift:127: error: -[RoadquiltUITests.ArabicTests testThePlan] : XCTAssertTrue failed - 6 problems:
+62-everything-open: [‏⁨⁨٥٩٫٤⁩⁩ ⁨⁨ميل⁩⁩] (34.5, 459.75, 77.5, 25.5)
+62-everything-open: [‏⁨⁨٢٨٤⁩⁩ ⁨⁨ميل⁩⁩] (249.0, 39.0, 94.0, 35.5)
+62-everything-open: [‏⁨⁨١٠٫٧⁩⁩ ⁨⁨ميل⁩⁩] (34.5, 527.75, 77.5, 25.5)
+65-after-the-plan: [‏⁨⁨١٠٫٧⁩⁩ ⁨⁨ميل⁩⁩] (34.5, 535.25, 77.5, 25.5)
+65-after-the-plan: [‏⁨⁨٥٩٫٤⁩⁩ ⁨⁨ميل⁩⁩] (34.5, 467.25, 77.5, 25.5)
+65-after-the-plan: [‏⁨⁨٢٨٤⁩⁩ ⁨⁨ميل⁩⁩] (249.0, 39.0, 94.0, 35.5)
+    t =    60.50s Tear Down
+Test Case '-[RoadquiltUITests.ArabicTests testThePlan]' failed (60.779 seconds).
+Test Suite 'ArabicTests' failed at 2026-12-26 17:02:55.751.
+	 Executed 4 tests, with 2 failures (0 unexpected) in 332.715 (332.721) seconds
+Test Suite 'RoadquiltUITests.xctest' failed at 2026-12-26 17:02:55.751.
+	 Executed 4 tests, with 2 failures (0 unexpected) in 332.715 (332.722) seconds
+Test Suite 'Selected tests' failed at 2026-12-26 17:02:55.752.
+	 Executed 4 tests, with 2 failures (0 unexpected) in 332.715 (332.724) seconds
+2026-12-26 17:03:35.971 xcodebuild[34859:104249] [MT] IDETestOperationsObserverDebug: 604.397 elapsed -- Testing started completed.
+2026-12-26 17:03:35.971 xcodebuild[34859:104249] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 17:03:35.971 xcodebuild[34859:104249] [MT] IDETestOperationsObserverDebug: 604.397 sec, +604.397 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/drive-tracker-ios/drive-tracker-ios/out/iPhone-SE-3rd-generation-26.2-RoadquiltUITests-ArabicTests-testItReadsFromTheRight-RoadquiltUITests-ArabicTests-testSmallerThings-RoadquiltUITests-ArabicTests-testThePlan-RoadquiltUITests-ArabicTests-testARealDrive.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started
