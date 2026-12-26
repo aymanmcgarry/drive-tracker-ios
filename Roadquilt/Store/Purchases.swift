@@ -80,13 +80,21 @@ final class Purchases {
         // On iOS 27 a purchase that a parent refused still comes with a good receipt. Only its state, 0, says it never counted.
         if let state, ![.subscribed, .expired, .inBillingRetryPeriod, .inGracePeriod, .revoked].contains(state) { return .none }
         if state == .inGracePeriod { return .paymentFailed(stillOpen: true) }
+        // On iOS 27 the receipt can already be for the month that wasn't paid, so this goes before its end date.
+        if state == .inBillingRetryPeriod { return .paymentFailed(stillOpen: false) }
         if paidUntil > now, state != .expired { return renews ? .renews(paidUntil) : .open(until: paidUntil) }
-        return state == .inBillingRetryPeriod ? .paymentFailed(stillOpen: false) : .ended
+        return .ended
     }
 
     func buy() async -> Ending {
         guard case .forSale(let product) = offer else { return .changedMind }
-        guard let answer = try? await product.purchase() else {
+        var answer = try? await product.purchase()
+        // After a plan has ended, iOS 27 can answer with the old month instead of asking. Once that is put away, it asks.
+        if case .success(.verified(let old))? = answer, let end = old.expirationDate, end <= .now {
+            await old.finish()
+            answer = try? await product.purchase()
+        }
+        guard let answer else {
             return .note(say("The purchase didn’t go through. Try again in a moment."))
         }
         if case .success(let receipt) = answer {

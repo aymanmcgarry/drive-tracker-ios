@@ -93,6 +93,31 @@ final class PurchaseTests: XCTestCase {
         XCTAssertEqual(again, .opened)
     }
 
+    /// A month that runs out by itself, thirty seconds long here. Then the plan is started again.
+    func testStartingAgainAfterTheMonthRanOut() async throws {
+        shelf.timeRate = .oneRenewalEveryThirtySeconds
+        _ = await till.buy()
+        XCTAssertTrue(till.isPaid)
+        for sale in shelf.allTransactions() { try shelf.disableAutoRenewForTransaction(identifier: sale.identifier) }
+        try await wait(90) { till.plan == .ended }
+        XCTAssertEqual(till.plan, .ended)
+        let again = await till.buy()
+        XCTAssertEqual(again, .opened)
+        XCTAssertTrue(till.isPaid)
+    }
+
+    /// The card is refused when the month is over, and there are no extra days.
+    func testARefusedCardClosesThePlan() async throws {
+        shelf.timeRate = .oneRenewalEveryThirtySeconds
+        shelf.billingGracePeriodIsEnabled = false
+        shelf.shouldEnterBillingRetryOnRenewal = true
+        _ = await till.buy()
+        XCTAssertTrue(till.isPaid)
+        try await wait(90) { till.plan == .paymentFailed(stillOpen: false) }
+        XCTAssertEqual(till.plan, .paymentFailed(stillOpen: false))
+        XCTAssertFalse(till.isPaid)
+    }
+
     func testARenewalKeepsEverythingOpen() async throws {
         _ = await till.buy()
         try shelf.forceRenewalOfSubscription(productIdentifier: Purchases.monthly)
@@ -112,6 +137,8 @@ final class PurchaseTests: XCTestCase {
         XCTAssertEqual(plan(later, nil), .renews(later), "without a signal the receipt is enough")
         XCTAssertEqual(plan(earlier, .inGracePeriod), .paymentFailed(stillOpen: true))
         XCTAssertEqual(plan(earlier, .inBillingRetryPeriod), .paymentFailed(stillOpen: false))
+        XCTAssertEqual(plan(later, .inBillingRetryPeriod), .paymentFailed(stillOpen: false), "iOS 27 can list the unpaid month")
+        XCTAssertEqual(plan(later, .inGracePeriod), .paymentFailed(stillOpen: true))
         XCTAssertEqual(plan(earlier, .expired), .ended)
         XCTAssertEqual(plan(earlier, nil), .ended)
         XCTAssertEqual(plan(later, .revoked), .ended)
@@ -157,8 +184,8 @@ final class PurchaseTests: XCTestCase {
     }
 
     /// The pretend store passes news on a moment later.
-    private func wait(until isDone: () -> Bool) async throws {
-        let limit = Date.now + 10
+    private func wait(_ seconds: TimeInterval = 10, until isDone: () -> Bool) async throws {
+        let limit = Date.now + seconds
         while !isDone(), Date.now < limit {
             try await Task.sleep(for: .seconds(0.3))
             await till.refresh()
