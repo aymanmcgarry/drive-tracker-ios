@@ -44,7 +44,7 @@ print(next((r['identifier'] for r in reversed(json.load(sys.stdin)['runtimes']) 
   # The whole step has 70 minutes, and what isn't exported by then is lost. So ask Xcode to stop after 65 in all, and it still writes its report.
   left=$((3900 - SECONDS + began)); [ $left -gt 60 ] || { echo "NO TIME LEFT for $device"; failed=1; break; }
   (sleep $left; pkill -INT -f "xcodebuild test-without-building") > /dev/null 2>&1 & watch=$!
-  # The iOS 18.4 simulator only moves this way. The 18.5 and 18.6 ones pass on one place and then nothing, to a bare CLLocationManager too. Over the Golden Gate at 35 meters a second while testARealDrive runs.
+  # The iOS 18.4 simulator only moves this way. The 18.5 and 18.6 ones pass on one place and then nothing (on 18.6 to a bare CLLocationManager too). Over the Golden Gate at 35 meters a second while testARealDrive runs.
   : > "$folder/test.log"
   [[ $version != 18* ]] || (for _ in {1..1200}; do grep -q "testARealDrive]' started" "$folder/test.log" && break; sleep 1; done
     sleep 5; xcrun simctl location "$id" start --speed=35 --interval=1 37.8078,-122.4750 37.8340,-122.4800 37.8900,-122.5160) > "$folder/route.txt" 2>&1 &
