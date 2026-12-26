@@ -1,7 +1,7 @@
 #!/bin/bash
 # DEVICES is a list like "iPhone 17@26.2=all;iPad (A16)@27.2=screens". Each one gets a folder in out/.
 # The full round before a submission:
-#   Xcode 26: iPhone 17@26.2=all  iPhone SE (3rd generation)@26.2=screens  iPhone 16@18=drive
+#   Xcode 26: iPhone 17@26.2=all  iPhone SE (3rd generation)@26.2=screens  iPhone 16@18.6=drive  iPhone 16@18.4=RoadquiltUITests/WalkthroughTests/testARealDrive
 #   Xcode 27: iPhone 17@27.2=all  iPhone 18 Pro Max@27.2=screens  iPad (A16)@27.2=screens  iPhone Duo@27.2=screens  iPhone 17@27.2=taps
 #   Screens for the App Store pictures: iPhone 18 Pro Max@27.2=store
 #   With the translations in the app, in runs of their own: iPhone 17@27.2=languages  iPhone 17@26.2=arabic  iPhone SE (3rd generation)@26.2=arabic  iPhone 17@27.2=arabic
@@ -44,7 +44,7 @@ print(next((r['identifier'] for r in reversed(json.load(sys.stdin)['runtimes']) 
   # The whole step has 70 minutes, and what isn't exported by then is lost. So ask Xcode to stop after 65 in all, and it still writes its report.
   left=$((3900 - SECONDS + began)); [ $left -gt 60 ] || { echo "NO TIME LEFT for $device"; failed=1; break; }
   (sleep $left; pkill -INT -f "xcodebuild test-without-building") > /dev/null 2>&1 & watch=$!
-  # The iOS 18 simulator only moves this way. Over the Golden Gate at 35 meters a second while testARealDrive runs.
+  # The iOS 18.4 simulator only moves this way. The 18.5 and 18.6 ones pass on one place and then nothing, to a bare CLLocationManager too. Over the Golden Gate at 35 meters a second while testARealDrive runs.
   : > "$folder/test.log"
   [[ $version != 18* ]] || (for _ in {1..1200}; do grep -q "testARealDrive]' started" "$folder/test.log" && break; sleep 1; done
     sleep 5; xcrun simctl location "$id" start --speed=35 --interval=1 37.8078,-122.4750 37.8340,-122.4800 37.8900,-122.5160) > "$folder/route.txt" 2>&1 &
