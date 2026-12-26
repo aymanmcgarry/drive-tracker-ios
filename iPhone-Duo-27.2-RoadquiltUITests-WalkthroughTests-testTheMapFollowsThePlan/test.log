@@ -1,0 +1,167 @@
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Roadquilt.xcodeproj -scheme Roadquilt -destination id=76F23A9A-4125-41F1-BB30-303F85A79E46 -derivedDataPath build "-only-testing:RoadquiltUITests/WalkthroughTests/testTheMapFollowsThePlan" -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 480 -maximum-test-execution-time-allowance 600 -resultBundlePath out/iPhone-Duo-27.2-RoadquiltUITests-WalkthroughTests-testTheMapFollowsThePlan.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/drive-tracker-ios/drive-tracker-ios/out/iPhone-Duo-27.2-RoadquiltUITests-WalkthroughTests-testTheMapFollowsThePlan.xcresult
+
+2026-12-26 21:45:07.960 xcodebuild[25690:85656] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-26 21:46:47.418 xcodebuild[25690:87752]  iOSSimulator: 📱<DVTiPhoneSimulator (0x76e3f96e00), iPhone Duo, unknown class, 27.2 (24B91016s), 76F23A9A-4125-41F1-BB30-303F85A79E46> unable to connect to "com.apple.instruments.deviceservice.lockdown" (Error Domain=DVTiPhoneSimulatorErrorDomain Code=-1 "DTServiceHubClient failed to bless service hub for simulator iPhone Duo (76F23A9A-4125-41F1-BB30-303F85A79E46)" UserInfo={NSLocalizedDescription=DTServiceHubClient failed to bless service hub for simulator iPhone Duo (76F23A9A-4125-41F1-BB30-303F85A79E46), NSUnderlyingError=0x76e4033ae0 {Error Domain=DTServiceHubClient Code=2 "Connection to Simulator service hub (26615) interrupted. Simulator service hub IS still alive." UserInfo={NSLocalizedDescription=Connection to Simulator service hub (26615) interrupted. Simulator service hub IS still alive.}}})
+2026-12-26 21:47:19.437796+0000 RoadquiltUITests-Runner[26605:89629] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+objc[26605]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.91016.19.KpOq2Q/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108560310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.91016.19.KpOq2Q/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x108628398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+Test Suite 'Selected tests' started at 2026-12-26 21:47:55.906.
+Test Suite 'RoadquiltUITests.xctest' started at 2026-12-26 21:47:55.907.
+Test Suite 'WalkthroughTests' started at 2026-12-26 21:47:55.907.
+Test Case '-[RoadquiltUITests.WalkthroughTests testTheMapFollowsThePlan]' started.
+    t =     0.07s Start Test at 2026-12-26 21:47:55.977
+    t =     1.43s Set Up
+    t =     3.41s Open app.roadquilt.drives
+    t =     3.41s     Launch app.roadquilt.drives
+2026-12-26 21:48:26.345 xcodebuild[25690:85656] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 21:48:26.373 xcodebuild[25690:85656] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-26 21:48:30.855 xcodebuild[25690:85656] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+    t =    46.04s         Setting up automation session
+    t =    49.09s         Wait for app.roadquilt.drives to idle
+    t =    52.93s Waiting 20.0s for Any (First Match) to exist
+    t =    54.00s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    54.01s         Checking existence of `Any (First Match)`
+    t =    55.81s Tap "card" Any
+    t =    55.81s     Wait for app.roadquilt.drives to idle
+    t =    55.81s     Find the "card" Any
+    t =    55.97s     Check for interrupting elements affecting "card" Button
+    t =    56.12s         Wait for com.apple.springboard to idle
+    t =    56.56s     Synthesize event
+    t =    57.11s     Wait for app.roadquilt.drives to idle
+    t =    57.83s Waiting 10.0s for "Subscribe for $4.99 a month" Button to exist
+    t =    58.89s     Checking `Expect predicate `existsNoRetry == 1` for object "Subscribe for $4.99 a month" Button`
+    t =    58.89s         Checking existence of `"Subscribe for $4.99 a month" Button`
+    t =    59.23s Get all elements bound by index for: Elements matching predicate '"Subscribe for $4.99 a month" IN identifiers'
+    t =    59.30s Find the "Subscribe for $4.99 a month" Button
+    t =    59.43s Tap "Subscribe for $4.99 a month" Button
+    t =    59.43s     Wait for app.roadquilt.drives to idle
+    t =    59.44s     Find the "Subscribe for $4.99 a month" Button
+    t =    59.52s     Check for interrupting elements affecting "Subscribe for $4.99 a month" Button
+    t =    59.59s         Wait for com.apple.springboard to idle
+    t =    59.67s     Synthesize event
+    t =    60.02s     Wait for app.roadquilt.drives to idle
+    t =    60.03s Waiting 20.0s for Any (First Match) to exist
+    t =    61.13s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    61.14s         Checking existence of `Any (First Match)`
+    t =    62.77s Added attachment named 'screen-17e-green-1'
+    t =    62.77s Tap "card" Any
+    t =    62.77s     Wait for app.roadquilt.drives to idle
+    t =    62.78s     Find the "card" Any
+    t =    63.07s     Check for interrupting elements affecting "card" Button
+    t =    63.16s         Wait for com.apple.springboard to idle
+    t =    63.36s     Synthesize event
+    t =    63.82s     Wait for app.roadquilt.drives to idle
+    t =    64.04s Pressing Home button
+    t =    72.71s Open app.roadquilt.drives
+    t =    72.78s     Activate app.roadquilt.drives
+    t =    73.00s         Wait for app.roadquilt.drives to idle
+    t =    73.04s Waiting 20.0s for Any (First Match) to exist
+    t =    74.14s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    74.14s         Checking existence of `Any (First Match)`
+    t =    75.37s Tap "card" Any
+    t =    75.37s     Wait for app.roadquilt.drives to idle
+    t =    75.38s     Find the "card" Any
+    t =    75.50s     Check for interrupting elements affecting "card" Button
+    t =    75.54s         Wait for com.apple.springboard to idle
+    t =    75.66s     Synthesize event
+    t =    75.98s     Wait for app.roadquilt.drives to idle
+    t =    76.52s Waiting 10.0s for "Subscribe for $4.99 a month" Button to exist
+    t =    77.58s     Checking `Expect predicate `existsNoRetry == 1` for object "Subscribe for $4.99 a month" Button`
+    t =    77.58s         Checking existence of `"Subscribe for $4.99 a month" Button`
+    t =    77.72s Get all elements bound by index for: Elements matching predicate '"Subscribe for $4.99 a month" IN identifiers'
+    t =    77.79s Find the "Subscribe for $4.99 a month" Button
+    t =    77.89s Tap "Subscribe for $4.99 a month" Button
+    t =    77.89s     Wait for app.roadquilt.drives to idle
+    t =    77.90s     Find the "Subscribe for $4.99 a month" Button
+    t =    77.98s     Check for interrupting elements affecting "Subscribe for $4.99 a month" Button
+    t =    78.04s         Wait for com.apple.springboard to idle
+    t =    78.11s     Synthesize event
+    t =    78.42s     Wait for app.roadquilt.drives to idle
+    t =    78.93s Waiting 20.0s for Any (First Match) to exist
+    t =    80.01s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    80.01s         Checking existence of `Any (First Match)`
+    t =    81.25s Added attachment named 'screen-17e-green-2'
+    t =    81.25s Tap "card" Any
+    t =    81.25s     Wait for app.roadquilt.drives to idle
+    t =    81.26s     Find the "card" Any
+    t =    81.41s     Check for interrupting elements affecting "card" Button
+    t =    81.48s         Wait for com.apple.springboard to idle
+    t =    81.60s     Synthesize event
+    t =    81.92s     Wait for app.roadquilt.drives to idle
+    t =    81.92s Pressing Home button
+    t =    90.45s Open app.roadquilt.drives
+    t =    90.45s     Activate app.roadquilt.drives
+    t =    90.50s         Wait for app.roadquilt.drives to idle
+    t =    90.52s Waiting 20.0s for Any (First Match) to exist
+    t =    91.53s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    91.53s         Checking existence of `Any (First Match)`
+    t =    92.60s Tap "card" Any
+    t =    92.60s     Wait for app.roadquilt.drives to idle
+    t =    92.60s     Find the "card" Any
+    t =    92.72s     Check for interrupting elements affecting "card" Button
+    t =    92.77s         Wait for com.apple.springboard to idle
+    t =    92.88s     Synthesize event
+    t =    93.25s     Wait for app.roadquilt.drives to idle
+    t =    93.64s Waiting 10.0s for "Subscribe for $4.99 a month" Button to exist
+    t =    94.66s     Checking `Expect predicate `existsNoRetry == 1` for object "Subscribe for $4.99 a month" Button`
+    t =    94.66s         Checking existence of `"Subscribe for $4.99 a month" Button`
+    t =    94.84s Get all elements bound by index for: Elements matching predicate '"Subscribe for $4.99 a month" IN identifiers'
+    t =    94.93s Find the "Subscribe for $4.99 a month" Button
+    t =    95.03s Tap "Subscribe for $4.99 a month" Button
+    t =    95.03s     Wait for app.roadquilt.drives to idle
+    t =    95.04s     Find the "Subscribe for $4.99 a month" Button
+    t =    95.12s     Check for interrupting elements affecting "Subscribe for $4.99 a month" Button
+    t =    95.19s         Wait for com.apple.springboard to idle
+    t =    95.27s     Synthesize event
+    t =    95.59s     Wait for app.roadquilt.drives to idle
+    t =    96.08s Waiting 20.0s for Any (First Match) to exist
+    t =    97.11s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    97.11s         Checking existence of `Any (First Match)`
+    t =    98.32s Added attachment named 'screen-17e-green-3'
+    t =    98.32s Tap "card" Any
+    t =    98.32s     Wait for app.roadquilt.drives to idle
+    t =    98.33s     Find the "card" Any
+    t =    98.47s     Check for interrupting elements affecting "card" Button
+    t =    98.51s         Wait for com.apple.springboard to idle
+    t =    98.64s     Synthesize event
+    t =    98.95s     Wait for app.roadquilt.drives to idle
+    t =    98.95s Pressing Home button
+    t =   107.46s Open app.roadquilt.drives
+    t =   107.46s     Activate app.roadquilt.drives
+    t =   107.51s         Wait for app.roadquilt.drives to idle
+    t =   107.51s Waiting 20.0s for Any (First Match) to exist
+    t =   108.55s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   108.55s         Checking existence of `Any (First Match)`
+/Users/runner/work/drive-tracker-ios/drive-tracker-ios/UITests/WalkthroughTests.swift:305: error: -[RoadquiltUITests.WalkthroughTests testTheMapFollowsThePlan] : XCTAssertTrue failed - gray again in round 3: 4.479467154482985
+    t =   124.95s Tear Down
+    t =   125.17s     Added attachment named 'screen-failed'
+Test Case '-[RoadquiltUITests.WalkthroughTests testTheMapFollowsThePlan]' failed (125.500 seconds).
+Test Suite 'WalkthroughTests' failed at 2026-12-26 21:50:01.475.
+	 Executed 1 test, with 1 failure (0 unexpected) in 125.500 (125.568) seconds
+Test Suite 'RoadquiltUITests.xctest' failed at 2026-12-26 21:50:01.476.
+	 Executed 1 test, with 1 failure (0 unexpected) in 125.500 (125.569) seconds
+Test Suite 'Selected tests' failed at 2026-12-26 21:50:01.476.
+	 Executed 1 test, with 1 failure (0 unexpected) in 125.500 (125.570) seconds
+2026-12-26 21:50:01.669 xcodebuild[25690:85656] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-26 21:50:01.670 xcodebuild[25690:85656] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-26 21:50:01.762 xcodebuild[25690:85656] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-26 21:50:02.657 xcodebuild[25690:85656] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-26 21:50:02.658 xcodebuild[25690:85656] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-26 21:50:02.678 xcodebuild[25690:85656] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-26 21:53:45.615 xcodebuild[25690:85656] [MT] IDETestOperationsObserverDebug: 601.957 elapsed -- Testing started completed.
+2026-12-26 21:53:45.616 xcodebuild[25690:85656] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 21:53:45.616 xcodebuild[25690:85656] [MT] IDETestOperationsObserverDebug: 601.959 sec, +601.959 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/drive-tracker-ios/drive-tracker-ios/out/iPhone-Duo-27.2-RoadquiltUITests-WalkthroughTests-testTheMapFollowsThePlan.xcresult
+
+Failing tests:
+	WalkthroughTests.testTheMapFollowsThePlan()
+
+** TEST EXECUTE FAILED **
+
+Testing started

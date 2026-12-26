@@ -1,0 +1,68 @@
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Roadquilt.xcodeproj -scheme Roadquilt -destination id=76F23A9A-4125-41F1-BB30-303F85A79E46 -derivedDataPath build "-only-testing:RoadquiltTests/PurchaseTests/testOnePriceAMonthAndNothingBoughtYet"
+
+2026-12-26 21:39:43.628 xcodebuild[24425:78255] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-26 21:42:05.074080+0000 Roadquilt[25057:81909] [ResourceManifest] Failed to locate resource named "default.csv"
+2026-12-26 21:42:05.300783+0000 Roadquilt[25057:81909] [API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+2026-12-26 21:42:05.909481+0000 Roadquilt[25057:83092] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-26 21:42:06.391044+0000 Roadquilt[25057:81909] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-26 21:42:08.417148+0000 Roadquilt[25057:81909] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-26 21:42:08.650042+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:42:08.655932+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:42:08.671113+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:42:08.686525+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:42:08.761407+0000 Roadquilt[25057:83089] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+2026-12-26 21:42:09.720318+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:42:10.542238+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:42:10.938538+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:42:10.955545+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:42:10.970078+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:42:11.122068+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:42:11.139145+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:42:11.244760+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:42:11.254579+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:42:11.271519+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:42:11.653093+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:42:11.671194+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:42:11.687150+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:42:12.021618+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:42:12.037899+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:42:12.054765+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:42:12.152885+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:42:12.202996+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:42:12.321432+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:42:12.670499+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+Test Suite 'Selected tests' started at 2026-12-26 21:42:12.839.
+Test Suite 'RoadquiltTests.xctest' started at 2026-12-26 21:42:12.840.
+Test Suite 'PurchaseTests' started at 2026-12-26 21:42:12.840.
+Test Case '-[RoadquiltTests.PurchaseTests testOnePriceAMonthAndNothingBoughtYet]' started.
+2026-12-26 21:42:16.604996+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:42:16.622518+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:42:16.657175+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:42:16.673306+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:42:16.705284+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:42:16.955715+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:42:16.972559+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:42:17.103364+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:42:17.120329+0000 Roadquilt[25057:81909] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+/Users/runner/work/drive-tracker-ios/drive-tracker-ios/Tests/AppTests/PurchaseTests.swift:35: -[RoadquiltTests.PurchaseTests testOnePriceAMonthAndNothingBoughtYet] : Test skipped - Apple's pretend store didn't open on iOS 27
+Test Case '-[RoadquiltTests.PurchaseTests testOnePriceAMonthAndNothingBoughtYet]' skipped (41.420 seconds).
+Test Suite 'PurchaseTests' passed at 2026-12-26 21:42:54.264.
+	 Executed 1 test, with 1 test skipped and 0 failures (0 unexpected) in 41.420 (41.424) seconds
+Test Suite 'RoadquiltTests.xctest' passed at 2026-12-26 21:42:54.264.
+	 Executed 1 test, with 1 test skipped and 0 failures (0 unexpected) in 41.420 (41.424) seconds
+Test Suite 'Selected tests' passed at 2026-12-26 21:42:54.264.
+	 Executed 1 test, with 1 test skipped and 0 failures (0 unexpected) in 41.420 (41.426) seconds
+2026-12-26 21:42:59.673 xcodebuild[24425:78255] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-26 21:43:00.591 xcodebuild[24425:78255] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-26 21:43:01.384 xcodebuild[24425:78255] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-26 21:43:06.951 xcodebuild[24425:78255] [MT] IDETestOperationsObserverDebug: 295.809 elapsed -- Testing started completed.
+2026-12-26 21:43:06.951 xcodebuild[24425:78255] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 21:43:06.951 xcodebuild[24425:78255] [MT] IDETestOperationsObserverDebug: 295.809 sec, +295.809 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/drive-tracker-ios/drive-tracker-ios/build/Logs/Test/Test-Roadquilt-2026.12.26_21-38-10-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

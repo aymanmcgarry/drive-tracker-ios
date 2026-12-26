@@ -1,0 +1,5 @@
+Query chain:
+ →Find: Target Application 'app.roadquilt.drives'
+  ↪︎Find: Descendants matching type Any
+    ↪︎Find: Elements matching predicate 'label CONTAINS "so older drives are gray. Tap to fix it."'
+      ↪︎Find: First Match

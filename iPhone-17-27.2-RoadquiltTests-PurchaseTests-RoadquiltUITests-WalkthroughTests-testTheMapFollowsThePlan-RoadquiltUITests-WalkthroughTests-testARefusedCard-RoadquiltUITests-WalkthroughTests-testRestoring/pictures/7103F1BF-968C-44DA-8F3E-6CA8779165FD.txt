@@ -1,0 +1,49 @@
+Application, 0x10b2f66c0, pid: 12220, label: 'Roadquilt' <App element pid: 12220>
+  Window (Main), 0x10b2f6a80, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 12220, elementOrHash.elementID: 4377460736.4>
+    Other, 0x10b2f6bc0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 12220, elementOrHash.elementID: 4421921408.5>
+      Other, 0x10b2f6d00, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 12220, elementOrHash.elementID: 4421922688.6>
+        Other, 0x10b2f7e80, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 12220, elementOrHash.elementID: 4377168384.7>
+          Other, 0x10b2f43c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 12220, elementOrHash.elementID: 4589728256.8>
+            Other, 0x10b2f4780, {{0.0, 0.0}, {402.0, 540.0}}, label: 'Map of your drives' <AX element pid: 12220, elementOrHash.elementID: 4377184000.9>
+            StaticText, 0x10b2f4640, {{18.0, 70.0}, {179.3, 79.3}}, identifier: 'total', label: '284 miles, 21 drives' <AX element pid: 12220, elementOrHash.elementID: 4589720576.10>
+              StaticText, 0x10b2f4500, {{32.0, 81.0}, {131.3, 35.7}}, label: '284 miles' <AX element pid: 12220, elementOrHash.elementID: 4589719936.16>
+              StaticText, 0x10b2f7200, {{32.0, 116.7}, {70.0, 21.7}}, label: '21 drives' <AX element pid: 12220, elementOrHash.elementID: 4589720416.17>
+            Button, 0x10b2f6e40, {{315.0, 74.0}, {69.0, 48.0}}, label: 'Settings' <AX element pid: 12220, elementOrHash.elementID: 4589721056.11>
+              Image, 0x10b2f70c0, {{340.7, 81.7}, {18.0, 15.3}}, identifier: 'slider.horizontal.3', label: 'Edit' <AX element pid: 12220, elementOrHash.elementID: 4589720736.18>
+              StaticText, 0x10b2f75c0, {{326.2, 101.3}, {46.7, 15.3}}, label: 'Settings' <AX element pid: 12220, elementOrHash.elementID: 4589720896.19>
+            Button, 0x10b2f6f80, {{315.0, 123.0}, {69.0, 48.0}}, label: 'Your road sign' <AX element pid: 12220, elementOrHash.elementID: 4589721536.12>
+              Image, 0x10b2f7480, {{341.0, 129.3}, {17.7, 18.3}}, identifier: 'signpost.right.fill', label: 'Right-Pointing Signpost, Filled' <AX element pid: 12220, elementOrHash.elementID: 4589721216.20>
+              StaticText, 0x10b2f7980, {{322.0, 150.3}, {55.0, 15.3}}, label: 'Road sign' <AX element pid: 12220, elementOrHash.elementID: 4589721376.21>
+            Button, 0x10b2f7340, {{315.0, 172.0}, {69.0, 48.0}}, label: 'Road posters' <AX element pid: 12220, elementOrHash.elementID: 4589722016.13>
+              Image, 0x10b2f7840, {{339.7, 179.3}, {20.0, 16.0}}, identifier: 'photo.artframe', label: 'Photo In An Art Frame' <AX element pid: 12220, elementOrHash.elementID: 4589721696.22>
+              StaticText, 0x10b2f7d40, {{328.3, 199.3}, {42.3, 15.3}}, label: 'Posters' <AX element pid: 12220, elementOrHash.elementID: 4589721856.23>
+            ScrollView, 0x10b2f7700, {{18.0, 540.0}, {366.0, 222.0}} <AX element pid: 12220, elementOrHash.elementID: 4378594304.14>
+              Other, 0x10b2f7c00, {{18.0, 540.0}, {366.0, 1566.0}} <AX element pid: 12220, elementOrHash.elementID: 4465836672.24>
+                Other, 0x10b2f7ac0, {{18.0, 548.0}, {366.0, 475.3}} <AX element pid: 12220, elementOrHash.elementID: 4589727776.26>
+                  Button, 0x10b2f61c0, {{18.0, 548.0}, {366.0, 67.3}}, identifier: 'card', label: 'Your plan ended. Older drives are gray again, and still saved.' <AX element pid: 12220, elementOrHash.elementID: 4589724736.28>
+                    StaticText, 0x10b2f4000, {{74.0, 560.0}, {268.0, 43.3}}, label: 'Your plan ended. Older drives are gray again, and still saved.' <AX element pid: 12220, elementOrHash.elementID: 4589724416.35>
+                    Image, 0x10b2f6440, {{31.3, 573.7}, {31.0, 15.7}}, identifier: 'road.lanes', label: 'Road With Lane Markings' <AX element pid: 12220, elementOrHash.elementID: 4589724256.36>
+                    Image, 0x10b31a300, {{361.7, 575.3}, {7.7, 12.7}}, identifier: 'chevron.forward', label: 'Forward' <AX element pid: 12220, elementOrHash.elementID: 4589724576.37>
+                  Button, 0x10b318140, {{18.0, 622.3}, {366.0, 61.0}}, label: 'Highway 1 loop, 59.4 mi' <AX element pid: 12220, elementOrHash.elementID: 4589725216.29>
+                    StaticText, 0x10b3188c0, {{34.5, 640.2}, {140.7, 25.3}}, label: 'Highway 1 loop' <AX element pid: 12220, elementOrHash.elementID: 4589724896.38>
+                    StaticText, 0x10b318780, {{296.8, 640.2}, {70.7, 25.3}}, label: '59.4 mi' <AX element pid: 12220, elementOrHash.elementID: 4589725056.39>
+                  Button, 0x10b318b40, {{18.0, 690.3}, {366.0, 61.0}}, label: 'Mount Tamalpais, 10.7 mi' <AX element pid: 12220, elementOrHash.elementID: 4589725696.30>
+                    StaticText, 0x10b318640, {{34.5, 708.2}, {161.0, 25.3}}, label: 'Mount Tamalpais' <AX element pid: 12220, elementOrHash.elementID: 4589725376.40>
+                    StaticText, 0x10b318f00, {{296.8, 708.2}, {70.7, 25.3}}, label: '10.7 mi' <AX element pid: 12220, elementOrHash.elementID: 4589725536.41>
+                  Button, 0x10b318c80, {{18.0, 758.3}, {366.0, 61.0}}, label: 'To work, 2.8 mi' <AX element pid: 12220, elementOrHash.elementID: 4589726176.31>
+                    StaticText, 0x10b318a00, {{34.5, 776.2}, {73.0, 25.3}}, label: 'To work' <AX element pid: 12220, elementOrHash.elementID: 4589725856.42>
+                    StaticText, 0x10b3192c0, {{309.2, 776.2}, {58.3, 25.3}}, label: '2.8 mi' <AX element pid: 12220, elementOrHash.elementID: 4589726016.43>
+                  Button, 0x10b319040, {{18.0, 826.3}, {366.0, 61.0}}, label: 'Marin Headlands, 12.8 mi' <AX element pid: 12220, elementOrHash.elementID: 4589726656.32>
+                    StaticText, 0x10b318dc0, {{34.5, 844.2}, {159.3, 25.3}}, label: 'Marin Headlands' <AX element pid: 12220, elementOrHash.elementID: 4589726336.44>
+                    StaticText, 0x10b319680, {{296.8, 844.2}, {70.7, 25.3}}, label: '12.8 mi' <AX element pid: 12220, elementOrHash.elementID: 4589726496.45>
+                  Button, 0x10b319400, {{18.0, 894.3}, {366.0, 61.0}}, label: 'Tiburon, 6.0 mi' <AX element pid: 12220, elementOrHash.elementID: 4589727136.33>
+                    StaticText, 0x10b319180, {{34.5, 912.2}, {73.0, 25.3}}, label: 'Tiburon' <AX element pid: 12220, elementOrHash.elementID: 4589726816.46>
+                    StaticText, 0x10b319a40, {{309.2, 912.2}, {58.3, 25.3}}, label: '6.0 mi' <AX element pid: 12220, elementOrHash.elementID: 4589726976.47>
+                  Button, 0x10b3197c0, {{18.0, 962.3}, {366.0, 61.0}}, label: 'Muir Woods Road, 8.9 mi' <AX element pid: 12220, elementOrHash.elementID: 4589727616.34>
+                    StaticText, 0x10b319540, {{34.5, 980.2}, {161.3, 25.3}}, label: 'Muir Woods Road' <AX element pid: 12220, elementOrHash.elementID: 4589727296.48>
+                    StaticText, 0x10b318000, {{309.2, 980.2}, {58.3, 25.3}}, label: '8.9 mi' <AX element pid: 12220, elementOrHash.elementID: 4589727456.49>
+              Other, 0x10b319b80, {{351.0, 540.0}, {30.0, 222.0}}, label: 'Vertical scroll bar, 8 pages', value: 0% <AX element pid: 12220, elementOrHash.elementID: 4378276864.25>
+                Other, 0x10b319900, {{378.0, 543.0}, {3.0, 36.0}} <AX element pid: 12220, elementOrHash.elementID: 4424405824.27>
+              Other, 0x10b31a080, {{351.0, 540.0}, {30.0, 222.0}}, label: 'Vertical scroll bar, 8 pages', value: 0% <AX element pid: 12220, elementOrHash.elementID: 4378276864.25>
+                Other, 0x10b319e00, {{378.0, 543.0}, {3.0, 36.0}} <AX element pid: 12220, elementOrHash.elementID: 4424405824.27>
+            Button, 0x10b319cc0, {{18.0, 770.0}, {366.0, 58.0}}, label: 'Start a drive' <AX element pid: 12220, elementOrHash.elementID: 4589728096.15>

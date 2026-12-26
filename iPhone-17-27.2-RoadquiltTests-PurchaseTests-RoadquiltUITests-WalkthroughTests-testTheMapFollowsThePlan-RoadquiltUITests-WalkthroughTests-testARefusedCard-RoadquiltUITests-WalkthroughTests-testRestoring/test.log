@@ -1,0 +1,491 @@
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Roadquilt.xcodeproj -scheme Roadquilt -destination id=05C22DCA-6EC8-42A1-8643-809849D2E8EC -derivedDataPath build "-only-testing:RoadquiltTests/PurchaseTests" "-only-testing:RoadquiltUITests/WalkthroughTests/testTheMapFollowsThePlan" "-only-testing:RoadquiltUITests/WalkthroughTests/testARefusedCard" "-only-testing:RoadquiltUITests/WalkthroughTests/testRestoring" -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 480 -maximum-test-execution-time-allowance 600 -resultBundlePath out/iPhone-17-27.2-RoadquiltTests-PurchaseTests-RoadquiltUITests-WalkthroughTests-testTheMapFollowsThePlan-RoadquiltUITests-WalkthroughTests-testARefusedCard-RoadquiltUITests-WalkthroughTests-testRestoring.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/drive-tracker-ios/drive-tracker-ios/out/iPhone-17-27.2-RoadquiltTests-PurchaseTests-RoadquiltUITests-WalkthroughTests-testTheMapFollowsThePlan-RoadquiltUITests-WalkthroughTests-testARefusedCard-RoadquiltUITests-WalkthroughTests-testRestoring.xcresult
+
+2026-12-26 21:26:05.671438+0000 Roadquilt[7671:31198] [ResourceManifest] Failed to locate resource named "default.csv"
+2026-12-26 21:26:05.764511+0000 Roadquilt[7671:31198] [API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+2026-12-26 21:26:06.252747+0000 Roadquilt[7671:33117] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-26 21:26:06.726197+0000 Roadquilt[7671:31198] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:26:06.738596+0000 Roadquilt[7671:31198] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:26:06.764176+0000 Roadquilt[7671:31198] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:26:06.790376+0000 Roadquilt[7671:31198] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:26:06.838430+0000 Roadquilt[7671:31198] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:26:06.938303+0000 Roadquilt[7671:31198] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:26:06.958100+0000 Roadquilt[7671:31198] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:26:07.181295+0000 Roadquilt[7671:33096] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+2026-12-26 21:26:07.241292+0000 Roadquilt[7671:31198] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-26 21:26:07.340606+0000 Roadquilt[7671:31198] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+Test Suite 'Selected tests' started at 2026-12-26 21:26:08.736.
+Test Suite 'RoadquiltTests.xctest' started at 2026-12-26 21:26:08.737.
+Test Suite 'PurchaseTests' started at 2026-12-26 21:26:08.737.
+Test Case '-[RoadquiltTests.PurchaseTests testAFailedPaymentChangesNothing]' started.
+2026-12-26 21:26:11.491351+0000 Roadquilt[7671:33118] [Default] Purchase did not return a transaction: Error Domain=ASDErrorDomain Code=511 "(null)" UserInfo={storefront-country-code=USA, client-environment-type=Xcode}
+Test Case '-[RoadquiltTests.PurchaseTests testAFailedPaymentChangesNothing]' passed (2.762 seconds).
+Test Case '-[RoadquiltTests.PurchaseTests testAnInterruptedPurchaseFinishesLaterAndOnlyOnce]' started.
+2026-12-26 21:26:12.421781+0000 Roadquilt[7671:33114] [UserDefaults] Unable set value for key "NeedsFallbackRegions": GeoServices.GEODXPCError(domain: "GEOConfigErrorDomain", code: 2, description: "missing entitlement \"\" to set \"NeedsFallbackRegions\"", userInfo: [:])
+2026-12-26 21:26:12.746249+0000 Roadquilt[7671:33119] [UserDefaults] Unable set value for key "FQIDHomeCountryOfLastResort": GeoServices.GEODXPCError(domain: "GEOConfigErrorDomain", code: 2, description: "missing entitlement \"\" to set \"FQIDHomeCountryOfLastResort\"", userInfo: [:])
+2026-12-26 21:26:12.829140+0000 Roadquilt[7671:33114] [UserDefaults] Unable set value for key "FQIDHomeCountryOfLastResort": GeoServices.GEODXPCError(domain: "GEOConfigErrorDomain", code: 2, description: "missing entitlement \"\" to set \"FQIDHomeCountryOfLastResort\"", userInfo: [:])
+Test Case '-[RoadquiltTests.PurchaseTests testAnInterruptedPurchaseFinishesLaterAndOnlyOnce]' passed (2.011 seconds).
+Test Case '-[RoadquiltTests.PurchaseTests testAParentSaysNo]' started.
+2026-12-26 21:26:13.166103+0000 Roadquilt[7671:33091] [UserDefaults] Unable set value for key "FifteenMonthDeviceSessionData": GeoServices.GEODXPCError(domain: "GEOConfigErrorDomain", code: 2, description: "missing entitlement \"\" to set \"FifteenMonthDeviceSessionData\"", userInfo: [:])
+Test Case '-[RoadquiltTests.PurchaseTests testAParentSaysNo]' passed (14.980 seconds).
+Test Case '-[RoadquiltTests.PurchaseTests testAParentSaysYes]' started.
+Test Case '-[RoadquiltTests.PurchaseTests testAParentSaysYes]' passed (1.902 seconds).
+Test Case '-[RoadquiltTests.PurchaseTests testARefusedCardClosesThePlan]' started.
+Test Case '-[RoadquiltTests.PurchaseTests testARefusedCardClosesThePlan]' passed (44.476 seconds).
+Test Case '-[RoadquiltTests.PurchaseTests testARenewalKeepsEverythingOpen]' started.
+Test Case '-[RoadquiltTests.PurchaseTests testARenewalKeepsEverythingOpen]' passed (1.677 seconds).
+Test Case '-[RoadquiltTests.PurchaseTests testCancellingKeepsTheRestOfTheMonth]' started.
+Test Case '-[RoadquiltTests.PurchaseTests testCancellingKeepsTheRestOfTheMonth]' passed (2.056 seconds).
+Test Case '-[RoadquiltTests.PurchaseTests testDrivesTurnGrayAgainButStayAndCanBeExported]' started.
+Test Case '-[RoadquiltTests.PurchaseTests testDrivesTurnGrayAgainButStayAndCanBeExported]' passed (2.242 seconds).
+Test Case '-[RoadquiltTests.PurchaseTests testExtraDaysKeepEverythingOpen]' started.
+Test Case '-[RoadquiltTests.PurchaseTests testExtraDaysKeepEverythingOpen]' passed (2.099 seconds).
+Test Case '-[RoadquiltTests.PurchaseTests testNothingTurnsGrayForABlink]' started.
+Test Case '-[RoadquiltTests.PurchaseTests testNothingTurnsGrayForABlink]' passed (1.575 seconds).
+Test Case '-[RoadquiltTests.PurchaseTests testOnePriceAMonthAndNothingBoughtYet]' started.
+Test Case '-[RoadquiltTests.PurchaseTests testOnePriceAMonthAndNothingBoughtYet]' passed (1.569 seconds).
+Test Case '-[RoadquiltTests.PurchaseTests testRestoringWithNothingBought]' started.
+Test Case '-[RoadquiltTests.PurchaseTests testRestoringWithNothingBought]' passed (1.611 seconds).
+Test Case '-[RoadquiltTests.PurchaseTests testStartingAgainAfterTheMonthRanOut]' started.
+Test Case '-[RoadquiltTests.PurchaseTests testStartingAgainAfterTheMonthRanOut]' passed (32.539 seconds).
+Test Case '-[RoadquiltTests.PurchaseTests testStartingOpensAndARefundCloses]' started.
+Test Case '-[RoadquiltTests.PurchaseTests testStartingOpensAndARefundCloses]' passed (2.258 seconds).
+Test Case '-[RoadquiltTests.PurchaseTests testThePriceIsDueAfterADriveThatWentWell]' started.
+Test Case '-[RoadquiltTests.PurchaseTests testThePriceIsDueAfterADriveThatWentWell]' passed (1.627 seconds).
+Test Case '-[RoadquiltTests.PurchaseTests testThePriceOpensByItselfOnlyWhenTheStoreHasOne]' started.
+Test Case '-[RoadquiltTests.PurchaseTests testThePriceOpensByItselfOnlyWhenTheStoreHasOne]' passed (2.090 seconds).
+Test Case '-[RoadquiltTests.PurchaseTests testTheRuleBehindThePlan]' started.
+Test Case '-[RoadquiltTests.PurchaseTests testTheRuleBehindThePlan]' passed (1.759 seconds).
+Test Case '-[RoadquiltTests.PurchaseTests testTidyingUpGrayDrives]' started.
+Test Case '-[RoadquiltTests.PurchaseTests testTidyingUpGrayDrives]' passed (1.654 seconds).
+Test Case '-[RoadquiltTests.PurchaseTests testWhenThePlanEndsItCanBeStartedAgain]' started.
+Test Case '-[RoadquiltTests.PurchaseTests testWhenThePlanEndsItCanBeStartedAgain]' passed (2.299 seconds).
+Test Case '-[RoadquiltTests.PurchaseTests testWithoutAConnectionPaidStaysOpenAndOthersCanTryAgain]' started.
+2026-12-26 21:28:13.771508+0000 Roadquilt[7671:42851] [Default] Error in products service call: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+Test Case '-[RoadquiltTests.PurchaseTests testWithoutAConnectionPaidStaysOpenAndOthersCanTryAgain]' passed (1.846 seconds).
+Test Suite 'PurchaseTests' passed at 2026-12-26 21:28:13.795.
+	 Executed 20 tests, with 0 failures (0 unexpected) in 125.030 (125.058) seconds
+Test Suite 'RoadquiltTests.xctest' passed at 2026-12-26 21:28:13.796.
+	 Executed 20 tests, with 0 failures (0 unexpected) in 125.030 (125.059) seconds
+Test Suite 'Selected tests' passed at 2026-12-26 21:28:13.797.
+	 Executed 20 tests, with 0 failures (0 unexpected) in 125.030 (125.062) seconds
+2026-12-26 21:28:18.957222+0000 RoadquiltUITests-Runner[11878:43377] [Default] Running tests...
+objc[11878]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.nIHuHT/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10a098310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.nIHuHT/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a0ec398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-26 21:28:33.462.
+Test Suite 'RoadquiltUITests.xctest' started at 2026-12-26 21:28:33.464.
+Test Suite 'WalkthroughTests' started at 2026-12-26 21:28:33.464.
+Test Case '-[RoadquiltUITests.WalkthroughTests testARefusedCard]' started.
+    t =     0.01s Start Test at 2026-12-26 21:28:33.474
+    t =     1.21s Set Up
+    t =     1.32s Open app.roadquilt.drives
+    t =     1.32s     Launch app.roadquilt.drives
+2026-12-26 21:28:37.544 xcodebuild[7127:27773] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 21:28:37.544 xcodebuild[7127:27773] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     4.95s         Setting up automation session
+    t =    12.23s         Wait for app.roadquilt.drives to idle
+    t =    16.01s Tap "card" Any
+    t =    16.01s     Wait for app.roadquilt.drives to idle
+    t =    22.33s     Find the "card" Any
+    t =    23.61s     Check for interrupting elements affecting "card" Button
+    t =    24.11s     Synthesize event
+    t =    24.72s     Wait for app.roadquilt.drives to idle
+    t =    25.44s Waiting 20.0s for "Subscribe for $4.99 a month" Button to exist
+    t =    26.52s     Checking `Expect predicate `existsNoRetry == 1` for object "Subscribe for $4.99 a month" Button`
+    t =    26.52s         Checking existence of `"Subscribe for $4.99 a month" Button`
+    t =    26.71s Waiting 10.0s for "Subscribe for $4.99 a month" Button to exist
+    t =    27.73s     Checking `Expect predicate `existsNoRetry == 1` for object "Subscribe for $4.99 a month" Button`
+    t =    27.73s         Checking existence of `"Subscribe for $4.99 a month" Button`
+    t =    27.91s Get all elements bound by index for: Elements matching predicate '"Subscribe for $4.99 a month" IN identifiers'
+    t =    27.96s Find the "Subscribe for $4.99 a month" Button
+    t =    28.07s Tap "Subscribe for $4.99 a month" Button
+    t =    28.08s     Wait for app.roadquilt.drives to idle
+    t =    28.08s     Find the "Subscribe for $4.99 a month" Button
+    t =    28.18s     Check for interrupting elements affecting "Subscribe for $4.99 a month" Button
+    t =    28.23s     Synthesize event
+    t =    28.56s     Wait for app.roadquilt.drives to idle
+    t =    28.57s Waiting 20.0s for Any (First Match) to exist
+    t =    29.59s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    29.59s         Checking existence of `Any (First Match)`
+    t =    29.68s Tap "card" Any
+    t =    29.69s     Wait for app.roadquilt.drives to idle
+    t =    29.69s     Find the "card" Any
+    t =    30.04s     Check for interrupting elements affecting "card" Button
+    t =    30.39s     Synthesize event
+    t =    30.72s     Wait for app.roadquilt.drives to idle
+    t =    30.73s Checking existence of `Any (First Match)`
+    t =    31.23s Pressing Home button
+    t =    39.70s Open app.roadquilt.drives
+    t =    39.70s     Activate app.roadquilt.drives
+    t =    39.77s         Wait for app.roadquilt.drives to idle
+    t =    39.78s Waiting 3.0s for Any (First Match) to exist
+    t =    40.79s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    40.79s         Checking existence of `Any (First Match)`
+    t =    41.72s         Capturing element debug description
+    t =    41.79s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    41.79s         Checking existence of `Any (First Match)`
+    t =    42.20s         Capturing element debug description
+    t =    42.78s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    42.78s         Checking existence of `Any (First Match)`
+    t =    43.06s         Capturing element debug description
+    t =    43.06s     Checking existence of `Any (First Match)`
+    t =    43.99s Collecting debug information to assist test failure triage
+    t =    43.99s     Requesting snapshot of accessibility hierarchy for app with pid 12220
+    t =    44.06s Checking existence of `Any (First Match)`
+    t =    44.45s Pressing Home button
+    t =    52.93s Open app.roadquilt.drives
+    t =    52.93s     Activate app.roadquilt.drives
+    t =    53.03s         Wait for app.roadquilt.drives to idle
+    t =    53.07s Waiting 3.0s for Any (First Match) to exist
+    t =    54.13s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    54.14s         Checking existence of `Any (First Match)`
+    t =    54.25s         Capturing element debug description
+    t =    55.08s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    55.08s         Checking existence of `Any (First Match)`
+    t =    55.27s         Capturing element debug description
+    t =    56.11s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    56.11s         Checking existence of `Any (First Match)`
+    t =    56.24s         Capturing element debug description
+    t =    56.24s     Checking existence of `Any (First Match)`
+    t =    56.32s Collecting debug information to assist test failure triage
+    t =    56.32s     Requesting snapshot of accessibility hierarchy for app with pid 12220
+    t =    56.39s Checking existence of `Any (First Match)`
+    t =    56.48s Pressing Home button
+    t =    64.96s Open app.roadquilt.drives
+    t =    64.96s     Activate app.roadquilt.drives
+    t =    65.06s         Wait for app.roadquilt.drives to idle
+    t =    65.06s Waiting 3.0s for Any (First Match) to exist
+    t =    66.12s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    66.12s         Checking existence of `Any (First Match)`
+    t =    66.60s         Capturing element debug description
+    t =    67.12s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    67.12s         Checking existence of `Any (First Match)`
+    t =    67.54s         Capturing element debug description
+    t =    68.07s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    68.07s         Checking existence of `Any (First Match)`
+    t =    68.38s         Capturing element debug description
+    t =    68.38s     Checking existence of `Any (First Match)`
+    t =    69.22s Collecting debug information to assist test failure triage
+    t =    69.22s     Requesting snapshot of accessibility hierarchy for app with pid 12220
+    t =    69.27s Checking existence of `Any (First Match)`
+    t =    69.89s Pressing Home button
+    t =    78.38s Open app.roadquilt.drives
+    t =    78.38s     Activate app.roadquilt.drives
+    t =    78.54s         Wait for app.roadquilt.drives to idle
+    t =    78.54s Waiting 3.0s for Any (First Match) to exist
+    t =    79.57s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    79.57s         Checking existence of `Any (First Match)`
+    t =    80.09s         Capturing element debug description
+    t =    80.59s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    80.59s         Checking existence of `Any (First Match)`
+    t =    81.56s         Capturing element debug description
+    t =    81.57s     Checking existence of `Any (First Match)`
+    t =    81.74s Collecting debug information to assist test failure triage
+    t =    81.74s     Requesting snapshot of accessibility hierarchy for app with pid 12220
+    t =    81.81s Checking existence of `Any (First Match)`
+    t =    81.95s Pressing Home button
+    t =    90.45s Open app.roadquilt.drives
+    t =    90.45s     Activate app.roadquilt.drives
+    t =    90.53s         Wait for app.roadquilt.drives to idle
+    t =    90.53s Waiting 3.0s for Any (First Match) to exist
+    t =    91.57s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    91.57s         Checking existence of `Any (First Match)`
+    t =    92.08s         Capturing element debug description
+    t =    92.59s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    92.59s         Checking existence of `Any (First Match)`
+    t =    92.70s         Capturing element debug description
+    t =    93.53s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    93.53s         Checking existence of `Any (First Match)`
+    t =    93.62s         Capturing element debug description
+    t =    93.62s     Checking existence of `Any (First Match)`
+    t =    93.72s Collecting debug information to assist test failure triage
+    t =    93.72s     Requesting snapshot of accessibility hierarchy for app with pid 12220
+    t =    93.77s Checking existence of `Any (First Match)`
+    t =    93.89s Pressing Home button
+    t =   102.38s Open app.roadquilt.drives
+    t =   102.38s     Activate app.roadquilt.drives
+    t =   102.58s         Wait for app.roadquilt.drives to idle
+    t =   102.58s Waiting 3.0s for Any (First Match) to exist
+    t =   103.64s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   103.64s         Checking existence of `Any (First Match)`
+    t =   105.87s         Capturing element debug description
+    t =   105.87s     Checking existence of `Any (First Match)`
+    t =   127.72s Collecting debug information to assist test failure triage
+    t =   127.72s     Requesting snapshot of accessibility hierarchy for app with pid 12220
+    t =   128.81s Checking existence of `Any (First Match)`
+    t =   148.69s Pressing Home button
+    t =   157.69s Open app.roadquilt.drives
+    t =   157.69s     Activate app.roadquilt.drives
+    t =   158.05s         Wait for app.roadquilt.drives to idle
+    t =   159.21s Waiting 3.0s for Any (First Match) to exist
+    t =   160.36s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   160.36s         Checking existence of `Any (First Match)`
+    t =   162.64s         Capturing element debug description
+    t =   162.89s     Checking existence of `Any (First Match)`
+    t =   194.00s     Checking existence of `Any (First Match)` (retry 1)
+    t =   225.38s     Checking existence of `Any (First Match)` (retry 2)
+    t =   241.82s Collecting debug information to assist test failure triage
+    t =   241.82s     Requesting snapshot of accessibility hierarchy for app with pid 12220
+    t =   241.96s Checking existence of `Any (First Match)`
+    t =   243.78s Pressing Home button
+    t =   252.35s Open app.roadquilt.drives
+    t =   252.36s     Activate app.roadquilt.drives
+    t =   252.72s         Wait for app.roadquilt.drives to idle
+    t =   252.72s Waiting 3.0s for Any (First Match) to exist
+    t =   253.83s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   254.17s         Checking existence of `Any (First Match)`
+    t =   256.00s         Capturing element debug description
+    t =   256.02s     Checking existence of `Any (First Match)`
+    t =   279.94s Collecting debug information to assist test failure triage
+    t =   279.94s     Requesting snapshot of accessibility hierarchy for app with pid 12220
+    t =   280.00s Checking existence of `Any (First Match)`
+    t =   283.19s Pressing Home button
+    t =   291.88s Open app.roadquilt.drives
+    t =   291.88s     Activate app.roadquilt.drives
+    t =   292.09s         Wait for app.roadquilt.drives to idle
+    t =   292.09s Waiting 3.0s for Any (First Match) to exist
+    t =   293.11s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   293.16s         Checking existence of `Any (First Match)`
+    t =   295.36s         Capturing element debug description
+    t =   295.36s     Checking existence of `Any (First Match)`
+    t =   297.42s Collecting debug information to assist test failure triage
+    t =   297.42s     Requesting snapshot of accessibility hierarchy for app with pid 12220
+    t =   297.49s Checking existence of `Any (First Match)`
+/Users/runner/work/drive-tracker-ios/drive-tracker-ios/UITests/WalkthroughTests.swift:384: error: -[RoadquiltUITests.WalkthroughTests testARefusedCard] : XCTAssertTrue failed
+    t =   299.91s Tear Down
+    t =   300.38s     Added attachment named 'screen-failed'
+Test Case '-[RoadquiltUITests.WalkthroughTests testARefusedCard]' failed (303.754 seconds).
+Test Case '-[RoadquiltUITests.WalkthroughTests testRestoring]' started.
+    t =     0.00s Start Test at 2026-12-26 21:33:37.230
+    t =     0.16s Set Up
+    t =     0.26s Open app.roadquilt.drives
+    t =     0.27s     Launch app.roadquilt.drives
+    t =     0.27s         Terminate app.roadquilt.drives:12220
+2026-12-26 21:33:39.942 xcodebuild[7127:27773] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 21:33:39.945 xcodebuild[7127:27773] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     4.83s         Setting up automation session
+    t =    11.48s         Wait for app.roadquilt.drives to idle
+    t =    16.54s Waiting 20.0s for Any (First Match) to exist
+    t =    17.61s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    17.61s         Checking existence of `Any (First Match)`
+    t =    22.30s Checking existence of `Any (First Match)`
+    t =    23.45s Checking existence of `Any (First Match)`
+    t =    23.84s Tap "card" Any
+    t =    23.84s     Wait for app.roadquilt.drives to idle
+    t =    23.84s     Find the "card" Any
+    t =    26.53s     Check for interrupting elements affecting "card" Button
+    t =    28.41s     Synthesize event
+    t =    29.09s     Wait for app.roadquilt.drives to idle
+    t =    30.21s Waiting 10.0s for Any (First Match) to exist
+    t =    32.05s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    32.06s         Checking existence of `Any (First Match)`
+    t =    33.31s Waiting 10.0s for "Restore" Button to exist
+    t =    34.34s     Checking `Expect predicate `existsNoRetry == 1` for object "Restore" Button`
+    t =    34.34s         Checking existence of `"Restore" Button`
+    t =    36.17s Get all elements bound by index for: Elements matching predicate '"Restore" IN identifiers'
+    t =    36.52s Find the "Restore" Button
+    t =    42.44s Tap "Restore" Button
+    t =    42.44s     Wait for app.roadquilt.drives to idle
+    t =    42.53s     Find the "Restore" Button
+    t =    46.03s     Check for interrupting elements affecting "Restore" Button
+    t =    47.62s     Synthesize event
+    t =    48.98s     Wait for app.roadquilt.drives to idle
+    t =    49.58s Waiting 20.0s for "No running plan was found for this Apple Account." StaticText to exist
+    t =    50.61s     Checking `Expect predicate `existsNoRetry == 1` for object "No running plan was found for this Apple Account." StaticText`
+    t =    50.61s         Checking existence of `"No running plan was found for this Apple Account." StaticText`
+    t =    55.14s Added attachment named 'screen-16a-nothing-to-restore'
+    t =    55.14s Tap "OK" Button
+    t =    55.14s     Wait for app.roadquilt.drives to idle
+    t =    55.15s     Find the "OK" Button
+    t =    55.54s     Check for interrupting elements affecting "OK" Button
+    t =    55.87s     Synthesize event
+    t =    56.34s     Wait for app.roadquilt.drives to idle
+    t =    56.66s Waiting 10.0s for "Not now" Button to exist
+    t =    57.73s     Checking `Expect predicate `existsNoRetry == 1` for object "Not now" Button`
+    t =    57.73s         Checking existence of `"Not now" Button`
+    t =    63.57s Get all elements bound by index for: Elements matching predicate '"Not now" IN identifiers'
+    t =    63.83s Find the "Not now" Button
+    t =    63.96s Tap "Not now" Button
+    t =    63.96s     Wait for app.roadquilt.drives to idle
+    t =    63.96s     Find the "Not now" Button
+    t =    64.11s     Check for interrupting elements affecting "Not now" Button
+    t =    64.17s     Synthesize event
+    t =    64.50s     Wait for app.roadquilt.drives to idle
+    t =    64.88s Find the Button (First Match)
+    t =    65.45s Checking existence of `Button (First Match)`
+    t =    66.48s Swipe up ScrollView (First Match)
+    t =    66.48s     Wait for app.roadquilt.drives to idle
+    t =    66.49s     Find the ScrollView (First Match)
+    t =    66.75s     Check for interrupting elements affecting ScrollView
+    t =    66.89s     Synthesize event
+    t =    67.46s     Wait for app.roadquilt.drives to idle
+    t =    69.55s Checking existence of `Button (First Match)`
+    t =    69.95s Find the Button (First Match)
+    t =    70.90s Checking existence of `Button (First Match)`
+    t =    71.62s Find the Button (First Match)
+    t =    72.20s Checking existence of `Button (First Match)`
+    t =    72.47s Find the Button (First Match)
+    t =    72.91s Checking existence of `Button (First Match)`
+    t =    73.28s Find the Button (First Match)
+    t =    73.56s Checking existence of `Button (First Match)`
+    t =    73.65s Find the Button (First Match)
+    t =    73.77s Checking existence of `Button (First Match)`
+    t =    73.84s Find the Button (First Match)
+    t =    73.96s Checking existence of `Button (First Match)`
+    t =    74.04s Find the Button (First Match)
+    t =    74.17s Checking existence of `Button (First Match)`
+    t =    76.05s Added attachment named 'screen-16b-gray-rows'
+    t =    76.06s Waiting 10.0s for "Settings" Button to exist
+    t =    77.11s     Checking `Expect predicate `existsNoRetry == 1` for object "Settings" Button`
+    t =    77.11s         Checking existence of `"Settings" Button`
+    t =    77.13s Get all elements bound by index for: Elements matching predicate '"Settings" IN identifiers'
+    t =    77.22s Find the "Settings" Button
+    t =    77.30s Tap "Settings" Button
+    t =    77.30s     Wait for app.roadquilt.drives to idle
+    t =    77.31s     Find the "Settings" Button
+    t =    77.37s     Check for interrupting elements affecting "Settings" Button
+    t =    77.43s     Synthesize event
+    t =    77.75s     Wait for app.roadquilt.drives to idle
+    t =    78.05s Waiting 10.0s for "Restore purchase" Button to exist
+    t =    79.07s     Checking `Expect predicate `existsNoRetry == 1` for object "Restore purchase" Button`
+    t =    79.07s         Checking existence of `"Restore purchase" Button`
+    t =    79.27s Get all elements bound by index for: Elements matching predicate '"Restore purchase" IN identifiers'
+    t =    79.38s Find the "Restore purchase" Button
+    t =    79.52s Tap "Restore purchase" Button
+    t =    79.52s     Wait for app.roadquilt.drives to idle
+    t =    79.53s     Find the "Restore purchase" Button
+    t =    79.60s     Check for interrupting elements affecting "Restore purchase" Button
+    t =    79.67s     Synthesize event
+    t =    79.99s     Wait for app.roadquilt.drives to idle
+    t =    80.35s Waiting 20.0s for "No running plan was found for this Apple Account." StaticText to exist
+    t =    81.39s     Checking `Expect predicate `existsNoRetry == 1` for object "No running plan was found for this Apple Account." StaticText`
+    t =    81.39s         Checking existence of `"No running plan was found for this Apple Account." StaticText`
+    t =    81.53s Tap "OK" Button
+    t =    81.53s     Wait for app.roadquilt.drives to idle
+    t =    81.53s     Find the "OK" Button
+    t =    81.67s     Check for interrupting elements affecting "OK" Button
+    t =    81.81s     Synthesize event
+    t =    82.14s     Wait for app.roadquilt.drives to idle
+    t =    82.40s Tap Any (First Match)
+    t =    82.40s     Wait for app.roadquilt.drives to idle
+    t =    82.42s     Find the Any (First Match)
+    t =    82.57s     Check for interrupting elements affecting "All Roads, Free opens your latest 10 drives" Button
+    t =    82.73s     Synthesize event
+    t =    83.07s     Wait for app.roadquilt.drives to idle
+    t =    83.55s Waiting 10.0s for "Subscribe for $4.99 a month" Button to exist
+    t =    84.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Subscribe for $4.99 a month" Button`
+    t =    84.57s         Checking existence of `"Subscribe for $4.99 a month" Button`
+    t =    84.85s Get all elements bound by index for: Elements matching predicate '"Subscribe for $4.99 a month" IN identifiers'
+    t =    85.02s Find the "Subscribe for $4.99 a month" Button
+    t =    85.19s Tap "Subscribe for $4.99 a month" Button
+    t =    85.19s     Wait for app.roadquilt.drives to idle
+    t =    85.19s     Find the "Subscribe for $4.99 a month" Button
+    t =    85.37s     Check for interrupting elements affecting "Subscribe for $4.99 a month" Button
+    t =    85.52s     Synthesize event
+    t =    85.83s     Wait for app.roadquilt.drives to idle
+    t =    85.84s Waiting 20.0s for Any (First Match) to exist
+    t =    86.88s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    86.88s         Checking existence of `Any (First Match)`
+    t =    87.22s Waiting 10.0s for "Restore purchase" Button to exist
+    t =    88.23s     Checking `Expect predicate `existsNoRetry == 1` for object "Restore purchase" Button`
+    t =    88.23s         Checking existence of `"Restore purchase" Button`
+    t =    88.50s Get all elements bound by index for: Elements matching predicate '"Restore purchase" IN identifiers'
+    t =    88.60s Find the "Restore purchase" Button
+    t =    88.85s Tap "Restore purchase" Button
+    t =    88.85s     Wait for app.roadquilt.drives to idle
+    t =    88.86s     Find the "Restore purchase" Button
+    t =    89.04s     Check for interrupting elements affecting "Restore purchase" Button
+    t =    89.17s     Synthesize event
+    t =    89.52s     Wait for app.roadquilt.drives to idle
+    t =    89.60s Waiting 20.0s for "Your plan is running. Your older drives are open." StaticText to exist
+    t =    90.64s     Checking `Expect predicate `existsNoRetry == 1` for object "Your plan is running. Your older drives are open." StaticText`
+    t =    90.64s         Checking existence of `"Your plan is running. Your older drives are open." StaticText`
+    t =    92.54s Added attachment named 'screen-18c-restored'
+    t =    92.54s Tap "OK" Button
+    t =    92.55s     Wait for app.roadquilt.drives to idle
+    t =    92.55s     Find the "OK" Button
+    t =    92.70s     Check for interrupting elements affecting "OK" Button
+    t =    92.84s     Synthesize event
+    t =    93.15s     Wait for app.roadquilt.drives to idle
+    t =    93.43s Find the "Delete everything" Button
+    t =    93.82s Swipe up Target Application 'app.roadquilt.drives'
+    t =    93.82s     Wait for app.roadquilt.drives to idle
+    t =    93.83s     Find the Target Application 'app.roadquilt.drives'
+    t =    93.90s     Check for interrupting elements affecting "Roadquilt" Application
+    t =    93.96s     Synthesize event
+    t =    94.40s     Wait for app.roadquilt.drives to idle
+    t =    94.97s Find the "Delete everything" Button
+    t =    96.16s Find the "Delete everything" Button
+    t =    96.72s Find the "Delete everything" Button
+    t =    97.47s Tap "Delete everything" Button
+    t =    97.47s     Wait for app.roadquilt.drives to idle
+    t =    97.48s     Find the "Delete everything" Button
+    t =    98.59s     Check for interrupting elements affecting "Delete everything" Button
+    t =    98.72s     Synthesize event
+    t =    99.09s     Wait for app.roadquilt.drives to idle
+    t =    99.14s Waiting 5.0s for Any (First Match) to exist
+    t =   100.19s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   100.19s         Checking existence of `Any (First Match)`
+    t =   100.47s Tear Down
+    t =   100.75s     Added attachment named 'screen-failed'
+Test Case '-[RoadquiltUITests.WalkthroughTests testRestoring]' passed (101.189 seconds).
+Test Case '-[RoadquiltUITests.WalkthroughTests testTheMapFollowsThePlan]' started.
+    t =     0.00s Start Test at 2026-12-26 21:35:18.425
+    t =     0.07s Set Up
+    t =     0.13s Open app.roadquilt.drives
+    t =     0.13s     Launch app.roadquilt.drives
+    t =     0.13s         Terminate app.roadquilt.drives:16858
+2026-12-26 21:35:19.562 xcodebuild[7127:27773] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 21:35:19.563 xcodebuild[7127:27773] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    24.88s         Setting up automation session
+    t =    30.36s         Wait for app.roadquilt.drives to idle
+    t =    33.15s Waiting 20.0s for Any (First Match) to exist
+    t =    34.21s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    34.21s         Checking existence of `Any (First Match)`
+    t =    37.49s Tap "card" Any
+    t =    37.49s     Wait for app.roadquilt.drives to idle
+    t =    37.49s     Find the "card" Any
+    t =    40.35s     Check for interrupting elements affecting "card" Button
+    t =    40.72s     Synthesize event
+    t =    41.20s     Wait for app.roadquilt.drives to idle
+    t =    41.50s Waiting 10.0s for "Subscribe for $4.99 a month" Button to exist
+    t =    42.53s     Checking `Expect predicate `existsNoRetry == 1` for object "Subscribe for $4.99 a month" Button`
+    t =    42.53s         Checking existence of `"Subscribe for $4.99 a month" Button`
+    t =    46.82s Get all elements bound by index for: Elements matching predicate '"Subscribe for $4.99 a month" IN identifiers'
+    t =    47.13s Find the "Subscribe for $4.99 a month" Button
+    t =    47.56s Tap "Subscribe for $4.99 a month" Button
+    t =    47.56s     Wait for app.roadquilt.drives to idle
+    t =    47.56s     Find the "Subscribe for $4.99 a month" Button
+    t =    47.72s     Check for interrupting elements affecting "Subscribe for $4.99 a month" Button
+    t =    47.78s     Synthesize event
+    t =    48.15s     Wait for app.roadquilt.drives to idle
+    t =    48.18s Waiting 20.0s for Any (First Match) to exist
+    t =    49.22s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    49.22s         Checking existence of `Any (First Match)`
+/Users/runner/work/drive-tracker-ios/drive-tracker-ios/UITests/WalkthroughTests.swift:305: error: -[RoadquiltUITests.WalkthroughTests testTheMapFollowsThePlan] : XCTAssertTrue failed - green in round 1: 140.89860087146383
+    t =    65.86s Tear Down
+    t =    66.05s     Added attachment named 'screen-failed'
+Test Case '-[RoadquiltUITests.WalkthroughTests testTheMapFollowsThePlan]' failed (66.298 seconds).
+Test Suite 'WalkthroughTests' failed at 2026-12-26 21:36:24.723.
+	 Executed 3 tests, with 2 failures (0 unexpected) in 471.241 (471.259) seconds
+Test Suite 'RoadquiltUITests.xctest' failed at 2026-12-26 21:36:24.726.
+	 Executed 3 tests, with 2 failures (0 unexpected) in 471.241 (471.262) seconds
+Test Suite 'Selected tests' failed at 2026-12-26 21:36:24.726.
+	 Executed 3 tests, with 2 failures (0 unexpected) in 471.241 (471.264) seconds
+2026-12-26 21:37:54.889 xcodebuild[7127:27773] [MT] IDETestOperationsObserverDebug: 948.761 elapsed -- Testing started completed.
+2026-12-26 21:37:54.890 xcodebuild[7127:27773] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 21:37:54.890 xcodebuild[7127:27773] [MT] IDETestOperationsObserverDebug: 948.761 sec, +948.761 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/drive-tracker-ios/drive-tracker-ios/out/iPhone-17-27.2-RoadquiltTests-PurchaseTests-RoadquiltUITests-WalkthroughTests-testTheMapFollowsThePlan-RoadquiltUITests-WalkthroughTests-testARefusedCard-RoadquiltUITests-WalkthroughTests-testRestoring.xcresult
+
+Failing tests:
+	WalkthroughTests.testARefusedCard()
+	WalkthroughTests.testTheMapFollowsThePlan()
+
+** TEST EXECUTE FAILED **
+
+Testing started
