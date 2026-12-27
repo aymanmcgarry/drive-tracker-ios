@@ -369,7 +369,8 @@ final class WalkthroughTests: XCTestCase {
         }
         let good = spots(color), bad = spots(other)
         func near(_ spot: (x: Int, y: Int), _ all: [(x: Int, y: Int)], _ away: Int) -> Int { all.count { abs($0.x - spot.x) <= away && abs($0.y - spot.y) <= away } }
-        guard let best = good.filter({ near($0, bad, 18) == 0 }).max(by: { near($0, good, 4) < near($1, good, 4) }) else { return XCTFail("no road of this color on the map: \(good.count), \(bad.count)") }
+        let apart = Int(24 * scale) / step // 24 points
+        guard let best = good.filter({ near($0, bad, apart) == 0 }).max(by: { near($0, good, 4) < near($1, good, 4) }) else { return XCTFail("no road of this color on the map: \(good.count), \(bad.count)") }
         app.coordinate(withNormalizedOffset: .zero).withOffset(.init(dx: CGFloat(best.x * step) / scale, dy: CGFloat(best.y * step) / scale)).tap()
     }
 
