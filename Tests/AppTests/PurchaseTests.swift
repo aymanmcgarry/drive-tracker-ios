@@ -111,12 +111,12 @@ final class PurchaseTests: XCTestCase {
 
     /// The card is refused when the month is over, and there are no extra days.
     func testARefusedCardClosesThePlan() async throws {
-        shelf.timeRate = .oneRenewalEveryThirtySeconds
         shelf.billingGracePeriodIsEnabled = false
         shelf.shouldEnterBillingRetryOnRenewal = true
         _ = await till.buy()
         XCTAssertTrue(till.isPaid)
-        try await wait(90) { till.plan == .paymentFailed(stillOpen: false) }
+        try shelf.forceRenewalOfSubscription(productIdentifier: Purchases.monthly)
+        try await wait(30) { till.plan == .paymentFailed(stillOpen: false) }
         XCTAssertEqual(till.plan, .paymentFailed(stillOpen: false))
         XCTAssertFalse(till.isPaid)
         await checkRestore(isOpen: false)

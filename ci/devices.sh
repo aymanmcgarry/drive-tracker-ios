@@ -4,7 +4,7 @@
 #   Xcode 26: iPhone 17@26.2=all  iPhone SE (3rd generation)@26.2=screens  iPhone 16@18.6=drive  iPhone 16@18.4=RoadquiltUITests/WalkthroughTests/testARealDrive
 #   Xcode 27: iPhone 17@27.2=all  iPhone 18 Pro Max@27.2=screens  iPad (A16)@27.2=screens  iPhone Duo@27.2=screens  iPhone 17@27.2=taps
 #   Screens for the App Store pictures: iPhone 18 Pro Max@27.2=store
-#   Does a test notice every broken line (alone, about an hour, "broken-20" goes on from number 20): iPhone 17@27.2=broken
+#   Does a test notice every broken line (alone, about an hour, "broken-20" goes on from number 20, "broken-27,28," takes only those): iPhone 17@27.2=broken
 #   With the translations in the app, in runs of their own: iPhone 17@27.2=languages  iPhone 17@26.2=arabic  iPhone SE (3rd generation)@26.2=arabic  iPhone 17@27.2=arabic
 failed=0; began=$SECONDS
 IFS=';' read -ra list <<< "$DEVICES"
@@ -41,7 +41,7 @@ print(next((r['identifier'] for r in reversed(json.load(sys.stdin)['runtimes']) 
   # Breaks the app's own lines one by one, from a number on: broken, or broken-20.
   if [[ $set_name = broken* ]]; then
     number=${set_name#broken}; number=${number#-}
-    ID=$id python3 ci/broken_lines.py app "${number:-1}" | tee "$folder/test.log"; [ "${PIPESTATUS[0]}" = 0 ] || failed=1
+    ID=$id python3 ci/broken_lines.py app "$number" | tee "$folder/test.log"; [ "${PIPESTATUS[0]}" = 0 ] || failed=1
     continue
   fi
   only=(); for test in $tests; do only+=("-only-testing:$test"); done

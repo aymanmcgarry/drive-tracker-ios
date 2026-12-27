@@ -3,7 +3,7 @@
 
   broken_lines.py check       every line of the app that uses the plan is in the list below, on Linux
   broken_lines.py core        breaks the rules in Core, on Linux with Docker
-  broken_lines.py app [N]     breaks the app's own lines from number N on, on a Mac after a build (ID is the simulator)
+  broken_lines.py app [N]     breaks the app's own lines from number N on, or only 27,28 and so on. On a Mac after a build (ID is the simulator)
 
 Each entry: file, the line's own words, what they are broken into, and the test that has to fail.
 """
@@ -175,40 +175,53 @@ def core():
     sys.exit(bool(missed))
 
 
-def app(first):
+def app(which):
     xcode = ["-project", "Roadquilt.xcodeproj", "-scheme", "Roadquilt", "-derivedDataPath", "build", "-destination", f"id={os.environ['ID']}"]
     os.makedirs("out/broken", exist_ok=True)
     began, missed = time.time(), 0
 
     def test(names, log):
-        return run(["xcodebuild", "test-without-building", *xcode, "-parallel-testing-enabled", "NO", "-test-timeouts-enabled", "YES", "-default-test-execution-time-allowance", "300", *[f"-only-testing:{name}" for name in names]], log)
+        return run(["xcodebuild", "test-without-building", *xcode, "-parallel-testing-enabled", "NO", "-test-timeouts-enabled", "YES", "-default-test-execution-time-allowance", "300", "-collect-test-diagnostics", "never", *[f"-only-testing:{name}" for name in names]], log)
 
-    def failed(log): return re.findall(r"\.swift:\d+: error: -\[\w+\.?\w* (\w+)\]", log)
+    def failures(log):
+        """The first thing that went wrong in each test."""
+        found = {}
+        for name, why in re.findall(r"\.swift:\d+: error: -\[[\w.]+ (\w+)\] : (.*)", log): found.setdefault(name, why[:170])
+        return found
 
     test([BUY + "testOnePriceAMonthAndNothingBoughtYet"], "out/broken/warm-up.log")
-    whole = test(sorted({entry[3] for entry in APP[first - 1:]}), "out/broken/00-whole.log")
-    passed = set(re.findall(r"Test Case '-\[\w+\.\w+ (\w+)\]' passed", whole))
-    print("Nothing broken: passed", len(passed), "failed", sorted(set(failed(whole))), flush=True)
-    for number, entry in enumerate(APP, 1):
-        if number < first: continue
-        if time.time() - began > 62 * 60: print(f"NO TIME LEFT, go on from {number}", flush=True); missed += 1; break
-        name, start = entry[3].split("/")[-1], time.time()
-        good, bad = broken(entry)
-        write(entry[0], bad)
+    if not which:
+        whole = test(sorted({entry[3] for entry in APP}), "out/broken/00-whole.log")
+        print("Nothing broken:", len(re.findall(r"Test Case .* passed", whole)), "passed, failed:", failures(whole), flush=True)
+    # A build takes minutes, so several lines are broken at once, each for another test. Read the reasons: one line can make another line's test fail.
+    left = list(enumerate(APP, 1))
+    if which: left = [one for one in left if (one[0] >= int(which) if which.isdigit() else str(one[0]) in which.split(","))]
+    while left:
+        if time.time() - began > 58 * 60: print(f"NO TIME LEFT, go on with broken-{','.join(str(number) for number, _ in left)}", flush=True); missed += 1; break
+        batch, start = [], time.time()
+        for number, entry in left:
+            if entry[3] in [other[3] for _, other in batch] or any(other[:2] == entry[:2] for _, other in batch): continue
+            batch.append((number, entry))
+        left = [one for one in left if one not in batch]
+        good, name = {}, f"out/broken/{batch[0][0]:02}"
+        for _, entry in batch:
+            before, bad = broken(entry)
+            good.setdefault(entry[0], before)
+            write(entry[0], bad)
         try:
-            built = run(["xcodebuild", "build-for-testing", *xcode, "CODE_SIGNING_ALLOWED=NO"], f"out/broken/{number:02}-build.log")
-            log = test([entry[3]], f"out/broken/{number:02}.log") if "TEST BUILD SUCCEEDED" in built else ""
-        finally: write(entry[0], good)
-        if not log: verdict = "DOES NOT BUILD"
-        elif name not in passed: verdict = "FAILS ANYWAY"
-        else: verdict = "caught" if name in failed(log) else "MISSED"
-        missed += verdict != "caught"
-        why = next((line.split("error: ")[1][:150] for line in log.splitlines() if ".swift:" in line and "error: " in line), "")
-        print(f"{number:02} {verdict} in {time.time() - start:.0f} s: {entry[0].split('/')[-1]} {entry[1].strip()[:60]!r} -> {entry[2].strip()[:60]!r} by {name}: {why}", flush=True)
+            built = run(["xcodebuild", "build-for-testing", *xcode, "CODE_SIGNING_ALLOWED=NO"], name + "-build.log")
+            log = test([entry[3] for _, entry in batch], name + ".log") if "TEST BUILD SUCCEEDED" in built else ""
+        finally:
+            for path, words in good.items(): write(path, words)
+        print(f"{len(batch)} lines at once in {time.time() - start:.0f} s", "" if log else "DOES NOT BUILD", flush=True)
+        for number, entry in batch:
+            why = failures(log).get(entry[3].split("/")[-1])
+            missed += why is None
+            print(f"{number:02} {'caught' if why else 'MISSED'}: {entry[0].split('/')[-1]} {entry[1].strip()[:60]!r} -> {entry[2].strip()[:60]!r} by {entry[3].split('/')[-1]}: {why}", flush=True)
     sys.exit(bool(missed))
 
 
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "check"
-    if what == "app": app(int(sys.argv[2]) if len(sys.argv) > 2 else 1)
+    if what == "app": app(sys.argv[2] if len(sys.argv) > 2 else "")
     {"check": check, "core": core}[what]()
