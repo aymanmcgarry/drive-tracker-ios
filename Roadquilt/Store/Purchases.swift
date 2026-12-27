@@ -30,6 +30,7 @@ final class Purchases {
     /// False for the first moment after opening the app.
     private(set) var hasLooked = false
     @ObservationIgnored private var listeners: [Task<Void, Never>] = []
+    @ObservationIgnored private var alarm: Task<Void, Never>?
 
     var isPaid: Bool { plan.isPaid }
 
@@ -45,7 +46,10 @@ final class Purchases {
         ]
     }
 
-    deinit { listeners.forEach { $0.cancel() } }
+    deinit {
+        listeners.forEach { $0.cancel() }
+        alarm?.cancel()
+    }
 
     var price: String {
         if case .forSale(let product) = offer { product.displayPrice } else { "" }
@@ -72,6 +76,17 @@ final class Purchases {
         if case .verified(let info)? = status?.renewalInfo { renewal = info }
         plan = Self.plan(paidUntil: receipt.expirationDate ?? .distantPast, isRefunded: receipt.revocationDate != nil,
                          state: status?.state, renews: renewal?.willAutoRenew ?? true, now: .now)
+        lookAgain(at: plan.nextLook(extraDaysEnd: renewal?.gracePeriodExpirationDate))
+    }
+
+    /// Apple sends no news at the moment a month runs out, and the app may stay open past it.
+    private func lookAgain(at moment: Date?) {
+        alarm?.cancel()
+        guard let wait = moment?.timeIntervalSinceNow, wait > 0 else { return }
+        alarm = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(wait))
+            if !Task.isCancelled { await self?.refresh() }
+        }
     }
 
     /// The rule behind the plan, apart from the store so every case can be tested.

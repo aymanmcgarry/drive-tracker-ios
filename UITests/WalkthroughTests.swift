@@ -364,6 +364,20 @@ final class WalkthroughTests: XCTestCase {
         XCTAssertTrue(text("This doesn’t cancel your plan.").waitForExistence(timeout: 5))
     }
 
+    /// The last paid day passes while the app stays open the whole time. The month is thirty seconds long here.
+    func testThePlanEndsWhileTheAppIsOpen() throws {
+        store.timeRate = .oneRenewalEveryThirtySeconds
+        open("-demo", "21")
+        app.descendants(matching: .any)["card"].firstMatch.tap()
+        tap("Subscribe for $4.99 a month")
+        XCTAssertTrue(text("All 21 drives are open").waitForExistence(timeout: 20))
+        for sale in store.allTransactions() { try store.disableAutoRenewForTransaction(identifier: sale.identifier) }
+        app.descendants(matching: .any)["card"].firstMatch.tap()
+        XCTAssertTrue(text("Your plan ended").waitForExistence(timeout: 150), "older drives stayed open after the last paid day")
+        waitForGray({ $0 > 60 }, "gray again")
+        keep("17e-ended-while-open")
+    }
+
     /// The card is refused when the month is over. The way out is Apple's own page, never a second purchase.
     func testARefusedCard() throws {
         open("-demo", "21")

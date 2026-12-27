@@ -63,6 +63,9 @@ CORE = [
     (POSTER, "drive.sharedPath(hidesEnds: hidesEnds)", "drive.sharedPath(hidesEnds: false)"),
     (POSTER, "month.month.year.plain()", "month.month.month.plain()"),
     (WORDS, 'count == 1 ? say("1 drive")', 'count == 0 ? say("1 drive")'),
+    (PLAN, "end + 60", "end + 1"),
+    (PLAN, "end + 1", "end - 1"),
+    (PLAN, "extraDaysEnd.map { $0 + 1 }", "nil"),
     ("Core/Drive.swift", "static let freeDrives = 10", "static let freeDrives = 11"),
     ("Core/Drive.swift", "drives.reduce(0) { $0 + $1.meters }", "open.reduce(0) { $0 + $1.meters }"),
 ]
@@ -95,6 +98,7 @@ APP = [
     (TILL, "        await refresh()\n        return plan\n", "        await refresh()\n        return plan == .none ? .none : .renews(.now)\n", BUY + "testWhenThePlanEndsItCanBeStartedAgain"),
     (TILL, "        if state == .inBillingRetryPeriod { return .paymentFailed(stillOpen: false) }\n", "", BUY + "testARefusedCardClosesThePlan"),
     (TILL, "{ $0 <= now }", "{ $0 >= now }", BUY + "testAnOldMonthIsNotTakenForANewOne"),
+    (TILL, "        lookAgain(at: plan.nextLook(extraDaysEnd: renewal?.gracePeriodExpirationDate))\n", "", WALK + "testThePlanEndsWhileTheAppIsOpen"),
     (SETTINGS, "await model.purchases.restore().restoreNote", "await model.purchases.restore() != .none ? PlanState.none.restoreNote : PlanState.none.restoreNote", WALK + "testRestoring"),
     (SETTINGS, "if hasPlan { isManaging = true } else { sheet = .paywall }", "isManaging = true", WALK + "testRestoring"),
     (SETTINGS, "Text(hasPlan ? ", "Text(!hasPlan ? ", WALK + "testRestoring"),

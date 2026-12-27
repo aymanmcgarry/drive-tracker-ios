@@ -279,4 +279,15 @@ final class DriveBookTests: XCTestCase {
         XCTAssertEqual(Drive.count(list.drives.count), "2 drives")
         XCTAssertEqual(SignPlace.farthest(drives).map(\.driveName), ["Coast", "Shop"])
     }
+
+    /// Apple is silent when a month runs out, so the app has to know when to look.
+    func testWhenToLookAgain() {
+        let end = Date.now + 100
+        XCTAssertEqual(PlanState.open(until: end).nextLook(extraDaysEnd: nil), end + 1)
+        XCTAssertEqual(PlanState.renews(end).nextLook(extraDaysEnd: nil), end + 60, "the next month can come a little late")
+        XCTAssertEqual(PlanState.paymentFailed(stillOpen: true).nextLook(extraDaysEnd: end), end + 1)
+        for plan in [PlanState.paymentFailed(stillOpen: true), .paymentFailed(stillOpen: false), .ended, .none] {
+            XCTAssertNil(plan.nextLook(extraDaysEnd: nil))
+        }
+    }
 }
