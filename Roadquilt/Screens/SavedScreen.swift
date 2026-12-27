@@ -82,6 +82,14 @@ struct RenameSheet: View {
             name = drive.name
             isTyping = true
         }
+        // A busy iPhone can miss that while the sheet is still sliding up, and then the keyboard stays away.
+        .task {
+            for _ in 1...5 {
+                try? await Task.sleep(for: .milliseconds(400))
+                if isTyping || Task.isCancelled { return }
+                isTyping = true
+            }
+        }
         // The whole name is picked, so typing replaces the suggestion.
         .onChange(of: isTyping) { if isTyping { picked = TextSelection(range: name.startIndex..<name.endIndex) } }
         .presentationDetents([.height(210)])

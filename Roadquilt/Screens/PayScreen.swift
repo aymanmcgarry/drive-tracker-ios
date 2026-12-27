@@ -56,6 +56,8 @@ struct PayScreen: View {
         .sheetLook(Color.signYellow)
         .presentationSizing(.page) // on an iPad the whole page shows, down to Restore and Terms
         .onChange(of: price, initial: true) { if !price.isEmpty { model.preferences.sawPrice = true } }
+        // However it came: bought here, restored, or approved by a parent while this page was still open.
+        .onChange(of: model.purchases.isPaid) { if model.purchases.isPaid { finish() } }
         .sheet(isPresented: $isReading) { PrivacyScreen() }
         .alert(message ?? "", isPresented: .init(get: { message != nil }, set: { if !$0 { message = nil } })) { Button("OK") {} }
     }
@@ -126,8 +128,7 @@ struct PayScreen: View {
         Task {
             defer { isBusy = false }
             switch await model.purchases.buy() {
-            case .opened: finish()
-            case .changedMind: break
+            case .opened, .changedMind: break
             case .note(let words): message = words
             }
         }
@@ -136,11 +137,12 @@ struct PayScreen: View {
     private func restore() {
         Task {
             let plan = await model.purchases.restore()
-            if plan.isPaid { finish() } else { message = plan.restoreNote }
+            if !plan.isPaid { message = plan.restoreNote }
         }
     }
 
     private func finish() {
+        message = nil
         model.didPay()
         dismiss()
     }

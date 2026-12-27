@@ -8,15 +8,17 @@ import UIKit
 final class Recorder: NSObject {
     enum Problem: Equatable { case off, notPrecise }
 
-    private(set) var tracker: DriveTracker?
+    private var recording: Recording
+    var tracker: DriveTracker? { recording.tracker }
     var problem: Problem?
     var isRecording: Bool { tracker != nil }
 
     @ObservationIgnored var onFinish: (DriveTracker, Date, SavedBy) -> Void = { _, _, _ in }
     @ObservationIgnored var distance: () -> Distance = { .miles }
     @ObservationIgnored var now: () -> Date = { Date() }
+    /// How often it looks whether the car is parked, because a parked phone can stop sending readings.
+    @ObservationIgnored var tick: TimeInterval = 30
 
-    @ObservationIgnored private let files: DriveFiles
     @ObservationIgnored private let manager = CLLocationManager()
     @ObservationIgnored private let live = LiveMiles()
     @ObservationIgnored private var wantsToStart = false
@@ -26,7 +28,7 @@ final class Recorder: NSObject {
     private(set) var isExplaining = false
 
     init(files: DriveFiles) {
-        self.files = files
+        recording = Recording(files: files)
         super.init()
         manager.delegate = self
         manager.activityType = .automotiveNavigation
@@ -42,7 +44,7 @@ final class Recorder: NSObject {
     func start() {
         guard !isRecording else { return }
         // A drive that couldn't be saved, because the phone was full, comes first. Starting would write over it.
-        if files.readCurrent() != nil { return recover() }
+        if recording.isWaiting { return recover() }
         if manager.authorizationStatus == .notDetermined { return isExplaining = true }
         wantsToStart = true
         proceed()
@@ -62,11 +64,11 @@ final class Recorder: NSObject {
         switch status {
         case .denied, .restricted: stopAsking(.off)
         default:
-            if manager.accuracyAuthorization == .fullAccuracy { return begin(DriveTracker(started: now())) }
+            if manager.accuracyAuthorization == .fullAccuracy { return begin() }
             manager.requestTemporaryFullAccuracyAuthorization(withPurposeKey: "Draw") { [weak self] _ in
                 Task { @MainActor in
                     guard let self, self.wantsToStart else { return }
-                    if self.manager.accuracyAuthorization == .fullAccuracy { self.begin(DriveTracker(started: self.now())) } else { self.stopAsking(.notPrecise) }
+                    if self.manager.accuracyAuthorization == .fullAccuracy { self.begin() } else { self.stopAsking(.notPrecise) }
                 }
             }
         }
@@ -77,55 +79,46 @@ final class Recorder: NSObject {
         self.problem = problem
     }
 
-    private func begin(_ tracker: DriveTracker) {
-        wantsToStart = false
-        problem = nil
-        self.tracker = tracker
+    private func begin() {
+        recording.begin(at: now())
         listen()
-        live.begin(tracker, distance())
     }
 
     private func listen() {
+        guard let tracker else { return }
+        wantsToStart = false
+        problem = nil
         // Only allowed with the location background mode, which the app declares.
         manager.allowsBackgroundLocationUpdates = true
         manager.showsBackgroundLocationIndicator = true
         manager.startUpdatingLocation()
         clock?.invalidate()
-        clock = .scheduledTimer(withTimeInterval: 30, repeats: true) { [weak self] _ in
+        clock = .scheduledTimer(withTimeInterval: tick, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.checkParked() }
         }
+        live.begin(tracker, distance())
     }
 
-    func end() {
-        guard let tracker else { return }
-        // Someone who ends the drive a while after parking shouldn't have that time counted.
-        let sat = now().timeIntervalSince(tracker.lastTime)
-        finish(tracker, end: sat < 100 * DriveTracker.parkingTime ? now() : tracker.lastTime, by: .you)
-    }
+    func end() { finish(recording.end(at: now())) }
+    func checkParked() { finish(recording.endIfParked(at: now())) }
 
     func throwAway() {
+        recording.throwAway()
         stop()
-        files.dropCurrent()
-    }
-
-    func checkParked() {
-        guard let tracker, tracker.hasParked(at: now()) else { return }
-        let ended = tracker.endedWhereParked()
-        finish(ended, end: ended.lastTime, by: .parked)
     }
 
     /// Location, or its precise setting, was switched off during a drive. Nothing more can be drawn, so what there is gets saved.
     func endIfForbidden(_ status: CLAuthorizationStatus, isPrecise: Bool = true) {
-        guard let tracker else { return }
         let isOff = status == .denied || status == .restricted
-        guard isOff || !isPrecise else { return }
+        guard isRecording, isOff || !isPrecise else { return }
         problem = isOff ? .off : .notPrecise
-        finish(tracker, end: tracker.lastTime, by: .interrupted)
+        finish(recording.interrupt())
     }
 
-    private func finish(_ tracker: DriveTracker, end: Date, by: SavedBy) {
+    private func finish(_ over: Recording.Finished?) {
+        guard let over else { return }
         stop()
-        onFinish(tracker, end, by)
+        onFinish(over.tracker, over.end, over.by)
     }
 
     private func stop() {
@@ -133,7 +126,6 @@ final class Recorder: NSObject {
         manager.allowsBackgroundLocationUpdates = false
         clock?.invalidate()
         clock = nil
-        tracker = nil
         live.end()
     }
 
@@ -142,33 +134,23 @@ final class Recorder: NSObject {
     /// Says no when the phone is too full to write the drive down.
     @discardableResult
     func carryOn(_ old: DriveTracker) -> Bool {
-        let tracker = DriveTracker(started: old.started, points: old.points, now: now())
-        guard (try? files.beginCurrent(tracker)) != nil else { return false }
-        begin(tracker)
+        do { try recording.carryOn(old, now: now()) } catch { return false }
+        listen()
         return true
     }
 
-    /// After a crash or an empty battery: carry on if it was just now, otherwise save what there is.
+    /// After a crash or an empty battery.
     func recover() {
-        guard let old = files.readCurrent() else { return live.clearLeftovers() }
-        let tracker = DriveTracker(started: old.started, points: old.points)
-        let allowed = [.authorizedWhenInUse, .authorizedAlways].contains(manager.authorizationStatus)
-        if allowed, !tracker.hasParked(at: now()) {
-            live.clearLeftovers()
-            begin(tracker)
-        } else {
-            live.clearLeftovers()
-            let ended = tracker.endedWhereParked()
-            onFinish(ended, ended.lastTime, .interrupted)
+        live.clearLeftovers()
+        switch recording.recover(at: now(), isAllowed: [.authorizedWhenInUse, .authorizedAlways].contains(manager.authorizationStatus)) {
+        case .nothing: break
+        case .goesOn: listen()
+        case .over(let drive): finish(drive)
         }
     }
 
     func take(_ fix: Fix) {
-        guard var tracker else { return }
-        guard let point = tracker.take(fix) else { return checkParked() }
-        self.tracker = tracker
-        try? files.addToCurrent(point)
-        live.update(tracker, distance())
+        if recording.take(fix), let tracker { live.update(tracker, distance()) }
         checkParked()
     }
 }

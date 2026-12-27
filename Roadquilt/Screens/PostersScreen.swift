@@ -13,7 +13,7 @@ struct PostersScreen: View {
     @State private var room: CGFloat = 0
 
     /// Before the first drive, the example stands in.
-    private var months: [RoadMonth] { RoadMonth.all(model.drives.isEmpty ? [ExampleDrive.drive] : model.drives) }
+    private var months: [RoadMonth] { RoadMonth.all(model.drives.isEmpty ? [ExampleDrive.drive] : model.list.open) }
     private var shown: PosterStyle { style ?? .newest }
 
     var body: some View {

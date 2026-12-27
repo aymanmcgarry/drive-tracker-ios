@@ -20,7 +20,9 @@
 
 ## Where the plan, the ten free drives and saving are used
 
-`ci/broken_lines.py` lists every such place in Core and in the app, with the test that watches it. `check` fails when a new place isn't in the list, `core` and `app` break the lines one by one and see that the test fails. The screens only pass taps on to `Model`, and `Model` to `DriveBook` in Core, so nearly everything can be tried without an iPhone.
+`ci/broken_lines.py` lists every such place in Core and in the app, with the test that watches it. `check` fails when a new place isn't in the list, `core` and `app` break the lines one by one and see that the test fails. The screens only pass taps on to `Model`, and `Model` to `DriveBook` in Core, so nearly everything can be tried without an iPhone. The recorder works the same way: `Recording` in Core decides when a drive is written down and when it ends.
+
+`ci/every_line.py` doesn't choose its breaks. It takes every line of Core, about 670 small changes in 10 minutes, and lists the ones no test notices. Changes that make no difference are in `ci/makes_no_difference.txt`, each with the reason. Run it for a file in Core after changing it.
 
 ## What it never shows
 

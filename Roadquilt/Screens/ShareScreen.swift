@@ -14,16 +14,17 @@ struct ShareScreen: View {
     @State private var didFail = false
     @State private var picture: UIImage?
     @State private var attempt = 0
+    @State private var hidesEnds = true
 
-    private var path: [Spot]? { drive.sharedPath(hidesEnds: model.preferences.hidesEnds) }
+    private var path: [Spot]? { drive.sharedPath(hidesEnds: hidesEnds) }
 
     var body: some View {
-        @Bindable var preferences = model.preferences
+        let preferences = model.preferences
         VStack(spacing: 0) {
             Text("Share picture").font(.road(21)).frame(maxWidth: .infinity, minHeight: 44)
                 .overlay(alignment: .leading) { CornerButton(symbol: "xmark", name: "Close", color: .ink, ink: .signYellow) { dismiss() } }
             preview.frame(maxWidth: 320, maxHeight: .infinity).padding(.vertical, 18)
-            Toggle(isOn: $preferences.hidesEnds) {
+            Toggle(isOn: $hidesEnds) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Hide where I start and stop").font(.road(18))
                     Text(preferences.distance.homeCut).font(.road(15, .semibold)).foregroundStyle(Color.quiet)
@@ -52,7 +53,7 @@ struct ShareScreen: View {
         .padding(.horizontal, 18).padding(.top, 14).padding(.bottom, 12).belowWindowButtons()
         .background(.white)
         .signLetters()
-        .task(id: "\(preferences.hidesEnds) \(attempt)") { await photograph() }
+        .task(id: "\(hidesEnds) \(attempt)") { await photograph() }
         .onChange(of: color) { paint() }
     }
 

@@ -6,6 +6,7 @@
   broken_lines.py app [N]     breaks the app's own lines from number N on, or only 27,28 and so on. On a Mac after a build (ID is the simulator)
 
 Each entry: file, the line's own words, what they are broken into, and the test that has to fail.
+ALONE: without this line the tests of other lines fail too, so nothing else is broken at the same time.
 """
 import os, re, subprocess, sys, time
 
@@ -63,10 +64,15 @@ CORE = [
     (POSTER, "drive.sharedPath(hidesEnds: hidesEnds)", "drive.sharedPath(hidesEnds: false)"),
     (POSTER, "month.month.year.plain()", "month.month.month.plain()"),
     (WORDS, 'count == 1 ? say("1 drive")', 'count == 0 ? say("1 drive")'),
+    (PLAN, "end + 60", "end + 1"),
+    (PLAN, "end + 1", "end - 1"),
+    (PLAN, "extraDaysEnd.map { $0 + 1 }", "nil"),
     ("Core/Drive.swift", "static let freeDrives = 10", "static let freeDrives = 11"),
     ("Core/Drive.swift", "drives.reduce(0) { $0 + $1.meters }", "open.reduce(0) { $0 + $1.meters }"),
 ]
 MODEL, TILL, HOME = "Roadquilt/App/Model.swift", "Roadquilt/Store/Purchases.swift", "Roadquilt/Screens/HomeScreen.swift"
+ALONE = "alone"
+RECORDER = "Roadquilt/Recording/Recorder.swift"
 SETTINGS, PAY, POSTERS = "Roadquilt/Screens/SettingsScreen.swift", "Roadquilt/Screens/PayScreen.swift", "Roadquilt/Screens/PostersScreen.swift"
 BUY, REC, WALK = "RoadquiltTests/PurchaseTests/", "RoadquiltTests/RecorderTests/", "RoadquiltUITests/WalkthroughTests/"
 APP = [
@@ -95,6 +101,7 @@ APP = [
     (TILL, "        await refresh()\n        return plan\n", "        await refresh()\n        return plan == .none ? .none : .renews(.now)\n", BUY + "testWhenThePlanEndsItCanBeStartedAgain"),
     (TILL, "        if state == .inBillingRetryPeriod { return .paymentFailed(stillOpen: false) }\n", "", BUY + "testARefusedCardClosesThePlan"),
     (TILL, "{ $0 <= now }", "{ $0 >= now }", BUY + "testAnOldMonthIsNotTakenForANewOne"),
+    (TILL, "        lookAgain(at: plan.nextLook(extraDaysEnd: renewal?.gracePeriodExpirationDate))\n", "", WALK + "testThePlanEndsWhileTheAppIsOpen"),
     (SETTINGS, "await model.purchases.restore().restoreNote", "await model.purchases.restore() != .none ? PlanState.none.restoreNote : PlanState.none.restoreNote", WALK + "testRestoring"),
     (SETTINGS, "if hasPlan { isManaging = true } else { sheet = .paywall }", "isManaging = true", WALK + "testRestoring"),
     (SETTINGS, "Text(hasPlan ? ", "Text(!hasPlan ? ", WALK + "testRestoring"),
@@ -102,7 +109,8 @@ APP = [
     (SETTINGS, "{ model.purchases.plan.isRunning }", "{ model.purchases.plan.isPaid }", WALK + "testARefusedCard"),
     (SETTINGS, 'if hasPlan { tapRow("Manage plan")', 'if !hasPlan { tapRow("Manage plan")', WALK + "testARefusedCard"),
     (SETTINGS, "{ export = model.export() }", "{ export = nil }", WALK + "testSettings"),
-    (PAY, "if plan.isPaid { finish() }", "if !plan.isPaid { finish() }", WALK + "testRestoring"),
+    (PAY, "if model.purchases.isPaid { finish() }", "", WALK + "testAParentApprovesWhileTheAppIsOpen"),
+    (PAY, "if !plan.isPaid { message", "if plan.isPaid { message", WALK + "testRestoring"),
     (PAY, "model.list.promise", "DriveList([], isPaid: false).promise", WALK + "testRestoring"),
     (PAY, "part(model.list.olderTitle, model.list.olderNames)", "part(model.list.olderTitle, model.list.olderTitle)", WALK + "testFromTheEleventhDriveToEveryDrive"),
     (PAY, "model.didPay()", "model.closeSaved()", WALK + "testFromTheEleventhDriveToEveryDrive"),
@@ -118,6 +126,40 @@ APP = [
     (HOME, "if model.isPriceMoment(after: id) { sheet = .paywall }", "", WALK + "testThePriceShowsOnceAfterLookingAtADrive"),
     ("Roadquilt/Screens/RootView.swift", "{ model.notePlan() }", "{}", WALK + "testWhenThePlanEnds"),
     ("Roadquilt/Screens/SignScreen.swift", "SignPlace.farthest(model.drives)", "SignPlace.farthest(model.list.open)", WALK + "testTheRoadSign"),
+    (RECORDER, "        recording.begin(at: now())\n", "", WALK + "testADriveSurvivesADeadBattery", ALONE),
+    (RECORDER, "        case .goesOn: listen()", "        case .goesOn: break", WALK + "testADriveSurvivesADeadBattery"),
+    (RECORDER, "        case .over(let drive): finish(drive)", "        case .over: break", REC + "testADeadBatteryLosesNothing"),
+    (RECORDER, "        manager.startUpdatingLocation()\n", "", WALK + "testARealDrive"),
+    (RECORDER, "fixes.forEach(self.take)", "_ = fixes", WALK + "testARealDrive"),
+    (RECORDER, "Task { @MainActor in self?.checkParked() }", "_ = self", REC + "testTheClockEndsAParkedDrive"),
+    (RECORDER, "live.update(tracker, distance()) }\n        checkParked()\n", "live.update(tracker, distance()) }\n", REC + "testAReadingFromTheParkedCarEndsTheDrive"),
+    (RECORDER, "        live.begin(tracker, distance())\n", "", REC + "testTheLockScreenCountsAlong"),
+    (RECORDER, "let tracker { live.update(tracker, distance()) }", "tracker != nil {}", REC + "testTheLockScreenCountsAlong"),
+    (RECORDER, "        live.end()\n", "", REC + "testTheLockScreenCountsAlong"),
+    (RECORDER, "        recording.throwAway()\n", "", REC + "testStoppingWithoutSavingLeavesNothing"),
+    (RECORDER, "        if recording.isWaiting { return recover() }\n", "", REC + "testAFullPhoneLosesNothing"),
+    (RECORDER, "        finish(recording.interrupt())\n", "", REC + "testSwitchingLocationOffMidDriveSavesWhatThereIs", ALONE),
+    (RECORDER, "isRecording, isOff || !isPrecise else", "isRecording, isOff else", REC + "testSwitchingPreciseLocationOffMidDriveSavesWhatThereIs"),
+    (RECORDER, "problem = isOff ? .off : .notPrecise", "problem = .off", REC + "testSwitchingPreciseLocationOffMidDriveSavesWhatThereIs"),
+    (RECORDER, "finish(recording.end(at: now()))", "_ = recording.end(at: now())", REC + "testEndingSavesTheDrive", ALONE),
+    (RECORDER, "        if manager.authorizationStatus == .notDetermined { return isExplaining = true }\n", "", WALK + "testSayingNoToLocation"),
+    (RECORDER, "case .denied, .restricted: stopAsking(.off)", "case .denied, .restricted: break", WALK + "testSayingNoToLocation"),
+    (HOME, "{ sheet = .example } else { open($0) } }", "{ sheet = .example } else { show($0) } }", WALK + "testATapOnARoad"),
+    (HOME, "{ sheet = .example } else { open($0) } }", "{ sheet = .settings } else { open($0) } }", WALK + "testATapOnARoad"),
+    (HOME, "distance: distance) { open(drive.id) }", "distance: distance) { show(drive.id) }", WALK + "testWhenThePlanEnds"),
+    (HOME, "{ sheet = .settings }", "{ sheet = .sign }", WALK + "testSettings", ALONE),
+    (HOME, "{ sheet = .sign }", "{ sheet = .posters }", WALK + "testTheRoadSign"),
+    (HOME, "{ sheet = .posters }", "{ sheet = .sign }", WALK + "testRoadPosters"),
+    (HOME, "{ deleting = drive.id }", "{}", WALK + "testFromTheEleventhDriveToEveryDrive"),
+    (HOME, "{ model.delete(id) }", "{}", WALK + "testFromTheEleventhDriveToEveryDrive"),
+    (HOME, "        model.close(card)\n", "", WALK + "testFromTheEleventhDriveToEveryDrive"),
+    (HOME, "isGray: false, distance: distance) { sheet = .example }", "isGray: false, distance: distance) {}", WALK + "testLookingAroundWithoutDriving"),
+    (HOME, "{ model.recorder.start() }", "{}", WALK + "testADriveSurvivesADeadBattery", ALONE),
+    (HOME, "            model.priceIsDue = false\n            sheet = .paywall\n", "", WALK + "testSavedByItself"),
+    (HOME, "        opened = id\n", "", WALK + "testThePriceShowsOnceAfterLookingAtADrive", ALONE),
+    (HOME, "case .lockScreen: sheet = .lockScreen", "case .lockScreen: break", WALK + "testARealDrive"),
+    (HOME, "distance.number(drive.meters)", "distance.number(drive.seconds)", WALK + "testTenDrivesAndSharing"),
+    (TILL, "await self?.settle(news)", "_ = news", BUY + "testAParentSaysYes"),
     (TILL, "        await putAway(month)\n", "", BUY + "testAnOldMonthIsNotTakenForANewOne"),
 ]
 # Lines that need no entry: the example before the first drive, the looks of a gray road, and names without a choice in them.
@@ -142,6 +184,34 @@ def write(path, words):
     with open(path, "w", encoding="utf-8") as file: file.write(words)
 
 
+def broken_together(entries):
+    """Several lines of the same file broken at once. All of them are looked up in the file as it was."""
+    good = broken(entries[0])[0]
+    places = sorted((good.index(entry[1]), entry) for entry in entries)
+    if any(place + len(entry[1]) > after for (place, entry), (after, _) in zip(places, places[1:])): sys.exit(f"{entries[0][0]}: lines that overlap in {[entry[1] for _, entry in places]}")
+    bad = good
+    for place, entry in reversed(places): bad = bad[:place] + entry[2] + bad[place + len(entry[1]):]
+    return good, bad
+
+
+def batches(which):
+    """A build takes minutes, so several lines are broken at once, each for another test. Read the reasons: one line can make another line's test fail."""
+    left = list(enumerate(APP, 1))
+    if which: left = [one for one in left if (one[0] >= int(which) if which.isdigit() else str(one[0]) in which.split(","))]
+    while left:
+        batch = []
+        for number, entry in left:
+            if entry[3] in [other[3] for _, other in batch] or any(other[:2] == entry[:2] for _, other in batch): continue
+            if batch and ALONE in entry + batch[0][1]: continue
+            batch.append((number, entry))
+        left = [one for one in left if one not in batch]
+        yield batch, left
+
+
+def by_file(batch):
+    return {path: broken_together([entry for _, entry in batch if entry[0] == path]) for path in {entry[0] for _, entry in batch}}
+
+
 def run(command, log=None):
     done = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace").stdout
     if log: write(log, done)
@@ -150,6 +220,7 @@ def run(command, log=None):
 
 def check():
     for entry in CORE + APP: broken(entry)
+    for batch, _ in batches(""): by_file(batch) # they can be broken together
     known, missing = [line for entry in APP for line in entry[1].strip("\n").split("\n")], []
     for folder, _, names in os.walk("Roadquilt"):
         for name in names:
@@ -194,26 +265,15 @@ def app(which):
     if not which:
         whole = test(sorted({entry[3] for entry in APP}), "out/broken/00-whole.log")
         print("Nothing broken:", len(re.findall(r"Test Case .* passed", whole)), "passed, failed:", failures(whole), flush=True)
-    # A build takes minutes, so several lines are broken at once, each for another test. Read the reasons: one line can make another line's test fail.
-    left = list(enumerate(APP, 1))
-    if which: left = [one for one in left if (one[0] >= int(which) if which.isdigit() else str(one[0]) in which.split(","))]
-    while left:
-        if time.time() - began > 58 * 60: print(f"NO TIME LEFT, go on with broken-{','.join(str(number) for number, _ in left)}", flush=True); missed += 1; break
-        batch, start = [], time.time()
-        for number, entry in left:
-            if entry[3] in [other[3] for _, other in batch] or any(other[:2] == entry[:2] for _, other in batch): continue
-            batch.append((number, entry))
-        left = [one for one in left if one not in batch]
-        good, name = {}, f"out/broken/{batch[0][0]:02}"
-        for _, entry in batch:
-            before, bad = broken(entry)
-            good.setdefault(entry[0], before)
-            write(entry[0], bad)
+    for batch, left in batches(which):
+        if time.time() - began > 58 * 60: print(f"NO TIME LEFT, go on with broken-{','.join(str(number) for number, _ in sorted(batch + left))},", flush=True); missed += 1; break
+        start, name, files = time.time(), f"out/broken/{batch[0][0]:02}", by_file(batch)
+        for path, (_, bad) in files.items(): write(path, bad)
         try:
             built = run(["xcodebuild", "build-for-testing", *xcode, "CODE_SIGNING_ALLOWED=NO"], name + "-build.log")
             log = test([entry[3] for _, entry in batch], name + ".log") if "TEST BUILD SUCCEEDED" in built else ""
         finally:
-            for path, words in good.items(): write(path, words)
+            for path, (good, _) in files.items(): write(path, good)
         print(f"{len(batch)} lines at once in {time.time() - start:.0f} s", "" if log else "DOES NOT BUILD", flush=True)
         for number, entry in batch:
             why = failures(log).get(entry[3].split("/")[-1])

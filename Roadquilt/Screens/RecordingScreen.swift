@@ -25,8 +25,8 @@ struct RecordingScreen: View {
                                 Text(distance.word).font(.road(28))
                             }
                             .lineLimit(1).minimumScaleFactor(0.5)
-                            TimelineView(.everyMinute) { moment in
-                                Text(tracker.timeWords(at: moment.date)).font(.road(24, .bold))
+                            TimelineView(.everyMinute) { _ in
+                                Text(tracker.timeWords(at: tracker.lastTime)).font(.road(24, .bold))
                             }
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)

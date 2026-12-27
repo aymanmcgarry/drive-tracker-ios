@@ -10,11 +10,12 @@ final class WalkthroughTests: XCTestCase {
 
     override func setUpWithError() throws {
         continueAfterFailure = false
+        app = XCUIApplication()
+        app.terminate() // an app still open from the test before this one can hold on to what that one bought
         store = try SKTestSession(configurationFileNamed: "Roadquilt")
         store.resetToDefaultState()
         store.clearTransactions()
         store.disableDialogs = true
-        app = XCUIApplication()
     }
 
     override func tearDownWithError() throws {
@@ -24,6 +25,15 @@ final class WalkthroughTests: XCTestCase {
     private func open(_ arguments: String...) {
         app.launchArguments = arguments
         app.launch()
+    }
+
+    /// Apple's pretend store can hand the plan of the test before this one to the first launch, although it was cleared.
+    private func openWithoutAPlan() {
+        open("-demo", "21")
+        if text("11 older drives").waitForExistence(timeout: 20) { return }
+        store.clearTransactions()
+        open("-demo", "21")
+        XCTAssertTrue(text("11 older drives").waitForExistence(timeout: 20))
     }
 
     private func keep(_ name: String, after wait: TimeInterval = 1.5) {
@@ -119,6 +129,47 @@ final class WalkthroughTests: XCTestCase {
         keep("13-lock-screen-button")
     }
 
+    /// The person's own app, without any demo: the button starts a drive, the battery dies, and the drive is still there.
+    func testADriveSurvivesADeadBattery() throws {
+        if #available(iOS 26, *) {} else { throw XCTSkip("Only the iOS 26 simulator moves from here") }
+        app.resetAuthorizationStatus(for: .location)
+        move(0...0)
+        open()
+        tap("Start a drive")
+        tap("Continue")
+        XCTAssertTrue(phone.buttons["Allow While Using App"].waitForExistence(timeout: 10))
+        phone.buttons["Allow While Using App"].tap()
+        XCTAssertTrue(app.buttons["End drive"].waitForExistence(timeout: 10))
+        move(1...20)
+        XCTAssertTrue(text("Lock your phone").exists)
+        app.terminate() // no goodbye, like a dead battery
+        open()
+        XCTAssertTrue(app.buttons["End drive"].waitForExistence(timeout: 20), "the drive is gone")
+        move(21...40)
+        keep("22-after-a-dead-battery")
+        tap("End drive")
+        tap("End and save")
+        XCTAssertTrue(app.buttons["Share this drive"].waitForExistence(timeout: 10))
+        // 40 of the 60 steps is about 1.2 miles, and each half alone 0.6.
+        let miles = app.staticTexts.allElementsBoundByIndex.compactMap { $0.label.hasPrefix("Miles") ? Double($0.label.split(separator: " ").last!.trimmingCharacters(in: .letters)) : nil }.first
+        XCTAssertGreaterThan(miles ?? 0, 0.9)
+        open()
+        XCTAssertTrue(text("1 drive").waitForExistence(timeout: 20), "saved for good")
+        // From the map it starts again, and nothing is kept of a drive that hardly moved.
+        tap("Start a drive")
+        XCTAssertTrue(app.buttons["End drive"].waitForExistence(timeout: 10))
+        tap("End drive")
+        tap("Stop without saving")
+        XCTAssertTrue(text("1 drive").waitForExistence(timeout: 10))
+        open()
+        XCTAssertTrue(text("1 drive").waitForExistence(timeout: 20))
+        XCTAssertFalse(app.buttons["End drive"].exists)
+        app.buttons.matching(NSPredicate(format: "label CONTAINS ' mi'")).firstMatch.tap()
+        tap("Delete")
+        app.alerts.buttons["Delete"].tap()
+        XCTAssertTrue(app.buttons["Start a drive"].waitForExistence(timeout: 10))
+    }
+
     func testSayingNoToLocation() {
         app.resetAuthorizationStatus(for: .location)
         open("-freshStart")
@@ -190,6 +241,7 @@ final class WalkthroughTests: XCTestCase {
         open("-demo", "10")
         XCTAssertTrue(text("10 drives").waitForExistence(timeout: 20))
         keep("12-your-map", after: 5)
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS 'Mount Tamalpais' AND label CONTAINS '10.7 mi'")).firstMatch.exists)
         text("Mount Tamalpais").tap()
         XCTAssertTrue(app.buttons["Delete"].waitForExistence(timeout: 5))
         keep("14-old-drive", after: 4)
@@ -222,8 +274,7 @@ final class WalkthroughTests: XCTestCase {
         XCTAssertTrue(text("10 drives").waitForExistence(timeout: 5))
         waitForGray({ $0 < 25 }, "the deleted road is off the map too")
         XCTAssertFalse(app.buttons["Subscribe for $4.99 a month"].exists, "deleting is free")
-        open("-demo", "21")
-        XCTAssertTrue(text("11 older drives").waitForExistence(timeout: 20))
+        openWithoutAPlan()
         keep("15b-more-gray", after: 4)
         app.descendants(matching: .any)["card"].firstMatch.tap()
         XCTAssertTrue(app.buttons["Subscribe for $4.99 a month"].waitForExistence(timeout: 15))
@@ -234,6 +285,8 @@ final class WalkthroughTests: XCTestCase {
         tap("Subscribe for $4.99 a month")
         XCTAssertTrue(text("All 21 drives are open").waitForExistence(timeout: 20))
         keep("17-every-road-green", after: 4)
+        app.descendants(matching: .any)["card"].firstMatch.tap()
+        XCTAssertTrue(text("All 21 drives are open").waitForNonExistence(timeout: 5), "a tap puts the card away")
         tap("Settings")
         XCTAssertTrue(text("Renews ").waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["Manage plan"].exists)
@@ -299,6 +352,65 @@ final class WalkthroughTests: XCTestCase {
         return Double(gray) / Double(width * height) * 10_000
     }
 
+    /// Puts a finger on a road of the map: where the most of its color is close together, and none of the other color is near.
+    private func tapRoad(_ color: (Int, Int, Int), notNear other: (Int, Int, Int)) {
+        let shot = XCUIScreen.main.screenshot().image, picture = shot.cgImage!, scale = CGFloat(picture.width) / shot.size.width, step = 4
+        let width = picture.width / step, height = picture.height / step
+        var pixels = [UInt8](repeating: 0, count: width * height * 4)
+        let canvas = CGContext(data: &pixels, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
+        canvas.interpolationQuality = .none
+        canvas.draw(picture, in: CGRect(x: 0, y: 0, width: width, height: height))
+        // Between the signs on top of the map and the list under it.
+        let spots = { (color: (Int, Int, Int)) -> [(x: Int, y: Int)] in
+            (height * 30 / 100 ..< height * 55 / 100).flatMap { y in (20 ..< width - 20).compactMap { x in
+                let at = (y * width + x) * 4
+                return abs(Int(pixels[at]) - color.0) < 10 && abs(Int(pixels[at + 1]) - color.1) < 10 && abs(Int(pixels[at + 2]) - color.2) < 10 ? (x, y) : nil
+            } }
+        }
+        let good = spots(color), bad = spots(other)
+        func near(_ spot: (x: Int, y: Int), _ all: [(x: Int, y: Int)], _ away: Int) -> Int { all.count { abs($0.x - spot.x) <= away && abs($0.y - spot.y) <= away } }
+        guard let best = good.filter({ near($0, bad, 18) == 0 }).max(by: { near($0, good, 4) < near($1, good, 4) }) else { return XCTFail("no road of this color on the map: \(good.count), \(bad.count)") }
+        app.coordinate(withNormalizedOffset: .zero).withOffset(.init(dx: CGFloat(best.x * step) / scale, dy: CGFloat(best.y * step) / scale)).tap()
+    }
+
+    /// A road on the map is a door just like its row in the list.
+    func testATapOnARoad() {
+        let green = (11, 122, 70), gray = (133, 139, 137)
+        openWithoutAPlan()
+        waitForGray({ $0 > 60 }, "gray roads")
+        Thread.sleep(forTimeInterval: 2)
+        tapRoad(gray, notNear: green)
+        XCTAssertTrue(app.buttons["Subscribe for $4.99 a month"].waitForExistence(timeout: 15), "a gray road is closed")
+        XCTAssertFalse(app.buttons["Rename"].exists)
+        tap("Not now")
+        Thread.sleep(forTimeInterval: 2)
+        tapRoad(green, notNear: gray)
+        XCTAssertTrue(app.buttons["Rename"].waitForExistence(timeout: 10), "a green road opens its drive")
+        keep("23-opened-from-the-map")
+        open("-freshStart")
+        tap("Look around first")
+        XCTAssertTrue(text("This is an example").waitForExistence(timeout: 10))
+        Thread.sleep(forTimeInterval: 4)
+        tapRoad(green, notNear: gray)
+        XCTAssertTrue(text("Average").waitForExistence(timeout: 10), "the example opens too")
+    }
+
+    /// A parent says yes while the child still looks at the price. The app has to hear it by itself.
+    func testAParentApprovesWhileTheAppIsOpen() throws {
+        store.askToBuyEnabled = true
+        open("-demo", "21")
+        app.descendants(matching: .any)["card"].firstMatch.tap()
+        tap("Subscribe for $4.99 a month")
+        XCTAssertTrue(text("waiting for approval").waitForExistence(timeout: 20))
+        keep("17f-waiting-for-a-parent", after: 0)
+        app.alerts.buttons["OK"].tap()
+        XCTAssertTrue(app.buttons["Subscribe for $4.99 a month"].exists, "nothing is open yet")
+        let request = try XCTUnwrap(store.allTransactions().first { $0.pendingAskToBuyConfirmation })
+        try store.approveAskToBuyTransaction(identifier: request.identifier)
+        XCTAssertTrue(text("All 21 drives are open").waitForExistence(timeout: 30), "the app never heard the yes")
+        waitForGray({ $0 < 25 }, "every road is green")
+    }
+
     private func waitForGray(_ isRight: (Double) -> Bool, _ message: String) {
         let limit = Date.now + 15
         while !isRight(grayOnTheMap()), Date.now < limit { Thread.sleep(forTimeInterval: 1) }
@@ -308,8 +420,7 @@ final class WalkthroughTests: XCTestCase {
 
     /// The roads turn green with the plan and gray without it, every time. Apple's map sometimes kept the old lines.
     func testTheMapFollowsThePlan() throws {
-        open("-demo", "21")
-        XCTAssertTrue(text("11 older drives").waitForExistence(timeout: 20))
+        openWithoutAPlan()
         waitForGray({ $0 > 60 }, "gray before the plan")
         for round in 1...4 {
             app.descendants(matching: .any)["card"].firstMatch.tap()
@@ -330,8 +441,7 @@ final class WalkthroughTests: XCTestCase {
 
     /// The two Restore buttons say what they found, and a gray drive looks locked.
     func testRestoring() {
-        open("-demo", "21")
-        XCTAssertTrue(text("11 older drives").waitForExistence(timeout: 20))
+        openWithoutAPlan()
         XCTAssertTrue(text("284 miles").exists, "gray drives count too")
         XCTAssertTrue(text("21 drives").exists)
         app.descendants(matching: .any)["card"].firstMatch.tap()
@@ -362,6 +472,20 @@ final class WalkthroughTests: XCTestCase {
         for _ in 0..<4 where !delete.isHittable { app.swipeUp() }
         delete.tap()
         XCTAssertTrue(text("This doesn’t cancel your plan.").waitForExistence(timeout: 5))
+    }
+
+    /// The last paid day passes while the app stays open the whole time. The month is thirty seconds long here.
+    func testThePlanEndsWhileTheAppIsOpen() throws {
+        store.timeRate = .oneRenewalEveryThirtySeconds
+        open("-demo", "21")
+        app.descendants(matching: .any)["card"].firstMatch.tap()
+        tap("Subscribe for $4.99 a month")
+        XCTAssertTrue(text("All 21 drives are open").waitForExistence(timeout: 20))
+        for sale in store.allTransactions() { try store.disableAutoRenewForTransaction(identifier: sale.identifier) }
+        app.descendants(matching: .any)["card"].firstMatch.tap()
+        XCTAssertTrue(text("Your plan ended").waitForExistence(timeout: 150), "older drives stayed open after the last paid day")
+        waitForGray({ $0 > 60 }, "gray again")
+        keep("17e-ended-while-open")
     }
 
     /// The card is refused when the month is over. The way out is Apple's own page, never a second purchase.

@@ -10,6 +10,16 @@ enum PlanState: Equatable {
     case paymentFailed(stillOpen: Bool)
     case ended
 
+    /// When the plan can next change without any news from Apple. A new month can arrive a little late, so a plan that renews gets a minute.
+    func nextLook(extraDaysEnd: Date?) -> Date? {
+        switch self {
+        case .renews(let end): end + 60
+        case .open(let end): end + 1
+        case .paymentFailed(stillOpen: true): extraDaysEnd.map { $0 + 1 }
+        case .paymentFailed(stillOpen: false), .ended, .none: nil
+        }
+    }
+
     /// Older drives are open and posters can be shared.
     var isPaid: Bool {
         switch self {

@@ -1,0 +1,218 @@
+Changes that every_line.py makes and no test has to notice, each looked at by hand. The file, the line, and what it becomes.
+
+# Two measured lengths or times that are equal to the last digit. That never happens on a road, and either way is fine.
+Core/Drive.swift
+let sorted = drives.sorted { $0.start > $1.start }
+let sorted = drives.sorted { $0.start >= $1.start }
+Core/Drive.swift
+let far = path.max(by: { start.meters(to: $0) < start.meters(to: $1) }) else { return nil }
+let far = path.max(by: { start.meters(to: $0) <= start.meters(to: $1) }) else { return nil }
+Core/Drive.swift
+return gap < 1600 && ends.start.meters(to: ends.far) > gap * 2
+return gap < 1600 && ends.start.meters(to: ends.far) >= gap * 2
+Core/Drive.swift
+return gap < 1600 && ends.start.meters(to: ends.far) > gap * 2
+return gap <= 1600 && ends.start.meters(to: ends.far) > gap * 2
+Core/DriveTracker.swift
+guard seconds > 0, step >= max(8, fix.accuracy * 0.6), step / seconds < 90 else { return nil }
+guard seconds > 0, step > max(8, fix.accuracy * 0.6), step / seconds < 90 else { return nil }
+Core/DriveTracker.swift
+guard seconds > 0, step >= max(8, fix.accuracy * 0.6), step / seconds < 90 else { return nil }
+guard seconds >= 0, step >= max(8, fix.accuracy * 0.6), step / seconds < 90 else { return nil }
+Core/DriveTracker.swift
+guard seconds > 0, step >= max(8, fix.accuracy * 0.6), step / seconds < 90 else { return nil }
+guard seconds > 0, step >= max(8, fix.accuracy * 0.6), step / seconds <= 90 else { return nil }
+Core/DriveTracker.swift
+if let rest = restSpot, rest.meters(to: point.spot) <= Self.parkedRadius { return }
+if let rest = restSpot, rest.meters(to: point.spot) < Self.parkedRadius { return }
+Core/DriveTracker.swift
+var isTooShort: Bool { meters < Self.shortestDrive }
+var isTooShort: Bool { meters <= Self.shortestDrive }
+Core/Geo.swift
+guard path.count > 2 else { return path }
+guard path.count >= 2 else { return path }
+Core/Geo.swift
+guard last - first > 1 else { continue }
+guard last - first >= 1 else { continue }
+Core/Geo.swift
+if away > far { (far, farthest) = (away, index) }
+if away >= far { (far, farthest) = (away, index) }
+Core/Geo.swift
+if far > tolerance {
+if far >= tolerance {
+Core/Geo.swift
+guard length(path) > meters * 2.5 else { return nil }
+guard length(path) >= meters * 2.5 else { return nil }
+Core/Geo.swift
+if step > left {
+if step >= left {
+Core/Geo.swift
+if home.meters(to: edge) >= meters / 2 { return [edge] + path[index...] }
+if home.meters(to: edge) > meters / 2 { return [edge] + path[index...] }
+Core/Geo.swift
+return shared.count > 1 ? shared.reversed() : nil
+return shared.count >= 1 ? shared.reversed() : nil
+Core/Geo.swift
+guard v >= 0, shift < 60 else { return nil }
+guard v >= 0, shift <= 60 else { return nil }
+Core/RoadMonth.swift
+static func < (a: Month, b: Month) -> Bool { a.id < b.id }
+static func < (a: Month, b: Month) -> Bool { a.id <= b.id }
+Core/RoadMonth.swift
+.map { RoadMonth(month: $0, drives: $1.sorted { $0.start < $1.start }) }
+.map { RoadMonth(month: $0, drives: $1.sorted { $0.start <= $1.start }) }
+Core/RoadMonth.swift
+.sorted { $0.month > $1.month }
+.sorted { $0.month >= $1.month }
+Core/RoadMonth.swift
+if group.box.gap(to: joined.box) < apart {
+if group.box.gap(to: joined.box) <= apart {
+Core/RoadMonth.swift
+groups.sort { $0.paths.reduce(0) { $0 + Path.length($1) } > $1.paths.reduce(0) { $0 + Path.length($1) } }
+groups.sort { $0.paths.reduce(0) { $0 + Path.length($1) } >= $1.paths.reduce(0) { $0 + Path.length($1) } }
+Core/RoadMonth.swift
+if let last = out.last, index < line.count - 1, hypot(spot.x - last.x, spot.y - last.y) < 0.6 { continue }
+if let last = out.last, index < line.count - 1, hypot(spot.x - last.x, spot.y - last.y) <= 0.6 { continue }
+Core/RoadSign.swift
+for place in drives.compactMap(SignPlace.init).sorted(by: { $0.meters > $1.meters }) {
+for place in drives.compactMap(SignPlace.init).sorted(by: { $0.meters >= $1.meters }) {
+Core/RoadSign.swift
+if places.contains(where: { $0.spot.meters(to: place.spot) < sameSpot }) { continue }
+if places.contains(where: { $0.spot.meters(to: place.spot) <= sameSpot }) { continue }
+Core/RoadSign.swift
+guard let start = path.first, let far = path.indices.max(by: { start.meters(to: path[$0]) < start.meters(to: path[$1]) }), far > 0 else { return nil }
+guard let start = path.first, let far = path.indices.max(by: { start.meters(to: path[$0]) <= start.meters(to: path[$1]) }), far > 0 else { return nil }
+Core/Words.swift
+return value.formatted(.number.precision(.fractionLength(value >= 99.95 ? 0 : 1)).locale(locale))
+return value.formatted(.number.precision(.fractionLength(value > 99.95 ? 0 : 1)).locale(locale))
+
+# Another meter, degree or place in a place where nobody could see it.
+Core/Drive.swift
+return gap < 1600 && ends.start.meters(to: ends.far) > gap * 2
+return gap < 1601 && ends.start.meters(to: ends.far) > gap * 2
+Core/DriveFiles.swift
+let share = 200
+let share = 201
+Core/DriveWords.swift
+func timeWords(at now: Date) -> String { Clock.words(max(0, now.timeIntervalSince(started))) }
+func timeWords(at now: Date) -> String { Clock.words(max(1, now.timeIntervalSince(started))) }
+Core/Geo.swift
+return 2 * radius * asin(min(1, sqrt(a)))
+return 2 * radius * asin(min(2, sqrt(a)))
+Core/Geo.swift
+let origin = path[0], metersPerDegree = 111_320.0, squeeze = cos(origin.latitude * .pi / 180)
+let origin = path[1], metersPerDegree = 111_320.0, squeeze = cos(origin.latitude * .pi / 180)
+Core/Geo.swift
+let origin = path[0], metersPerDegree = 111_320.0, squeeze = cos(origin.latitude * .pi / 180)
+let origin = path[0], metersPerDegree = 111_320.0, squeeze = cos(origin.latitude * .pi / 181)
+Core/Geo.swift
+let along = span == 0 ? 0 : max(0, min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / span))
+let along = span == 1 ? 0 : max(0, min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / span))
+Core/Geo.swift
+let along = span == 0 ? 0 : max(0, min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / span))
+let along = span == 0 ? 1 : max(0, min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / span))
+Core/Geo.swift
+let edge = path[index - 1].toward(path[index], max(0, left) / step)
+let edge = path[index - 1].toward(path[index], max(1, left) / step)
+Core/Geo.swift
+guard v >= 0, shift < 60 else { return nil }
+guard v >= 0, shift < 61 else { return nil }
+Core/RoadMonth.swift
+var id: Int { year * 12 + month }
+var id: Int { year * 13 + month }
+Core/RoadMonth.swift
+var first: Date { Month.calendar().date(from: DateComponents(year: year, month: month, day: 1, hour: 12))! }
+var first: Date { Month.calendar().date(from: DateComponents(year: year, month: month, day: 1, hour: 13))! }
+Core/RoadMonth.swift
+var width: Double { max(right - left, 0) }
+var width: Double { max(right - left, 1) }
+Core/RoadMonth.swift
+var height: Double { max(bottom - top, 0) }
+var height: Double { max(bottom - top, 1) }
+Core/RoadMonth.swift
+hypot(max(0, max(left, other.left) - min(right, other.right)), max(0, max(top, other.top) - min(bottom, other.bottom)))
+hypot(max(1, max(left, other.left) - min(right, other.right)), max(0, max(top, other.top) - min(bottom, other.bottom)))
+Core/RoadMonth.swift
+hypot(max(0, max(left, other.left) - min(right, other.right)), max(0, max(top, other.top) - min(bottom, other.bottom)))
+hypot(max(0, max(left, other.left) - min(right, other.right)), max(1, max(top, other.top) - min(bottom, other.bottom)))
+Core/RoadMonth.swift
+let degree = 111_320.0, squeeze = max(0.05, cos(latitude * .pi / 180))
+let degree = 111_320.0, squeeze = max(0.05500000000000001, cos(latitude * .pi / 180))
+Core/RoadMonth.swift
+let degree = 111_320.0, squeeze = max(0.05, cos(latitude * .pi / 180))
+let degree = 111_320.0, squeeze = max(0.05, cos(latitude * .pi / 181))
+Core/RoadMonth.swift
+static func fit(_ paths: [[Spot]], width: Double, height: Double, apart: Double = 250_000) -> [[Point]] {
+static func fit(_ paths: [[Spot]], width: Double, height: Double, apart: Double = 250001) -> [[Point]] {
+Core/RoadMonth.swift
+var joined = (box: box(flatten(path, around: path[0].latitude)), paths: [path]), others: [(box: Box, paths: [[Spot]])] = []
+var joined = (box: box(flatten(path, around: path[1].latitude)), paths: [path]), others: [(box: Box, paths: [[Spot]])] = []
+Core/RoadMonth.swift
+groups.sort { $0.paths.reduce(0) { $0 + Path.length($1) } > $1.paths.reduce(0) { $0 + Path.length($1) } }
+groups.sort { $0.paths.reduce(1) { $0 + Path.length($1) } > $1.paths.reduce(0) { $0 + Path.length($1) } }
+Core/RoadMonth.swift
+groups.sort { $0.paths.reduce(0) { $0 + Path.length($1) } > $1.paths.reduce(0) { $0 + Path.length($1) } }
+groups.sort { $0.paths.reduce(0) { $0 + Path.length($1) } > $1.paths.reduce(1) { $0 + Path.length($1) } }
+Core/RoadMonth.swift
+let flat = paths.map { flatten($0, around: paths[0][0].latitude) }
+let flat = paths.map { flatten($0, around: paths[0][1].latitude) }
+Core/RoadMonth.swift
+let scale = min(width / max(all.width, 1), height / max(all.height, 1))
+let scale = min(width / max(all.width, 2), height / max(all.height, 1))
+Core/RoadMonth.swift
+let scale = min(width / max(all.width, 1), height / max(all.height, 1))
+let scale = min(width / max(all.width, 1), height / max(all.height, 2))
+Core/RoadSign.swift
+static func farthest(_ drives: [Drive], sameSpot: Double = 4000) -> [SignPlace] {
+static func farthest(_ drives: [Drive], sameSpot: Double = 4001) -> [SignPlace] {
+
+# The same result in another way, or work done twice.
+Core/DriveBook.swift
+func drive(_ id: UUID) -> Drive? { drives.first { $0.id == id } }
+func drive(_ id: UUID) -> Drive? { drives.last { $0.id == id } }
+Core/DriveBook.swift
+var waitingForNames: [Drive] { Array(DriveList(drives, isPaid: true).drives.filter(\.needsName).prefix(5)) }
+var waitingForNames: [Drive] { Array(DriveList(drives, isPaid: false).drives.filter(\.needsName).prefix(5)) }
+Core/DriveFiles.swift
+private var drives: URL { folder.appendingPathComponent("drives", isDirectory: true) }
+private var drives: URL { folder.appendingPathComponent("drives", isDirectory: false) }
+Core/DriveFiles.swift
+var parts = [[Drive]](repeating: [], count: (files.count + share - 1) / share)
+var parts = [[Drive]](repeating: [], count: (files.count + share + 1) / share)
+Core/DriveFiles.swift
+let finished = text.hasSuffix("\n") ? text : text.split(separator: "\n", omittingEmptySubsequences: false).dropLast().joined(separator: "\n")
+let finished = text.hasSuffix("\n") ? text : text.split(separator: "\n", omittingEmptySubsequences: true).dropLast().joined(separator: "\n")
+Core/DriveTracker.swift
+restSpot = self.points.last?.spot
+(taken out)
+Core/Geo.swift
+let flat = path.map { (x: ($0.longitude - origin.longitude) * metersPerDegree * squeeze,
+let flat = path.map { (x: ($0.longitude + origin.longitude) * metersPerDegree * squeeze,
+Core/Geo.swift
+y: ($0.latitude - origin.latitude) * metersPerDegree) }
+y: ($0.latitude + origin.latitude) * metersPerDegree) }
+Core/Geo.swift
+guard last - first > 1 else { continue }
+(taken out)
+Core/Geo.swift
+guard last - first > 1 else { continue }
+guard last + first > 1 else { continue }
+Core/Geo.swift
+for index in (first + 1)..<last {
+for index in (first + 1)...last {
+
+# Only to be seen when a phone dies in the middle of writing. No test can do that.
+Core/DriveBook.swift
+guard (try? GPX.file(list(nil).drives).write(to: file, atomically: true, encoding: .utf8)) != nil else { return nil }
+guard (try? GPX.file(list(nil).drives).write(to: file, atomically: false, encoding: .utf8)) != nil else { return nil }
+Core/DriveFiles.swift
+try text.write(to: current, atomically: true, encoding: .utf8)
+try text.write(to: current, atomically: false, encoding: .utf8)
+Core/DriveFiles.swift
+defer { try? handle.close() }
+(taken out)
+
+# Linux has no Islamic calendar set by its owner. The Arabic round on a Mac runs as a Saudi iPhone, and its posters say December.
+Core/RoadMonth.swift
+style.calendar = Month.calendar()
+(taken out)

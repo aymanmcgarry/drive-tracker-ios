@@ -83,8 +83,13 @@ class TranslatedCase: XCTestCase {
 
     /// Apple's question about location, with an English name because the simulator itself is in English.
     func answerApple(_ start: String) {
-        let answer = phone.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", start)).firstMatch
-        XCTAssertTrue(answer.waitForExistence(timeout: 10), "Apple didn't ask")
+        var answer = phone.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", start)).firstMatch
+        if !answer.waitForExistence(timeout: 10) {
+            // An iPhone set to another language asks in it. The last two answers are "While using" and "Don't allow".
+            let answers = phone.alerts.firstMatch.buttons
+            XCTAssertGreaterThan(answers.count, 2, "Apple didn't ask")
+            answer = phone.alerts.buttons[answers.element(boundBy: answers.count - (start == "Don" ? 1 : 2)).label].firstMatch
+        }
         answer.tap()
         XCTAssertTrue(answer.waitForNonExistence(timeout: 10), "Apple's question is still there")
     }
