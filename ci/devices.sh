@@ -5,7 +5,7 @@
 #   Xcode 27: iPhone 17@27.2=all  iPhone 18 Pro Max@27.2=screens  iPad (A16)@27.2=screens  iPhone Duo@27.2=screens  iPhone 17@27.2=taps
 #   Screens for the App Store pictures: iPhone 18 Pro Max@27.2=store
 #   Does a test notice every broken line (last in the list, because the app is left broken, about an hour, "broken-20" goes on from number 20, "broken-27,28," takes only those): iPhone 17@27.2=broken
-#   With the translations in the app, in runs of their own: iPhone 17@27.2=languages  iPhone 17@26.2=arabic  iPhone SE (3rd generation)@26.2=arabic  iPhone 17@27.2=arabic
+#   With the translations in the app, in runs of their own: iPhone 17@27.2=languages  iPhone 17@26.2=arabic  iPhone SE (3rd generation)@26.2=arabic  iPhone 17@27.2=arabic  iPhone 17@27.2=arabic-phone (the iPhone itself is in Arabic, for Apple's questions and the lock screen)
 failed=0; began=$SECONDS
 IFS=';' read -ra list <<< "$DEVICES"
 for entry in "${list[@]}"; do
@@ -18,6 +18,7 @@ for entry in "${list[@]}"; do
     drive) tests="RoadquiltTests/RecorderTests RoadquiltUITests/WalkthroughTests" ;;
     languages) tests="RoadquiltUITests/LanguageTests" ;;
     arabic) tests="RoadquiltUITests/ArabicTests RoadquiltTests/PosterTests"; spoken=(-testLanguage ar -testRegion SA) ;; # the posters are drawn in Arabic too
+    arabic-phone) tests="RoadquiltUITests/ArabicTests/testARealDrive RoadquiltUITests/ArabicTests/testSayingNoToLocation RoadquiltTests/PosterTests"; spoken=(-testLanguage ar -testRegion SA) ;; # Apple's own screens in Arabic too
     store) tests="RoadquiltUITests/StorePictures" ;;
     taps) tests="RoadquiltUITests/RandomTapTests" ;;
     *) tests=${set_name//+/ } ;; # tests by name with + between them, to repeat what failed
@@ -43,6 +44,11 @@ print(next((r['identifier'] for r in reversed(json.load(sys.stdin)['runtimes']) 
     number=${set_name#broken}; number=${number#-}
     ID=$id python3 ci/broken_lines.py app "$number" | tee "$folder/test.log"; [ "${PIPESTATUS[0]}" = 0 ] || failed=1
     continue
+  fi
+  if [ "$set_name" = arabic-phone ]; then
+    xcrun simctl bootstatus "$id" -b > /dev/null
+    xcrun simctl spawn "$id" defaults write -g AppleLanguages -array ar; xcrun simctl spawn "$id" defaults write -g AppleLocale ar_SA
+    xcrun simctl shutdown "$id"; xcrun simctl bootstatus "$id" -b > /dev/null
   fi
   only=(); for test in $tests; do only+=("-only-testing:$test"); done
   # The first launch on a new simulator can't reach the pretend store. This one doesn't count.
