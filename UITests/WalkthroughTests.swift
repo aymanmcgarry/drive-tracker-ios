@@ -10,11 +10,12 @@ final class WalkthroughTests: XCTestCase {
 
     override func setUpWithError() throws {
         continueAfterFailure = false
+        app = XCUIApplication()
+        app.terminate() // an app still open from the test before this one can hold on to what that one bought
         store = try SKTestSession(configurationFileNamed: "Roadquilt")
         store.resetToDefaultState()
         store.clearTransactions()
         store.disableDialogs = true
-        app = XCUIApplication()
     }
 
     override func tearDownWithError() throws {
@@ -24,6 +25,15 @@ final class WalkthroughTests: XCTestCase {
     private func open(_ arguments: String...) {
         app.launchArguments = arguments
         app.launch()
+    }
+
+    /// Apple's pretend store can hand the plan of the test before this one to the first launch, although it was cleared.
+    private func openWithoutAPlan() {
+        open("-demo", "21")
+        if text("11 older drives").waitForExistence(timeout: 20) { return }
+        store.clearTransactions()
+        open("-demo", "21")
+        XCTAssertTrue(text("11 older drives").waitForExistence(timeout: 20))
     }
 
     private func keep(_ name: String, after wait: TimeInterval = 1.5) {
@@ -264,8 +274,7 @@ final class WalkthroughTests: XCTestCase {
         XCTAssertTrue(text("10 drives").waitForExistence(timeout: 5))
         waitForGray({ $0 < 25 }, "the deleted road is off the map too")
         XCTAssertFalse(app.buttons["Subscribe for $4.99 a month"].exists, "deleting is free")
-        open("-demo", "21")
-        XCTAssertTrue(text("11 older drives").waitForExistence(timeout: 20))
+        openWithoutAPlan()
         keep("15b-more-gray", after: 4)
         app.descendants(matching: .any)["card"].firstMatch.tap()
         XCTAssertTrue(app.buttons["Subscribe for $4.99 a month"].waitForExistence(timeout: 15))
@@ -367,8 +376,7 @@ final class WalkthroughTests: XCTestCase {
     /// A road on the map is a door just like its row in the list.
     func testATapOnARoad() {
         let green = (11, 122, 70), gray = (133, 139, 137)
-        open("-demo", "21")
-        XCTAssertTrue(text("11 older drives").waitForExistence(timeout: 20))
+        openWithoutAPlan()
         waitForGray({ $0 > 60 }, "gray roads")
         Thread.sleep(forTimeInterval: 2)
         tapRoad(gray, notNear: green)
@@ -412,8 +420,7 @@ final class WalkthroughTests: XCTestCase {
 
     /// The roads turn green with the plan and gray without it, every time. Apple's map sometimes kept the old lines.
     func testTheMapFollowsThePlan() throws {
-        open("-demo", "21")
-        XCTAssertTrue(text("11 older drives").waitForExistence(timeout: 20))
+        openWithoutAPlan()
         waitForGray({ $0 > 60 }, "gray before the plan")
         for round in 1...4 {
             app.descendants(matching: .any)["card"].firstMatch.tap()
@@ -434,8 +441,7 @@ final class WalkthroughTests: XCTestCase {
 
     /// The two Restore buttons say what they found, and a gray drive looks locked.
     func testRestoring() {
-        open("-demo", "21")
-        XCTAssertTrue(text("11 older drives").waitForExistence(timeout: 20))
+        openWithoutAPlan()
         XCTAssertTrue(text("284 miles").exists, "gray drives count too")
         XCTAssertTrue(text("21 drives").exists)
         app.descendants(matching: .any)["card"].firstMatch.tap()
