@@ -96,7 +96,7 @@ struct PostersScreen: View {
                     .accessibilityAddTraits(isPicked ? .isSelected : [])
                 }
             }
-            .padding(.horizontal, 18).topRowFirst()
+            .padding(.horizontal, 18).topRowFirst(isSideways: true)
         }
         .scrollIndicators(.hidden)
     }
@@ -109,7 +109,7 @@ struct PostersScreen: View {
                         .accessibilityLabel(item.name).accessibilityAddTraits(item == shown ? .isSelected : [])
                 }
             }
-            .buttonStyle(.plain).padding(.horizontal, 10).topRowFirst()
+            .buttonStyle(.plain).padding(.horizontal, 10).topRowFirst(isSideways: true)
         }
         .scrollIndicators(.hidden)
     }

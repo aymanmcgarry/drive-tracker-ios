@@ -61,7 +61,9 @@ final class PosterTests: XCTestCase {
         ]
         for (name, drives, hides) in months {
             let month = try content(drives, hidesEnds: hides, distance: .kilometers)
-            if name == "too-short" { XCTAssertTrue(month.roads.isEmpty, "never draws the way home") }
+            XCTAssertEqual(month.count, drives.count == 1 ? "1 drive" : "90 drives", "also what is too short to draw")
+            XCTAssertEqual([month.name, month.year], ["May", "2027"])
+            if name == "too-short" { XCTAssertTrue(month.roads.isEmpty, "never draws the way home"); XCTAssertEqual(month.total, "0.4 km") }
             for style in styles {
                 let kept = XCTAttachment(image: PosterPainter.image(style, month, scale: 1))
                 kept.name = "poster-\(name)-\(style.id)"

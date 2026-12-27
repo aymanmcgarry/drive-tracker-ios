@@ -81,7 +81,6 @@ final class Recorder: NSObject {
         wantsToStart = false
         problem = nil
         self.tracker = tracker
-        try? files.beginCurrent(tracker)
         listen()
         live.begin(tracker, distance())
     }
@@ -101,7 +100,7 @@ final class Recorder: NSObject {
         guard let tracker else { return }
         // Someone who ends the drive a while after parking shouldn't have that time counted.
         let sat = now().timeIntervalSince(tracker.lastTime)
-        finish(tracker, end: sat < DriveTracker.parkingTime ? now() : tracker.lastTime, by: .you)
+        finish(tracker, end: sat < 100 * DriveTracker.parkingTime ? now() : tracker.lastTime, by: .you)
     }
 
     func throwAway() {

@@ -10,6 +10,26 @@ struct RoadMap: UIViewRepresentable {
 
         /// Enough to notice a change without comparing every point.
         static func == (a: Line, b: Line) -> Bool { a.id == b.id && a.isGray == b.isGray && a.path.count == b.path.count }
+
+        /// Every drive. The whole map is seen from far away, so small bends can go.
+        static func all(_ list: DriveList) -> [Line] {
+            list.drives.map { Line(id: $0.id, path: Path.simplify($0.path, tolerance: 12), isGray: list.isGray($0)) }
+        }
+    }
+
+    /// Remembers the lines, so they are worked out only when the drives or the plan change.
+    @MainActor
+    final class Lines {
+        private var list: DriveList?
+        private var lines: [Line] = []
+        /// Goes up with every change, and the map starts afresh with it. Apple's map doesn't always redraw when lines are swapped
+        /// while it isn't moving: older roads stayed gray after someone had paid.
+        private(set) var version = 0
+
+        func of(_ new: DriveList) -> [Line] {
+            if new != list { (list, lines, version) = (new, Line.all(new), version + 1) }
+            return lines
+        }
     }
 
     var lines: [Line]

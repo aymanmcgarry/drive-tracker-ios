@@ -17,6 +17,10 @@ final class WalkthroughTests: XCTestCase {
         app = XCUIApplication()
     }
 
+    override func tearDownWithError() throws {
+        if testRun?.failureCount ?? 0 > 0 { keep("failed", after: 0) }
+    }
+
     private func open(_ arguments: String...) {
         app.launchArguments = arguments
         app.launch()
@@ -216,6 +220,7 @@ final class WalkthroughTests: XCTestCase {
         keep("15a-delete-a-gray-drive")
         app.alerts.buttons["Delete"].tap()
         XCTAssertTrue(text("10 drives").waitForExistence(timeout: 5))
+        waitForGray({ $0 < 25 }, "the deleted road is off the map too")
         XCTAssertFalse(app.buttons["Subscribe for $4.99 a month"].exists, "deleting is free")
         open("-demo", "21")
         XCTAssertTrue(text("11 older drives").waitForExistence(timeout: 20))
@@ -283,6 +288,112 @@ final class WalkthroughTests: XCTestCase {
     }
 
     /// The person's own roads as a poster. Looking is free, sharing is part of the plan.
+    /// How much of the map has the gray of closed roads, in ten thousandths. The highways on Apple's map come to about 5, eleven gray drives to 140.
+    private func grayOnTheMap() -> Double {
+        let shot = XCUIScreen.main.screenshot().image.cgImage!, width = shot.width, height = shot.height * 6 / 10
+        var pixels = [UInt8](repeating: 0, count: width * height * 4)
+        let canvas = CGContext(data: &pixels, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
+        canvas.draw(shot, in: CGRect(x: 0, y: height - shot.height, width: width, height: shot.height))
+        func isNear(_ index: Int, _ value: Int) -> Bool { abs(Int(pixels[index]) - value) < 8 }
+        let gray = stride(from: 0, to: pixels.count, by: 4).count(where: { isNear($0, 133) && isNear($0 + 1, 139) && isNear($0 + 2, 137) })
+        return Double(gray) / Double(width * height) * 10_000
+    }
+
+    private func waitForGray(_ isRight: (Double) -> Bool, _ message: String) {
+        let limit = Date.now + 15
+        while !isRight(grayOnTheMap()), Date.now < limit { Thread.sleep(forTimeInterval: 1) }
+        let gray = grayOnTheMap()
+        XCTAssertTrue(isRight(gray), "\(message): \(gray)")
+    }
+
+    /// The roads turn green with the plan and gray without it, every time. Apple's map sometimes kept the old lines.
+    func testTheMapFollowsThePlan() throws {
+        open("-demo", "21")
+        XCTAssertTrue(text("11 older drives").waitForExistence(timeout: 20))
+        waitForGray({ $0 > 60 }, "gray before the plan")
+        for round in 1...4 {
+            app.descendants(matching: .any)["card"].firstMatch.tap()
+            tap("Subscribe for $4.99 a month")
+            XCTAssertTrue(text("All 21 drives are open").waitForExistence(timeout: 20))
+            waitForGray({ $0 < 25 }, "green in round \(round)")
+            keep("17e-green-\(round)", after: 0)
+            app.descendants(matching: .any)["card"].firstMatch.tap()
+            XCUIDevice.shared.press(.home)
+            for sale in store.allTransactions() { try? store.disableAutoRenewForTransaction(identifier: sale.identifier) }
+            try store.expireSubscription(productIdentifier: "roadquilt.allroads.month")
+            Thread.sleep(forTimeInterval: 3)
+            app.activate()
+            XCTAssertTrue(text("Your plan ended").waitForExistence(timeout: 20))
+            waitForGray({ $0 > 60 }, "gray again in round \(round)")
+        }
+    }
+
+    /// The two Restore buttons say what they found, and a gray drive looks locked.
+    func testRestoring() {
+        open("-demo", "21")
+        XCTAssertTrue(text("11 older drives").waitForExistence(timeout: 20))
+        XCTAssertTrue(text("284 miles").exists, "gray drives count too")
+        XCTAssertTrue(text("21 drives").exists)
+        app.descendants(matching: .any)["card"].firstMatch.tap()
+        XCTAssertTrue(text("Your 11 older ones stay saved.").waitForExistence(timeout: 10))
+        tap("Restore")
+        XCTAssertTrue(app.alerts.staticTexts["No running plan was found for this Apple Account."].waitForExistence(timeout: 20))
+        keep("16a-nothing-to-restore")
+        app.alerts.buttons["OK"].tap()
+        tap("Not now")
+        let rows = app.buttons.matching(NSPredicate(format: "label CONTAINS ' mi'")), locked = rows.matching(NSPredicate(format: "value == 'Saved. Opens with your older drives'"))
+        XCTAssertEqual(rows.firstMatch.value as? String ?? "", "", "the newest drive is open")
+        for _ in 0..<8 where !(locked.firstMatch.exists && locked.firstMatch.isHittable) { app.scrollViews.firstMatch.swipeUp() }
+        XCTAssertTrue(locked.firstMatch.exists)
+        keep("16b-gray-rows")
+        tap("Settings")
+        tap("Restore purchase")
+        XCTAssertTrue(app.alerts.staticTexts["No running plan was found for this Apple Account."].waitForExistence(timeout: 20))
+        app.alerts.buttons["OK"].tap()
+        // The line about the plan leads to the price, because there is nothing to manage.
+        text("Free opens your latest 10 drives").tap()
+        tap("Subscribe for $4.99 a month")
+        XCTAssertTrue(text("Renews ").waitForExistence(timeout: 20))
+        tap("Restore purchase")
+        XCTAssertTrue(app.alerts.staticTexts["Your plan is running. Your older drives are open."].waitForExistence(timeout: 20))
+        keep("18c-restored")
+        app.alerts.buttons["OK"].tap()
+        let delete = app.buttons["Delete everything"].firstMatch
+        for _ in 0..<4 where !delete.isHittable { app.swipeUp() }
+        delete.tap()
+        XCTAssertTrue(text("This doesn’t cancel your plan.").waitForExistence(timeout: 5))
+    }
+
+    /// The card is refused when the month is over. The way out is Apple's own page, never a second purchase.
+    func testARefusedCard() throws {
+        open("-demo", "21")
+        app.descendants(matching: .any)["card"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Subscribe for $4.99 a month"].waitForExistence(timeout: 20))
+        store.billingGracePeriodIsEnabled = false
+        store.shouldEnterBillingRetryOnRenewal = true
+        tap("Subscribe for $4.99 a month")
+        XCTAssertTrue(text("All 21 drives are open").waitForExistence(timeout: 20))
+        app.descendants(matching: .any)["card"].firstMatch.tap()
+        let refused = text("so older drives are gray. Tap to fix it.")
+        XCUIDevice.shared.press(.home)
+        try store.forceRenewalOfSubscription(productIdentifier: "roadquilt.allroads.month")
+        Thread.sleep(forTimeInterval: 3)
+        app.activate()
+        XCTAssertTrue(refused.waitForExistence(timeout: 20))
+        waitForGray({ $0 > 60 }, "gray until it is fixed")
+        keep("17c-card-refused")
+        tap("Settings")
+        XCTAssertTrue(text("Your payment didn’t go through. Tap to fix it.").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Manage plan"].exists)
+        tap("Close")
+        let gray = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Point Reyes' AND label CONTAINS ' mi'")).firstMatch
+        for _ in 0..<8 where !(gray.exists && gray.isHittable) { app.scrollViews.firstMatch.swipeUp() }
+        gray.tap()
+        keep("17d-manage-at-apple", after: 15)
+        XCTAssertFalse(app.buttons["Subscribe for $4.99 a month"].exists, "they have a plan already")
+        XCTAssertFalse(app.buttons["Rename"].exists, "and the drive stays closed")
+    }
+
     func testRoadPosters() {
         open("-demo", "21")
         tap("Road posters")

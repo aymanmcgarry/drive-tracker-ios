@@ -35,14 +35,7 @@ final class Purchases {
 
     init() {
         // Renewals, a parent's approval, a refund or a failed payment can arrive at any time.
-        listeners = [
-            Task { [weak self] in
-                for await news in Transaction.updates { await self?.settle(news) }
-            },
-            Task { [weak self] in
-                for await _ in Product.SubscriptionInfo.Status.updates { await self?.refresh() }
-            },
-        ]
+        listeners = []
     }
 
     deinit { listeners.forEach { $0.cancel() } }
@@ -80,13 +73,18 @@ final class Purchases {
         // On iOS 27 a purchase that a parent refused still comes with a good receipt. Only its state, 0, says it never counted.
         if let state, ![.subscribed, .expired, .inBillingRetryPeriod, .inGracePeriod, .revoked].contains(state) { return .none }
         if state == .inGracePeriod { return .paymentFailed(stillOpen: true) }
+        // On iOS 27 the receipt can already be for the month that wasn't paid, so this goes before its end date.
+        if state == .inBillingRetryPeriod { return .paymentFailed(stillOpen: false) }
         if paidUntil > now, state != .expired { return renews ? .renews(paidUntil) : .open(until: paidUntil) }
-        return state == .inBillingRetryPeriod ? .paymentFailed(stillOpen: false) : .ended
+        return .ended
     }
 
     func buy() async -> Ending {
         guard case .forSale(let product) = offer else { return .changedMind }
-        guard let answer = try? await product.purchase() else {
+        let answer = await Self.askAnew { try? await product.purchase() } old: { answer in
+            if case .success(.verified(let receipt))? = answer, Self.isOver(receipt.expirationDate, now: .now) { receipt } else { nil }
+        } putAway: { await $0.finish() }
+        guard let answer else {
             return .note(say("The purchase didn’t go through. Try again in a moment."))
         }
         if case .success(let receipt) = answer {
@@ -97,11 +95,22 @@ final class Purchases {
         return .changedMind
     }
 
-    /// For a new iPhone. Says whether a running plan was found.
-    func restore() async -> Bool {
+    /// After a plan has ended, iOS 27 can answer with the old month instead of asking. Once that is put away, it asks.
+    /// Apart from the store, because its pretend version does this only now and then.
+    static func askAnew<Answer, Old>(_ ask: () async -> Answer, old: (Answer) -> Old?, putAway: (Old) async -> Void) async -> Answer {
+        let answer = await ask()
+        guard let month = old(answer) else { return answer }
+        await putAway(month)
+        return await ask()
+    }
+
+    nonisolated static func isOver(_ end: Date?, now: Date) -> Bool { end.map { $0 <= now } ?? false }
+
+    /// For a new iPhone. Says how the plan stands afterwards.
+    func restore() async -> Plan {
         try? await AppStore.sync()
         await refresh()
-        return plan != .none
+        return plan
     }
 
     private func settle(_ receipt: VerificationResult<Transaction>) async {

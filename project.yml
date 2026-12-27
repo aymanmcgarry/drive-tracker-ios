@@ -46,7 +46,7 @@ targets:
     type: app-extension
     platform: iOS
     # Apple wants a reason from every part that can read saved settings, and the widgets never do.
-    sources: [{ path: Core, excludes: [Preferences.swift] }, Widgets, Roadquilt/Shared, Roadquilt/Resources/Fonts]
+    sources: [{ path: Core, excludes: [Preferences.swift, DriveBook.swift] }, Widgets, Roadquilt/Shared, Roadquilt/Resources/Fonts]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.roadquilt.drives.widgets

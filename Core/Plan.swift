@@ -39,6 +39,11 @@ enum PlanState: Equatable {
     }
 }
 
+extension PlanState {
+    /// The answer to "Restore purchase".
+    var restoreNote: String { isPaid ? say("Your plan is running. Your older drives are open.") : say("No running plan was found for this Apple Account.") }
+}
+
 /// The yellow card above the list of drives. At most one, the most useful one.
 enum MapCard: Equatable {
     case planRuns(drives: Int)

@@ -4,6 +4,7 @@ import SwiftUI
 struct RootView: View {
     @Environment(Model.self) private var model
     @Environment(\.scenePhase) private var phase
+    @State private var hasClockOnTop = true
 
     var body: some View {
         Group {
@@ -21,6 +22,8 @@ struct RootView: View {
                 HomeScreen()
             }
         }
+        .onGeometryChange(for: Bool.self) { $0.safeAreaInsets.top > 0 } action: { hasClockOnTop = $0 }
+        .environment(\.hasClockOnTop, hasClockOnTop)
         .task { await model.purchases.load() }
         .onChange(of: model.purchases.plan, initial: true) { model.notePlan() }
         .onChange(of: StartRequest.shared.isWaiting, initial: true) { _, isWaiting in
