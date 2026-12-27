@@ -6,6 +6,7 @@
   broken_lines.py app [N]     breaks the app's own lines from number N on, or only 27,28 and so on. On a Mac after a build (ID is the simulator)
 
 Each entry: file, the line's own words, what they are broken into, and the test that has to fail.
+ALONE: without this line the tests of other lines fail too, so nothing else is broken at the same time.
 """
 import os, re, subprocess, sys, time
 
@@ -70,6 +71,7 @@ CORE = [
     ("Core/Drive.swift", "drives.reduce(0) { $0 + $1.meters }", "open.reduce(0) { $0 + $1.meters }"),
 ]
 MODEL, TILL, HOME = "Roadquilt/App/Model.swift", "Roadquilt/Store/Purchases.swift", "Roadquilt/Screens/HomeScreen.swift"
+ALONE = "alone"
 RECORDER = "Roadquilt/Recording/Recorder.swift"
 SETTINGS, PAY, POSTERS = "Roadquilt/Screens/SettingsScreen.swift", "Roadquilt/Screens/PayScreen.swift", "Roadquilt/Screens/PostersScreen.swift"
 BUY, REC, WALK = "RoadquiltTests/PurchaseTests/", "RoadquiltTests/RecorderTests/", "RoadquiltUITests/WalkthroughTests/"
@@ -124,7 +126,7 @@ APP = [
     (HOME, "if model.isPriceMoment(after: id) { sheet = .paywall }", "", WALK + "testThePriceShowsOnceAfterLookingAtADrive"),
     ("Roadquilt/Screens/RootView.swift", "{ model.notePlan() }", "{}", WALK + "testWhenThePlanEnds"),
     ("Roadquilt/Screens/SignScreen.swift", "SignPlace.farthest(model.drives)", "SignPlace.farthest(model.list.open)", WALK + "testTheRoadSign"),
-    (RECORDER, "        recording.begin(at: now())\n", "", WALK + "testADriveSurvivesADeadBattery"),
+    (RECORDER, "        recording.begin(at: now())\n", "", WALK + "testADriveSurvivesADeadBattery", ALONE),
     (RECORDER, "        case .goesOn: listen()", "        case .goesOn: break", WALK + "testADriveSurvivesADeadBattery"),
     (RECORDER, "        case .over(let drive): finish(drive)", "        case .over: break", REC + "testADeadBatteryLosesNothing"),
     (RECORDER, "        manager.startUpdatingLocation()\n", "", WALK + "testARealDrive"),
@@ -136,25 +138,25 @@ APP = [
     (RECORDER, "        live.end()\n", "", REC + "testTheLockScreenCountsAlong"),
     (RECORDER, "        recording.throwAway()\n", "", REC + "testStoppingWithoutSavingLeavesNothing"),
     (RECORDER, "        if recording.isWaiting { return recover() }\n", "", REC + "testAFullPhoneLosesNothing"),
-    (RECORDER, "        finish(recording.interrupt())\n", "", REC + "testSwitchingLocationOffMidDriveSavesWhatThereIs"),
+    (RECORDER, "        finish(recording.interrupt())\n", "", REC + "testSwitchingLocationOffMidDriveSavesWhatThereIs", ALONE),
     (RECORDER, "isRecording, isOff || !isPrecise else", "isRecording, isOff else", REC + "testSwitchingPreciseLocationOffMidDriveSavesWhatThereIs"),
     (RECORDER, "problem = isOff ? .off : .notPrecise", "problem = .off", REC + "testSwitchingPreciseLocationOffMidDriveSavesWhatThereIs"),
-    (RECORDER, "finish(recording.end(at: now()))", "_ = recording.end(at: now())", REC + "testEndingSavesTheDrive"),
+    (RECORDER, "finish(recording.end(at: now()))", "_ = recording.end(at: now())", REC + "testEndingSavesTheDrive", ALONE),
     (RECORDER, "        if manager.authorizationStatus == .notDetermined { return isExplaining = true }\n", "", WALK + "testSayingNoToLocation"),
     (RECORDER, "case .denied, .restricted: stopAsking(.off)", "case .denied, .restricted: break", WALK + "testSayingNoToLocation"),
     (HOME, "{ sheet = .example } else { open($0) } }", "{ sheet = .example } else { show($0) } }", WALK + "testATapOnARoad"),
     (HOME, "{ sheet = .example } else { open($0) } }", "{ sheet = .settings } else { open($0) } }", WALK + "testATapOnARoad"),
     (HOME, "distance: distance) { open(drive.id) }", "distance: distance) { show(drive.id) }", WALK + "testWhenThePlanEnds"),
-    (HOME, "{ sheet = .settings }", "{ sheet = .sign }", WALK + "testSettings"),
+    (HOME, "{ sheet = .settings }", "{ sheet = .sign }", WALK + "testSettings", ALONE),
     (HOME, "{ sheet = .sign }", "{ sheet = .posters }", WALK + "testTheRoadSign"),
     (HOME, "{ sheet = .posters }", "{ sheet = .sign }", WALK + "testRoadPosters"),
     (HOME, "{ deleting = drive.id }", "{}", WALK + "testFromTheEleventhDriveToEveryDrive"),
     (HOME, "{ model.delete(id) }", "{}", WALK + "testFromTheEleventhDriveToEveryDrive"),
     (HOME, "        model.close(card)\n", "", WALK + "testFromTheEleventhDriveToEveryDrive"),
     (HOME, "isGray: false, distance: distance) { sheet = .example }", "isGray: false, distance: distance) {}", WALK + "testLookingAroundWithoutDriving"),
-    (HOME, "{ model.recorder.start() }", "{}", WALK + "testADriveSurvivesADeadBattery"),
+    (HOME, "{ model.recorder.start() }", "{}", WALK + "testADriveSurvivesADeadBattery", ALONE),
     (HOME, "            model.priceIsDue = false\n            sheet = .paywall\n", "", WALK + "testSavedByItself"),
-    (HOME, "        opened = id\n", "", WALK + "testThePriceShowsOnceAfterLookingAtADrive"),
+    (HOME, "        opened = id\n", "", WALK + "testThePriceShowsOnceAfterLookingAtADrive", ALONE),
     (HOME, "case .lockScreen: sheet = .lockScreen", "case .lockScreen: break", WALK + "testARealDrive"),
     (HOME, "distance.number(drive.meters)", "distance.number(drive.seconds)", WALK + "testTenDrivesAndSharing"),
     (TILL, "await self?.settle(news)", "_ = news", WALK + "testAParentApprovesWhileTheAppIsOpen"),
@@ -242,6 +244,7 @@ def app(which):
         batch, start = [], time.time()
         for number, entry in left:
             if entry[3] in [other[3] for _, other in batch] or any(other[:2] == entry[:2] for _, other in batch): continue
+            if batch and ALONE in entry + batch[0][1]: continue
             batch.append((number, entry))
         left = [one for one in left if one not in batch]
         good, name = {}, f"out/broken/{batch[0][0]:02}"

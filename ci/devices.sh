@@ -24,7 +24,7 @@ for entry in "${list[@]}"; do
     *) tests=${set_name//+/ } ;; # tests by name with + between them, to repeat what failed
   esac
   tests=${ONLY:-$tests}
-  folder="out/$(echo "$name-$version-$set_name" | tr -c 'A-Za-z0-9.\n' '-' | tr -s '-')"; mkdir -p "$folder"
+  folder="out/$(echo "$name-$version-$set_name" | tr -c 'A-Za-z0-9.\n' '-' | tr -s '-' | cut -c1-100)"; mkdir -p "$folder" # a name over 255 letters can't be a folder
   id=$(xcrun simctl list devices available -j | python3 -c "
 import json, sys
 name, version = sys.argv[1:]
