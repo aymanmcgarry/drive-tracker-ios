@@ -40,8 +40,21 @@ struct RootView: View {
                 await model.nameDrives()
             }
         }
-        .alert("Something went wrong", isPresented: .init(get: { model.trouble != nil }, set: { if !$0 { model.trouble = nil } })) {
-            Button("OK") {}
-        } message: { Text(model.trouble ?? "") }
+        .task(id: model.trouble) { if let trouble = model.trouble { await tell(trouble) } }
+    }
+
+    /// An alert that belongs to this view stays away while a page lies on top, and that is where drives are renamed and deleted. So the page in front shows it.
+    private func tell(_ trouble: String) async {
+        let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
+        while !Task.isCancelled {
+            var front = scene?.keyWindow?.rootViewController
+            while let next = front?.presentedViewController { front = next }
+            if let front, !(front is UIAlertController), !front.isBeingDismissed, !front.isBeingPresented {
+                let alert = UIAlertController(title: say("Something went wrong"), message: trouble, preferredStyle: .alert)
+                alert.addAction(.init(title: say("OK"), style: .default) { _ in model.trouble = nil })
+                return front.present(alert, animated: true)
+            }
+            try? await Task.sleep(for: .milliseconds(200))
+        }
     }
 }

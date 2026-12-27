@@ -472,4 +472,36 @@ final class ScreenTests: Walk {
         open("-demo", "3", "-again")
         XCTAssertTrue(app.buttons["Look around first"].waitForExistence(timeout: 20), "gone for good")
     }
+
+    /// When something can't be saved or deleted, the app says so on every page where that can happen, and the drive is still there.
+    func testWhatCantBeDoneIsSaid() {
+        func isTold(_ words: String) {
+            XCTAssertTrue(app.alerts["Something went wrong"].waitForExistence(timeout: 10), words)
+            see(words)
+            app.alerts.buttons["OK"].tap()
+            XCTAssertTrue(app.alerts.firstMatch.waitForNonExistence(timeout: 5), "told once")
+        }
+        open("-demo", "3", "-stuck")
+        openDrive("Mount Tamalpais")
+        tap("Rename")
+        let field = app.textFields["Drive name"]
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        Thread.sleep(forTimeInterval: 2)
+        field.typeText("Over the mountain\n")
+        isTold("There is no room left on this iPhone to save the drive.")
+        see("Mount Tamalpais")
+        tap("Delete")
+        app.alerts.buttons["Delete"].tap()
+        isTold("This drive couldn’t be deleted.")
+        XCTAssertFalse(app.buttons["Subscribe for $4.99 a month"].waitForExistence(timeout: 4), "no price right after bad news")
+        see("3 drives")
+        tap("Settings")
+        let delete = app.buttons["Delete everything"].firstMatch
+        XCTAssertTrue(delete.waitForExistence(timeout: 10))
+        for _ in 0..<4 where !delete.isHittable { app.swipeUp() }
+        delete.tap()
+        app.alerts.buttons["Delete everything"].tap()
+        isTold("Some drives couldn’t be deleted.")
+        see("3 drives")
+    }
 }

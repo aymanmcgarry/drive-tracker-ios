@@ -6,7 +6,8 @@ import Foundation
 ///
 /// `-demo 21` opens the app with 21 drives. `-freshStart` opens it empty. `-parked` shows a drive the app saved by itself,
 /// and `-cutOff` one that was still going when the phone turned off. `-underWay` is in the middle of a drive that has stood still for a while,
-/// `-short` adds a drive that is too short to hide its ends, and `-again` opens what the launch before this one left. `-inKilometers` is for the Australian and Canadian store pictures.
+/// `-short` adds a drive that is too short to hide its ends, and `-again` opens what the launch before this one left. With `-stuck` nothing can be saved or deleted, like on a full iPhone.
+/// `-inKilometers` is for the Australian and Canadian store pictures.
 enum Demo {
     private struct Sample {
         var name: String, day: Int, minutes: Double, line: String
@@ -19,13 +20,16 @@ enum Demo {
         let store = UserDefaults(suiteName: "demo")!
         let folder = URL.temporaryDirectory.appending(path: "demo")
         if arguments.contains("-again"), let files = try? DriveFiles(folder: folder) { return Model(files: files, preferences: Preferences(store)) }
+        let drives = folder.appending(path: "drives").path
+        try? FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: drives)
         store.removePersistentDomain(forName: "demo")
         try? FileManager.default.removeItem(at: folder)
         let files = try! DriveFiles(folder: folder)
-        if let index = arguments.firstIndex(of: "-demo"), let count = Int(arguments[index + 1]) { drives(count).forEach { try? files.save($0) } }
+        if let index = arguments.firstIndex(of: "-demo"), let count = Int(arguments[index + 1]) { Self.drives(count).forEach { try? files.save($0) } }
         if arguments.contains("-short") { try? files.save(short) }
         if arguments.contains("-underWay") { try? files.beginCurrent(underWay()) }
         if arguments.contains("-cutOff") { try? files.beginCurrent(unfinished()) }
+        if arguments.contains("-stuck") { try? FileManager.default.setAttributes([.posixPermissions: 0o500], ofItemAtPath: drives) }
         let preferences = Preferences(store)
         preferences.distance = arguments.contains("-inKilometers") ? .kilometers : .miles
         let model = Model(files: files, preferences: preferences)
