@@ -85,7 +85,7 @@ private struct TopRowFirst: UIViewRepresentable {
 }
 
 extension EnvironmentValues {
-    /// False on an iPhone Duo's cover screen. RootView finds out, because a window doesn't know it yet when its first page is made.
+    /// False on an iPhone Duo's cover screen. RootView finds out, and hears it when that changes.
     @Entry var hasClockOnTop = true
 }
 
