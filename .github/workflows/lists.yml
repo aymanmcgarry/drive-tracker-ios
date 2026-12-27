@@ -1,0 +1,11 @@
+# After every push, on Linux: every text has its translations, and every line that shows, keeps or decides something has a test that must notice when it breaks.
+name: Lists
+on: push
+permissions: { contents: read }
+jobs:
+  lists:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 ci/texts.py check && python3 ci/broken_lines.py check

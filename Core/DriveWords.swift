@@ -14,6 +14,9 @@ extension Drive {
         return withSpeed ? rows + [(say("Average \(distance.speedWord)"), distance.speed(metersPerSecond))] : rows
     }
 
+    /// "10.7 miles, 38 minutes", under the name on the picture people send.
+    func summary(_ distance: Distance) -> String { "\(distance.number(meters)) \(distance.word), \(Clock.words(seconds))" }
+
     /// Why the app ended a drive by itself, with the time it ended.
     func savedNote(_ by: SavedBy, locale: Locale = .autoupdatingCurrent, zone: TimeZone = .current) -> String {
         let time = end.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: locale, timeZone: zone))
@@ -27,4 +30,7 @@ extension Drive {
 extension DriveTracker {
     /// How long the drive has been going, in words.
     func timeWords(at now: Date) -> String { Clock.words(max(0, now.timeIntervalSince(started))) }
+
+    /// "7.1 miles, 12 minutes", before ending it.
+    func summary(_ distance: Distance, at now: Date) -> String { "\(distance.number(meters)) \(distance.word), \(timeWords(at: now))" }
 }

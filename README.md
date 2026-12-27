@@ -11,7 +11,7 @@ Name: Roadquilt (called Roadprint until December 24, 2026, when an app with that
 - `Widgets/`: the miles on the Lock Screen and the Lock Screen button
 - `project.yml`: the Xcode project is made from this with `xcodegen generate`
 - Mac check: Actions, Check, Run workflow. By hand only. It goes through a list of iPhones and an iPad (`ci/devices.sh`), and makes sure the customer version holds no test data (`ci/customer-version.sh`). Results land on `check-results-26` and `check-results-27`
-- Test launches: `-freshStart`, `-demo 21`, `-parked`, `-cutOff` (debug builds only)
+- Test launches: `-freshStart`, `-demo 21`, `-parked`, `-cutOff`, `-underWay`, `-short`, `-again` (debug builds only)
 - The road sign: `Core/RoadSign.swift` and `Screens/SignScreen.swift`, the farthest places the person drove to. None of the drive trackers we compared on December 24, 2026 states this on its store page
 - Before the first drive an example drive, sign and poster can be opened with "Look around first" (`Look/ExampleDrive.swift`). It is part of the app for everyone, not test code
 - Starting and ending with the car: `Shared/StartDriveIntent.swift` and `App/DriveShortcuts.swift`, set up by the person in Apple's Shortcuts app

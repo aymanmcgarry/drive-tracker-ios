@@ -13,8 +13,8 @@ for entry in "${list[@]}"; do
   device=${entry%%=*}; name=${device%@*}; version=${device#*@}
   spoken=()
   case $set_name in
-    all) tests="RoadquiltTests RoadquiltUITests/WalkthroughTests RoadquiltUITests/CheckupTests" ;;
-    screens) tests="RoadquiltUITests/WalkthroughTests RoadquiltUITests/CheckupTests" ;;
+    all) tests="RoadquiltTests RoadquiltUITests/WalkthroughTests RoadquiltUITests/ScreenTests RoadquiltUITests/CheckupTests" ;;
+    screens) tests="RoadquiltUITests/WalkthroughTests RoadquiltUITests/ScreenTests RoadquiltUITests/CheckupTests" ;;
     drive) tests="RoadquiltTests/RecorderTests RoadquiltUITests/WalkthroughTests" ;;
     languages) tests="RoadquiltUITests/LanguageTests" ;;
     arabic) tests="RoadquiltUITests/ArabicTests RoadquiltTests/PosterTests"; spoken=(-testLanguage ar -testRegion SA) ;; # the posters are drawn in Arabic too

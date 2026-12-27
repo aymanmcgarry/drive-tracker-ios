@@ -60,7 +60,7 @@ struct ShareScreen: View {
     private var preview: some View {
         if let picture {
             Image(uiImage: picture).resizable().scaledToFit().clipShape(.rect(cornerRadius: 20)).shadow(color: .black.opacity(0.22), radius: 12, y: 6)
-                .accessibilityLabel("Picture of \(drive.name)")
+                .accessibilityLabel("Picture of \(drive.name)").accessibilityValue(drive.summary(model.preferences.distance))
         } else {
             RoundedRectangle(cornerRadius: 20).fill(Color.paper).aspectRatio(0.8, contentMode: .fit)
                 .overlay {
@@ -147,7 +147,7 @@ struct SharePicture: View {
                 HStack {
                     VStack(alignment: .leading, spacing: 1) {
                         Text(drive.name).font(.custom("Overpass-ExtraBold", fixedSize: 23)).lineLimit(1).minimumScaleFactor(0.6)
-                        Text("\(distance.number(drive.meters)) \(distance.word), \(Clock.words(drive.seconds))").font(.custom("Overpass-Bold", fixedSize: 15.5))
+                        Text(drive.summary(distance)).font(.custom("Overpass-Bold", fixedSize: 15.5))
                     }
                     Spacer(minLength: 10)
                     Logo(size: 40)

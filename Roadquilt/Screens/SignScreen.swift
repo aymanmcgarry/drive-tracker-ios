@@ -63,13 +63,14 @@ struct DistanceSign: View {
             Sign(color: .signGreen, radius: 20, line: 4) {
                 VStack(spacing: 14) {
                     ForEach(rows) { row in
+                        let number = distance.onSign(row.meters)
                         HStack(alignment: .firstTextBaseline, spacing: 18) {
                             Text(row.name).lineLimit(1).minimumScaleFactor(0.5)
                             Spacer(minLength: 0)
-                            Text(distance.onSign(row.meters)).monospacedDigit().layoutPriority(1)
+                            Text(number).monospacedDigit().layoutPriority(1)
                         }
                         .accessibilityElement(children: .ignore)
-                        .accessibilityLabel("\(row.name), \(distance.onSign(row.meters)) \(distance.word)")
+                        .accessibilityLabel("\(row.name), \(number) \(distance.word)")
                     }
                 }
                 .font(.road(34)).padding(.horizontal, 14).padding(.vertical, 18)

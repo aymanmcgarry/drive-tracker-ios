@@ -1,3 +1,4 @@
+import SwiftUI
 import XCTest
 @testable import Roadquilt
 
@@ -81,5 +82,28 @@ final class PosterTests: XCTestCase {
         let month = try content(Demo.drives(21)), start = Date.now
         for style in styles { _ = PosterPainter.image(style, month) }
         XCTAssertLessThan(Date.now.timeIntervalSince(start), 4)
+    }
+
+    /// The two pictures people send have words that no walk can read, so here each thing on them has to change the picture.
+    func testEverythingOnTheSentPicturesIsReal() throws {
+        func draw(_ view: some View) throws -> Data { try XCTUnwrap(ImageRenderer(content: view).uiImage?.pngData()) }
+        let day = Date(timeIntervalSince1970: 1_797_500_000), spot = Spot(latitude: 37.8, longitude: -122.45)
+        func drive(_ name: String = "Bay Bridge", meters: Double = 14_000, seconds: Double = 960) -> Drive {
+            Drive(name: name, start: day, end: day + seconds, meters: meters, path: [spot], color: 0)
+        }
+        func card(_ drive: Drive, _ distance: Distance = .miles, _ color: Color = .signGreen, map: UIImage = UIImage()) throws -> Data {
+            try draw(SharePicture(map: map, drive: drive, distance: distance, color: color))
+        }
+        let map = UIGraphicsImageRenderer(size: SharePicture.map).image { $0.fill(CGRect(origin: .zero, size: SharePicture.map)) }
+        XCTAssertEqual(try card(drive()), try card(drive()), "the same twice")
+        let cards = try [card(drive()), card(drive("Twin Peaks")), card(drive(meters: 15_000)), card(drive(seconds: 1960)), card(drive(), .kilometers), card(drive(), .miles, .signRed), card(drive(), map: map)]
+        XCTAssertEqual(Set(cards).count, cards.count)
+
+        func sign(_ names: [String], meters: Double = 30_000, _ distance: Distance = .miles) throws -> Data {
+            try draw(SignPicture(rows: names.map { .init(id: UUID(), name: $0, meters: meters) }, distance: distance))
+        }
+        XCTAssertEqual(try sign(["Bolinas"]), try sign(["Bolinas"]))
+        let signs = try [sign([]), sign([], .kilometers), sign(["Bolinas"]), sign(["Inverness"]), sign(["Bolinas", "Inverness"]), sign(["Bolinas"], meters: 50_000), sign(["Bolinas"], .kilometers)]
+        XCTAssertEqual(Set(signs).count, signs.count)
     }
 }
