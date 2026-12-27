@@ -171,6 +171,9 @@ final class CheckupTests: XCTestCase {
 
     /// Where the clock is on top, a tap on it scrolls up. On an iPhone Duo's cover screen it is at the side.
     func testATapOnTheClockScrollsUp() throws {
+        // Coming from another app, there would be a way back to it right under the clock.
+        XCUIApplication(bundleIdentifier: "com.apple.Preferences").terminate()
+        XCUIDevice.shared.press(.home)
         open(.normal, "-demo", "21")
         waitFor("11 older drives")
         let first = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Highway 1 loop'")).firstMatch, list = app.scrollViews.firstMatch

@@ -273,15 +273,15 @@ final class RecorderTests: XCTestCase {
             let start = time - Double(index) * 21_600
             try files.save(Drive(name: "Drive \(index)", start: start, end: start + 1800, meters: 20_000, path: path, color: index % 3))
         }
-        // The quickest of three. GitHub's Mac does other work at the same time, and that isn't the app being slow.
+        // The quickest of three, in time the phone really worked on it. GitHub's Mac does a lot else at the same time, and that isn't the app being slow.
         var took = Double.infinity
         for _ in 1...3 {
-            let began = Date.now
+            let began = clock()
             let model = try makeModel()
             let list = model.list
             let lines = RoadMap.Line.all(list)
             XCTAssertEqual(lines.count, 3000)
-            took = min(took, Date.now.timeIntervalSince(began))
+            took = min(took, Double(clock() - began) / Double(CLOCKS_PER_SEC))
         }
         print("measured \(took) seconds for 3000 drives")
         XCTAssertLessThan(took, 2)

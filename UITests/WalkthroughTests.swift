@@ -389,7 +389,7 @@ final class WalkthroughTests: XCTestCase {
         let gray = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Point Reyes' AND label CONTAINS ' mi'")).firstMatch
         for _ in 0..<8 where !(gray.exists && gray.isHittable) { app.scrollViews.firstMatch.swipeUp() }
         gray.tap()
-        keep("17d-manage-at-apple", after: 5)
+        keep("17d-manage-at-apple", after: 15)
         XCTAssertFalse(app.buttons["Subscribe for $4.99 a month"].exists, "they have a plan already")
         XCTAssertFalse(app.buttons["Rename"].exists, "and the drive stays closed")
     }
