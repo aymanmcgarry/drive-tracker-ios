@@ -94,7 +94,7 @@ APP = [
     (TILL, "var isPaid: Bool { plan.isPaid }", "var isPaid: Bool { plan != .none }", BUY + "testWhenThePlanEndsItCanBeStartedAgain"),
     (TILL, "        await refresh()\n        return plan\n", "        await refresh()\n        return plan == .none ? .none : .renews(.now)\n", BUY + "testWhenThePlanEndsItCanBeStartedAgain"),
     (TILL, "        if state == .inBillingRetryPeriod { return .paymentFailed(stillOpen: false) }\n", "", BUY + "testARefusedCardClosesThePlan"),
-    (TILL, "end <= .now {", "end <= .distantPast {", BUY + "testStartingAgainAfterTheMonthRanOut"),
+    (TILL, "{ $0 <= now }", "{ $0 >= now }", BUY + "testAnOldMonthIsNotTakenForANewOne"),
     (SETTINGS, "await model.purchases.restore().restoreNote", "await model.purchases.restore() != .none ? PlanState.none.restoreNote : PlanState.none.restoreNote", WALK + "testRestoring"),
     (SETTINGS, "if hasPlan { isManaging = true } else { sheet = .paywall }", "isManaging = true", WALK + "testRestoring"),
     (SETTINGS, "Text(hasPlan ? ", "Text(!hasPlan ? ", WALK + "testRestoring"),
@@ -118,6 +118,7 @@ APP = [
     (HOME, "if model.isPriceMoment(after: id) { sheet = .paywall }", "", WALK + "testThePriceShowsOnceAfterLookingAtADrive"),
     ("Roadquilt/Screens/RootView.swift", "{ model.notePlan() }", "{}", WALK + "testWhenThePlanEnds"),
     ("Roadquilt/Screens/SignScreen.swift", "SignPlace.farthest(model.drives)", "SignPlace.farthest(model.list.open)", WALK + "testTheRoadSign"),
+    (TILL, "        await putAway(month)\n", "", BUY + "testAnOldMonthIsNotTakenForANewOne"),
 ]
 # Lines that need no entry: the example before the first drive, the looks of a gray road, and names without a choice in them.
 PLAIN = [

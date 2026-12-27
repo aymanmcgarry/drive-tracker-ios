@@ -43,6 +43,7 @@ final class PurchaseTests: XCTestCase {
         for sale in shelf.allTransactions() { try? shelf.disableAutoRenewForTransaction(identifier: sale.identifier) }
         try shelf.expireSubscription(productIdentifier: Purchases.monthly)
         try await wait { !till.isPaid }
+        XCTAssertFalse(till.isPaid)
         XCTAssertEqual(till.plan, .ended, "the pretend store says \(shelf.allTransactions().map { "\($0.purchaseDate) to \(String(describing: $0.expirationDate))" })")
     }
 
@@ -107,6 +108,23 @@ final class PurchaseTests: XCTestCase {
         let again = await till.buy()
         XCTAssertEqual(again, .opened)
         XCTAssertTrue(till.isPaid)
+    }
+
+    /// The old month is put away and asked about once more. A new one, or no answer, is taken as it is.
+    func testAnOldMonthIsNotTakenForANewOne() async {
+        for (answers, right) in [(["old", "new"], "new"), (["new", "never"], "new"), (["old", "old"], "old")] {
+            var asked = 0, putAway: [String] = []
+            let answer = await Purchases.askAnew {
+                asked += 1
+                return answers[asked - 1]
+            } old: { $0 == "old" ? $0 : nil } putAway: { putAway.append($0) }
+            XCTAssertEqual(answer, right)
+            XCTAssertEqual(asked, answers[0] == "old" ? 2 : 1)
+            XCTAssertEqual(putAway, answers[0] == "old" ? ["old"] : [])
+        }
+        XCTAssertTrue(Purchases.isOver(.now - 1, now: .now))
+        XCTAssertFalse(Purchases.isOver(.now + 60, now: .now))
+        XCTAssertFalse(Purchases.isOver(nil, now: .now))
     }
 
     /// The card is refused when the month is over, and there are no extra days.

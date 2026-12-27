@@ -88,12 +88,9 @@ final class Purchases {
 
     func buy() async -> Ending {
         guard case .forSale(let product) = offer else { return .changedMind }
-        var answer = try? await product.purchase()
-        // After a plan has ended, iOS 27 can answer with the old month instead of asking. Once that is put away, it asks.
-        if case .success(.verified(let old))? = answer, let end = old.expirationDate, end <= .now {
-            await old.finish()
-            answer = try? await product.purchase()
-        }
+        let answer = await Self.askAnew { try? await product.purchase() } old: { answer in
+            if case .success(.verified(let receipt))? = answer, Self.isOver(receipt.expirationDate, now: .now) { receipt } else { nil }
+        } putAway: { await $0.finish() }
         guard let answer else {
             return .note(say("The purchase didn’t go through. Try again in a moment."))
         }
@@ -104,6 +101,17 @@ final class Purchases {
         if case .pending = answer { return .note(say("This purchase is waiting for approval. Your plan starts as soon as it comes through.")) }
         return .changedMind
     }
+
+    /// After a plan has ended, iOS 27 can answer with the old month instead of asking. Once that is put away, it asks.
+    /// Apart from the store, because its pretend version does this only now and then.
+    static func askAnew<Answer, Old>(_ ask: () async -> Answer, old: (Answer) -> Old?, putAway: (Old) async -> Void) async -> Answer {
+        let answer = await ask()
+        guard let month = old(answer) else { return answer }
+        await putAway(month)
+        return await ask()
+    }
+
+    nonisolated static func isOver(_ end: Date?, now: Date) -> Bool { end.map { $0 <= now } ?? false }
 
     /// For a new iPhone. Says how the plan stands afterwards.
     func restore() async -> Plan {
