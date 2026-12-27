@@ -48,8 +48,13 @@ extension View {
 
 /// On an iPhone Duo's cover screen the clock is at the side, so the strip where a tap scrolls a page back up lies right over the
 /// top row of buttons. A scrolled page would then take the first tap on Close for itself. There the strip is switched off.
+/// Everywhere else a tap on the clock scrolls up, as people are used to.
 private struct TopRowFirst: UIViewRepresentable {
+    var scrollsUp: Bool
+
     final class Finder: UIView {
+        var scrollsUp = true { didSet { look() } }
+
         override func didMoveToWindow() {
             super.didMoveToWindow()
             look()
@@ -61,10 +66,9 @@ private struct TopRowFirst: UIViewRepresentable {
         }
 
         private func look() {
-            guard let window else { return }
             var above = superview
             while let view = above, !(view is UIScrollView) { above = view.superview }
-            (above as? UIScrollView)?.scrollsToTop = window.safeAreaInsets.top > 0
+            (above as? UIScrollView)?.scrollsToTop = scrollsUp
         }
     }
 
@@ -74,12 +78,30 @@ private struct TopRowFirst: UIViewRepresentable {
         return finder
     }
 
-    func updateUIView(_ finder: Finder, context: Context) { finder.setNeedsLayout() }
+    func updateUIView(_ finder: Finder, context: Context) {
+        finder.scrollsUp = scrollsUp
+        finder.setNeedsLayout()
+    }
+}
+
+extension EnvironmentValues {
+    /// False on an iPhone Duo's cover screen. RootView finds out, because a window doesn't know it yet when its first page is made.
+    @Entry var hasClockOnTop = true
+}
+
+private struct TopRow: ViewModifier {
+    @Environment(\.hasClockOnTop) private var hasClockOnTop
+    var isSideways: Bool
+
+    func body(content: Content) -> some View {
+        // iOS only scrolls up when a single scroll view on the page wants to, so rows that go sideways never do.
+        content.background(TopRowFirst(scrollsUp: hasClockOnTop && !isSideways).accessibilityHidden(true))
+    }
 }
 
 extension View {
     /// For what is inside every scroll view.
-    func topRowFirst() -> some View { background(TopRowFirst().accessibilityHidden(true)) }
+    func topRowFirst(isSideways: Bool = false) -> some View { modifier(TopRow(isSideways: isSideways)) }
 }
 
 /// The small square buttons in the corners.

@@ -169,6 +169,21 @@ final class CheckupTests: XCTestCase {
         picture("large-11-share")
     }
 
+    /// Where the clock is on top, a tap on it scrolls up. On an iPhone Duo's cover screen it is at the side.
+    func testATapOnTheClockScrollsUp() throws {
+        open(.normal, "-demo", "21")
+        waitFor("11 older drives")
+        let first = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Highway 1 loop'")).firstMatch, list = app.scrollViews.firstMatch
+        if app.frame.width / app.frame.height > 0.6 { throw XCTSkip("the clock is at the side here") }
+        for _ in 0..<3 { list.swipeUp() }
+        XCTAssertFalse(first.exists && first.isHittable)
+        app.coordinate(withNormalizedOffset: .init(dx: 0.2, dy: 0.02)).tap()
+        let limit = Date.now + 8
+        while !(first.exists && first.isHittable), Date.now < limit { Thread.sleep(forTimeInterval: 0.5) }
+        picture("tapped-the-clock")
+        XCTAssertTrue(first.exists && first.isHittable, "the list stayed where it was")
+    }
+
     /// On an iPhone Duo's cover screen a tap on the top row could scroll the page instead. One tap has to be enough everywhere.
     func testOneTapClosesAScrolledPage() {
         open(.largest, "-demo", "21")
