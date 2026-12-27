@@ -70,6 +70,7 @@ CORE = [
     ("Core/Drive.swift", "drives.reduce(0) { $0 + $1.meters }", "open.reduce(0) { $0 + $1.meters }"),
 ]
 MODEL, TILL, HOME = "Roadquilt/App/Model.swift", "Roadquilt/Store/Purchases.swift", "Roadquilt/Screens/HomeScreen.swift"
+RECORDER = "Roadquilt/Recording/Recorder.swift"
 SETTINGS, PAY, POSTERS = "Roadquilt/Screens/SettingsScreen.swift", "Roadquilt/Screens/PayScreen.swift", "Roadquilt/Screens/PostersScreen.swift"
 BUY, REC, WALK = "RoadquiltTests/PurchaseTests/", "RoadquiltTests/RecorderTests/", "RoadquiltUITests/WalkthroughTests/"
 APP = [
@@ -106,7 +107,8 @@ APP = [
     (SETTINGS, "{ model.purchases.plan.isRunning }", "{ model.purchases.plan.isPaid }", WALK + "testARefusedCard"),
     (SETTINGS, 'if hasPlan { tapRow("Manage plan")', 'if !hasPlan { tapRow("Manage plan")', WALK + "testARefusedCard"),
     (SETTINGS, "{ export = model.export() }", "{ export = nil }", WALK + "testSettings"),
-    (PAY, "if plan.isPaid { finish() }", "if !plan.isPaid { finish() }", WALK + "testRestoring"),
+    (PAY, "if model.purchases.isPaid { finish() }", "", WALK + "testAParentApprovesWhileTheAppIsOpen"),
+    (PAY, "if !plan.isPaid { message", "if plan.isPaid { message", WALK + "testRestoring"),
     (PAY, "model.list.promise", "DriveList([], isPaid: false).promise", WALK + "testRestoring"),
     (PAY, "part(model.list.olderTitle, model.list.olderNames)", "part(model.list.olderTitle, model.list.olderTitle)", WALK + "testFromTheEleventhDriveToEveryDrive"),
     (PAY, "model.didPay()", "model.closeSaved()", WALK + "testFromTheEleventhDriveToEveryDrive"),
@@ -122,6 +124,40 @@ APP = [
     (HOME, "if model.isPriceMoment(after: id) { sheet = .paywall }", "", WALK + "testThePriceShowsOnceAfterLookingAtADrive"),
     ("Roadquilt/Screens/RootView.swift", "{ model.notePlan() }", "{}", WALK + "testWhenThePlanEnds"),
     ("Roadquilt/Screens/SignScreen.swift", "SignPlace.farthest(model.drives)", "SignPlace.farthest(model.list.open)", WALK + "testTheRoadSign"),
+    (RECORDER, "        recording.begin(at: now())\n", "", WALK + "testADriveSurvivesADeadBattery"),
+    (RECORDER, "        case .goesOn: listen()", "        case .goesOn: break", WALK + "testADriveSurvivesADeadBattery"),
+    (RECORDER, "        case .over(let drive): finish(drive)", "        case .over: break", REC + "testADeadBatteryLosesNothing"),
+    (RECORDER, "        manager.startUpdatingLocation()\n", "", WALK + "testARealDrive"),
+    (RECORDER, "fixes.forEach(self.take)", "_ = fixes", WALK + "testARealDrive"),
+    (RECORDER, "Task { @MainActor in self?.checkParked() }", "_ = self", REC + "testTheClockEndsAParkedDrive"),
+    (RECORDER, "live.update(tracker, distance()) }\n        checkParked()\n", "live.update(tracker, distance()) }\n", REC + "testAReadingFromTheParkedCarEndsTheDrive"),
+    (RECORDER, "        live.begin(tracker, distance())\n", "", REC + "testTheLockScreenCountsAlong"),
+    (RECORDER, "let tracker { live.update(tracker, distance()) }", "tracker != nil {}", REC + "testTheLockScreenCountsAlong"),
+    (RECORDER, "        live.end()\n", "", REC + "testTheLockScreenCountsAlong"),
+    (RECORDER, "        recording.throwAway()\n", "", REC + "testStoppingWithoutSavingLeavesNothing"),
+    (RECORDER, "        if recording.isWaiting { return recover() }\n", "", REC + "testAFullPhoneLosesNothing"),
+    (RECORDER, "        finish(recording.interrupt())\n", "", REC + "testSwitchingLocationOffMidDriveSavesWhatThereIs"),
+    (RECORDER, "isRecording, isOff || !isPrecise else", "isRecording, isOff else", REC + "testSwitchingPreciseLocationOffMidDriveSavesWhatThereIs"),
+    (RECORDER, "problem = isOff ? .off : .notPrecise", "problem = .off", REC + "testSwitchingPreciseLocationOffMidDriveSavesWhatThereIs"),
+    (RECORDER, "finish(recording.end(at: now()))", "_ = recording.end(at: now())", REC + "testEndingSavesTheDrive"),
+    (RECORDER, "        if manager.authorizationStatus == .notDetermined { return isExplaining = true }\n", "", WALK + "testSayingNoToLocation"),
+    (RECORDER, "case .denied, .restricted: stopAsking(.off)", "case .denied, .restricted: break", WALK + "testSayingNoToLocation"),
+    (HOME, "{ sheet = .example } else { open($0) } }", "{ sheet = .example } else { show($0) } }", WALK + "testATapOnARoad"),
+    (HOME, "{ sheet = .example } else { open($0) } }", "{ sheet = .settings } else { open($0) } }", WALK + "testATapOnARoad"),
+    (HOME, "distance: distance) { open(drive.id) }", "distance: distance) { show(drive.id) }", WALK + "testWhenThePlanEnds"),
+    (HOME, "{ sheet = .settings }", "{ sheet = .sign }", WALK + "testSettings"),
+    (HOME, "{ sheet = .sign }", "{ sheet = .posters }", WALK + "testTheRoadSign"),
+    (HOME, "{ sheet = .posters }", "{ sheet = .sign }", WALK + "testRoadPosters"),
+    (HOME, "{ deleting = drive.id }", "{}", WALK + "testFromTheEleventhDriveToEveryDrive"),
+    (HOME, "{ model.delete(id) }", "{}", WALK + "testFromTheEleventhDriveToEveryDrive"),
+    (HOME, "        model.close(card)\n", "", WALK + "testFromTheEleventhDriveToEveryDrive"),
+    (HOME, "isGray: false, distance: distance) { sheet = .example }", "isGray: false, distance: distance) {}", WALK + "testLookingAroundWithoutDriving"),
+    (HOME, "{ model.recorder.start() }", "{}", WALK + "testADriveSurvivesADeadBattery"),
+    (HOME, "            model.priceIsDue = false\n            sheet = .paywall\n", "", WALK + "testSavedByItself"),
+    (HOME, "        opened = id\n", "", WALK + "testThePriceShowsOnceAfterLookingAtADrive"),
+    (HOME, "case .lockScreen: sheet = .lockScreen", "case .lockScreen: break", WALK + "testARealDrive"),
+    (HOME, "distance.number(drive.meters)", "distance.number(drive.seconds)", WALK + "testTenDrivesAndSharing"),
+    (TILL, "await self?.settle(news)", "_ = news", WALK + "testAParentApprovesWhileTheAppIsOpen"),
     (TILL, "        await putAway(month)\n", "", BUY + "testAnOldMonthIsNotTakenForANewOne"),
 ]
 # Lines that need no entry: the example before the first drive, the looks of a gray road, and names without a choice in them.

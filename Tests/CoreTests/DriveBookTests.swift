@@ -142,6 +142,20 @@ final class DriveBookTests: XCTestCase {
         XCTAssertEqual(book.preferences.knownGray, "")
     }
 
+    /// With several left, the newest gray one is the one they know.
+    func testTidyingUpWithMoreGrayDrives() throws {
+        var book = try open(with: 14)
+        book.close(try XCTUnwrap(book.card(PlanState.none, justPaid: false)), plan: PlanState.none)
+        XCTAssertEqual(book.preferences.knownGray, try id(3, book).uuidString)
+        try book.delete(id(3, book), plan: PlanState.none)
+        XCTAssertEqual(book.preferences.knownGray, try id(2, book).uuidString)
+    }
+
+    func testTheFourthDriveGetsTheFirstColorAgain() throws {
+        var book = try open(with: 3)
+        XCTAssertEqual(try book.finish(tracker(seconds: 60), end: day + 60)?.color, 0)
+    }
+
     func testDeletingEverythingStartsOver() throws {
         var book = try open(with: 3)
         book.preferences.lookedAround = true

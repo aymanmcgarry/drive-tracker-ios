@@ -61,6 +61,42 @@ final class PosterTests: XCTestCase {
         XCTAssertTrue(all.x.lowerBound >= -0.01 && all.x.upperBound <= 300.01 && all.y.lowerBound >= -0.01 && all.y.upperBound <= 300.01)
     }
 
+    /// A straight road to the east that begins at a longitude and is some degrees long, near the equator, where a degree is as long as everywhere.
+    private func road(_ longitude: Double, long: Double = 1, latitude: Double = 0) -> [Spot] {
+        [Spot(latitude: latitude, longitude: longitude), Spot(latitude: latitude, longitude: longitude + long)]
+    }
+
+    /// The longest group gets the big place on top. The others share a row under it, side by side.
+    func testWhereEveryGroupGoes() {
+        let lines = RoadDrawing.fit([road(60), road(0, long: 1.4), road(30, long: 2), road(1.5, long: 1.6)], width: 300, height: 200)
+        XCTAssertEqual(lines.count, 4)
+        let home = bounds(Array(lines[0...1])), second = bounds([lines[2]]), third = bounds([lines[3]])
+        for (found, right) in [(home.x, 0.0...300), (home.y, 64...64), (second.x, 0...144), (second.y, 170...170), (third.x, 156...300), (third.y, 170...170)] {
+            XCTAssertEqual(found.lowerBound, right.lowerBound, accuracy: 0.2)
+            XCTAssertEqual(found.upperBound, right.upperBound, accuracy: 0.2)
+        }
+        XCTAssertEqual(RoadDrawing.fit((0..<7).map { road(Double($0) * 20) }, width: 300, height: 200).count, 5, "one big and four small")
+        let alone = bounds(RoadDrawing.fit([road(-100)], width: 300, height: 200))
+        XCTAssertEqual(alone.y.lowerBound, 100, accuracy: 0.2)
+        XCTAssertEqual(alone.x.upperBound, 300, accuracy: 0.2)
+    }
+
+    /// 250 kilometers between two roads is far away, in every direction. Roads in between hold a group together.
+    func testWhatBelongsTogether() {
+        // Whatever is apart gets a place in the lower row, with its middle at 170.
+        func isOneGroup(_ paths: [[Spot]]) -> Bool { !RoadDrawing.fit(paths, width: 300, height: 200).contains { abs(bounds([$0]).y.lowerBound - 170) < 0.2 } }
+        for start in [-100.0, 20] {
+            XCTAssertTrue(isOneGroup([road(start), road(start + 3.1)]), "233 km to the east")
+            XCTAssertFalse(isOneGroup([road(start), road(start + 3.4)]), "267 km to the east")
+        }
+        XCTAssertFalse(isOneGroup([road(20, latitude: 2.4), road(20)]), "267 km to the south")
+        XCTAssertFalse(isOneGroup([road(20, latitude: 2.4), road(20, latitude: 4.8)]), "267 km to the north")
+        XCTAssertFalse(isOneGroup([road(20, latitude: -2.4), road(20, latitude: -4.8)]))
+        XCTAssertFalse(isOneGroup([road(20), road(23, latitude: 2)]), "223 km to the east and 223 to the north")
+        XCTAssertTrue(isOneGroup([road(20), road(22.5), road(17.5)]), "one on each side")
+        XCTAssertTrue(isOneGroup([road(20), road(25), road(22.5)]), "the last one joins the two")
+    }
+
     func testOddRoadsDontBreakTheDrawing() {
         let spot = Spot(latitude: 37.8, longitude: -122.4)
         XCTAssertTrue(RoadDrawing.fit([], width: 100, height: 100).isEmpty)

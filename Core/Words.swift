@@ -3,6 +3,9 @@ import Foundation
 enum Distance: String, CaseIterable {
     case miles, kilometers
 
+    /// Before the person picks one: what their country uses. The UK drives in miles.
+    static func usual(_ locale: Locale = .current) -> Distance { locale.measurementSystem == .metric ? .kilometers : .miles }
+
     var meters: Double { self == .miles ? 1609.344 : 1000 }
     var word: String { self == .miles ? say("miles") : say("km") }
     var short: String { self == .miles ? say("mi") : say("km") }

@@ -171,7 +171,7 @@ final class CheckupTests: XCTestCase {
 
     /// Where the clock is on top, a tap on it scrolls up. On an iPhone Duo's cover screen it is at the side.
     func testATapOnTheClockScrollsUp() throws {
-        // Coming from another app, there would be a way back to it right under the clock.
+        // On the right, because coming from another app there can be a way back to it on the left, right under the clock.
         XCUIApplication(bundleIdentifier: "com.apple.Preferences").terminate()
         XCUIDevice.shared.press(.home)
         open(.normal, "-demo", "21")
@@ -180,7 +180,7 @@ final class CheckupTests: XCTestCase {
         if app.frame.width / app.frame.height > 0.6 { throw XCTSkip("the clock is at the side here") }
         for _ in 0..<3 { list.swipeUp() }
         XCTAssertFalse(first.exists && first.isHittable)
-        app.coordinate(withNormalizedOffset: .init(dx: 0.2, dy: 0.02)).tap()
+        app.coordinate(withNormalizedOffset: .init(dx: 0.8, dy: 0.02)).tap()
         let limit = Date.now + 8
         while !(first.exists && first.isHittable), Date.now < limit { Thread.sleep(forTimeInterval: 0.5) }
         picture("tapped-the-clock")

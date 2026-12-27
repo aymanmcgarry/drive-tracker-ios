@@ -144,12 +144,6 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(list(21, paid: true).gray.count, 0)
     }
 
-    func testDeletingADriveOpensAnOlderOne() {
-        var eleven = list(11)
-        eleven.remove(eleven.drives[0].id)
-        XCTAssertTrue(eleven.gray.isEmpty)
-    }
-
     // MARK: The person's own road sign
 
     private func straight(_ name: String, east meters: Double, from start: Spot = Spot(latitude: 0, longitude: 0), own: Bool = false) -> Drive {

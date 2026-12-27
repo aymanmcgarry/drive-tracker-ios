@@ -1,3 +1,4 @@
+import ActivityKit
 import XCTest
 @testable import Roadquilt
 
@@ -197,6 +198,64 @@ final class RecorderTests: XCTestCase {
             asked.append(model.isRatingMoment)
         }
         XCTAssertEqual(asked, [false, false, false, false, true, false])
+    }
+
+    /// A parked phone may send nothing at all, so a clock of its own has to notice.
+    func testTheClockEndsAParkedDrive() async throws {
+        let model = try makeModel()
+        model.recorder.tick = 0.1
+        model.recorder.carryOn(DriveTracker(started: time))
+        drive(model.recorder, seconds: 300)
+        let parked = time
+        time += 21 * 60
+        let limit = Date.now + 5
+        while model.recorder.isRecording, Date.now < limit { try await Task.sleep(for: .seconds(0.1)) }
+        XCTAssertFalse(model.recorder.isRecording)
+        XCTAssertEqual(model.saved?.by, .parked)
+        XCTAssertEqual(model.drives.first?.end, parked)
+    }
+
+    /// Or it sends the same place again and again.
+    func testAReadingFromTheParkedCarEndsTheDrive() throws {
+        let model = try makeModel()
+        model.recorder.carryOn(DriveTracker(started: time))
+        drive(model.recorder, seconds: 300)
+        time += 21 * 60
+        model.recorder.take(Fix(spot: Spot(latitude: 37.8 + 6000 / 111_195, longitude: -122.45), time: time, accuracy: 5, speed: 0))
+        XCTAssertFalse(model.recorder.isRecording)
+        XCTAssertEqual(model.drives.count, 1)
+    }
+
+    func testStoppingWithoutSavingLeavesNothing() throws {
+        let model = try makeModel()
+        model.recorder.carryOn(DriveTracker(started: time))
+        drive(model.recorder, seconds: 3)
+        model.recorder.throwAway()
+        XCTAssertFalse(model.recorder.isRecording)
+        XCTAssertNil(model.files.readCurrent())
+        XCTAssertFalse(try makeModel().recorder.isRecording)
+    }
+
+    /// The card on the Lock Screen comes with the drive, counts along and goes with it.
+    func testTheLockScreenCountsAlong() async throws {
+        guard ActivityAuthorizationInfo().areActivitiesEnabled else { throw XCTSkip("Live Activities are off on this simulator") }
+        func wait(_ isRight: () -> Bool) async throws {
+            let limit = Date.now + 10
+            while !isRight(), Date.now < limit { try await Task.sleep(for: .seconds(0.2)) }
+        }
+        var cards: [Activity<DriveActivity>] { Activity<DriveActivity>.activities.filter { $0.activityState == .active } }
+        let model = try makeModel()
+        try await wait { cards.isEmpty }
+        model.recorder.carryOn(DriveTracker(started: time))
+        try await wait { !cards.isEmpty }
+        XCTAssertEqual(cards.map(\.attributes.started), [time])
+        drive(model.recorder, seconds: 300)
+        let miles = model.preferences.distance.number(try XCTUnwrap(model.recorder.tracker).meters)
+        try await wait { cards.first?.content.state.number == miles }
+        XCTAssertEqual(cards.first?.content.state.number, miles)
+        model.recorder.end()
+        try await wait { cards.isEmpty }
+        XCTAssertTrue(cards.isEmpty)
     }
 
     func testSwitchingLocationOffMidDriveSavesWhatThereIs() throws {

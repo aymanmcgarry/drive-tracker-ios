@@ -9,7 +9,7 @@ struct Drive: Codable, Identifiable, Equatable, Hashable {
     var id = UUID()
     var name: String
     /// True until the places along the way have been looked up, which needs internet.
-    var needsName = false
+    var needsName: Bool
     /// True once the person typed a name. Missing in drives saved before this was kept.
     var hasOwnName: Bool?
     var start: Date
@@ -31,8 +31,7 @@ struct Drive: Codable, Identifiable, Equatable, Hashable {
         return start.formatted(style)
     }
 
-    init(id: UUID = UUID(), name: String, needsName: Bool = false, start: Date, end: Date, meters: Double, path: [Spot], color: Int) {
-        self.id = id
+    init(name: String, needsName: Bool = false, start: Date, end: Date, meters: Double, path: [Spot], color: Int) {
         self.name = name
         self.needsName = needsName
         self.start = start
@@ -53,29 +52,22 @@ struct DriveList: Equatable {
     static let freeDrives = 10
 
     /// Newest first.
-    private(set) var drives: [Drive] { didSet { findGray() } }
-    var isPaid: Bool { didSet { findGray() } }
-    private var grayIDs: Set<UUID> = []
+    let drives: [Drive]
+    let isPaid: Bool
+    private let grayIDs: Set<UUID>
 
     init(_ drives: [Drive], isPaid: Bool) {
-        self.drives = drives.sorted { $0.start > $1.start }
+        let sorted = drives.sorted { $0.start > $1.start }
+        self.drives = sorted
         self.isPaid = isPaid
-        findGray()
+        grayIDs = isPaid ? [] : Set(sorted.dropFirst(Self.freeDrives).map(\.id))
     }
-
-    private mutating func findGray() { grayIDs = Set(gray.map(\.id)) }
 
     var open: [Drive] { isPaid ? drives : Array(drives.prefix(Self.freeDrives)) }
     var gray: [Drive] { isPaid ? [] : Array(drives.dropFirst(Self.freeDrives)) }
     var meters: Double { drives.reduce(0) { $0 + $1.meters } }
 
     func isGray(_ drive: Drive) -> Bool { grayIDs.contains(drive.id) }
-
-    mutating func put(_ drive: Drive) {
-        drives = (drives.filter { $0.id != drive.id } + [drive]).sorted { $0.start > $1.start }
-    }
-
-    mutating func remove(_ id: UUID) { drives.removeAll { $0.id == id } }
 }
 
 enum DriveName {
