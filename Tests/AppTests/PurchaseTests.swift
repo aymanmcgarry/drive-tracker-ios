@@ -289,6 +289,14 @@ final class PurchaseTests: XCTestCase {
         try shelf.approveAskToBuyTransaction(identifier: request.identifier)
         try await wait { till.isPaid }
         XCTAssertTrue(till.isPaid)
+        // Apple hands out a purchase again and again until the app says it got it.
+        var waiting = 1
+        for _ in 1...20 where waiting > 0 {
+            try await Task.sleep(for: .milliseconds(500))
+            waiting = 0
+            for await _ in Transaction.unfinished { waiting += 1 }
+        }
+        XCTAssertEqual(waiting, 0, "the purchase is never put away")
     }
 
     func testAParentSaysNo() async throws {

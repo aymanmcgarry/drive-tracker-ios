@@ -159,7 +159,7 @@ APP = [
     (HOME, "        opened = id\n", "", WALK + "testThePriceShowsOnceAfterLookingAtADrive", ALONE),
     (HOME, "case .lockScreen: sheet = .lockScreen", "case .lockScreen: break", WALK + "testARealDrive"),
     (HOME, "distance.number(drive.meters)", "distance.number(drive.seconds)", WALK + "testTenDrivesAndSharing"),
-    (TILL, "await self?.settle(news)", "_ = news", WALK + "testAParentApprovesWhileTheAppIsOpen"),
+    (TILL, "await self?.settle(news)", "_ = news", BUY + "testAParentSaysYes"),
     (TILL, "        await putAway(month)\n", "", BUY + "testAnOldMonthIsNotTakenForANewOne"),
 ]
 # Lines that need no entry: the example before the first drive, the looks of a gray road, and names without a choice in them.
