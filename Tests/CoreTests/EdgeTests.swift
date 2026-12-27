@@ -187,4 +187,10 @@ final class EdgeTests: XCTestCase {
         XCTAssertEqual(Path.decode(Path.encode(path)), path)
         XCTAssertEqual(Path.encode([Spot(latitude: 38.5, longitude: -120.2), Spot(latitude: 40.7, longitude: -120.95), Spot(latitude: 43.252, longitude: -126.453)]), "_p~iF~ps|U_ulLnnqC_mqNvxq`@", "the example Google published with the format")
     }
+
+    /// A damaged line gives what can be read, and no made-up place after it.
+    func testADamagedLineStopsWhereItIsDamaged() {
+        let good = Spot(latitude: 38.5, longitude: -120.2)
+        for damage in [" ", "\u{1}??", "_p~", String(repeating: "~", count: 40) + "??"] { XCTAssertEqual(Path.decode("_p~iF~ps|U" + damage), [good], damage) }
+    }
 }

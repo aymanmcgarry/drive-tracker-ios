@@ -97,6 +97,21 @@ final class PosterTests: XCTestCase {
         XCTAssertTrue(isOneGroup([road(20), road(25), road(22.5)]), "the last one joins the two")
     }
 
+    /// Bends smaller than a hair are left out, and only those. The end is always there.
+    func testFineBendsAreLeftOut() {
+        func circle(_ count: Int) -> [RoadDrawing.Point] {
+            RoadDrawing.fit([(0...count).map { step in Spot(latitude: 0.1 * sin(Double(step) / Double(count) * 2 * .pi), longitude: 0.1 * cos(Double(step) / Double(count) * 2 * .pi)) }], width: 300, height: 300)[0]
+        }
+        func steps(_ line: [RoadDrawing.Point]) -> [Double] { zip(line, line.dropFirst()).map { hypot($0.x - $1.x, $0.y - $1.y) } }
+        XCTAssertEqual(circle(1472).count, 1473, "0.64 apart")
+        let fine = circle(1999), apart = steps(fine)
+        XCTAssertTrue(apart.dropLast().allSatisfy { $0 >= 0.6 && $0 < 1 }, "0.47 apart, so every second one goes")
+        XCTAssertLessThan(apart.last!, 0.6)
+        XCTAssertTrue(steps(circle(2000)).allSatisfy { $0 >= 0.6 }, "nothing extra just before the end")
+        XCTAssertEqual(fine.last!.x, 300, accuracy: 0.01)
+        XCTAssertEqual(fine.last!.y, 150, accuracy: 0.01)
+    }
+
     func testOddRoadsDontBreakTheDrawing() {
         let spot = Spot(latitude: 37.8, longitude: -122.4)
         XCTAssertTrue(RoadDrawing.fit([], width: 100, height: 100).isEmpty)

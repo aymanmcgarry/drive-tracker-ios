@@ -3,12 +3,16 @@
 broken_lines.py has the breaks somebody thought of. This one doesn't choose: it takes out each statement, turns each comparison
 around, swaps and/or and true/false, and moves each number a little.
 Needs Docker, about 2 seconds a change on four cores:  python3 ci/every_line.py [Core/Recording.swift ...]
-What is listed is either a missing test or a change that makes no difference. Known ones of the second kind are in SAME, with the reason."""
+What is listed is either a missing test or a change that makes no difference. The second kind is listed in makes_no_difference.txt, with the reason."""
 import os, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from queue import Queue
 
-SAME = {}
+def no_difference():
+    lines = [line for line in open("ci/makes_no_difference.txt", encoding="utf-8").read().split("\n")[1:] if line and not line.startswith("# ")]
+    return {tuple(lines[at : at + 3]) for at in range(0, len(lines), 3)}
+
+
 SWAPS = [(" >= ", " > "), (" <= ", " < "), (" > ", " >= "), (" < ", " <= "), (" >= ", " < "), (" <= ", " > "), (" > ", " <= "), (" < ", " >= "), (" == ", " != "), (" != ", " == "), (" && ", " || "), (" || ", " && "),
          ("true", "false"), ("false", "true"), (" + ", " - "), (" - ", " + "), ("max(", "min("), ("min(", "max("), ("..<", "..."), (".first", ".last"), (".last", ".first")]
 NOT_STATEMENTS = re.compile(r"^(//|import |}|@|case |default|let |var |private |static |func |mutating |struct |enum |init|extension |typealias |#|\.|\"|\]|\)|for |switch |return switch|deinit|nonisolated|final |class )")
@@ -70,10 +74,10 @@ def main(paths):
     try:
         code, log = test(0)
         if code: sys.exit("The tests fail before anything is broken:\n" + log[-2000:])
-        verdicts = {}
+        verdicts, same = {}, no_difference()
         with ThreadPoolExecutor(count) as pool:
             for (path, at, before, after), verdict in pool.map(attempt, jobs):
-                if verdict == "MISSED" and (path, before.strip(), after.strip()) in SAME: verdict = "makes no difference"
+                if verdict == "MISSED" and (path, before.strip(), after.strip() or "(taken out)") in same: verdict = "makes no difference"
                 verdicts[verdict] = verdicts.get(verdict, 0) + 1
                 if verdict == "MISSED": print(f"MISSED {path}:{at + 1}\n    {before.strip()}\n    {after.strip() or '(taken out)'}", flush=True)
     finally:
