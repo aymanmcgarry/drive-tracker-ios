@@ -40,6 +40,14 @@ final class ScreenTests: Walk {
         XCTAssertTrue(app.buttons["Delete"].waitForExistence(timeout: 10))
     }
 
+    /// The price opens by itself once, after the first drive someone looked at.
+    private func closeDrive() {
+        tap("Back")
+        guard app.buttons["Subscribe for $4.99 a month"].waitForExistence(timeout: 6) else { return }
+        tap("Close")
+        XCTAssertTrue(app.buttons["Subscribe for $4.99 a month"].waitForNonExistence(timeout: 5))
+    }
+
     // MARK: Posters
 
     /// Looking is free, so gray drives count and every month is there.
@@ -101,7 +109,7 @@ final class ScreenTests: Walk {
         XCTAssertTrue(hides.waitForExistence(timeout: 10))
         XCTAssertEqual(hides.value as? String, "0", "the choice was gone after closing the app")
         tap("Close")
-        tap("Back")
+        closeDrive()
         tap("Settings")
         XCTAssertTrue(hides.waitForExistence(timeout: 10))
         XCTAssertEqual(hides.value as? String, "0")
@@ -153,7 +161,7 @@ final class ScreenTests: Walk {
         flip()
         see("This drive is too short to hide your home.")
         tap("Close")
-        tap("Back")
+        closeDrive()
         tap("Road posters")
         see("These drives are too short to hide your home.")
         XCTAssertEqual(value("Poster of"), "1 drive, 0.8 miles")
@@ -219,7 +227,7 @@ final class ScreenTests: Walk {
         day.locale = Locale(identifier: "en_US")
         day.dateFormat = "EEEE, MMMM d"
         XCTAssertTrue(text(day.string(from: Date())).exists, "today")
-        app.buttons.matching(NSPredicate(format: "hint == 'Renames this drive'")).firstMatch.tap()
+        app.buttons["name"].firstMatch.tap()
         XCTAssertTrue(app.textFields["Drive name"].waitForExistence(timeout: 10), "the sign opens the name")
         Thread.sleep(forTimeInterval: 2)
         app.textFields["Drive name"].typeText("Slow way home")
@@ -294,8 +302,7 @@ final class ScreenTests: Walk {
         field.typeText("Over the mountain\n")
         XCTAssertTrue(field.waitForNonExistence(timeout: 5), "the key on the keyboard saves too")
         see("Over the mountain")
-        tap("Back")
-        if app.buttons["Subscribe for $4.99 a month"].waitForExistence(timeout: 5) { tap("Close") }
+        closeDrive()
         see("Over the mountain", "in the list as well")
         openDrive("Highway 1 loop")
         tap("Rename")

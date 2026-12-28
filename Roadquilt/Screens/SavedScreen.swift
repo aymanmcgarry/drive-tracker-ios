@@ -15,7 +15,7 @@ struct SavedScreen: View {
         MapAndSigns(map: .init(lines: [drive.mapLine])) {
             if by == .you {
                 Button { isRenaming = true } label: { NameSign(name: drive.name) }
-                    .buttonStyle(.plain).accessibilityHint("Renames this drive")
+                    .buttonStyle(.plain).accessibilityHint("Renames this drive").accessibilityIdentifier("name")
                 NumberSign(rows: drive.rows(distance)).padding(.top, 8)
                 HStack {
                     Text(drive.day).note(.quiet)

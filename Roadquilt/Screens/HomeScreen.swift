@@ -173,7 +173,7 @@ struct HomeScreen: View {
     private func closed() {
         guard let id = opened else { return }
         opened = nil
-        if model.trouble == nil, model.isPriceMoment(after: id) { sheet = .paywall }
+        if sheet == nil, model.trouble == nil, model.isPriceMoment(after: id) { sheet = .paywall }
     }
 }
 
