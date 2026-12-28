@@ -3,58 +3,7 @@ import StoreKitTest
 import XCTest
 
 /// Walks through the app like a person and keeps a picture of every step.
-final class WalkthroughTests: XCTestCase {
-    private var app: XCUIApplication!
-    private var store: SKTestSession!
-    private let phone = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-
-    override func setUpWithError() throws {
-        continueAfterFailure = false
-        app = XCUIApplication()
-        app.terminate() // an app still open from the test before this one can hold on to what that one bought
-        store = try SKTestSession(configurationFileNamed: "Roadquilt")
-        store.resetToDefaultState()
-        store.clearTransactions()
-        store.disableDialogs = true
-    }
-
-    override func tearDownWithError() throws {
-        if testRun?.failureCount ?? 0 > 0 { keep("failed", after: 0) }
-    }
-
-    private func open(_ arguments: String...) {
-        app.launchArguments = arguments
-        app.launch()
-    }
-
-    /// Apple's pretend store can hand the plan of the test before this one to the first launch, although it was cleared.
-    private func openWithoutAPlan() {
-        open("-demo", "21")
-        if text("11 older drives").waitForExistence(timeout: 20) { return }
-        store.clearTransactions()
-        open("-demo", "21")
-        XCTAssertTrue(text("11 older drives").waitForExistence(timeout: 20))
-    }
-
-    private func keep(_ name: String, after wait: TimeInterval = 1.5) {
-        Thread.sleep(forTimeInterval: wait)
-        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        shot.name = "screen-\(name)"
-        shot.lifetime = .keepAlways
-        add(shot)
-    }
-
-    private func tap(_ name: String) {
-        XCTAssertTrue(app.buttons[name].firstMatch.waitForExistence(timeout: 10), "no \(name) button")
-        // A sheet can cover a button with the same name, so take the one that can be touched.
-        let buttons = app.buttons.matching(identifier: name).allElementsBoundByIndex
-        (buttons.last { $0.isHittable } ?? app.buttons[name].firstMatch).tap()
-    }
-
-    private func text(_ part: String) -> XCUIElement {
-        app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", part)).firstMatch
-    }
-
+final class WalkthroughTests: Walk {
     /// Moves the phone along a real road, one reading a second.
     private func move(_ range: ClosedRange<Int>) {
         for step in range {
@@ -340,18 +289,6 @@ final class WalkthroughTests: XCTestCase {
         XCTAssertFalse(app.buttons["Manage plan"].exists)
     }
 
-    /// The person's own roads as a poster. Looking is free, sharing is part of the plan.
-    /// How much of the map has the gray of closed roads, in ten thousandths. The highways on Apple's map come to about 5, eleven gray drives to 140.
-    private func grayOnTheMap() -> Double {
-        let shot = XCUIScreen.main.screenshot().image.cgImage!, width = shot.width, height = shot.height * 6 / 10
-        var pixels = [UInt8](repeating: 0, count: width * height * 4)
-        let canvas = CGContext(data: &pixels, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
-        canvas.draw(shot, in: CGRect(x: 0, y: height - shot.height, width: width, height: shot.height))
-        func isNear(_ index: Int, _ value: Int) -> Bool { abs(Int(pixels[index]) - value) < 8 }
-        let gray = stride(from: 0, to: pixels.count, by: 4).count(where: { isNear($0, 133) && isNear($0 + 1, 139) && isNear($0 + 2, 137) })
-        return Double(gray) / Double(width * height) * 10_000
-    }
-
     /// Puts a finger on a road of the map: where the most of its color is close together, and none of the other color is near.
     private func tapRoad(_ color: (Int, Int, Int), notNear other: (Int, Int, Int)) {
         let shot = XCUIScreen.main.screenshot().image, picture = shot.cgImage!, scale = CGFloat(picture.width) / shot.size.width, step = 4
@@ -369,7 +306,8 @@ final class WalkthroughTests: XCTestCase {
         }
         let good = spots(color), bad = spots(other)
         func near(_ spot: (x: Int, y: Int), _ all: [(x: Int, y: Int)], _ away: Int) -> Int { all.count { abs($0.x - spot.x) <= away && abs($0.y - spot.y) <= away } }
-        guard let best = good.filter({ near($0, bad, 18) == 0 }).max(by: { near($0, good, 4) < near($1, good, 4) }) else { return XCTFail("no road of this color on the map: \(good.count), \(bad.count)") }
+        let apart = Int(24 * scale) / step // 24 points
+        guard let best = good.filter({ near($0, bad, apart) == 0 }).max(by: { near($0, good, 4) < near($1, good, 4) }) else { return XCTFail("no road of this color on the map: \(good.count), \(bad.count)") }
         app.coordinate(withNormalizedOffset: .zero).withOffset(.init(dx: CGFloat(best.x * step) / scale, dy: CGFloat(best.y * step) / scale)).tap()
     }
 
@@ -409,13 +347,6 @@ final class WalkthroughTests: XCTestCase {
         try store.approveAskToBuyTransaction(identifier: request.identifier)
         XCTAssertTrue(text("All 21 drives are open").waitForExistence(timeout: 30), "the app never heard the yes")
         waitForGray({ $0 < 25 }, "every road is green")
-    }
-
-    private func waitForGray(_ isRight: (Double) -> Bool, _ message: String) {
-        let limit = Date.now + 15
-        while !isRight(grayOnTheMap()), Date.now < limit { Thread.sleep(forTimeInterval: 1) }
-        let gray = grayOnTheMap()
-        XCTAssertTrue(isRight(gray), "\(message): \(gray)")
     }
 
     /// The roads turn green with the plan and gray without it, every time. Apple's map sometimes kept the old lines.
@@ -516,8 +447,16 @@ final class WalkthroughTests: XCTestCase {
         keep("17d-manage-at-apple", after: 15)
         XCTAssertFalse(app.buttons["Subscribe for $4.99 a month"].exists, "they have a plan already")
         XCTAssertFalse(app.buttons["Rename"].exists, "and the drive stays closed")
+        open("-demo", "21")
+        XCTAssertTrue(refused.waitForExistence(timeout: 20))
+        tap("Settings")
+        tap("Manage plan")
+        keep("17d-manage-from-settings", after: 10)
+        XCTAssertFalse(app.buttons["Subscribe for $4.99 a month"].exists, "Apple's page opens, not the price")
+        XCTAssertGreaterThan(share(of: (242, 242, 247), in: XCUIScreen.main.screenshot()), 3000, "Apple's gray page lies over Settings")
     }
 
+    /// The person's own roads as a poster. Looking is free, sharing is part of the plan.
     func testRoadPosters() {
         open("-demo", "21")
         tap("Road posters")

@@ -6,7 +6,8 @@
   broken_lines.py app [N]     breaks the app's own lines from number N on, or only 27,28 and so on. On a Mac after a build (ID is the simulator)
 
 Each entry: file, the line's own words, what they are broken into, and the test that has to fail.
-ALONE: without this line the tests of other lines fail too, so nothing else is broken at the same time.
+After that can come the names of other tests that fail without this line too. Then those aren't used in the same build.
+ALONE: too many to name, so nothing else is broken at the same time.
 """
 import os, re, subprocess, sys, time
 
@@ -75,6 +76,8 @@ ALONE = "alone"
 RECORDER = "Roadquilt/Recording/Recorder.swift"
 SETTINGS, PAY, POSTERS = "Roadquilt/Screens/SettingsScreen.swift", "Roadquilt/Screens/PayScreen.swift", "Roadquilt/Screens/PostersScreen.swift"
 BUY, REC, WALK = "RoadquiltTests/PurchaseTests/", "RoadquiltTests/RecorderTests/", "RoadquiltUITests/WalkthroughTests/"
+PAGE, DRAWN = "RoadquiltUITests/ScreenTests/", "RoadquiltTests/PosterTests/"
+SHARE, DRIVING, SAVED, SIGN, DRIVE = (f"Roadquilt/Screens/{name}Screen.swift" for name in ("Share", "Recording", "Saved", "Sign", "Drive"))
 APP = [
     (MODEL, "{ purchases.hasLooked ? purchases.plan : nil }", "{ purchases.plan }", BUY + "testNothingTurnsGrayForABlink"),
     (MODEL, "{ book.list(plan) }", "{ book.list(nil) }", BUY + "testDrivesTurnGrayAgainButStayAndCanBeExported"),
@@ -95,7 +98,7 @@ APP = [
     (MODEL, "{ book.note(plan) }", "{}", BUY + "testDrivesTurnGrayAgainButStayAndCanBeExported"),
     (MODEL, "        justPaid = false\n        book.close", "        book.close", BUY + "testDrivesTurnGrayAgainButStayAndCanBeExported"),
     (MODEL, "        book.close(card, plan: plan)\n", "", BUY + "testDrivesTurnGrayAgainButStayAndCanBeExported"),
-    (MODEL, "{ book.isRatingMoment }", "{ false }", REC + "testTheRatingQuestionComesAfterFiveDrives"),
+    (MODEL, "guard book.isRatingMoment else {", "guard false else {", REC + "testTheRatingQuestionComesAfterFiveDrives"),
     ("Roadquilt/Look/RoadMap.swift", "isGray: list.isGray($0)", "isGray: false", BUY + "testDrivesTurnGrayAgainButStayAndCanBeExported"),
     (TILL, "var isPaid: Bool { plan.isPaid }", "var isPaid: Bool { plan != .none }", BUY + "testWhenThePlanEndsItCanBeStartedAgain"),
     (TILL, "        await refresh()\n        return plan\n", "        await refresh()\n        return plan == .none ? .none : .renews(.now)\n", BUY + "testWhenThePlanEndsItCanBeStartedAgain"),
@@ -123,7 +126,7 @@ APP = [
     (HOME, "case .managePlan: isManaging = true", "case .managePlan: sheet = .paywall", WALK + "testARefusedCard"),
     (HOME, ".planEnded(hasGray: true), .gray: sheet = .paywall", ".planEnded(hasGray: true), .gray: break", WALK + "testRestoring"),
     (HOME, "if let card = model.card {", "if let card = model.list.gray.isEmpty ? nil : model.card {", WALK + "testFromTheEleventhDriveToEveryDrive"),
-    (HOME, "if model.isPriceMoment(after: id) { sheet = .paywall }", "", WALK + "testThePriceShowsOnceAfterLookingAtADrive"),
+    (HOME, "if sheet == nil, model.trouble == nil, model.isPriceMoment(after: id) { sheet = .paywall }", "", WALK + "testThePriceShowsOnceAfterLookingAtADrive"),
     ("Roadquilt/Screens/RootView.swift", "{ model.notePlan() }", "{}", WALK + "testWhenThePlanEnds"),
     ("Roadquilt/Screens/SignScreen.swift", "SignPlace.farthest(model.drives)", "SignPlace.farthest(model.list.open)", WALK + "testTheRoadSign"),
     (RECORDER, "        recording.begin(at: now())\n", "", WALK + "testADriveSurvivesADeadBattery", ALONE),
@@ -161,15 +164,156 @@ APP = [
     (HOME, "distance.number(drive.meters)", "distance.number(drive.seconds)", WALK + "testTenDrivesAndSharing"),
     (TILL, "await self?.settle(news)", "_ = news", BUY + "testAParentSaysYes"),
     (TILL, "        await putAway(month)\n", "", BUY + "testAnOldMonthIsNotTakenForANewOne"),
+    # The other screens: every value, choice and way on, also without the plan.
+    (POSTERS, "[ExampleDrive.drive] : model.drives)", "[ExampleDrive.drive] : model.list.open)", PAGE + "testEveryMonthHasItsPoster"),
+    (POSTERS, "months.first { $0.month == month } ?? months.first", "months.first", PAGE + "testEveryMonthHasItsPoster"),
+    (POSTERS, "?? months.first\n", "?? months.last\n", PAGE + "testEveryMonthHasItsPoster", "testKilometersOnPicturesAndSigns", "testEveryRowOfSettings"),
+    (POSTERS, "if months.count > 1 {", "if months.count > 2 {", PAGE + "testEveryMonthHasItsPoster"),
+    (POSTERS, "let isPicked = item.month == picked", "let isPicked = item.month == months.first?.month", PAGE + "testEveryMonthHasItsPoster"),
+    (POSTERS, "{ month = item.month }", "{}", PAGE + "testEveryMonthHasItsPoster"),
+    (POSTERS, "Text(item.month.tab())", 'Text(item.month.year.plain())', PAGE + "testEveryMonthHasItsPoster"),
+    (POSTERS, '.task(id: "\\(roadMonth?.id ?? 0) ', '.task(id: "', PAGE + "testEveryMonthHasItsPoster"),
+    (POSTERS, "RoadMonth.all(model.drives.isEmpty ? [ExampleDrive.drive] : model.drives)", "RoadMonth.all(model.drives)", PAGE + "testTheExamples"),
+    (POSTERS, "if model.drives.isEmpty { Text(", "if !model.drives.isEmpty { Text(", PAGE + "testTheExamples", "testEveryMonthHasItsPoster"),
+    (POSTERS, "{ style ?? .newest }", "{ .newest }", PAGE + "testAPosterFollowsEveryChoice"),
+    (POSTERS, "{ style ?? .newest }", "{ style ?? PosterStyle.all.last! }", PAGE + "testAPosterFollowsEveryChoice", "testEveryMonthHasItsPoster"),
+    (POSTERS, "{ style = item }", "{}", PAGE + "testAPosterFollowsEveryChoice"),
+    (POSTERS, "{ paint(roadMonth, all: false) }", "{}", PAGE + "testAPosterFollowsEveryChoice"),
+    (POSTERS, " \\(preferences.hidesEnds) \\(model.drives.count)", " \\(model.drives.count)", PAGE + "testAPosterFollowsEveryChoice", "testADriveTooShortToHide"),
+    (POSTERS, "hidesEnds: model.preferences.hidesEnds)", "hidesEnds: true)", PAGE + "testAPosterFollowsEveryChoice", "testADriveTooShortToHide"),
+    (POSTERS, "accessibilityAddTraits(item == shown ? ", "accessibilityAddTraits(item == .newest ? ", PAGE + "testAPosterFollowsEveryChoice"),
+    (POSTERS, "{ item == .newest ? \"New\"", "{ item != .newest ? \"New\"", PAGE + "testAPosterFollowsEveryChoice"),
+    (POSTERS, "small[item.id] = PosterPainter.image(item, content", "small[item.id] = PosterPainter.image(shown, content", PAGE + "testAPosterFollowsEveryChoice"),
+    (POSTERS, "drawn = Drawn(picture: PosterPainter.image(shown, content)", "drawn = Drawn(picture: PosterPainter.image(.newest, content)", PAGE + "testAPosterFollowsEveryChoice"),
+    (POSTERS, "Toggle(isOn: $preferences.hidesEnds)", "Toggle(isOn: .constant(true))", PAGE + "testHidingTheEndsIsKeptEverywhere", "testAPosterFollowsEveryChoice", "testADriveTooShortToHide"),
+    (POSTERS, "drawn?.content.roads.isEmpty == true ?", "drawn?.content.roads.isEmpty == false ?", PAGE + "testADriveTooShortToHide", "testAPosterFollowsEveryChoice", "testKilometersOnPicturesAndSigns"),
+    (POSTERS, "preferences.distance.homeCutEveryDrive", "Distance.miles.homeCutEveryDrive", PAGE + "testKilometersOnPicturesAndSigns"),
+    (POSTERS, "PosterContent(month, distance: model.preferences.distance", "PosterContent(month, distance: .miles", PAGE + "testKilometersOnPicturesAndSigns"),
+    (SHARE, "hidesEnds: model.preferences.hidesEnds)", "hidesEnds: true)", PAGE + "testThePictureOfADrive", "testADriveTooShortToHide"),
+    (SHARE, "Toggle(isOn: $preferences.hidesEnds)", "Toggle(isOn: .constant(true))", PAGE + "testHidingTheEndsIsKeptEverywhere", "testThePictureOfADrive", "testADriveTooShortToHide"),
+    (SHARE, "preferences.distance.homeCut", "Distance.miles.homeCut", PAGE + "testKilometersOnADrive"),
+    (SHARE, "drive.summary(model.preferences.distance)", "drive.summary(.miles)", PAGE + "testKilometersOnADrive"),
+    (SHARE, "{ color = index }", "{}", PAGE + "testThePictureOfADrive"),
+    (SHARE, "accessibilityAddTraits(color == index ?", "accessibilityAddTraits(color == 0 ?", PAGE + "testThePictureOfADrive"),
+    (SHARE, "{ paint() }", "{}", PAGE + "testThePictureOfADrive"),
+    (SHARE, 'id: "\\(preferences.hidesEnds) ', 'id: "', PAGE + "testThePictureOfADrive", "testADriveTooShortToHide"),
+    (SHARE, "if path == nil {", "if false {", PAGE + "testADriveTooShortToHide"),
+    (SHARE, "let ink = UIColor(Self.colors[color].color)", "let ink = UIColor(Self.colors[0].color)", PAGE + "testThePictureOfADrive"),
+    (SHARE, "color: Self.colors[color].color))", "color: Self.colors[0].color))", PAGE + "testThePictureOfADrive"),
+    (DRIVING, "tracker.timeWords(at: moment.date)", "tracker.timeWords(at: tracker.lastTime)", PAGE + "testTimeGoesOnInATrafficJam"),
+    (DRIVING, "Text(distance.number(tracker.meters))", "Text(distance.number(0))", PAGE + "testTimeGoesOnInATrafficJam"),
+    (DRIVING, "                if tracker.isTooShort {\n", "                if !tracker.isTooShort {\n", PAGE + "testTimeGoesOnInATrafficJam", "testKilometersWhileDriving"),
+    (DRIVING, "path: path)]", "path: [])]", PAGE + "testTimeGoesOnInATrafficJam"),
+    (DRIVING, "tracker.isTooShort ? \"You have barely moved\"", "!tracker.isTooShort ? \"You have barely moved\"", PAGE + "testTimeGoesOnInATrafficJam"),
+    (DRIVING, "tracker.isTooShort ? \"There is nothing to save yet.\"", "!tracker.isTooShort ? \"There is nothing to save yet.\"", PAGE + "testTimeGoesOnInATrafficJam", "testKilometersWhileDriving"),
+    (DRIVING, "tracker.summary(distance, at: .now)", "tracker.summary(distance, at: tracker.started)", PAGE + "testTimeGoesOnInATrafficJam"),
+    (DRIVING, 'Button("Keep recording") { dismiss() }', 'Button("Keep recording") { model.recorder.end() }', PAGE + "testTimeGoesOnInATrafficJam"),
+    (DRIVING, "Text(distance.word)", "Text(Distance.miles.word)", PAGE + "testKilometersWhileDriving"),
+    (DRIVING, "path = tracker.points.map(\\.spot), distance = model.preferences.distance", "path = tracker.points.map(\\.spot), distance = Distance.miles", PAGE + "testKilometersWhileDriving"),
+    (DRIVING, "        let distance = model.preferences.distance\n        VStack", "        let distance = Distance.miles\n        VStack", PAGE + "testKilometersWhileDriving"),
+    (DRIVING, "{ isEnding = true }", "{}", PAGE + "testRightAfterADrive", "testTimeGoesOn", "testKilometersWhileDriving", "testARealDrive"),
+    (DRIVING, "tracker.isTooShort ? \"Stop without saving\"", "!tracker.isTooShort ? \"Stop without saving\"", PAGE + "testRightAfterADrive", "testKilometersWhileDriving", "testARealDrive"),
+    (DRIVING, "if tracker.isTooShort { model.recorder.throwAway() }", "if !tracker.isTooShort { model.recorder.throwAway() }", PAGE + "testRightAfterADrive", "testKilometersWhileDriving", "testARealDrive"),
+    (SAVED, "let distance = model.preferences.distance", "let distance = Distance.miles", PAGE + "testKilometersWhileDriving"),
+    (SAVED, "if by == .you {", "if by != .you {", PAGE + "testRightAfterADrive", "testWhatTheApp", "testKilometersWhileDriving", "testSavedByItself", "testARealDrive"),
+    (SAVED, "lines: [drive.mapLine]", "lines: []", PAGE + "testRightAfterADrive"),
+    (SAVED, "Button { isRenaming = true } label: { NameSign", "Button {} label: { NameSign", PAGE + "testRightAfterADrive"),
+    (SAVED, "NameSign(name: drive.name)", 'NameSign(name: "")', PAGE + "testRightAfterADrive"),
+    (SAVED, "NumberSign(rows: drive.rows(distance))", "NumberSign(rows: drive.rows(distance, withSpeed: false))", PAGE + "testRightAfterADrive"),
+    (SAVED, "Text(drive.day)", "Text(drive.name)", PAGE + "testRightAfterADrive"),
+    (SAVED, "{ isSharing = true }", "{}", PAGE + "testRightAfterADrive"),
+    (SAVED, 'Button("Done", action: done)', 'Button("Done") {}', PAGE + "testRightAfterADrive", "testARealDrive"),
+    (SAVED, 'Button("Rename") { isRenaming = true }', 'Button("Rename") {}', WALK + "testARealDrive"),
+    (SAVED, "drive.savedNote(by)", "drive.savedNote(.interrupted)", WALK + "testSavedByItself"),
+    (SAVED, "drive.rows(distance, withSpeed: false)", "drive.rows(distance)", PAGE + "testWhatTheAppSavedByItself"),
+    (SAVED, "Text(by == .parked ?", "Text(by != .parked ?", PAGE + "testWhatTheAppSavedByItself"),
+    (SAVED, "if model.canKeepGoing {", "if !model.canKeepGoing {", PAGE + "testWhatTheAppSavedByItself"),
+    (SAVED, "{ model.keepGoing() }", "{ model.closeSaved() }", PAGE + "testWhatTheAppSavedByItself"),
+    (SAVED, "{ model.approveSaved() }", "{ model.closeSaved() }", WALK + "testSavedByItself"),
+    (SAVED, "            name = drive.name\n", "", PAGE + "testNamingADrive", "testRightAfterADrive", "testARealDrive"),
+    (SAVED, "name.trimmingCharacters(in: .whitespaces).isEmpty", "false", PAGE + "testNamingADrive"),
+    (SAVED, 'Button("Cancel") { dismiss() }', 'Button("Cancel") { save() }', PAGE + "testNamingADrive"),
+    (SAVED, "drive.hasOwnName != true {", "drive.hasOwnName == true {", PAGE + "testNamingADrive"),
+    (SAVED, ".onSubmit(save)", "", PAGE + "testNamingADrive"),
+    (SAVED, "        model.rename(drive.id, to: name)\n", "", PAGE + "testNamingADrive", "testRightAfterADrive", "testARealDrive"),
+    (SAVED, "{ picked = TextSelection(range: name.startIndex..<name.endIndex) }", "{ picked = nil }", PAGE + "testNamingADrive", "testRightAfterADrive", "testARealDrive"),
+    (SETTINGS, 'tapRow("Manage plan") { isManaging = true }', 'tapRow("Manage plan") { sheet = .paywall }', WALK + "testARefusedCard"),
+    (SETTINGS, "{ sheet = .sign }", "{ sheet = .posters }", PAGE + "testEveryRowOfSettingsOpensItsPage"),
+    (SETTINGS, "{ sheet = .posters }", "{ sheet = .sign }", PAGE + "testEveryRowOfSettingsOpensItsPage"),
+    (SETTINGS, "{ sheet = .lockScreen }", "{ sheet = .car }", PAGE + "testEveryRowOfSettingsOpensItsPage"),
+    (SETTINGS, "{ sheet = .car }", "{ sheet = .lockScreen }", PAGE + "testEveryRowOfSettingsOpensItsPage"),
+    (SETTINGS, "{ sheet = .privacy }", "{}", PAGE + "testEveryRowOfSettingsOpensItsPage"),
+    (SETTINGS, "Text(steps[index])", "Text(steps[0])", PAGE + "testEveryRowOfSettingsOpensItsPage"),
+    (SETTINGS, 'Text("\\(index + 1)")', 'Text("\\(index)")', PAGE + "testEveryRowOfSettingsOpensItsPage"),
+    (SETTINGS, "if let note { Text(note)", "if note == nil { Text(intro)", PAGE + "testEveryRowOfSettingsOpensItsPage"),
+    (SETTINGS, "else { sheet = .paywall }", "else {}", PAGE + "testEveryRowOfSettingsOpensItsPage"),
+    (SETTINGS, "selection: $preferences.distance", "selection: .constant(Distance.miles)", PAGE + "testKilometersOnADrive", "testKilometersOnPicturesAndSigns"),
+    (SETTINGS, "preferences.distance == .miles ?", "true ?", PAGE + "testKilometersOnADrive", "testKilometersOnPicturesAndSigns"),
+    (SETTINGS, "isOn: $preferences.hidesEnds", "isOn: .constant(true)", PAGE + "testHidingTheEndsIsKeptEverywhere"),
+    (SETTINGS, 'tapRow("Help and contact") { openURL(AppInfo.helpURL) }', 'tapRow("Help and contact") {}', PAGE + "testTheWaysOutOfSettings"),
+    (SETTINGS, "{ if !$0 { openURL(AppInfo.helpURL) } }", "{ _ in }", PAGE + "testTheWaysOutOfSettings"),
+    (SETTINGS, "                model.deleteEverything()\n", "", PAGE + "testDeletingEverythingAsksFirst"),
+    (SETTINGS, "{ isDeleting = true }", "{}", PAGE + "testDeletingEverythingAsksFirst"),
+    (SETTINGS, "Text(hasPlan ? \"Your drives", "Text(!hasPlan ? \"Your drives", PAGE + "testDeletingEverythingAsksFirst"),
+    (SIGN, "{ model.drives.isEmpty }", "{ !model.drives.isEmpty }", PAGE + "testTheExamples", "testTheRoadSignIsTheirs", "testKilometersOnPicturesAndSigns", "testEveryRowOfSettings", "testTheTowns"),
+    (SIGN, "Text(isExample ?", "Text(!isExample ?", PAGE + "testTheExamples", "testTheRoadSignIsTheirs", "testEveryRowOfSettings"),
+    (SIGN, "if !isExample {", "if isExample {", PAGE + "testTheExamples", "testTheRoadSignIsTheirs"),
+    (SIGN, "SignPlace.rows(places, towns: towns)", "SignPlace.rows([], towns: towns)", PAGE + "testTheRoadSignIsTheirs", "testKilometersOnPicturesAndSigns", "testEveryRowOfSettings", "testTheTowns"),
+    (SIGN, "{ towns[$0] = $1 }", "{ _, _ in }", PAGE + "testTheTownsOnTheRoadSign"),
+    (SIGN, "            isReady = true\n", "", PAGE + "testTheRoadSignIsTheirs"),
+    (SIGN, "let distance = model.preferences.distance", "let distance = Distance.miles", PAGE + "testKilometersOnPicturesAndSigns"),
+    (SIGN, "let number = distance.onSign(row.meters)", "let number = distance.onSign(0)", PAGE + "testTheRoadSignIsTheirs"),
+    (DRIVE, "if let drive = model.drive(id) {\n            MapAndSigns(map: .init(lines: [drive.mapLine]))", "if let drive = model.drive(id) {\n            MapAndSigns(map: .init(lines: []))", PAGE + "testThePageOfADrive"),
+    (DRIVE, "if let drive = model.drive(id)", "if let drive = model.drives.first", PAGE + "testThePageOfADrive", "testThePictureOfADrive", "testKilometersOnADrive", "testNamingADrive", "testHiding"),
+    (DRIVE, "Text(drive.day)", "Text(drive.name)", PAGE + "testThePageOfADrive"),
+    (DRIVE, "{ sheet = .share }", "{ sheet = .rename }", PAGE + "testThePageOfADrive", "testThePictureOfADrive", "testADriveTooShortToHide", "testHiding", "testKilometersOnADrive"),
+    (DRIVE, "{ isDeleting = true }", "{}", PAGE + "testThePageOfADrive"),
+    (DRIVE, "                    model.delete(id)\n", "", PAGE + "testThePageOfADrive"),
+    (DRIVE, 'Button("Keep it", role: .cancel) {}', 'Button("Keep it", role: .cancel) { model.delete(id) }', PAGE + "testThePageOfADrive"),
+    (DRIVE, "{ sheet = .rename }", "{ sheet = .share }", PAGE + "testNamingADrive"),
+    (DRIVE, "drive.rows(model.preferences.distance)).padding(.top, 8)\n                Text(drive.day)", "drive.rows(.miles)).padding(.top, 8)\n                Text(drive.day)", PAGE + "testKilometersOnADrive"),
+    (DRIVE, "drive.rows(model.preferences.distance)).padding(.top, 8)\n            Text(\"This is", "drive.rows(.miles)).padding(.top, 8)\n            Text(\"This is", PAGE + "testKilometersWhileDriving"),
+    (DRIVE, "let drive = ExampleDrive.drive\n        MapAndSigns(map: .init(lines: [drive.mapLine]))", "let drive = ExampleDrive.drive\n        MapAndSigns(map: .init(lines: []))", PAGE + "testTheExamples"),
+    (DRIVE, "{ isSharing = true }", "{}", PAGE + "testTheExamples"),
+    (POSTERS, "Button { isPaying = true }", "Button {}", WALK + "testRoadPosters"),
+    ("Roadquilt/Screens/RootView.swift", "model.drives.isEmpty, !model.preferences.lookedAround", "model.drives.isEmpty", PAGE + "testTheExamples"),
+    (HOME, "model.trouble == nil, model", "model", PAGE + "testWhatCantBeDoneIsSaid"),
+    ("Roadquilt/Screens/RootView.swift", "{ await tell(trouble) }", "{}", PAGE + "testWhatCantBeDoneIsSaid"),
+    (DRIVE, "NameSign(name: drive.name)\n                N", "NameSign(name: \"\")\n                N", PAGE + "testThePageOfADrive"),
+    (SHARE, "in path.enumerated() {", "in path.prefix(1).enumerated() {", PAGE + "testThePictureOfADrive"),
+    (SHARE, "Text(drive.name)", 'Text("")', DRAWN + "testEverythingOnTheSentPicturesIsReal"),
+    (SHARE, "Text(drive.summary(distance))", "Text(drive.summary(.miles))", DRAWN + "testEverythingOnTheSentPicturesIsReal"),
+    (SIGN, "Text(row.name)", 'Text("")', DRAWN + "testEverythingOnTheSentPicturesIsReal"),
+    (SIGN, "Text(number)", 'Text("")', DRAWN + "testEverythingOnTheSentPicturesIsReal"),
+    (SIGN, "Text(distance.word)", 'Text("")', DRAWN + "testEverythingOnTheSentPicturesIsReal"),
 ]
 # Lines that need no entry: the example before the first drive, the looks of a gray road, and names without a choice in them.
 PLAIN = [
-    "ExampleDrive", "model.drives.isEmpty", "var isGray", "a.isGray == b.isGray", "for isGray in", "$0.isGray == isGray", "isGray ? ", "if isGray {",
+    "let content: PosterContent", "var content: PosterContent", "static func image(_ style",
+    "var isGray", "a.isGray == b.isGray", "for isGray in", "$0.isGray == isGray", "isGray ? ", "if isGray {",
     "var hasPlan", "let list = model.list", "private(set) var justPaid", "typealias Plan", "private(set) var plan", "return isPaid ? .opened",
     "\\(model.drives.count)", ".task(id: model.drives)", "case .planRuns, .planEnded(hasGray: false): break", "case .paymentFailed: isManaging = true",
-    "PosterContent", "static func plan(", "plan = Self.plan(", "return plan = .none", "switch model.door(to: id)", "func isPriceMoment", "guard model.isRatingMoment else", "restoreLink", "func restore", "let plan = await",
+    "static func plan(", "plan = Self.plan(", "return plan = .none", "switch model.door(to: id)", "func isPriceMoment", "guard model.isRatingMoment else", "restoreLink", "func restore", "let plan = await",
     "func tapped", "func close(", "case .gray: (brush", "return plan", "func all(_ list",
 ]
+# In these screens every line that shows a value, keeps a choice or decides something has to be in the list, or here with a reason.
+SCREENS = [POSTERS, SHARE, DRIVING, SAVED, SETTINGS, SIGN, DRIVE]
+DECIDES = re.compile(r"model\.|preferences\.|\bdrive\.|tracker\.|\bsheet = |\bis[A-Z]\w* = |\? |\bif |guard |openURL|\.task\(|onChange|Button|\brows\b|\bmonths\b|\w+ = \$?\w+ \}")
+NOT_BROKEN = {
+    "every walk uses it: closing, going back, OK": ["{ dismiss() }", 'Button("OK") {}', "Button(action: action)", "Button(\"Delete\", role", "Button(\"Delete everything\", role", "Button(\"Keep them\""],
+    "only how it looks": ["Window", "room = $0", "height = $0", "isPicked ? .white", "isPicked ? Color.signGreen", "lineWidth: item == shown", "lineWidth: color == index", "card.isOpaque", ".sensoryFeedback", "isTooShort ? 40 : 0", ".disabled(true)"],
+    "nothing in it to choose": ["@State", "@Bindable", "var openURL", "private func", "var rows:", "ForEach(rows)", "ForEach(months)", "let list = model.list"],
+    "without it there is no picture or page at all, and the walks need those": ["if let picture", "else if let drawn", "if let drawn", "if let image = small", "guard let month", "guard all else", "guard let path", "guard let shot", "if index == 0", "if let tracker = model", "if let export",
+        "DistanceSign(rows: rows", "sheet(item: $sheet) { if $0 == .share", "isPicked ? .isSelected", "NameSign(name: drive.name)"],
+    "words that never change": ['Text("', '            "', "StepsScreen(title"],
+    "only without internet, so on a real iPhone": ["else if didFail", 'Button("Try again")', "catch { if !Task.isCancelled { didFail", "guard !Task.isCancelled", 'attempt)") {'],
+    "only in the file that is sent, where the walks keep a picture to look at": ["ImageRenderer(content: SignPicture", "ShareLink(item: image, preview: SharePreview(drive.name", "if isReady, let picture"],
+    "the minutes when no news of the place comes, but the simulator always sends some": ["TimelineView(.everyMinute)"],
+    "Apple's own rating question, which answers to nobody": ["{ askForRating() }"],
+    "a second try for the keyboard on a busy iPhone": ["isTyping = true", "if isTyping || Task", "Task.sleep(for: .milliseconds(400))"],
+    "Apple's page for the plan, seen in testARefusedCard": [".manageSubscriptionsSheet"],
+    "seen in testRestoring": [".alert(message ??"],
+}
 USES = re.compile(r"isPaid|hasPlan|justPaid|\bplan\b|\.gray\b|isGray|\.door\(|model\.(card|export|list|drives|didPay|notePlan|isRatingMoment|isPriceMoment)|PosterContent")
 
 
@@ -194,6 +338,17 @@ def broken_together(entries):
     return good, bad
 
 
+def upsets(entry, other):
+    return any(name in other[3] for name in entry[4:] if name != ALONE)
+
+
+def overlap(entry, other):
+    if entry[0] != other[0]: return False
+    good = broken(entry)[0]
+    a, b = good.index(entry[1]), good.index(other[1])
+    return a < b + len(other[1]) and b < a + len(entry[1])
+
+
 def batches(which):
     """A build takes minutes, so several lines are broken at once, each for another test. Read the reasons: one line can make another line's test fail."""
     left = list(enumerate(APP, 1))
@@ -203,6 +358,7 @@ def batches(which):
         for number, entry in left:
             if entry[3] in [other[3] for _, other in batch] or any(other[:2] == entry[:2] for _, other in batch): continue
             if batch and ALONE in entry + batch[0][1]: continue
+            if any(upsets(entry, other) or upsets(other, entry) or overlap(entry, other) for _, other in batch): continue
             batch.append((number, entry))
         left = [one for one in left if one not in batch]
         yield batch, left
@@ -228,7 +384,8 @@ def check():
             if not name.endswith(".swift") or name == "Demo.swift": continue
             for number, line in enumerate(open(path, encoding="utf-8"), 1):
                 code = re.sub(r'"[^"\\]*"|//.*', "", line)
-                if USES.search(code) and not any(part.strip() in line for part in known + PLAIN): missing.append(f"{path}:{number}: {line.strip()[:140]}")
+                decides = path in SCREENS and DECIDES.search(line) and not line.strip().startswith("//") and not any(part in line for parts in NOT_BROKEN.values() for part in parts)
+                if (USES.search(code) or decides) and not any(part.strip() in line for part in known + PLAIN): missing.append(f"{path}:{number}: {line.strip()[:140]}")
     print("\n".join(missing) or f"{len(CORE)} lines in Core and {len(APP)} in the app, every use of the plan is covered")
     sys.exit(bool(missing))
 
@@ -266,7 +423,7 @@ def app(which):
         whole = test(sorted({entry[3] for entry in APP}), "out/broken/00-whole.log")
         print("Nothing broken:", len(re.findall(r"Test Case .* passed", whole)), "passed, failed:", failures(whole), flush=True)
     for batch, left in batches(which):
-        if time.time() - began > 58 * 60: print(f"NO TIME LEFT, go on with broken-{','.join(str(number) for number, _ in sorted(batch + left))},", flush=True); missed += 1; break
+        if time.time() - began > 50 * 60: print(f"NO TIME LEFT, go on with broken-{','.join(str(number) for number, _ in sorted(batch + left))},", flush=True); missed += 1; break
         start, name, files = time.time(), f"out/broken/{batch[0][0]:02}", by_file(batch)
         for path, (_, bad) in files.items(): write(path, bad)
         try:

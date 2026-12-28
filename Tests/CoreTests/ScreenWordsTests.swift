@@ -20,6 +20,26 @@ final class ScreenWordsTests: XCTestCase {
         DriveList((0..<count).map { Drive(name: "Drive \($0)", start: date(2026, 1, 1) + Double($0) * 86_400, end: date(2026, 1, 1, 13) + Double($0) * 86_400, meters: 1000, path: road(1000), color: 0) }, isPaid: paid)
     }
 
+    // MARK: One drive and one month
+
+    func testWhatIsSaidUnderPictures() {
+        let drive = Drive(name: "Mount Tamalpais", start: date(2026, 12, 17), end: date(2026, 12, 17, 12, 38), meters: 17_220, path: road(1000), color: 0)
+        XCTAssertEqual(drive.summary(.miles), "10.7 miles, 38 minutes")
+        XCTAssertEqual(drive.summary(.kilometers), "17.2 km, 38 minutes")
+        var tracker = DriveTracker(started: date(2026, 12, 17))
+        for (index, spot) in road(3000).enumerated() { tracker.take(Fix(spot: spot, time: tracker.started + Double(index) * 10, accuracy: 5)) }
+        XCTAssertEqual(tracker.summary(.kilometers, at: tracker.started + 720), "3.0 km, 12 minutes", "standing still counts while the drive is on")
+        let month = RoadMonth(month: Month(year: 2026, month: 12), drives: [drive, drive])
+        XCTAssertEqual(PosterContent(month, distance: .miles, hidesEnds: true).summary, "2 drives, 21.4 miles", "also with nothing left to draw")
+    }
+
+    func testAMonthSaysItsYearOnceThatIsOver() {
+        let month = Month(year: 2026, month: 12)
+        XCTAssertEqual(month.tab(now: date(2026, 1, 2)), month.name)
+        XCTAssertEqual(month.tab(now: date(2027, 1, 2)), "\(month.name) 2026")
+        XCTAssertEqual(month.name, "December")
+    }
+
     // MARK: The plan
 
     func testSettingsSayHowThePlanStands() {

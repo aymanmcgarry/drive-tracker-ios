@@ -15,7 +15,7 @@ struct SavedScreen: View {
         MapAndSigns(map: .init(lines: [drive.mapLine])) {
             if by == .you {
                 Button { isRenaming = true } label: { NameSign(name: drive.name) }
-                    .buttonStyle(.plain).accessibilityHint("Renames this drive")
+                    .buttonStyle(.plain).accessibilityHint("Renames this drive").accessibilityIdentifier("name")
                 NumberSign(rows: drive.rows(distance)).padding(.top, 8)
                 HStack {
                     Text(drive.day).note(.quiet)
@@ -41,10 +41,7 @@ struct SavedScreen: View {
 
     /// Apple's own rating question, after a drive that went well and never early on. Apple decides whether it really shows.
     private func done() {
-        guard model.isRatingMoment else { return model.approveSaved() }
-        // Never together with the price screen.
-        askForRating()
-        model.closeSaved()
+        if model.doneLooking() { askForRating() }
     }
 }
 

@@ -7,13 +7,20 @@ struct PostersScreen: View {
     @Environment(\.dismiss) private var dismiss
     @State private var style: PosterStyle?
     @State private var month: Month?
-    @State private var picture: UIImage?
+    @State private var drawn: Drawn?
     @State private var small: [String: UIImage] = [:]
     @State private var isPaying = false
     @State private var room: CGFloat = 0
 
+    /// The big picture together with what is on it, so the words around it can't say something else.
+    private struct Drawn {
+        var picture: UIImage
+        var content: PosterContent
+        var style: PosterStyle
+    }
+
     /// Before the first drive, the example stands in.
-    private var months: [RoadMonth] { RoadMonth.all(model.drives.isEmpty ? [ExampleDrive.drive] : model.list.open) }
+    private var months: [RoadMonth] { RoadMonth.all(model.drives.isEmpty ? [ExampleDrive.drive] : model.drives) }
     private var shown: PosterStyle { style ?? .newest }
 
     var body: some View {
@@ -25,7 +32,7 @@ struct PostersScreen: View {
                 .padding(.horizontal, 18).padding(.top, 14).belowWindowButtons()
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
-                    preview(roadMonth).padding(.vertical, 16)
+                    preview.padding(.vertical, 16)
                     if model.drives.isEmpty { Text("This is an example. Your own drives will show here.").note(.quiet).padding(.horizontal, 18).padding(.bottom, 16) }
                     if months.count > 1 { monthPicker(months, picked: roadMonth?.month).padding(.bottom, 16) }
                     Text("Style").font(.road(18)).padding(.horizontal, 24).padding(.bottom, 8)
@@ -33,7 +40,7 @@ struct PostersScreen: View {
                     Toggle(isOn: $preferences.hidesEnds) {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Hide where I start and stop").font(.road(18))
-                            Text(isEmpty(roadMonth) ? say("These drives are too short to hide your home. Turn this off to draw them.") : preferences.distance.homeCutEveryDrive)
+                            Text(drawn?.content.roads.isEmpty == true ? say("These drives are too short to hide your home. Turn this off to draw them.") : preferences.distance.homeCutEveryDrive)
                                 .font(.road(15, .semibold)).foregroundStyle(Color.quiet).fixedSize(horizontal: false, vertical: true)
                         }
                     }
@@ -46,8 +53,8 @@ struct PostersScreen: View {
             Group {
                 if !model.purchases.isPaid {
                     Button { isPaying = true } label: { Label("Share poster", systemImage: "lock.fill") }.buttonStyle(.road)
-                } else if let picture {
-                    let image = Image(uiImage: picture)
+                } else if let drawn {
+                    let image = Image(uiImage: drawn.picture)
                     ShareLink(item: image, preview: SharePreview("Road poster", image: image)) { Text("Share poster") }.buttonStyle(.road)
                 } else {
                     Button("Share poster") {}.buttonStyle(.road(.paper, .quiet)).disabled(true)
@@ -63,19 +70,14 @@ struct PostersScreen: View {
         .onChange(of: style?.id) { paint(roadMonth, all: false) }
     }
 
-    private func isEmpty(_ month: RoadMonth?) -> Bool {
-        guard let month, model.preferences.hidesEnds else { return false }
-        return PosterContent(month, distance: model.preferences.distance, hidesEnds: true).roads.isEmpty
-    }
-
     /// Smaller where the switch below would be cut in half by the button.
     private var posterHeight: CGFloat { min(330, max(230, room - 400)) }
 
-    private func preview(_ month: RoadMonth?) -> some View {
+    private var preview: some View {
         Group {
-            if let picture, let month {
-                Image(uiImage: picture).resizable().scaledToFit()
-                    .accessibilityLabel("Poster of \(month.month.name), \(shown.name)")
+            if let drawn {
+                Image(uiImage: drawn.picture).resizable().scaledToFit()
+                    .accessibilityLabel("Poster of \(drawn.content.name), \(drawn.style.name)").accessibilityValue(drawn.content.summary)
             } else { Color.paper.aspectRatio(2 / 3, contentMode: .fit) }
         }
         .clipShape(.rect(cornerRadius: 6)).frame(height: posterHeight).shadow(color: .black.opacity(0.24), radius: 12, y: 6)
@@ -88,7 +90,7 @@ struct PostersScreen: View {
                 ForEach(months) { item in
                     let isPicked = item.month == picked
                     Button { month = item.month } label: {
-                        Text(item.month.year == Month(.now).year ? item.month.name : "\(item.month.name) \(item.month.year.plain())").font(.road(16, .bold))
+                        Text(item.month.tab()).font(.road(16, .bold))
                             .foregroundStyle(isPicked ? .white : Color.ink)
                             .padding(.horizontal, 16).frame(minHeight: 44)
                             .background(isPicked ? Color.signGreen : .paper, in: .rect(cornerRadius: 11))
@@ -106,13 +108,15 @@ struct PostersScreen: View {
             HStack(alignment: .top, spacing: 4) {
                 ForEach(PosterStyle.all) { item in
                     Button { style = item } label: { tile(item) }
-                        .accessibilityLabel(item.name).accessibilityAddTraits(item == shown ? .isSelected : [])
+                        .accessibilityLabel(item.name).accessibilityValue(note(item)).accessibilityAddTraits(item == shown ? .isSelected : [])
                 }
             }
             .buttonStyle(.plain).padding(.horizontal, 10).topRowFirst(isSideways: true)
         }
         .scrollIndicators(.hidden)
     }
+
+    private func note(_ item: PosterStyle) -> LocalizedStringKey { item == .newest ? "New" : " " }
 
     private func tile(_ item: PosterStyle) -> some View {
         VStack(spacing: 5) {
@@ -122,15 +126,15 @@ struct PostersScreen: View {
             .frame(width: 70, height: 105).clipShape(.rect(cornerRadius: 6))
             .padding(4).overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(Color.ink, lineWidth: item == shown ? 3 : 0) }
             Text(item.name).font(.road(14, .bold)).foregroundStyle(Color.ink).lineLimit(2).multilineTextAlignment(.center)
-            Text(item == .newest ? "New" : " ").font(.road(14, .semibold)).foregroundStyle(Color.quiet).lineLimit(1)
+            Text(note(item)).font(.road(14, .semibold)).foregroundStyle(Color.quiet).lineLimit(1)
         }
         .minimumScaleFactor(0.8).frame(width: 108) // a word like "Autobahnschild" stays in one piece
     }
 
     private func paint(_ month: RoadMonth?, all: Bool) {
-        guard let month else { return picture = nil }
+        guard let month else { return drawn = nil }
         let content = PosterContent(month, distance: model.preferences.distance, hidesEnds: model.preferences.hidesEnds)
-        picture = PosterPainter.image(shown, content)
+        drawn = Drawn(picture: PosterPainter.image(shown, content), content: content, style: shown)
         guard all else { return }
         for item in PosterStyle.all { small[item.id] = PosterPainter.image(item, content, scale: 0.7) }
     }

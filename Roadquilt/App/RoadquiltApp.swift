@@ -6,7 +6,7 @@ struct RoadquiltApp: App {
 
     init() {
         let model = Model.make()
-        StartRequest.shared.end = { model.recorder.end() }
+        StartRequest.shared.end = { model.recorder.throwAway() }
         _model = State(initialValue: model)
     }
 

@@ -80,6 +80,16 @@ final class Model {
         closeSaved()
     }
 
+    /// Closes a drive the person ended. Says whether it is a good moment for Apple's rating question, never together with the price.
+    func doneLooking() -> Bool {
+        guard book.isRatingMoment else {
+            approveSaved()
+            return false
+        }
+        closeSaved()
+        return true
+    }
+
     func closeSaved() {
         saved = nil
         lastTracker = nil
@@ -129,7 +139,6 @@ final class Model {
         justPaid = false
         book.close(card, plan: plan)
     }
-    var isRatingMoment: Bool { book.isRatingMoment }
 
     // MARK: Starting up
 

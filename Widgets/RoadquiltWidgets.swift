@@ -13,7 +13,7 @@ struct RoadquiltWidgets: WidgetBundle {
 struct DriveOnLockScreen: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: DriveActivity.self) { context in
-            DriveSign(started: context.attributes.started, state: context.state)
+            DriveSign(started: .now, state: context.state)
                 .activityBackgroundTint(.signBlue)
         } dynamicIsland: { context in
             DynamicIsland {

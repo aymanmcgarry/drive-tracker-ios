@@ -13,8 +13,8 @@ for entry in "${list[@]}"; do
   device=${entry%%=*}; name=${device%@*}; version=${device#*@}
   spoken=()
   case $set_name in
-    all) tests="RoadquiltTests RoadquiltUITests/WalkthroughTests RoadquiltUITests/CheckupTests" ;;
-    screens) tests="RoadquiltUITests/WalkthroughTests RoadquiltUITests/CheckupTests" ;;
+    all) tests="RoadquiltTests RoadquiltUITests/WalkthroughTests RoadquiltUITests/ScreenTests RoadquiltUITests/CheckupTests" ;;
+    screens) tests="RoadquiltUITests/WalkthroughTests RoadquiltUITests/ScreenTests RoadquiltUITests/CheckupTests" ;;
     drive) tests="RoadquiltTests/RecorderTests RoadquiltUITests/WalkthroughTests" ;;
     languages) tests="RoadquiltUITests/LanguageTests" ;;
     arabic) tests="RoadquiltUITests/ArabicTests RoadquiltTests/PosterTests"; spoken=(-testLanguage ar -testRegion SA) ;; # the posters are drawn in Arabic too
@@ -55,7 +55,7 @@ print(next((r['identifier'] for r in reversed(json.load(sys.stdin)['runtimes']) 
   case $set_name in drive|taps) ;; *) xcodebuild test-without-building -project Roadquilt.xcodeproj -scheme Roadquilt -destination "id=$id" -derivedDataPath build \
     -only-testing:RoadquiltTests/PurchaseTests/testOnePriceAMonthAndNothingBoughtYet > "$folder/warm-up.log" 2>&1 || true ;; esac
   # The whole step has 70 minutes, and what isn't exported by then is lost. So ask Xcode to stop after 65 in all, and it still writes its report.
-  left=$((3900 - SECONDS + began)); [ $left -gt 60 ] || { echo "NO TIME LEFT for $device"; failed=1; break; }
+  left=$((8400 - SECONDS + began)); [ $left -gt 60 ] || { echo "NO TIME LEFT for $device"; failed=1; break; }
   (sleep $left; pkill -INT -f "xcodebuild test-without-building") > /dev/null 2>&1 & watch=$!
   # The iOS 18.4 simulator only moves this way. The 18.5 and 18.6 ones pass on one place and then nothing (on 18.6 to a bare CLLocationManager too). Over the Golden Gate at 35 meters a second while testARealDrive runs.
   : > "$folder/test.log"

@@ -190,12 +190,15 @@ final class RecorderTests: XCTestCase {
     func testTheRatingQuestionComesAfterFiveDrives() throws {
         let model = try makeModel()
         var asked: [Bool] = []
+        model.preferences.sawPrice = false
         for _ in 1...6 {
             time += 3600
             model.recorder.carryOn(DriveTracker(started: time))
             drive(model.recorder, seconds: 60)
             model.recorder.end()
-            asked.append(model.isRatingMoment)
+            XCTAssertNotNil(model.saved)
+            asked.append(model.doneLooking())
+            XCTAssertNil(model.saved, "the page closes either way")
         }
         XCTAssertEqual(asked, [false, false, false, false, true, false])
     }

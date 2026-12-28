@@ -5,7 +5,9 @@ import Foundation
 /// Road data © OpenStreetMap contributors.
 ///
 /// `-demo 21` opens the app with 21 drives. `-freshStart` opens it empty. `-parked` shows a drive the app saved by itself,
-/// and `-cutOff` one that was still going when the phone turned off. `-inKilometers` is for the Australian and Canadian store pictures.
+/// and `-cutOff` one that was still going when the phone turned off. `-underWay` is in the middle of a drive that has stood still for a while,
+/// `-short` adds a drive that is too short to hide its ends, and `-again` opens what the launch before this one left. With `-stuck` nothing can be saved or deleted, like on a full iPhone.
+/// `-inKilometers` is for the Australian and Canadian store pictures.
 enum Demo {
     private struct Sample {
         var name: String, day: Int, minutes: Double, line: String
@@ -16,12 +18,18 @@ enum Demo {
         let arguments = ProcessInfo.processInfo.arguments
         guard arguments.contains("-freshStart") || arguments.contains("-demo") else { return nil }
         let store = UserDefaults(suiteName: "demo")!
-        store.removePersistentDomain(forName: "demo")
         let folder = URL.temporaryDirectory.appending(path: "demo")
+        if arguments.contains("-again"), let files = try? DriveFiles(folder: folder) { return Model(files: files, preferences: Preferences(store)) }
+        let drives = folder.appending(path: "drives").path
+        try? FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: drives)
+        store.removePersistentDomain(forName: "demo")
         try? FileManager.default.removeItem(at: folder)
         let files = try! DriveFiles(folder: folder)
-        if let index = arguments.firstIndex(of: "-demo"), let count = Int(arguments[index + 1]) { drives(count).forEach { try? files.save($0) } }
+        if let index = arguments.firstIndex(of: "-demo"), let count = Int(arguments[index + 1]) { Self.drives(count).forEach { try? files.save($0) } }
+        if arguments.contains("-short") { try? files.save(short) }
+        if arguments.contains("-underWay") { try? files.beginCurrent(underWay()) }
         if arguments.contains("-cutOff") { try? files.beginCurrent(unfinished()) }
+        if arguments.contains("-stuck") { try? FileManager.default.setAttributes([.posixPermissions: 0o500], ofItemAtPath: drives) }
         let preferences = Preferences(store)
         preferences.distance = arguments.contains("-inKilometers") ? .kilometers : .miles
         let model = Model(files: files, preferences: preferences)
@@ -45,6 +53,18 @@ enum Demo {
     static func unfinished() -> DriveTracker {
         let path = Path.decode(samples[0].line), start = Date().addingTimeInterval(-86_400), step = samples[0].minutes * 60 / Double(path.count)
         return DriveTracker(started: start, points: path.enumerated().map { .init(spot: $1, time: start + Double($0) * step) })
+    }
+
+    /// Began twelve and a half minutes ago and hasn't moved for the last three.
+    static func underWay() -> DriveTracker {
+        let path = Path.decode(samples[6].line), start = Date().addingTimeInterval(-750), step = 570 / Double(path.count)
+        return DriveTracker(started: start, points: path.enumerated().map { .init(spot: $1, time: start + Double($0 + 1) * step) })
+    }
+
+    /// To the corner store.
+    private static var short: Drive {
+        let path = Array(Path.decode(samples[6].line).prefix(8)), end = Date().addingTimeInterval(-3600)
+        return Drive(name: "Corner store", start: end - 180, end: end, meters: Path.length(path), path: path, color: 0)
     }
 
     private static let samples: [Sample] = [

@@ -17,6 +17,8 @@ struct PosterContent {
 
     var total: String { "\(distance.number(month.meters)) \(distance.word)" }
     var count: String { Drive.count(month.drives.count) }
+    /// For VoiceOver, which can't read the picture.
+    var summary: String { "\(count), \(total)" }
     var name: String { month.month.name }
     var year: String { month.month.year.plain() }
 }

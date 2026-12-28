@@ -33,6 +33,9 @@ struct Month: Hashable, Comparable, Identifiable {
         return name.prefix(1).uppercased() + name.dropFirst()
     }
 
+    /// "November", and "November 2026" once that year is over.
+    func tab(now: Date = .now) -> String { year == Month(now).year ? name : "\(name) \(year.plain())" }
+
     /// How many empty places come before the 1st in a calendar.
     func lead(firstWeekday: Int = Calendar.current.firstWeekday) -> Int {
         (Month.calendar().component(.weekday, from: first) - firstWeekday + 7) % 7

@@ -96,7 +96,7 @@ struct HomeScreen: View {
                 }
                 .scrollBounceBehavior(.basedOnSize)
                 .frame(height: list.drives.isEmpty ? 150 : 222)
-                Button("Start a drive") { model.recorder.start() }.buttonStyle(.road).padding(.top, 8).padding(.bottom, 12)
+                Button("Start a drive") { if list.gray.isEmpty { model.recorder.start() } else { sheet = .paywall } }.buttonStyle(.road).padding(.top, 8).padding(.bottom, 12)
             }
             .padding(.horizontal, 18)
             .background(.white)
@@ -173,7 +173,7 @@ struct HomeScreen: View {
     private func closed() {
         guard let id = opened else { return }
         opened = nil
-        if model.isPriceMoment(after: id) { sheet = .paywall }
+        if sheet == nil, model.trouble == nil, model.isPriceMoment(after: id) { sheet = .paywall }
     }
 }
 
