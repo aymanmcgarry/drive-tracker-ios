@@ -75,6 +75,7 @@ final class WalkthroughTests: Walk {
         keep("12a-first-drive-on-the-map", after: 3)
         app.descendants(matching: .any)["card"].firstMatch.tap()
         XCTAssertTrue(app.buttons["Got it"].waitForExistence(timeout: 5))
+        XCTAssertTrue(text("Start from the Lock Screen").exists)
         keep("13-lock-screen-button")
     }
 
@@ -447,6 +448,12 @@ final class WalkthroughTests: Walk {
         keep("17d-manage-at-apple", after: 15)
         XCTAssertFalse(app.buttons["Subscribe for $4.99 a month"].exists, "they have a plan already")
         XCTAssertFalse(app.buttons["Rename"].exists, "and the drive stays closed")
+        XCTAssertGreaterThan(share(of: (242, 242, 247), in: XCUIScreen.main.screenshot()), 3000, "Apple's gray page lies over the map")
+        open("-demo", "21")
+        XCTAssertTrue(refused.waitForExistence(timeout: 20))
+        app.descendants(matching: .any)["card"].firstMatch.tap()
+        keep("17d-manage-from-the-card", after: 10)
+        XCTAssertGreaterThan(share(of: (242, 242, 247), in: XCUIScreen.main.screenshot()), 3000, "and over it from the card too")
         open("-demo", "21")
         XCTAssertTrue(refused.waitForExistence(timeout: 20))
         tap("Settings")

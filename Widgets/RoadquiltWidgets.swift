@@ -19,7 +19,7 @@ struct DriveOnLockScreen: Widget {
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) { Logo(size: 34).padding(.leading, 6) }
                 DynamicIslandExpandedRegion(.trailing) { DriveTimer(started: context.attributes.started).font(.road(18, .bold)).padding(.trailing, 6) }
-                DynamicIslandExpandedRegion(.bottom) { Text("\(context.state.number) \(context.state.word)").font(.road(36)) }
+                DynamicIslandExpandedRegion(.bottom) { Text(context.state.words).font(.road(36)) }
             } compactLeading: {
                 WindingRoad().stroke(Color.signYellow, lineWidth: 3).frame(width: 16, height: 18)
             } compactTrailing: {
@@ -39,13 +39,15 @@ struct DriveSign: View {
     var started: Date
     var state: DriveActivity.ContentState
 
+    private var timer: DriveTimer { DriveTimer(started: started) }
+
     var body: some View {
         if family == .small {
             HStack(spacing: 8) {
                 Logo(size: 26)
-                Text("\(state.number) \(state.word)").font(.road(22)).lineLimit(1).minimumScaleFactor(0.6)
+                Text(state.words).font(.road(22)).lineLimit(1).minimumScaleFactor(0.6)
                 Spacer(minLength: 4)
-                DriveTimer(started: started).font(.road(15, .bold))
+                timer.font(.road(15, .bold))
             }
             .foregroundStyle(.white).padding(10)
         } else {
@@ -55,10 +57,10 @@ struct DriveSign: View {
                         Logo(size: 28)
                         Text("Recording your drive").font(.road(17, .bold))
                         Spacer(minLength: 8)
-                        DriveTimer(started: started).font(.road(17, .bold))
+                        timer.font(.road(17, .bold))
                     }
                     HStack {
-                        Text("\(state.number) \(state.word)").font(.road(40)).minimumScaleFactor(0.6).lineLimit(1)
+                        Text(state.words).font(.road(40)).minimumScaleFactor(0.6).lineLimit(1)
                         Spacer(minLength: 12)
                         RouteShape(points: state.shape)
                             .stroke(.white, style: .init(lineWidth: 4, lineCap: .round, lineJoin: .round))

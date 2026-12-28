@@ -8,6 +8,8 @@ struct DriveActivity: ActivityAttributes {
         var word: String
         /// The route as x, y, x, y between 0 and 1.
         var shape: [Double]
+
+        var words: String { "\(number) \(word)" }
     }
 
     var started: Date

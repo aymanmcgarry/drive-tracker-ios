@@ -1,4 +1,5 @@
 import StoreKitTest
+import Vision
 import XCTest
 
 /// What the walks through the app share.
@@ -59,13 +60,40 @@ class Walk: XCTestCase {
 
     /// How much of a picture has a color, in ten thousandths. Only its upper part, if you like.
     func share(of color: (Int, Int, Int), in screen: XCUIScreenshot, top: Double = 1) -> Double {
-        let shot = screen.image.cgImage!, width = shot.width, height = Int(Double(shot.height) * top)
+        share(of: color, in: screen.image.cgImage!, top: top)
+    }
+
+    func share(of color: (Int, Int, Int), in shot: CGImage, top: Double = 1) -> Double {
+        let width = shot.width, height = Int(Double(shot.height) * top)
         var pixels = [UInt8](repeating: 0, count: width * height * 4)
         let canvas = CGContext(data: &pixels, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
         canvas.draw(shot, in: CGRect(x: 0, y: height - shot.height, width: width, height: shot.height))
         func isNear(_ index: Int, _ value: Int) -> Bool { abs(Int(pixels[index]) - value) < 8 }
         let same = stride(from: 0, to: pixels.count, by: 4).count(where: { isNear($0, color.0) && isNear($0 + 1, color.1) && isNear($0 + 2, color.2) })
         return Double(same) / Double(width * height) * 10_000
+    }
+
+    /// The words that can be read on the screen, each with its place from 0 to 1, counted from the top left. For what Apple draws for us, like the Lock Screen card.
+    func read(_ screen: XCUIScreenshot = XCUIScreen.main.screenshot()) -> [(words: String, place: CGRect)] {
+        let reading = VNRecognizeTextRequest()
+        reading.usesLanguageCorrection = false
+        reading.minimumTextHeight = 0.008
+        try? VNImageRequestHandler(cgImage: screen.image.cgImage!).perform([reading])
+        return (reading.results ?? []).compactMap { found in
+            let box = found.boundingBox
+            return found.topCandidates(1).first.map { ($0.string, CGRect(x: box.minX, y: 1 - box.maxY, width: box.width, height: box.height)) }
+        }
+    }
+
+    /// Waits until the screen reads right, and says what it read if it never does.
+    func waitToRead(_ message: String, seconds: TimeInterval = 20, line: UInt = #line, _ isRight: ([(words: String, place: CGRect)]) -> Bool) {
+        let limit = Date.now + seconds
+        var seen = read()
+        while !isRight(seen), Date.now < limit {
+            Thread.sleep(forTimeInterval: 1)
+            seen = read()
+        }
+        XCTAssertTrue(isRight(seen), "\(message): \(seen.map(\.words))", line: line)
     }
 
     func waitForGray(_ isRight: (Double) -> Bool, _ message: String) {

@@ -19,7 +19,7 @@ final class Recorder: NSObject {
     /// How often it looks whether the car is parked, because a parked phone can stop sending readings.
     @ObservationIgnored var tick: TimeInterval = 30
 
-    @ObservationIgnored private let manager = CLLocationManager()
+    @ObservationIgnored let manager = CLLocationManager()
     @ObservationIgnored private let live = LiveMiles()
     @ObservationIgnored private var wantsToStart = false
     @ObservationIgnored private var clock: Timer?

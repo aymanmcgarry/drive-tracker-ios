@@ -78,6 +78,9 @@ SETTINGS, PAY, POSTERS = "Roadquilt/Screens/SettingsScreen.swift", "Roadquilt/Sc
 BUY, REC, WALK = "RoadquiltTests/PurchaseTests/", "RoadquiltTests/RecorderTests/", "RoadquiltUITests/WalkthroughTests/"
 PAGE, DRAWN = "RoadquiltUITests/ScreenTests/", "RoadquiltTests/PosterTests/"
 SHARE, DRIVING, SAVED, SIGN, DRIVE = (f"Roadquilt/Screens/{name}Screen.swift" for name in ("Share", "Recording", "Saved", "Sign", "Drive"))
+START, ROOT, CARD, WELCOME = "Roadquilt/App/RoadquiltApp.swift", "Roadquilt/Screens/RootView.swift", "Widgets/RoadquiltWidgets.swift", "Roadquilt/Screens/WelcomeScreen.swift"
+LIVE, NAMES, MAP, PIECES = "Roadquilt/Recording/LiveMiles.swift", "Roadquilt/Recording/PlaceNames.swift", "Roadquilt/Look/RoadMap.swift", "Roadquilt/Look/Pieces.swift"
+SHORTCUTS = "Roadquilt/App/DriveShortcuts.swift"
 APP = [
     (MODEL, "{ purchases.hasLooked ? purchases.plan : nil }", "{ purchases.plan }", BUY + "testNothingTurnsGrayForABlink"),
     (MODEL, "{ book.list(plan) }", "{ book.list(nil) }", BUY + "testDrivesTurnGrayAgainButStayAndCanBeExported"),
@@ -286,6 +289,120 @@ APP = [
     (SIGN, "Text(row.name)", 'Text("")', DRAWN + "testEverythingOnTheSentPicturesIsReal"),
     (SIGN, "Text(number)", 'Text("")', DRAWN + "testEverythingOnTheSentPicturesIsReal"),
     (SIGN, "Text(distance.word)", 'Text("")', DRAWN + "testEverythingOnTheSentPicturesIsReal"),
+    # Where one part hands something to the next: the right value, the right action. A wrong one builds just as well.
+    (START, "{ model.recorder.end() }", "{ model.recorder.throwAway() }", PAGE + "testTheShortcuts"),
+    (ROOT, "            model.recorder.start()\n", "", PAGE + "testTheShortcuts"),
+    (ROOT, "            model.closeSaved()\n", "", PAGE + "testTheShortcuts"),
+    ("Roadquilt/Shared/StartDriveIntent.swift", "isWaiting = true", "isWaiting = false", PAGE + "testTheShortcuts"),
+    ("Roadquilt/App/EndDriveIntent.swift", "        StartRequest.shared.end()\n", "", PAGE + "testTheShortcuts"),
+    (SHORTCUTS, 'AppShortcut(intent: EndDriveIntent(), phrases: ["End my drive', 'AppShortcut(intent: StartDriveIntent(), phrases: ["End my drive', REC + "testTheShortcutsHaveTheRightWords"),
+    (CARD, "DriveSign(started: context.attributes.started, state", "DriveSign(started: .now, state", PAGE + "testTheLockScreenCard"),
+    (CARD, "{ DriveTimer(started: started) }", "{ DriveTimer(started: .now) }", PAGE + "testTheLockScreenCard"),
+    (CARD, "{ DriveTimer(started: context.attributes.started)", "{ DriveTimer(started: .now)", PAGE + "testTheLockScreenCard"),
+    (CARD, "countsDown: false", "countsDown: true", PAGE + "testTheLockScreenCard"),
+    (CARD, "Text(state.words).font(.road(40))", "Text(state.number).font(.road(40))", PAGE + "testTheLockScreenCard"),
+    (CARD, "RouteShape(points: state.shape)", "RouteShape(points: [])", PAGE + "testTheLockScreenCard"),
+    (CARD, "Text(context.state.words)", "Text(context.state.word)", PAGE + "testTheLockScreenCard"),
+    (CARD, "Text(context.state.number)", "Text(context.state.word)", PAGE + "testTheLockScreenCard"),
+    ("Roadquilt/Shared/DriveActivity.swift", '"\\(number) \\(word)"', '"\\(number)"', PAGE + "testTheLockScreenCard", "testTheLockScreenCountsAlong"),
+    (LIVE, "DriveActivity(started: tracker.started)", "DriveActivity(started: .now)", REC + "testTheLockScreenCountsAlong"),
+    (LIVE, "number: distance.number(tracker.meters)", "number: distance.number(0)", REC + "testTheLockScreenCountsAlong"),
+    (LIVE, "word: distance.word", "word: distance.short", REC + "testTheLockScreenCountsAlong"),
+    (LIVE, "RouteShape.points(tracker.points.map(\\.spot))", "[]", REC + "testTheLockScreenCountsAlong"),
+    (LIVE, "await activity.update(.init(state: state, staleDate: nil))", "_ = activity", REC + "testTheLockScreenCountsAlong"),
+    (LIVE, "Task { await old.end(nil, dismissalPolicy: .immediate) }", "_ = old", REC + "testTheLockScreenCountsAlong"),
+    (LIVE, "Task { await activity.end(nil, dismissalPolicy: .immediate) }", "_ = activity", REC + "testTheLockScreenCountsAlong"),
+    (MODEL, "{ [preferences] in preferences.distance }", "{ .miles }", REC + "testTheLockScreenCountsAlong"),
+    (MODEL, "finish(tracker, end: end, by: by) }", "finish(tracker, end: tracker.started, by: by) }", REC + "testEndingSavesTheDrive"),
+    (MODEL, "try book.finish(tracker, end: end)", "try book.finish(tracker, end: .now)", REC + "testADeadBatteryLosesNothing"),
+    (MODEL, "        Task { await nameDrives() }\n", "", PAGE + "testTheShortcuts"),
+    (MODEL, "{ await PlaceNames.name(for: $0) }", "{ _ in nil }", PAGE + "testADriveGetsItsTowns"),
+    (MODEL, "await lookUp(drive.path)", "await lookUp([])", PAGE + "testADriveGetsItsTowns"),
+    (ROOT, "                await model.nameDrives()\n", "", PAGE + "testADriveGetsItsTowns"),
+    (NAMES, "start = try await town(spots.start, coder)", "start = try await town(spots.end, coder)", PAGE + "testADriveGetsItsTowns"),
+    (NAMES, "end = try await town(spots.end, coder)", "end = try await town(spots.start, coder)", PAGE + "testADriveGetsItsTowns"),
+    (NAMES, "DriveName.from(start: start, far: far, end: end", "DriveName.from(start: end, far: far, end: start", PAGE + "testADriveGetsItsTowns"),
+    (NAMES, "latitude: spot.latitude, longitude: spot.longitude", "latitude: spot.longitude, longitude: spot.latitude", PAGE + "testADriveGetsItsTowns"),
+    (NAMES, "found(place.id, town)", "found(UUID(), town)", PAGE + "testTheTownsOnTheRoadSign"),
+    (NAMES, "try await town(place.spot, coder)", "try await town(places[0].spot, coder)", PAGE + "testTheTownsOnTheRoadSign"),
+    (MODEL, "guard recorder.carryOn(tracker) else", "guard recorder.carryOn(DriveTracker(started: .now)) else", REC + "testForgettingToEndSavesItAndKeepGoingCarriesOn"),
+    (MODEL, "URL.applicationSupportDirectory", "URL.temporaryDirectory", REC + "testTheRealAppKeepsDrivesForGood"),
+    (MODEL, "return Model(files: files, preferences: Preferences())", "return Model(files: try! DriveFiles(folder: .temporaryDirectory.appending(path: UUID().uuidString)), preferences: Preferences())", WALK + "testADriveSurvivesADeadBattery"),
+    (RECORDER, "var now: () -> Date = { Date() }", "var now: () -> Date = { Date() + 7200 }", PAGE + "testRightAfterADrive", "testTimeGoesOn", "testKilometersWhileDriving", "testTheLockScreenCard", "testTheShortcuts", "testEverythingFree"),
+    (RECORDER, "tick: TimeInterval = 30", "tick: TimeInterval = 3000", REC + "testHowTheRecorderListens"),
+    (RECORDER, "manager.desiredAccuracy = kCLLocationAccuracyBest", "manager.desiredAccuracy = kCLLocationAccuracyKilometer", REC + "testHowTheRecorderListens"),
+    (RECORDER, "manager.distanceFilter = kCLDistanceFilterNone", "manager.distanceFilter = 500", REC + "testHowTheRecorderListens"),
+    (RECORDER, "pausesLocationUpdatesAutomatically = false", "pausesLocationUpdatesAutomatically = true", REC + "testHowTheRecorderListens"),
+    (RECORDER, "manager.activityType = .automotiveNavigation", "manager.activityType = .fitness", REC + "testHowTheRecorderListens"),
+    (RECORDER, "allowsBackgroundLocationUpdates = true", "allowsBackgroundLocationUpdates = false", REC + "testHowTheRecorderListens"),
+    (RECORDER, "allowsBackgroundLocationUpdates = false", "allowsBackgroundLocationUpdates = true", REC + "testHowTheRecorderListens"),
+    (RECORDER, "showsBackgroundLocationIndicator = true", "showsBackgroundLocationIndicator = false", REC + "testHowTheRecorderListens"),
+    (RECORDER, "        wantsToStart = false\n        problem = nil\n", "        wantsToStart = false\n", REC + "testHowTheRecorderListens"),
+    (RECORDER, "latitude: $0.coordinate.latitude, longitude: $0.coordinate.longitude", "latitude: $0.coordinate.latitude, longitude: $0.coordinate.latitude", REC + "testReadingsFromTheIPhone"),
+    (RECORDER, "time: $0.timestamp", "time: .now", REC + "testReadingsFromTheIPhone", "testARealDrive"),
+    (RECORDER, "accuracy: $0.horizontalAccuracy", "accuracy: $0.verticalAccuracy", REC + "testReadingsFromTheIPhone"),
+    (RECORDER, "speed: $0.speed >= 0 ? $0.speed : nil", "speed: nil", REC + "testReadingsFromTheIPhone"),
+    (RECORDER, "speed: $0.speed >= 0 ? $0.speed : nil", "speed: max(0, $0.speed)", REC + "testReadingsFromTheIPhone"),
+    (RECORDER, "carryOn(old, now: now())", "carryOn(old, now: old.lastTime)", REC + "testForgettingToEndSavesItAndKeepGoingCarriesOn"),
+    (RECORDER, "recording.recover(at: now()", "recording.recover(at: .distantPast", REC + "testADeadBatteryLosesNothing"),
+    (RECORDER, "onFinish(over.tracker, over.end, over.by)", "onFinish(over.tracker, over.tracker.started, over.by)", REC + "testTheClockEndsAParkedDrive", "testForgetting", "testEndingSaves", "testSwitchingLocation", "testADeadBatteryLoses"),
+    (RECORDER, "finish(recording.endIfParked(at: now()))", "finish(recording.endIfParked(at: tracker?.lastTime ?? now()))", REC + "testTheClockEndsAParkedDrive", "testForgetting", "testAReading", "testStartingAndStopping"),
+    (ROOT, "SavedScreen(drive: drive, by: saved.by)", "SavedScreen(drive: drive, by: .parked)", PAGE + "testRightAfterADrive", "testKilometersWhileDriving", "testARealDrive", "testWhatTheApp", "testSavedByItself"),
+    (ROOT, "LocationScreen(problem: problem)", "LocationScreen(problem: .off)", PAGE + "testARoughPlaceIsNotEnough"),
+    (ROOT, "await model.purchases.refresh()", "_ = model", WALK + "testWhenThePlanEnds"),
+    (ROOT, "{ await model.purchases.load() }", "{ await model.purchases.refresh() }", WALK + "testLookingAroundWithoutDriving", ALONE),
+    (ROOT, "{ _ in model.trouble = nil }", "{ _ in }", PAGE + "testWhatCantBeDoneIsSaid"),
+    (ROOT, "message: trouble,", 'message: "",', PAGE + "testWhatCantBeDoneIsSaid"),
+    (WELCOME, 'Button("Start a drive") { model.recorder.start() }', 'Button("Start a drive") { model.preferences.lookedAround = true }', WALK + "testSayingNoToLocation", ALONE),
+    (WELCOME, 'Button("Look around first") { model.preferences.lookedAround = true }', 'Button("Look around first") {}', WALK + "testLookingAroundWithoutDriving", "testTheExamples", "testKilometersWhileDriving", "testATapOnARoad"),
+    (WELCOME, 'Button("Continue") { model.recorder.ask() }', 'Button("Continue") { model.preferences.lookedAround = true }', WALK + "testSayingNoToLocation", ALONE),
+    (WELCOME, "                model.recorder.problem = nil\n", "", PAGE + "testARoughPlaceIsNotEnough", "testSayingNo"),
+    (WELCOME, 'problem == .off ? "Location\\nis off"', 'problem != .off ? "Location\\nis off"', PAGE + "testARoughPlaceIsNotEnough"),
+    (WELCOME, 'problem == .off ? "Turn it on', 'problem != .off ? "Turn it on', PAGE + "testARoughPlaceIsNotEnough"),
+    (HOME, "{ model.recorder.start() }", "{ if list.gray.isEmpty { model.recorder.start() } else { sheet = .paywall } }", PAGE + "testEverythingFreeWithGrayDrives"),
+    (HOME, "case .open: show(id)", "case .open: sheet = .paywall", PAGE + "testThePageOfADrive", ALONE),
+    (HOME, "sheet = .drive(id)", "sheet = .drive(model.drives.last?.id ?? id)", PAGE + "testThePageOfADrive", ALONE),
+    (HOME, "case .sign: SignScreen()", "case .sign: PostersScreen()", WALK + "testTheRoadSign", ALONE),
+    (HOME, "case .posters: PostersScreen()", "case .posters: SignScreen()", WALK + "testRoadPosters", ALONE),
+    (HOME, "case .settings: SettingsScreen()", "case .settings: SignScreen()", WALK + "testSettings", ALONE),
+    (HOME, "case .paywall: PayScreen()", "case .paywall: SettingsScreen()", WALK + "testRestoring", ALONE),
+    (HOME, "case .lockScreen: LockScreenTip()", "case .lockScreen: CarTip()", WALK + "testARealDrive"),
+    (HOME, "case .example: ExampleScreen()", "case .example: SettingsScreen()", WALK + "testLookingAroundWithoutDriving", "testTheExamples", "testKilometersWhileDriving", "testATapOnARoad"),
+    (HOME, "list.drives.isEmpty ? [ExampleDrive.line] : drawn", "drawn", WALK + "testATapOnARoad"),
+    (HOME, "case .paymentFailed: isManaging = true", "case .paymentFailed: break", WALK + "testARefusedCard"),
+    (HOME, "self.card(card.words", "self.card(card.symbol", WALK + "testRestoring", ALONE),
+    (HOME, "color: isGray ? .signGray : drive.signColor", "color: drive.signColor", PAGE + "testTheColorsOfTheRows"),
+    (HOME, "color: isGray ? .signGray : drive.signColor", "color: isGray ? .signGray : .signGreen", PAGE + "testTheColorsOfTheRows"),
+    (HOME, "isGray ? Text(\"Saved.", "!isGray ? Text(\"Saved.", WALK + "testRestoring"),
+    (HOME, "Text(drive.name).frame", 'Text("").frame', PAGE + "testThePageOfADrive", ALONE),
+    (PAY, "{ Task { await model.purchases.load() } }", "{ Task { await model.purchases.refresh() } }", PAGE + "testThePricePageWithoutTheStore"),
+    (PAY, "case .note(let words): message = words", "case .note: break", PAGE + "testThePricePageWithoutTheStore", "testAParentApproves"),
+    (PAY, "defer { isBusy = false }", "", PAGE + "testThePricePageWithoutTheStore"),
+    (PAY, "Button(action: buy)", "Button(action: restore)", PAGE + "testThePricePageWithoutTheStore", ALONE),
+    (PAY, "Button(action: restore)", "Button(action: buy)", WALK + "testRestoring"),
+    (PAY, "Button { isReading = true }", "Button {}", PAGE + "testWhereTheLinksLead"),
+    (PAY, "destination: AppInfo.termsURL", "destination: AppInfo.helpURL", PAGE + "testWhereTheLinksLead"),
+    (SETTINGS, "destination: AppInfo.privacyURL", "destination: AppInfo.termsURL", PAGE + "testWhereTheLinksLead"),
+    (SETTINGS, "destination: AppInfo.termsURL", "destination: AppInfo.privacyURL", PAGE + "testWhereTheLinksLead"),
+    (PAY, 'Text("\\(price) a month")', 'Text("$0.00 a month")', WALK + "testFromTheEleventhDriveToEveryDrive"),
+    (MAP, "mark.coordinate = .init(car)", "mark.coordinate = .init()", PAGE + "testTimeGoesOnInATrafficJam"),
+    (MAP, "onTap(best.id)", "onTap(shown.lines[0].id)", WALK + "testATapOnARoad"),
+    (MAP, "UIColor(.signGray).withAlphaComponent(0.8)", "UIColor(.signGreen)", WALK + "testTheMapFollowsThePlan", "testATapOnARoad", "testARefusedCard", "testWhenThePlanEnds", "testThePlanEndsWhile"),
+    (PIECES, "[abs(color) % 3]", "[0]", PAGE + "testTheColorsOfTheRows"),
+    (PIECES, ".init(id: id, path: path)", ".init(id: id, path: [])", PAGE + "testThePageOfADrive"),
+    (TILL, "group = receipt.subscriptionGroupID ?? \"\"", 'group = ""', BUY + "testStartingOpensAndARefundCloses"),
+    (TILL, "isRefunded: receipt.revocationDate != nil", "isRefunded: false", BUY + "testStartingOpensAndARefundCloses"),
+    (TILL, "renewal?.willAutoRenew ?? true", "true", BUY + "testCancellingKeepsTheRestOfTheMonth"),
+    (TILL, "state: status?.state", "state: nil", BUY + "testARefusedCardClosesThePlan"),
+    (TILL, "            await settle(receipt)\n", "", BUY + "testStartingOpensAndARefundCloses"),
+    (TILL, "{ product.displayPrice }", "{ product.displayName }", BUY + "testOnePriceAMonthAndNothingBoughtYet"),
+    (WELCOME, "                model.preferences.lookedAround = true\n", "", PAGE + "testARoughPlaceIsNotEnough"),
+    (HOME, "distance = model.preferences.distance, drawn", "distance = Distance.miles, drawn", PAGE + "testKilometersOnADrive", "testKilometersOnPicturesAndSigns"),
+    (HOME, "                        if list.drives.isEmpty {\n", "                        if !list.drives.isEmpty {\n", WALK + "testLookingAroundWithoutDriving", ALONE),
+    (TILL, "if case .pending = answer { return .note", "if case .pending = answer, isPaid { return .note", WALK + "testAParentApprovesWhileTheAppIsOpen"),
+    (TILL, "if state == .inGracePeriod { return .paymentFailed(stillOpen: true) }", "if state == .inGracePeriod { return .ended }", BUY + "testExtraDaysKeepEverythingOpen"),
+    (TILL, ".revoked].contains(state) { return .none }", ".revoked].contains(state) { return .open(until: paidUntil) }", BUY + "testTheRuleBehindThePlan"),
+    (TILL, "return renews ? .renews(paidUntil) : .open(until: paidUntil)", "return .renews(paidUntil)", BUY + "testCancellingKeepsTheRestOfTheMonth"),
 ]
 # Lines that need no entry: the example before the first drive, the looks of a gray road, and names without a choice in them.
 PLAIN = [
@@ -313,6 +430,31 @@ NOT_BROKEN = {
     "a second try for the keyboard on a busy iPhone": ["isTyping = true", "if isTyping || Task", "Task.sleep(for: .milliseconds(400))"],
     "Apple's page for the plan, seen in testARefusedCard": [".manageSubscriptionsSheet"],
     "seen in testRestoring": [".alert(message ??"],
+}
+# Everywhere else, every line that hands a value or an action from one part to the next. Drawing itself is looked at in the pictures.
+HANDS = re.compile(r"model\.|preferences\.|tracker\.|state\.|started|\bsheet = |\bis[A-Z]\w* = |openURL|Intent\(|shared\.|await |now\(\)|manager\.|onFinish|Button\(|\w: \w+\.\w|\w: (?:end|by|start|far|path|tracker|drive|problem|files|preferences|poster|steps)\b")
+DRAWING = ("Demo.swift", "ExampleDrive.swift", "RoadMap.swift", "Pieces.swift", "Signs.swift", "RouteShape.swift", "PosterPainter.swift", "PosterStyle.swift", "HighwaySign.swift", "NightDrive.swift")
+NOT_HANDED = {
+    "nothing in it to choose": ["private var ", "private func ", "func ", "@State", "@Environment", "@Bindable", "init(", "self.files = files", "self.preferences = preferences", "var started: Date", "var isWaiting", "var problem: ", "var renewal: ", "var state: ", "var onFinish: ", "private(set) var", "?? Recorder(files: files)", "ActivityConfiguration(for:", "let status = ", "manager.delegate", "switch ", "import "],
+    "every walk stops without it": ["if model.recorder.isRecording", "Button(action: action)", "{ dismiss() }", "Subscribe for", "isWaiting = false", "of: StartRequest", "defer { hasLooked", "isBusy = true", "isExplaining = false", "openAppWhenRun", "recording = Recording", "book = DriveBook",
+        "Product.products(for", "Transaction.latest(for", "receipt.subscriptionStatus", "product.purchase()", "{ await $0.finish() }", "guard model.priceIsDue", "guard status !="],
+    "one of the ways into a page: broken, the walk that opens it stops": ["else if model.recorder.isExplaining", "else if let problem = model.recorder", "else if let saved = model.saved", 'accessibilityHint(isGray'],
+    "says words that testWhatCantBeDoneIsSaid reads": ["model.trouble == trouble", "Task.sleep(for: .milliseconds(300))", "UIApplication.shared.connectedScenes"],
+    "the alarm at the end of the month, broken as a whole above": ["try? await Task.sleep(for: .seconds(wait))", "if !Task.isCancelled { await self?.refresh() }"],
+    "the same as what follows half a minute later by the recorder's own clock": ["model.recorder.checkParked()"],
+    "only a real iPhone can switch these while the app runs": ["accuracyAuthorization", "let isOff = ", "self.endIfForbidden(", "self.manager.authorizationStatus"],
+    "Settings on the simulator, seen in testAllowingLocationLater": ["openSettingsURLString"],
+    "the walk that reads on after it stops: testARealDrive, testSayingNoToLocation": ["manager.requestWhenInUseAuthorization", "manager.requestTemporaryFullAccuracyAuthorization", "Task { @MainActor in"],
+    "saves the battery and shows nothing": ["manager.stopUpdatingLocation()", "guard state.number != shown", "isUserInteractionEnabled"],
+    "only while the phone is locked with a passcode, which no simulator has": ["FileProtectionType"],
+    "looks after a renewal that Apple tells about in two ways, and one is enough": ["Status.updates", "refresh(new: good)", "await good.finish()", "return await refresh()"],
+    "the small card for the car screen and the watch: the same words and the same clock as the large one": ["Text(state.words).font(.road(22))"],
+    "the button for the Lock Screen: the widget has only one action it can be given, because the other one isn't among its files": ["ControlWidgetButton(action: StartDriveIntent())", "StartDriveButton()"],
+    "Apple's page for the plan, seen in testARefusedCard": ["manageSubscriptionsSheet"],
+    "tested with a made-up store in testAnOldMonthIsNotTakenForANewOne": ["await ask()", "Self.askAnew", "Self.isOver(", "about.purchaseDate <"],
+    "how it looks": ["hasClockOnTop", "isEmpty ? 150 : 222", "UnevenRoundedRectangle", "Image(uiImage: poster)", 'Button("Look around first") {'],
+    "a small picture on the page, looked at in the pictures": ["PosterPainter.image(Self.posterStyle"],
+    "seen in testRestoring": ["switch await model.purchases.buy()", "try? await AppStore.sync()", ".alert(message ??"],
 }
 USES = re.compile(r"isPaid|hasPlan|justPaid|\bplan\b|\.gray\b|isGray|\.door\(|model\.(card|export|list|drives|didPay|notePlan|isRatingMoment|isPriceMoment)|PosterContent")
 
@@ -378,14 +520,15 @@ def check():
     for entry in CORE + APP: broken(entry)
     for batch, _ in batches(""): by_file(batch) # they can be broken together
     known, missing = [line for entry in APP for line in entry[1].strip("\n").split("\n")], []
-    for folder, _, names in os.walk("Roadquilt"):
+    for folder, _, names in [*os.walk("Roadquilt"), *os.walk("Widgets")]:
         for name in names:
             path = os.path.join(folder, name)
             if not name.endswith(".swift") or name == "Demo.swift": continue
             for number, line in enumerate(open(path, encoding="utf-8"), 1):
                 code = re.sub(r'"[^"\\]*"|//.*', "", line)
                 decides = path in SCREENS and DECIDES.search(line) and not line.strip().startswith("//") and not any(part in line for parts in NOT_BROKEN.values() for part in parts)
-                if (USES.search(code) or decides) and not any(part.strip() in line for part in known + PLAIN): missing.append(f"{path}:{number}: {line.strip()[:140]}")
+                hands = path not in SCREENS and name not in DRAWING and HANDS.search(code) and not any(part in line for parts in NOT_HANDED.values() for part in parts)
+                if (USES.search(code) or decides or hands) and not any(part.strip() in line for part in known + PLAIN): missing.append(f"{path}:{number}: {line.strip()[:140]}")
     print("\n".join(missing) or f"{len(CORE)} lines in Core and {len(APP)} in the app, every use of the plan is covered")
     sys.exit(bool(missing))
 

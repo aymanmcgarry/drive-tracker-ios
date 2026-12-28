@@ -1,4 +1,5 @@
 import ActivityKit
+import CoreLocation
 import XCTest
 @testable import Roadquilt
 
@@ -69,18 +70,64 @@ final class RecorderTests: XCTestCase {
         }
     }
 
-    /// The Shortcuts action, for when the phone leaves the car.
-    func testTheShortcutEndsTheDriveAndSavesIt() async throws {
+    /// What Apple's Shortcuts app reads: which button has which words. What the buttons do is in testTheShortcuts, in the real app.
+    func testTheShortcutsHaveTheRightWords() throws {
+        let file = try XCTUnwrap(Bundle.main.url(forResource: "extract", withExtension: "actionsdata", subdirectory: "Metadata.appintents"))
+        let all = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])
+        let buttons = try XCTUnwrap(all["autoShortcuts"] as? [[String: Any]], "\(all.keys)")
+        func words(_ intent: String) -> String { "\(buttons.filter { "\($0["actionIdentifier"] ?? "")" == intent })" }
+        XCTAssertEqual(buttons.count, 2)
+        for part in ["Start a drive", "road.lanes"] { XCTAssertTrue(words("StartDriveIntent").contains(part), words("StartDriveIntent")) }
+        for part in ["End drive", "End my drive in", "flag.checkered"] { XCTAssertTrue(words("EndDriveIntent").contains(part), words("EndDriveIntent")) }
+        XCTAssertTrue(StartDriveIntent.openAppWhenRun, "a drive can only begin with the app open")
+    }
+
+    /// The customer's own folder, not one of a test: a place the iPhone never cleans up and that is in the backup.
+    func testTheRealAppKeepsDrivesForGood() throws {
+        let folder = Model.make().files.folder
+        XCTAssertTrue(folder.path.contains("/Library/Application Support/"), folder.path)
+        XCTAssertNotEqual(try folder.resourceValues(forKeys: [.isExcludedFromBackupKey]).isExcludedFromBackup, true)
+    }
+
+    /// The readings as the iPhone hands them over, with their place, time, accuracy and speed.
+    func testReadingsFromTheIPhone() async throws {
         let model = try makeModel()
-        StartRequest.shared.end = { model.recorder.end() }
-        defer { StartRequest.shared.end = {} }
-        _ = try await EndDriveIntent().perform()
-        XCTAssertTrue(model.drives.isEmpty, "nothing happens when no drive is on")
         model.recorder.carryOn(DriveTracker(started: time))
-        drive(model.recorder, seconds: 300)
-        _ = try await EndDriveIntent().perform()
-        XCTAssertFalse(model.recorder.isRecording)
-        XCTAssertEqual(model.drives.count, 1)
+        func hand(_ meters: Double, accuracy: Double = 5, speed: Double = 20) async throws {
+            time += 1
+            let place = CLLocationCoordinate2D(latitude: 37.8 + meters / 111_195, longitude: -122.45)
+            model.recorder.locationManager(CLLocationManager(), didUpdateLocations: [CLLocation(coordinate: place, altitude: 0, horizontalAccuracy: accuracy, verticalAccuracy: 5, course: 0, speed: speed, timestamp: time)])
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        func meters() throws -> Double { try XCTUnwrap(model.recorder.tracker).meters }
+        for step in 1...10 { try await hand(Double(step) * 20) }
+        XCTAssertEqual(try meters(), 180, accuracy: 2)
+        XCTAssertEqual(model.recorder.tracker?.lastTime, time)
+        XCTAssertEqual(try XCTUnwrap(model.recorder.tracker?.points.last?.spot.longitude), -122.45, accuracy: 0.0001)
+        try await hand(260, accuracy: 400)
+        XCTAssertEqual(try meters(), 180, accuracy: 2, "too rough to believe")
+        try await hand(260, speed: 0.2)
+        XCTAssertEqual(try meters(), 180, accuracy: 2, "the car stands still, so the place only wobbles")
+        try await hand(260, speed: -1)
+        XCTAssertEqual(try meters(), 240, accuracy: 2, "the iPhone doesn't know the speed, but the car moved")
+    }
+
+    /// The best GPS while a drive is on, also with the phone locked, and nothing after it.
+    func testHowTheRecorderListens() throws {
+        let model = try makeModel(), manager = model.recorder.manager
+        XCTAssertEqual(manager.desiredAccuracy, kCLLocationAccuracyBest)
+        XCTAssertEqual(manager.distanceFilter, kCLDistanceFilterNone)
+        XCTAssertEqual(manager.activityType, .automotiveNavigation)
+        XCTAssertFalse(manager.pausesLocationUpdatesAutomatically, "it would stop at a long red light and never start again")
+        XCTAssertFalse(manager.allowsBackgroundLocationUpdates)
+        XCTAssertLessThanOrEqual(model.recorder.tick, 60)
+        model.recorder.problem = .notPrecise
+        model.recorder.carryOn(DriveTracker(started: time))
+        XCTAssertTrue(manager.allowsBackgroundLocationUpdates)
+        XCTAssertTrue(manager.showsBackgroundLocationIndicator, "the person can see that it listens")
+        XCTAssertNil(model.recorder.problem)
+        model.recorder.end()
+        XCTAssertFalse(manager.allowsBackgroundLocationUpdates)
     }
 
     func testForgettingToEndSavesItAndKeepGoingCarriesOn() throws {
@@ -99,7 +146,9 @@ final class RecorderTests: XCTestCase {
 
         model.keepGoing()
         XCTAssertTrue(model.drives.isEmpty)
-        XCTAssertTrue(model.recorder.isRecording)
+        model.recorder.checkParked()
+        XCTAssertTrue(model.recorder.isRecording, "with twenty fresh minutes")
+        XCTAssertFalse(model.canKeepGoing)
         drive(model.recorder, seconds: 300, from: 6000)
         model.recorder.end()
         XCTAssertEqual(model.drives.count, 1)
@@ -256,9 +305,23 @@ final class RecorderTests: XCTestCase {
         let miles = model.preferences.distance.number(try XCTUnwrap(model.recorder.tracker).meters)
         try await wait { cards.first?.content.state.number == miles }
         XCTAssertEqual(cards.first?.content.state.number, miles)
+        XCTAssertEqual(cards.first?.content.state.words, miles + " miles")
+        let shape = try XCTUnwrap(cards.first).content.state.shape
+        XCTAssertEqual(shape, RouteShape.points(try XCTUnwrap(model.recorder.tracker).points.map(\.spot)))
+        XCTAssertFalse(shape.isEmpty)
         model.recorder.end()
         try await wait { cards.isEmpty }
         XCTAssertTrue(cards.isEmpty)
+        model.preferences.distance = .kilometers
+        defer { model.preferences.distance = .miles }
+        model.recorder.carryOn(DriveTracker(started: time))
+        try await wait { !cards.isEmpty }
+        XCTAssertEqual(cards.map(\.content.state.words), ["0.0 km"], "what the person picked in Settings")
+        // The app closed in the middle of it. The next launch takes the old card away.
+        _ = try makeModel()
+        try await wait { cards.isEmpty }
+        XCTAssertTrue(cards.isEmpty)
+        model.recorder.throwAway()
     }
 
     func testSwitchingLocationOffMidDriveSavesWhatThereIs() throws {

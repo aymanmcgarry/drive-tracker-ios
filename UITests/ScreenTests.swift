@@ -180,6 +180,12 @@ final class ScreenTests: Walk {
 
     /// In the middle of a drive that began twelve and a half minutes ago and has stood still for three.
     private func openStandingStill() throws {
+        try allowLocation()
+        open("-freshStart", "-underWay")
+        XCTAssertTrue(app.buttons["End drive"].waitForExistence(timeout: 20))
+    }
+
+    private func allowLocation() throws {
         if #available(iOS 26, *) {} else { throw XCTSkip("Only the iOS 26 simulator stands where it is told") }
         app.resetAuthorizationStatus(for: .location)
         let place = CLLocationCoordinate2D(latitude: 37.87998, longitude: -122.51577)
@@ -190,8 +196,185 @@ final class ScreenTests: Walk {
         XCTAssertTrue(phone.buttons["Allow While Using App"].waitForExistence(timeout: 10))
         phone.buttons["Allow While Using App"].tap()
         XCTAssertTrue(app.buttons["End drive"].waitForExistence(timeout: 10))
-        open("-freshStart", "-underWay")
-        XCTAssertTrue(app.buttons["End drive"].waitForExistence(timeout: 20))
+    }
+
+    private var price: XCUIElement { app.buttons["Subscribe for $4.99 a month"] }
+
+    /// Everything free, pressed by someone who never paid and has more than ten drives.
+    func testEverythingFreeWithGrayDrives() throws {
+        try allowLocation()
+        openWithoutAPlan()
+        tap("Start a drive")
+        XCTAssertTrue(app.buttons["End drive"].waitForExistence(timeout: 10), "recording is free")
+        XCTAssertFalse(price.exists)
+        tap("End drive")
+        tap("Stop without saving")
+        see("21 drives")
+        openDrive("Mount Tamalpais")
+        tap("Rename")
+        XCTAssertTrue(app.textFields["Drive name"].waitForExistence(timeout: 10))
+        tap("Cancel")
+        tap("Share")
+        see("Picture of Mount Tamalpais")
+        app.buttons.matching(identifier: "Share").allElementsBoundByIndex.last { $0.isHittable }?.tap()
+        see("Save Image", "sending a drive is free")
+        open("-demo", "21")
+        see("21 drives")
+        tap("Settings")
+        tap("Export all drives, free")
+        see("Save to Files", "taking everything along is free")
+        // The next drive is the twenty-second, and that is free too, down to its picture.
+        open("-demo", "21", "-underWay")
+        tap("End drive")
+        tap("End and save")
+        XCTAssertTrue(app.buttons["Share this drive"].waitForExistence(timeout: 10))
+        tap("Share this drive")
+        see("Picture of")
+        tap("Close")
+        tap("Done")
+        see("22 drives")
+        XCTAssertFalse(price.waitForExistence(timeout: 4), "no price right after driving")
+        see("12 older drives")
+    }
+
+    /// The two buttons for an automation with the car, pressed for real by Demo.swift. What they do is wired up when the app starts.
+    func testTheShortcuts() throws {
+        try allowLocation()
+        open("-freshStart", "-underWay", "-endShortcut")
+        XCTAssertTrue(app.buttons["Share this drive"].waitForExistence(timeout: 25), "the drive ends without a tap")
+        see("Miles, 4.9")
+        XCTAssertTrue(text("Sausalito to Mill Valley").waitForExistence(timeout: 40), "and gets the towns it passed: \(app.buttons["name"].firstMatch.label)")
+        tap("Done")
+        see("1 drive")
+        // A finished drive is still on the screen when the next one starts. It is saved, so its page can go.
+        open("-freshStart", "-parked", "-startShortcut")
+        see("Saved for you")
+        XCTAssertTrue(app.buttons["End drive"].waitForExistence(timeout: 25), "and starts without one")
+        tap("End drive")
+        tap("Stop without saving")
+        see("1 drive")
+        XCTAssertFalse(text("Saved for you").exists)
+    }
+
+    /// What the card on the Lock Screen and the black island really draw, read from the screen.
+    func testTheLockScreenCard() throws {
+        try openStandingStill()
+        Thread.sleep(forTimeInterval: 3)
+        // The time it shows, in minutes, on the same line as other words of the card. The big clock of the phone is somewhere else.
+        func clock(_ seen: [(words: String, place: CGRect)], beside: (String) -> Bool) -> Int? {
+            guard let line = seen.first(where: { beside($0.words) })?.place else { return nil }
+            let near = seen.filter { abs($0.place.midY - line.midY) < 0.05 }.map(\.words).joined(separator: " ")
+            return near.range(of: "[0-9]+:[0-9]{2}", options: .regularExpression).flatMap { Int(near[$0].split(separator: ":")[0]) }
+        }
+        XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton"))
+        Thread.sleep(forTimeInterval: 2)
+        XCUIDevice.shared.press(.home)
+        waitToRead("the miles") { $0.contains { $0.words.contains("4.9 miles") } }
+        waitToRead("the clock, twelve and a half minutes after the start") { (12...14).contains(clock($0) { $0.contains("Recording") } ?? 0) }
+        keep("25-lock-screen-card")
+        let shot = XCUIScreen.main.screenshot(), place = try XCTUnwrap(read(shot).first { $0.words.contains("4.9 miles") }).place
+        let picture = shot.image.cgImage!, width = CGFloat(picture.width), height = CGFloat(picture.height)
+        let corner = try XCTUnwrap(picture.cropping(to: CGRect(x: 0.72 * width, y: place.minY * height, width: 0.22 * width, height: place.height * height)))
+        XCTAssertGreaterThan(share(of: (255, 255, 255), in: corner), 100, "the road so far")
+        // Going up by itself, also with the car standing still.
+        let first = clock(read()) { $0.contains("Recording") } ?? 0
+        waitToRead("the clock goes on", seconds: 75) { clock($0) { $0.contains("Recording") } == first + 1 }
+
+        phone.swipeUp()
+        app.activate()
+        XCTAssertTrue(app.buttons["End drive"].waitForExistence(timeout: 10))
+        XCUIDevice.shared.press(.home)
+        keep("26-island", after: 3)
+        waitToRead("the miles in the island") { $0.contains { $0.words.contains("4.9") && $0.place.maxY < 0.08 } }
+        phone.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.035)).press(forDuration: 1.5)
+        waitToRead("the miles in the open island") { $0.contains { $0.words.contains("4.9 miles") } }
+        waitToRead("the clock in the open island") { seen in seen.contains { $0.place.midY < 0.2 && $0.words.range(of: "^1[2-6]:[0-9]{2}$", options: .regularExpression) != nil } }
+        keep("27-open-island", after: 0)
+    }
+
+    /// Driven without internet. Once there is some, Apple says which towns it went through.
+    func testADriveGetsItsTowns() {
+        open("-demo", "1", "-unnamed")
+        see("2 drives")
+        XCTAssertTrue(text("Sausalito to Mill Valley").waitForExistence(timeout: 40), app.buttons.allElementsBoundByIndex.map(\.label).joined(separator: " | "))
+    }
+
+    func testARoughPlaceIsNotEnough() {
+        open("-freshStart", "-notExact")
+        see("Location is\nnot exact")
+        XCTAssertTrue(text("turn on Precise Location").exists)
+        tap("Look around first")
+        see("This is an example")
+    }
+
+    /// A green sign, a brown one, a blue one, and the older ones gray.
+    func testTheColorsOfTheRows() {
+        openWithoutAPlan()
+        func isOn(_ name: String, _ color: (Int, Int, Int)) {
+            let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@ AND label CONTAINS ' mi'", name)).firstMatch
+            for _ in 0..<8 where !(row.exists && row.isHittable) { app.scrollViews.firstMatch.swipeUp() }
+            Thread.sleep(forTimeInterval: 1)
+            XCTAssertGreaterThan(share(of: color, in: row.screenshot()), 4000, name)
+        }
+        isOn("Highway 1 loop", green)
+        isOn("Mount Tamalpais", (122, 74, 30))
+        isOn("To work", (18, 87, 214))
+        isOn("Point Reyes", (102, 110, 107))
+    }
+
+    // MARK: The price page
+
+    @MainActor
+    func testThePricePageWithoutTheStore() async throws {
+        try await store.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .loadProducts)
+        openWithoutAPlan()
+        app.descendants(matching: .any)["card"].firstMatch.tap()
+        see("it can’t be reached right now")
+        XCTAssertFalse(price.exists)
+        try await store.setSimulatedError(nil, forAPI: .loadProducts)
+        tap("Try again")
+        XCTAssertTrue(price.waitForExistence(timeout: 20))
+        try await store.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .purchase)
+        tap("Subscribe for $4.99 a month")
+        see("The purchase didn’t go through.")
+        app.alerts.buttons["OK"].tap()
+        XCTAssertTrue(price.waitForExistence(timeout: 5))
+        XCTAssertTrue(price.isEnabled, "it can be tried again")
+    }
+
+    /// Terms, privacy and help each lead to their own page.
+    func testWhereTheLinksLead() {
+        let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        func leads(_ link: String, to page: String, line: UInt = #line) {
+            safari.terminate()
+            app.activate()
+            let all = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@ AND elementType IN %@", link, [XCUIElement.ElementType.link, .button].map(\.rawValue)))
+            XCTAssertTrue(all.firstMatch.waitForExistence(timeout: 10), line: line)
+            for _ in 0..<4 where !all.allElementsBoundByIndex.contains(where: \.isHittable) { app.swipeUp() }
+            all.allElementsBoundByIndex.last { $0.isHittable }?.tap()
+            XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 20), "\(link) went nowhere", line: line)
+            Thread.sleep(forTimeInterval: 3)
+            // The bar shows only the site. Touched, it shows the whole address.
+            let bar = safari.descendants(matching: .any).matching(NSPredicate(format: "identifier IN {'Address', 'TabBarItemTitle', 'URL'} OR label == 'Address'")).firstMatch
+            XCTAssertTrue(bar.waitForExistence(timeout: 20), safari.debugDescription, line: line)
+            bar.tap()
+            Thread.sleep(forTimeInterval: 2)
+            let address = safari.textFields.allElementsBoundByIndex.compactMap { $0.value as? String }.joined(separator: " ")
+            XCTAssertTrue(address.contains("jobcatcherapp.com/" + page), "\(link) leads to \(address)", line: line)
+        }
+        open("-demo", "10")
+        tap("Settings")
+        leads("Help and contact", to: "support/roadquilt")
+        app.activate()
+        tap("Privacy and terms")
+        leads("Full privacy policy", to: "privacy/roadquilt")
+        leads("Terms of use", to: "terms")
+        openWithoutAPlan()
+        app.descendants(matching: .any)["card"].firstMatch.tap()
+        leads("Terms", to: "terms")
+        app.activate()
+        tap("Privacy")
+        see("We have no server and no account")
     }
 
     private func minutes() -> Int {

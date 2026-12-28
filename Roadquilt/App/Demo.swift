@@ -1,4 +1,5 @@
 #if DEBUG
+import AppIntents
 import Foundation
 
 /// Made-up drives on real Bay Area roads, for tests and screenshots. Not part of the finished app.
@@ -7,6 +8,8 @@ import Foundation
 /// `-demo 21` opens the app with 21 drives. `-freshStart` opens it empty. `-parked` shows a drive the app saved by itself,
 /// and `-cutOff` one that was still going when the phone turned off. `-underWay` is in the middle of a drive that has stood still for a while,
 /// `-short` adds a drive that is too short to hide its ends, and `-again` opens what the launch before this one left. With `-stuck` nothing can be saved or deleted, like on a full iPhone.
+/// `-notExact` is a phone that gives only a rough place, and `-unnamed` adds a drive that waits for its name.
+/// `-startShortcut` and `-endShortcut` press the buttons of the Shortcuts app a few seconds after the start.
 /// `-inKilometers` is for the Australian and Canadian store pictures.
 enum Demo {
     private struct Sample {
@@ -27,6 +30,7 @@ enum Demo {
         let files = try! DriveFiles(folder: folder)
         if let index = arguments.firstIndex(of: "-demo"), let count = Int(arguments[index + 1]) { Self.drives(count).forEach { try? files.save($0) } }
         if arguments.contains("-short") { try? files.save(short) }
+        if arguments.contains("-unnamed") { try? files.save(unnamed) }
         if arguments.contains("-underWay") { try? files.beginCurrent(underWay()) }
         if arguments.contains("-cutOff") { try? files.beginCurrent(unfinished()) }
         if arguments.contains("-stuck") { try? FileManager.default.setAttributes([.posixPermissions: 0o500], ofItemAtPath: drives) }
@@ -34,6 +38,12 @@ enum Demo {
         preferences.distance = arguments.contains("-inKilometers") ? .kilometers : .miles
         let model = Model(files: files, preferences: preferences)
         if arguments.contains("-parked") { model.recorder.onFinish(unfinished(), unfinished().lastTime, .parked) }
+        if arguments.contains("-notExact") { model.recorder.problem = .notPrecise }
+        Task {
+            try? await Task.sleep(for: .seconds(6))
+            if arguments.contains("-startShortcut") { _ = try? await StartDriveIntent().perform() }
+            if arguments.contains("-endShortcut") { _ = try? await EndDriveIntent().perform() }
+        }
         return model
     }
 
@@ -66,6 +76,9 @@ enum Demo {
         let path = Array(Path.decode(samples[6].line).prefix(8)), end = Date().addingTimeInterval(-3600)
         return Drive(name: "Corner store", start: end - 180, end: end, meters: Path.length(path), path: path, color: 0)
     }
+
+    /// Driven without internet, so it has only the plain name.
+    private static var unnamed: Drive { Drive(underWay(), end: Date().addingTimeInterval(-3600), color: 0) }
 
     private static let samples: [Sample] = [
         .init(name: "Highway 1 loop", day: 19, minutes: 134, line: #"kqteFt_ijVj@~Icb@`Ff@lI[dCkPjXkE`FuAvCc@fCMrDz@rPn@|GhExTd@zE?bFy@|IcEp[oApFoB~F}E~IaHpHu@MeAsBoAtAI|A?mAx@aAr@Nf@hBSl@wGnIiC|A_Cb@mdCzNwChAcCxBsF`LeDzDuY`PcCZaCOaBi@eF}CsDk@_WhEcChBcFbIoArAuBfA{FhAuB`AgBbByDrGcBhB{A~@uI`DuCbCuBtEeBxLwAhEmBlC}FhFqBdCaClEwE|LgBrCmCpCoEjC{FpAoe@ZkEj@iDhAsD~BiCnCyL~OuQ~Wy@~Ce@vI_B|GItAn@`DvC`Cv@pAZhBGxA_@hAw@v@wI`FeAXhArCtBfD~CfCfBtCnBpAf@lANvUuBlPs@dKa@`Bs@lAaAz@sARkKIqCe@kGQy@SgCeBm@PCl@p@hEObA}@jBgApAkCz@WrAwAlBP\hBGpAd@XG`@w@`@ExAvBLp@[rAuEfEo@lCcB|ABZ~@v@Hb@Aj@o@dBX~AKlBjBnAhAtCCnAg@hBCrCo@bCPbCRb@~Al@rBQbA`@tA`DlA~@|A`CdAp@v@jA|AEvAj@fA{Ah@WfE\vD~@jDeBf@B`@~@i@|AFb@dCNXVn@pBlD~@hBvCJ~Ed@JdBm@d@Bn@v@xAvEdA|@v@rEWlCi@jBFj@ZDvCcAh@Af@`@b@vApA^j@jAfBTrAvAb@zAX?hBqApAQtCvBvBf@x@vAIrBTf@lAGlAeAzB\dE~Ar@pBlAbBTdEfC^f@d@h@bCe@jCDp@nBzA?zBl@vBvBvBn@lC?rBm@bB}F|EbGzCjCg@zARbCrB~@nBd@hDe@iD_AoBcCsB{ASkCf@cG{CcI|HoBlDQ`ArBvDp@d@j@MvCoDtBs@dA{AzAg@t@y@|AFp@zA?`A]~@eC~BgAdCeB~AEr@l@lCApBsDjHBdA|@|C~B`D`@bB?jAi@pAQ`C]fA}@|@mQnDyAvD_IpF_HnCqErEmExCgA~AsChBsB|Bs@hCb@zC\`Hn@lCk@zFq@l@aB\}BvBy@rCa@pE]`@y@JeAs@_D}Gk@VUlCeB^Br@`DhDt@jD?l@cArC?h@lDtAp@dBkBtCWlBeAxAo@fJoCzCc@~@IlA`ApI_@Xq@Gy@PmAUaCDiI}D{@{@]NrAxChAbA\tC~@NpAv@rD`CxA`Bd@nCOfChBtARf@S`A}FtJgAb@gAnA?pCQh@aBbAaBtCs@TuACyAdCcB?m@|AmAGs@\}Db@kBtAe@fAYjBVrLYvBPxA_CnHCjCUZg@FsCkAy@@m@\oAnCe@nDwB~Eg@lB}BtCwAf@oGUq@p@a@dAHdCSj@wHfCkAnAgCj@iCzBaE\sDxAShAGnK_ClOmBrBgCvF}GfFwChFwA|A{BxA_AhBu@vCsBfDyEtAmBnCaBvA[hAo@fJm@v@iE~BqApAw@fEeCpEmFfR_IxJSpA@~Ck@bBwFvGoKrG{DpFaBlA{CxKqKpEqBrAm@`Au@xDqCvCy@pBmA`AeH`DuAlAq@xAYfBVlJM|BsCxGwBt@eGdHgH@qBxAeBvE[jBf@pJg@lKi@~@s@d@gEC_Az@_AhEFbFeBdBoA|CZbIG`BoCrGeBxHs@g@aAyALkGmAoF{@w@iCB[YbCaC?uAi@gBL_@f@KR[FqDjBX`@^fAGRvARPp@a@DqAZkAcBsE\aCg@{A}AoB_FQcBs@i@iAGr@r@nDY`@u@Y{@aBy@kEg@g@eAHu@gAGW^mAc@gAuA}@kAHs@yBBoAa@oByA{Bk@K}A`BSCt@eFUs@uEgFsA@{@_Aq@QDgBg@{@}B}@aBZKUN}AS}@eIqCEqA}CaB]eCXOfBb@f@mANAfBlAtAb@dAeArAx@n@BbAeAA}DhBQx@`ArBFbAe@l@aB]iBd@cCaBaCKyBwBcCn@iBYuEa@o@kBOi@_@n@gB@c@y@aCByAo@oB^S~Bf@fE|Bb@[TiDqA}BwBqGYGgA`@AqAyAk@Eg@v@cAp@IXs@|@ZlB]X}Cc@mAAk@t@w@z@WlAgB^Dn@lAh@XrB@f@[BmAsAiClA_A|@\ZKBgASkBkAkA\aAz@[l@gAAW_@[{ACsAy@eC`@aBlA][dGoEhAl@XA\yBxBXb@qFn@q@lBIC_Ch@oAl@e@CUW@yCjDmAAeA`@]fC]HTaDnAoBCiFNUvA_@LYaAgCD]r@[Y}BeCgBs@eD\qC~BaAQ_B`BaCOqBl@aA]aCwBmA@mA^kAxBORsCt@w@g@yAq@k@wB{DDe@r@y@gA{BM_D^wBIcCPy@xBAlAc@hAj@nAmDh@QlA^HYmBa@sB`B_FF_Bc@]TIx@sBa@eCj@YqBm@_Bi@a@}AKc@c@Dg@jAuAP{@MiB{AqBf@iBUaDqAaBaBZg@MFeCWk@}@UsAPeAnAqBr@aBjBiAd@kAGQyC]Yy@C}A~AeAn@mBZkEbD[YIu@BuDvBgDAmAi@o@o@O}DhAaCyBe@l@DzBQz@sAVs@`BkAe@c@TUjBw@z@IzAQToA?kAbA]nAOtBqAfB{AhAaC]{CjA?w@pB{Cx@{CMyANoBaCqDdBcEDgAk@{AgBaB[yB_@q@kEcBsD}@iCr@wA}@m@cAu@QqB|AiD~AkBzAiAbByAx@uCzCs@VWk@lAyEJcBOmAi@_AaBmAeCGsA^uBfBgBz@{CpCyA|C_@K@aBxAmFtCiDdCmFhAw@~BWxAiA`Cm@bDeCLkAuAoCw@IkCn@uDs@sAL_Bc@wAZqAm@{A\}A|Cw@Tq@MeAaAmB\s@cAg@I_@Z[~C_AXWtA_@b@c@[mAuDiCyA]No@nAcAp@k@|A]Tk@CIkAlAcCPoAiA{EnDoCd@s@p@oD?wB_@q@yAw@iDqEs@[uBMs@aBiBcASo@N}@lAwALk@gA_DAaBr@sB[iDVk@tAe@^c@\{EQeBTsARwGRg@lA}@^oAWkCPaD[aCRaAv@qAg@qBIgEX{C?eDj@uDQwIu@qAiBmFwFyFuAWiB_BqCSkCeAuAgBm@[eEIi@{AsFeHuA}EN}Aa@g@qBa@iFEsBsCsDuAmDeCg@i@cAqD_@a@sHmD`@uI{@EnBaV?{Wk@aIzC{MnEsKjKmT`R{]hCwBjFyBzBoBrCkHn@Q`Qb@vBMb[yHbC}A~AoBvJsExFgFfSwMdYsa@xCyFtKsNl@wAVuBa@qHJuE`DiUr@cCjGmKzIeYdAiIr@iDhUay@~CiJPgCm@iEAsA`@cB~@eA~@W`ABfSvEP\lFz@x@k@GWk@OmA?aJiBa@c@[sAa@YyDe@lEl@h@dB`@b@~M~B?Xu@b@lJzA|H?pl@oGhF}@|IoC|^aPxGqAdGSxHl@tUhFjKrCvXdJvJ~Ar~AjF~m@OjD[dCw@~BqAxBsB|L{U`LsO~FuE`EwAjEk@ne@[zFqAnEkClCqCfBsCvE}L`CmEpBeC|FiFlBmCvAiEdByLtBuEtCcCtIaDzA_AbBiBxDsGfBcBtBaAzFiAtBgAnAsAbFcIbCiB~ViErDj@dF|C`Bh@`CNbC[tYaPdD{DrFaLbCyBvCiAldC{N~Bc@hC}AbFwGhLsL|E_JnB_GnAqFbEq[x@}I?cFe@{EiEyTo@}G{@sPLsDb@gCtAwCjEaFjPkXZeCg@mIbb@aFk@_J"#),
