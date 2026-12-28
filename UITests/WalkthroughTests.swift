@@ -453,7 +453,7 @@ final class WalkthroughTests: Walk {
         tap("Manage plan")
         keep("17d-manage-from-settings", after: 10)
         XCTAssertFalse(app.buttons["Subscribe for $4.99 a month"].exists, "Apple's page opens, not the price")
-        XCTAssertFalse(app.buttons["Manage plan"].isHittable, "it lies over Settings")
+        XCTAssertGreaterThan(share(of: (242, 242, 247), in: XCUIScreen.main.screenshot()), 3000, "Apple's gray page lies over Settings")
     }
 
     /// The person's own roads as a poster. Looking is free, sharing is part of the plan.

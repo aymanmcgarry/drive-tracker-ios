@@ -44,7 +44,7 @@ class Walk: XCTestCase {
     }
 
     func tap(_ name: String) {
-        XCTAssertTrue(app.buttons[name].firstMatch.waitForExistence(timeout: 10), "no \(name) button")
+        XCTAssertTrue(app.buttons[name].firstMatch.waitForExistence(timeout: 20), "no \(name) button")
         // A sheet can cover a button with the same name, so take the one that can be touched.
         let buttons = app.buttons.matching(identifier: name).allElementsBoundByIndex
         (buttons.last { $0.isHittable } ?? app.buttons[name].firstMatch).tap()

@@ -10,6 +10,13 @@ final class ScreenTests: Walk {
         XCTAssertTrue(text(part).waitForExistence(timeout: 15), "never saw \(part). \(message)", line: line)
     }
 
+    /// For words that are also on the page behind a sheet.
+    private func seeInFront(_ words: String, line: UInt = #line) {
+        see(words, line: line)
+        let all = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", words)).allElementsBoundByIndex
+        XCTAssertTrue(all.contains { $0.isHittable }, "\(words) is only on the page behind this one", line: line)
+    }
+
     private func value(_ part: String) -> String { text(part).value as? String ?? "" }
 
     private func isPicked(_ name: String) -> Bool {
@@ -265,6 +272,7 @@ final class ScreenTests: Walk {
     func testThePageOfADrive() {
         open("-demo", "10")
         openDrive("Marin Headlands")
+        seeInFront("Marin Headlands")
         for part in ["Sunday, December 13", "Hours, 0:34", "Miles, ", "Average mph, "] { XCTAssertTrue(text(part).exists, "no \(part)") }
         Thread.sleep(forTimeInterval: 3)
         XCTAssertGreaterThan(share(of: green, in: XCUIScreen.main.screenshot(), top: 0.4), 40, "the road is on the map")
@@ -325,13 +333,13 @@ final class ScreenTests: Walk {
         tap("Back")
         tap("Your road sign")
         see("Stinson Beach, 24 miles")
-        see("This is an example. Your own drives will show here.")
+        seeInFront("This is an example. Your own drives will show here.")
         XCTAssertFalse(app.buttons["Share"].exists, "it isn't theirs")
         tap("Close")
         tap("Road posters")
         see("Poster of")
         XCTAssertEqual(value("Poster of"), "1 drive, 58.9 miles")
-        see("This is an example. Your own drives will show here.")
+        seeInFront("This is an example. Your own drives will show here.")
     }
 
     func testTheRoadSignIsTheirs() {
