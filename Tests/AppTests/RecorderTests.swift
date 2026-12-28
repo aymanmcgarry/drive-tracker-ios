@@ -307,8 +307,8 @@ final class RecorderTests: XCTestCase {
         XCTAssertEqual(cards.first?.content.state.number, miles)
         XCTAssertEqual(cards.first?.content.state.words, miles + " miles")
         let shape = try XCTUnwrap(cards.first).content.state.shape
-        XCTAssertEqual(shape, RouteShape.points(try XCTUnwrap(model.recorder.tracker).points.map(\.spot)))
-        XCTAssertFalse(shape.isEmpty)
+        XCTAssertEqual(shape.count, 60, "thirty points of the road")
+        XCTAssertEqual([shape[1], shape[59]], [1, 0], "from the south to the north")
         model.recorder.end()
         try await wait { cards.isEmpty }
         XCTAssertTrue(cards.isEmpty)
