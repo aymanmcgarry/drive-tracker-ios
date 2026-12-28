@@ -447,6 +447,13 @@ final class WalkthroughTests: Walk {
         keep("17d-manage-at-apple", after: 15)
         XCTAssertFalse(app.buttons["Subscribe for $4.99 a month"].exists, "they have a plan already")
         XCTAssertFalse(app.buttons["Rename"].exists, "and the drive stays closed")
+        open("-demo", "21")
+        XCTAssertTrue(refused.waitForExistence(timeout: 20))
+        tap("Settings")
+        tap("Manage plan")
+        keep("17d-manage-from-settings", after: 10)
+        XCTAssertFalse(app.buttons["Subscribe for $4.99 a month"].exists, "Apple's page opens, not the price")
+        XCTAssertFalse(app.buttons["Manage plan"].isHittable, "it lies over Settings")
     }
 
     /// The person's own roads as a poster. Looking is free, sharing is part of the plan.

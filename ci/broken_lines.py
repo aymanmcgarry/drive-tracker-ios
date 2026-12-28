@@ -201,7 +201,6 @@ APP = [
     (SHARE, "let ink = UIColor(Self.colors[color].color)", "let ink = UIColor(Self.colors[0].color)", PAGE + "testThePictureOfADrive"),
     (SHARE, "color: Self.colors[color].color))", "color: Self.colors[0].color))", PAGE + "testThePictureOfADrive"),
     (DRIVING, "tracker.timeWords(at: moment.date)", "tracker.timeWords(at: tracker.lastTime)", PAGE + "testTimeGoesOnInATrafficJam"),
-    (DRIVING, "TimelineView(.everyMinute)", "TimelineView(.periodic(from: .now, by: 3600))", PAGE + "testTimeGoesOnInATrafficJam"),
     (DRIVING, "Text(distance.number(tracker.meters))", "Text(distance.number(0))", PAGE + "testTimeGoesOnInATrafficJam"),
     (DRIVING, "                if tracker.isTooShort {\n", "                if !tracker.isTooShort {\n", PAGE + "testTimeGoesOnInATrafficJam", "testKilometersWhileDriving"),
     (DRIVING, "path: path)]", "path: [])]", PAGE + "testTimeGoesOnInATrafficJam"),
@@ -249,7 +248,7 @@ APP = [
     (SETTINGS, "if let note { Text(note)", "if note == nil { Text(intro)", PAGE + "testEveryRowOfSettingsOpensItsPage"),
     (SETTINGS, "else { sheet = .paywall }", "else {}", PAGE + "testEveryRowOfSettingsOpensItsPage"),
     (SETTINGS, "selection: $preferences.distance", "selection: .constant(Distance.miles)", PAGE + "testKilometersOnADrive", "testKilometersOnPicturesAndSigns"),
-    (SETTINGS, "preferences.distance == .miles ?", "true ?", PAGE + "testKilometersOnADrive"),
+    (SETTINGS, "preferences.distance == .miles ?", "true ?", PAGE + "testKilometersOnADrive", "testKilometersOnPicturesAndSigns"),
     (SETTINGS, "isOn: $preferences.hidesEnds", "isOn: .constant(true)", PAGE + "testHidingTheEndsIsKeptEverywhere"),
     (SETTINGS, 'tapRow("Help and contact") { openURL(AppInfo.helpURL) }', 'tapRow("Help and contact") {}', PAGE + "testTheWaysOutOfSettings"),
     (SETTINGS, "{ if !$0 { openURL(AppInfo.helpURL) } }", "{ _ in }", PAGE + "testTheWaysOutOfSettings"),
@@ -309,6 +308,7 @@ NOT_BROKEN = {
     "words that never change": ['Text("', '            "', "StepsScreen(title"],
     "only without internet, so on a real iPhone": ["else if didFail", 'Button("Try again")', "catch { if !Task.isCancelled { didFail", "guard !Task.isCancelled", 'attempt)") {'],
     "only in the file that is sent, where the walks keep a picture to look at": ["ImageRenderer(content: SignPicture", "ShareLink(item: image, preview: SharePreview(drive.name", "if isReady, let picture"],
+    "the minutes when no news of the place comes, but the simulator always sends some": ["TimelineView(.everyMinute)"],
     "Apple's own rating question, which answers to nobody": ["{ askForRating() }"],
     "a second try for the keyboard on a busy iPhone": ["isTyping = true", "if isTyping || Task", "Task.sleep(for: .milliseconds(400))"],
     "Apple's page for the plan, seen in testARefusedCard": [".manageSubscriptionsSheet"],
@@ -423,7 +423,7 @@ def app(which):
         whole = test(sorted({entry[3] for entry in APP}), "out/broken/00-whole.log")
         print("Nothing broken:", len(re.findall(r"Test Case .* passed", whole)), "passed, failed:", failures(whole), flush=True)
     for batch, left in batches(which):
-        if time.time() - began > 58 * 60: print(f"NO TIME LEFT, go on with broken-{','.join(str(number) for number, _ in sorted(batch + left))},", flush=True); missed += 1; break
+        if time.time() - began > 50 * 60: print(f"NO TIME LEFT, go on with broken-{','.join(str(number) for number, _ in sorted(batch + left))},", flush=True); missed += 1; break
         start, name, files = time.time(), f"out/broken/{batch[0][0]:02}", by_file(batch)
         for path, (_, bad) in files.items(): write(path, bad)
         try:

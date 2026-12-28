@@ -403,7 +403,7 @@ final class ScreenTests: Walk {
         XCTAssertTrue(text("km").exists)
         XCTAssertFalse(text("4.9").exists)
         tap("End drive")
-        see(" km, 1")
+        see("8.0 km, 1", "on the page that asks, not only on the sign behind it")
         tap("End and save")
         see("Kilometers, 8.0")
         open("-freshStart", "-parked", "-inKilometers")
