@@ -116,6 +116,11 @@ def check():
                     if not words: wrong.append(f"{language}: nothing for {key!r}")
                     elif name == CATALOG and not same: wrong.append(f"{language}: other blanks in {words!r}")
     wrong += [f"top speed is never shown: {key!r}" for key in wanted if re.search(r"(?i)fastest|(top|max\w*|highest|peak) speed", key)]
+    # In `Text(late ? "Nothing yet." : drive.name)` Swift takes both as plain words, so the first is never translated. It needs say("Nothing yet.").
+    for path in sorted(p for folder in FOLDERS for p in (ROOT / folder).rglob("*.swift")):
+        if path.name in HIDDEN_FILES: continue
+        for line in path.read_text().splitlines():
+            if re.search(r"""Text\(.*\? ("[^"\\]*[a-z][^"\\]*" : (?!"|nil)|(?!say\()[^":?]*[a-z][^":?]* : "[^"\\]*[a-z])""", line): wrong.append(f"{path.name}: one of these is never translated, use say(): {line.strip()}")
     # Permission texts live in project.yml, and the English ones have to be the same here.
     project = (ROOT / "project.yml").read_text()
     for key, entry in json.loads(PLIST.read_text())["strings"].items():

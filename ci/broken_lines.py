@@ -205,7 +205,7 @@ APP = [
     (DRIVING, "                if tracker.isTooShort {\n", "                if !tracker.isTooShort {\n", PAGE + "testTimeGoesOnInATrafficJam", "testKilometersWhileDriving"),
     (DRIVING, "path: path)]", "path: [])]", PAGE + "testTimeGoesOnInATrafficJam"),
     (DRIVING, "tracker.isTooShort ? \"You have barely moved\"", "!tracker.isTooShort ? \"You have barely moved\"", PAGE + "testTimeGoesOnInATrafficJam"),
-    (DRIVING, "tracker.isTooShort ? \"There is nothing to save yet.\"", "!tracker.isTooShort ? \"There is nothing to save yet.\"", PAGE + "testTimeGoesOnInATrafficJam", "testKilometersWhileDriving"),
+    (DRIVING, "tracker.isTooShort ? say(", "!tracker.isTooShort ? say(", PAGE + "testTimeGoesOnInATrafficJam", "testKilometersWhileDriving"),
     (DRIVING, "tracker.summary(distance, at: .now)", "tracker.summary(distance, at: tracker.started)", PAGE + "testTimeGoesOnInATrafficJam"),
     (DRIVING, 'Button("Keep recording") { dismiss() }', 'Button("Keep recording") { model.recorder.end() }', PAGE + "testTimeGoesOnInATrafficJam"),
     (DRIVING, "Text(distance.word)", "Text(Distance.miles.word)", PAGE + "testKilometersWhileDriving"),
