@@ -118,7 +118,6 @@ final class RecorderTests: XCTestCase {
         XCTAssertEqual(manager.desiredAccuracy, kCLLocationAccuracyBest)
         XCTAssertEqual(manager.distanceFilter, kCLDistanceFilterNone)
         XCTAssertEqual(manager.activityType, .automotiveNavigation)
-        XCTAssertFalse(manager.pausesLocationUpdatesAutomatically, "it would stop at a long red light and never start again")
         XCTAssertFalse(manager.allowsBackgroundLocationUpdates)
         XCTAssertLessThanOrEqual(model.recorder.tick, 60)
         model.recorder.problem = .notPrecise

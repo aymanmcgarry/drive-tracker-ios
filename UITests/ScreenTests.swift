@@ -432,6 +432,10 @@ final class ScreenTests: Walk {
         tap("Done")
         see("1 drive")
         see("Slow way home")
+        // Location is allowed here, and still a drive from yesterday doesn't go on. It is saved.
+        open("-freshStart", "-cutOff")
+        see("Saved for you")
+        XCTAssertFalse(app.buttons["End drive"].exists)
     }
 
     func testWhatTheAppSavedByItself() {
