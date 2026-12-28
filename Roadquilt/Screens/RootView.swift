@@ -49,7 +49,7 @@ struct RootView: View {
         let alert = UIAlertController(title: say("Something went wrong"), message: trouble, preferredStyle: .alert)
         alert.addAction(.init(title: say("OK"), style: .default) { _ in model.trouble = nil })
         // OK ends this. Until then it keeps looking, because a page that closes takes the alert on it along.
-        while model.trouble == trouble {
+        while !Task.isCancelled, model.trouble == trouble {
             try? await Task.sleep(for: .milliseconds(300))
             guard model.trouble == trouble, alert.presentingViewController == nil else { continue }
             var front = scene?.keyWindow?.rootViewController
