@@ -316,11 +316,15 @@ final class RecorderTests: XCTestCase {
         model.recorder.carryOn(DriveTracker(started: time))
         try await wait { !cards.isEmpty }
         XCTAssertEqual(cards.map(\.content.state.words), ["0.0 km"], "what the person picked in Settings")
-        // The app closed in the middle of it. The next launch takes the old card away.
+        model.recorder.throwAway()
+        try await wait { cards.isEmpty }
+        // One that was left behind when the app was closed in the middle of a drive. The next launch takes it away.
+        _ = try Activity.request(attributes: DriveActivity(started: time), content: .init(state: .init(number: "1.0", word: "miles", shape: []), staleDate: nil))
+        try await wait { !cards.isEmpty }
+        XCTAssertEqual(cards.count, 1)
         _ = try makeModel()
         try await wait { cards.isEmpty }
         XCTAssertTrue(cards.isEmpty)
-        model.recorder.throwAway()
     }
 
     func testSwitchingLocationOffMidDriveSavesWhatThereIs() throws {

@@ -578,8 +578,9 @@ def app(which):
         print(f"{len(batch)} lines at once in {time.time() - start:.0f} s", "" if log else "DOES NOT BUILD", flush=True)
         for number, entry in batch:
             why = failures(log).get(entry[3].split("/")[-1])
+            ran = f" {entry[3].split('/')[-1]}]' started" in log # now and then the simulator starts nothing
             missed += why is None
-            print(f"{number:02} {'caught' if why else 'MISSED'}: {entry[0].split('/')[-1]} {entry[1].strip()[:60]!r} -> {entry[2].strip()[:60]!r} by {entry[3].split('/')[-1]}: {why}", flush=True)
+            print(f"{number:02} {'caught' if why else 'MISSED' if ran else 'DID NOT RUN'}: {entry[0].split('/')[-1]} {entry[1].strip()[:60]!r} -> {entry[2].strip()[:60]!r} by {entry[3].split('/')[-1]}: {why}", flush=True)
     sys.exit(bool(missed))
 
 

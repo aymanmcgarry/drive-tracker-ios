@@ -345,41 +345,66 @@ final class ScreenTests: Walk {
         XCTAssertTrue(price.isEnabled, "it can be tried again")
     }
 
-    /// "Start with your car" sends people to Apple's Shortcuts app. The words it says have to be there.
-    func testApplesShortcutsAppHasTheseSteps() {
+    /// "Start with your car" sends people to Apple's Shortcuts app. The words it says have to be there, and iOS 27 has others than iOS 26.
+    func testApplesShortcutsAppHasTheseSteps() throws {
         let shortcuts = XCUIApplication(bundleIdentifier: "com.apple.shortcuts")
+        open("-freshStart") // so the iPhone knows our two buttons
         shortcuts.terminate()
         shortcuts.launch()
         var number = 0
+        // Everything on the page at one moment, because this app moves a lot and asking again for one thing often finds it gone.
+        func all() -> [(words: String, frame: CGRect)] {
+            func inside(_ part: XCUIElementSnapshot) -> [(words: String, frame: CGRect)] {
+                [(part.label.isEmpty ? part.value as? String ?? "" : part.label, part.frame)] + part.children.flatMap(inside)
+            }
+            return (try? shortcuts.snapshot()).map(inside)?.filter { !$0.words.isEmpty && $0.frame.width > 0 } ?? []
+        }
         func look() {
             Thread.sleep(forTimeInterval: 3)
             number += 1
             keep("28-shortcuts-\(number)", after: 0)
-            let all = shortcuts.descendants(matching: .any).matching(NSPredicate(format: "label != ''")).allElementsBoundByIndex.prefix(150)
-            print("SHORTCUTS \(number): " + all.map { "\($0.elementType.rawValue):\($0.label)" }.joined(separator: " | ").replacingOccurrences(of: "\n", with: " "))
+            print("SHORTCUTS \(number): " + all().map(\.words).joined(separator: " | ").replacingOccurrences(of: "\n", with: " "))
         }
-        func press(_ names: String...) -> Bool {
-            for name in names {
-                let found = shortcuts.descendants(matching: .any).matching(NSPredicate(format: "label ==[c] %@", name)).allElementsBoundByIndex.last { $0.isHittable }
-                if let found { found.tap(); look(); return true }
-            }
-            print("SHORTCUTS none of \(names)")
-            return false
+        func find(_ name: String) -> CGRect? {
+            let screen = shortcuts.windows.firstMatch.frame.insetBy(dx: 0, dy: 30)
+            return all().last { ($0.words == name || $0.words.hasPrefix(name + ",")) && screen.contains(CGPoint(x: $0.frame.midX, y: $0.frame.midY)) }?.frame
+        }
+        func press(_ names: String..., line: UInt = #line) {
+            let limit = Date.now + 12
+            repeat {
+                for name in names {
+                    guard let place = find(name) else { continue }
+                    shortcuts.coordinate(withNormalizedOffset: .zero).withOffset(.init(dx: place.midX, dy: place.midY)).tap()
+                    return look()
+                }
+                Thread.sleep(forTimeInterval: 1)
+            } while Date.now < limit
+            XCTFail("none of \(names) among \(all().map(\.words))", line: line)
+        }
+        func scroll(to name: String) {
+            for _ in 0..<6 where find(name) == nil { shortcuts.swipeUp(velocity: .slow) }
         }
         look()
-        _ = press("Continue")
+        if find("Continue") != nil { press("Continue") }
         if #available(iOS 27, *) {
-            XCTAssertTrue(press("Create Shortcut", "New Shortcut", "Add", "Create", "New", "plus"))
-            XCTAssertTrue(press("Automation"))
+            press("New Shortcut")
+            press("Automation")
+            scroll(to: "CarPlay")
+            press("CarPlay")
+            press("Search", "Search Actions")
+            shortcuts.typeText("Roadquilt")
+            look()
+            press("Start a drive")
+            press("Info", "Details")
+            press("Privacy")
+            XCTAssertNotNil(find("Allow Running When Locked"))
         } else {
-            XCTAssertTrue(press("Automation"))
-            _ = press("New Automation", "Create Personal Automation", "Add", "Create Automation")
+            press("Automation")
+            press("New Automation")
+            scroll(to: "CarPlay")
+            press("CarPlay")
+            press("Run Immediately")
         }
-        for _ in 0..<4 where !shortcuts.staticTexts["CarPlay"].firstMatch.isHittable { shortcuts.swipeUp() }
-        XCTAssertTrue(press("CarPlay"))
-        XCTAssertTrue(text("Run Immediately").exists || shortcuts.descendants(matching: .any)["Run Immediately"].firstMatch.exists || press("Next", "Done", "Add"))
-        _ = press("Info", "Details", "Shortcut Details", "More Info")
-        _ = press("Privacy")
     }
 
     /// Terms, privacy and help each lead to their own page.
