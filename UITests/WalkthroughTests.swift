@@ -228,7 +228,7 @@ final class WalkthroughTests: Walk {
         keep("15b-more-gray", after: 4)
         app.descendants(matching: .any)["card"].firstMatch.tap()
         XCTAssertTrue(app.buttons["Subscribe for $4.99 a month"].waitForExistence(timeout: 15))
-        XCTAssertTrue(text("Renews every month until you cancel").exists)
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS '$4.99 a month' AND label CONTAINS 'Renews every month until you cancel'")).firstMatch.exists, "the price is on the sign too")
         XCTAssertTrue(text("and 9 more").exists)
         for link in ["Restore", "Terms", "Privacy"] { XCTAssertTrue(text(link).exists, "no \(link)") }
         keep("16-paid-screen")

@@ -435,7 +435,7 @@ final class ScreenTests: Walk {
         // Location is allowed here, and still a drive from yesterday doesn't go on. It is saved.
         open("-freshStart", "-cutOff")
         see("Saved for you")
-        XCTAssertFalse(app.buttons["End drive"].exists)
+        XCTAssertTrue(text("The app was closed, or the phone or its location was turned off.").exists)
     }
 
     func testWhatTheAppSavedByItself() {
