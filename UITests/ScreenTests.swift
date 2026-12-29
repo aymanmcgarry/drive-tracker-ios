@@ -699,7 +699,13 @@ final class ScreenTests: Walk {
         XCTAssertFalse(text("it can ask you to unlock it first").exists)
         tap("Got it")
         tap("Start with your car")
-        see("1, Open the Shortcuts app and tap Automation.")
+        if #available(iOS 27, *) {
+            see("1, Open the Shortcuts app and tap the plus. If you see Edit, tap it.")
+            see("3, Search for Roadquilt and add Start a drive.")
+        } else {
+            see("1, Open the Shortcuts app and tap Automation.")
+            see("3, Pick Run Immediately, then add Start a drive from Roadquilt.")
+        }
         see("If your iPhone is locked, it can ask you to unlock it first.")
         tap("Close")
         tap("Privacy and terms")

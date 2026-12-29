@@ -138,13 +138,27 @@ struct LockScreenTip: View {
 
 /// Apple's Shortcuts app can press the button when the phone meets the car. This way the app never needs to know where the phone is all day.
 struct CarTip: View {
+    /// iOS 27 has no page for automations anymore. They are built into a shortcut, and run without asking.
+    private var steps: [LocalizedStringKey] {
+        if #available(iOS 27, *) {
+            [
+                "Open the Shortcuts app and tap the plus. If you see Edit, tap it.",
+                "Tap Automation, then pick CarPlay, or Bluetooth and your car.",
+                "Search for Roadquilt and add Start a drive.",
+                "Make a second one for when your car disconnects, with End drive.",
+            ]
+        } else {
+            [
+                "Open the Shortcuts app and tap Automation.",
+                "Tap the plus, then pick CarPlay, or Bluetooth and your car.",
+                "Pick Run Immediately, then add Start a drive from Roadquilt.",
+                "Make a second one for when your car disconnects, with End drive.",
+            ]
+        }
+    }
+
     var body: some View {
-        StepsScreen(title: "Start with your car", intro: "Your iPhone can start a drive when it connects to your car.", steps: [
-            "Open the Shortcuts app and tap Automation.",
-            "Tap the plus, then pick CarPlay, or Bluetooth and your car.",
-            "Pick Run Immediately, then add Start a drive from Roadquilt.",
-            "Make a second one for when your car disconnects, with End drive.",
-        ], note: "If your iPhone is locked, it can ask you to unlock it first. Do that before you drive off.")
+        StepsScreen(title: "Start with your car", intro: "Your iPhone can start a drive when it connects to your car.", steps: steps, note: "If your iPhone is locked, it can ask you to unlock it first. Do that before you drive off.")
     }
 }
 

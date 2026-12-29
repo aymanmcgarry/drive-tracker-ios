@@ -6529,6 +6529,70 @@
         }
       }
     },
+    "Open the Shortcuts app and tap the plus. If you see Edit, tap it.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "افتح تطبيق الاختصارات واضغط على علامة الزائد. إذا رأيت «تعديل»، فاضغط عليه."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Öffne die App „Kurzbefehle“ und tippe auf das Plus. Wenn du „Bearbeiten“ siehst, tippe darauf."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abre la app Atajos y toca el signo más. Si ves Editar, tócalo."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abre la app Atajos y toca el signo más. Si ves Editar, tócalo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ouvrez l’app Raccourcis et touchez le plus. Si vous voyez Modifier, touchez-le."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Apri l’app Comandi Rapidi e tocca il più. Se vedi Modifica, toccalo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ショートカットアプリを開き、プラスをタップします。「編集」が表示されたら、それもタップします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "단축어 앱을 열고 더하기를 탭하세요. ‘편집’이 보이면 탭하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abra o app Atalhos e toque no sinal de mais. Se aparecer Editar, toque nele."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "打開「捷徑」App，點一下加號。如果看到「編輯」，也點一下。"
+          }
+        }
+      }
+    },
     "Open until %@": {
       "localizations": {
         "ar": {
@@ -8513,6 +8577,70 @@
         }
       }
     },
+    "Search for Roadquilt and add Start a drive.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ابحث عن ⁨Roadquilt⁩ وأضف «بدء رحلة»."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Suche nach Roadquilt und füge „Fahrt starten“ hinzu."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Busca Roadquilt y añade Iniciar viaje."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Busca Roadquilt y agrega Iniciar viaje."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cherchez Roadquilt et ajoutez Démarrer un trajet."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cerca Roadquilt e aggiungi Inizia un viaggio."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Roadquiltを検索し、「ドライブを開始」を追加します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Roadquilt을 검색해 ‘드라이브 시작’을 추가하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Procure Roadquilt e adicione Iniciar trajeto."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "搜尋 Roadquilt，加入「開始行程」。"
+          }
+        }
+      }
+    },
     "Send feedback": {
       "localizations": {
         "ar": {
@@ -9597,6 +9725,70 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "夕陽"
+          }
+        }
+      }
+    },
+    "Tap Automation, then pick CarPlay, or Bluetooth and your car.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "اضغط على «التحكم التلقائي»، ثم اختر ⁨CarPlay⁩، أو اختر ⁨Bluetooth⁩ ثم سيارتك."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tippe auf „Automation“ und wähle CarPlay oder Bluetooth und dein Auto."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Toca Automatización y elige CarPlay, o Bluetooth y tu coche."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Toca Automatización y elige CarPlay, o Bluetooth y tu auto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Touchez Automatisation, puis choisissez CarPlay, ou Bluetooth et votre voiture."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tocca Automazione, poi scegli CarPlay, oppure Bluetooth e la tua auto."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "「オートメーション」をタップし、CarPlay、またはBluetoothと自分の車を選びます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "‘자동화’를 탭하고 CarPlay를 선택하거나, Bluetooth와 내 차를 선택하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Toque em Automação e escolha CarPlay, ou Bluetooth e seu carro."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "點一下「自動化」，選擇 CarPlay，或選擇藍牙和你的車。"
           }
         }
       }

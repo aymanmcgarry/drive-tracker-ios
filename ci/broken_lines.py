@@ -428,6 +428,7 @@ NOT_BROKEN = {
     "a second try for the keyboard on a busy iPhone": ["isTyping = true", "if isTyping || Task", "Task.sleep(for: .milliseconds(400))"],
     "Apple's page for the plan, seen in testARefusedCard": [".manageSubscriptionsSheet"],
     "seen in testRestoring": [".alert(message ??"],
+    "each iPhone has one of the two, seen in testEveryRowOfSettingsOpensItsPage on both": ["#available(iOS 27"],
 }
 # Everywhere else, every line that hands a value or an action from one part to the next. Drawing itself is looked at in the pictures.
 HANDS = re.compile(r"model\.|preferences\.|tracker\.|state\.|started|\bsheet = |\bis[A-Z]\w* = |openURL|Intent\(|shared\.|await |now\(\)|manager\.|onFinish|Button\(|\w: \w+\.\w|\w: (?:end|by|start|far|path|tracker|drive|problem|files|preferences|poster|steps)\b")
