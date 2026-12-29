@@ -7,6 +7,8 @@ class Walk: XCTestCase {
     var app: XCUIApplication!
     var store: SKTestSession!
     let phone = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+    /// Like "iPhone SE (3rd generation)".
+    let model = ProcessInfo.processInfo.environment["SIMULATOR_DEVICE_NAME"] ?? ""
 
     override func setUpWithError() throws {
         continueAfterFailure = false

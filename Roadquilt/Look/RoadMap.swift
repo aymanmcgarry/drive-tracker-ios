@@ -115,8 +115,10 @@ struct RoadMap: UIViewRepresentable {
             guard !box.isNull else { return }
             let small = 1200 * MKMapPointsPerMeterAtLatitude(MKMapPoint(x: box.midX, y: box.midY).coordinate.latitude)
             if box.width < small, box.height < small { box = box.insetBy(dx: (box.width - small) / 2, dy: (box.height - small) / 2) }
-            let top: CGFloat = map.bounds.height > 380 ? 100 : 64
-            map.setVisibleMapRect(box, edgePadding: .init(top: top, left: 32, bottom: shown.coveredBottom + 26, right: 32), animated: animated)
+            // Room for the clock. An iPhone Duo has it at the side instead of on top.
+            let clock = map.window?.safeAreaInsets ?? .init(top: 1, left: 0, bottom: 0, right: 0)
+            let top: CGFloat = map.bounds.height > 380 ? 100 : clock.top == 0 ? 28 : 64
+            map.setVisibleMapRect(box, edgePadding: .init(top: top, left: 32, bottom: shown.coveredBottom + 26, right: 32 + clock.right), animated: animated)
         }
 
         func mapView(_ map: MKMapView, regionDidChangeAnimated animated: Bool) {

@@ -261,6 +261,7 @@ final class ScreenTests: Walk {
     func testTheLockScreenCard() throws {
         try openStandingStill()
         Thread.sleep(forTimeInterval: 3)
+        let hasIsland = !["Duo", "SE", "iPad"].contains(where: model.contains)
         // The time it shows, in minutes, on the same line as other words of the card. The big clock of the phone is somewhere else.
         func clock(_ seen: [(words: String, place: CGRect)], beside: (String) -> Bool) -> Int? {
             guard let line = seen.first(where: { beside($0.words) })?.place else { return nil }
@@ -269,7 +270,8 @@ final class ScreenTests: Walk {
         }
         XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton"))
         Thread.sleep(forTimeInterval: 2)
-        XCUIDevice.shared.press(.home)
+        // On an iPhone Duo the home button opens the phone again at once.
+        if model.contains("Duo") { XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton")) } else { XCUIDevice.shared.press(.home) }
         waitToRead("the miles") { $0.contains { $0.words.contains("4.9 miles") } }
         waitToRead("the clock, twelve and a half minutes after the start") { (12...14).contains(clock($0) { $0.contains("Recording") } ?? 0) }
         keep("25-lock-screen-card")
@@ -284,6 +286,7 @@ final class ScreenTests: Walk {
         phone.swipeUp()
         app.activate()
         XCTAssertTrue(app.buttons["End drive"].waitForExistence(timeout: 10))
+        guard hasIsland else { return }
         XCUIDevice.shared.press(.home)
         keep("26-island", after: 3)
         waitToRead("the miles in the island") { $0.contains { $0.words.contains("4.9") && $0.place.maxY < 0.08 } }
@@ -347,6 +350,7 @@ final class ScreenTests: Walk {
 
     /// "Start with your car" sends people to Apple's Shortcuts app. The words it says have to be there, and iOS 27 has others than iOS 26.
     func testApplesShortcutsAppHasTheseSteps() throws {
+        if model.contains("Duo") || model.contains("iPad") { throw XCTSkip("Shortcuts is laid out differently here, and its words are the same") }
         let shortcuts = XCUIApplication(bundleIdentifier: "com.apple.shortcuts")
         open("-freshStart") // so the iPhone knows our two buttons
         shortcuts.terminate()
