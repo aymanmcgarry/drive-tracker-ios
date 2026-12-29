@@ -345,12 +345,50 @@ final class ScreenTests: Walk {
         XCTAssertTrue(price.isEnabled, "it can be tried again")
     }
 
+    /// "Start with your car" sends people to Apple's Shortcuts app. The words it says have to be there.
+    func testApplesShortcutsAppHasTheseSteps() {
+        let shortcuts = XCUIApplication(bundleIdentifier: "com.apple.shortcuts")
+        shortcuts.terminate()
+        shortcuts.launch()
+        var number = 0
+        func look() {
+            Thread.sleep(forTimeInterval: 3)
+            number += 1
+            keep("28-shortcuts-\(number)", after: 0)
+            let all = shortcuts.descendants(matching: .any).matching(NSPredicate(format: "label != ''")).allElementsBoundByIndex.prefix(150)
+            print("SHORTCUTS \(number): " + all.map { "\($0.elementType.rawValue):\($0.label)" }.joined(separator: " | ").replacingOccurrences(of: "\n", with: " "))
+        }
+        func press(_ names: String...) -> Bool {
+            for name in names {
+                let found = shortcuts.descendants(matching: .any).matching(NSPredicate(format: "label ==[c] %@", name)).allElementsBoundByIndex.last { $0.isHittable }
+                if let found { found.tap(); look(); return true }
+            }
+            print("SHORTCUTS none of \(names)")
+            return false
+        }
+        look()
+        _ = press("Continue")
+        if #available(iOS 27, *) {
+            XCTAssertTrue(press("Create Shortcut", "New Shortcut", "Add", "Create", "New", "plus"))
+            XCTAssertTrue(press("Automation"))
+        } else {
+            XCTAssertTrue(press("Automation"))
+            _ = press("New Automation", "Create Personal Automation", "Add", "Create Automation")
+        }
+        for _ in 0..<4 where !shortcuts.staticTexts["CarPlay"].firstMatch.isHittable { shortcuts.swipeUp() }
+        XCTAssertTrue(press("CarPlay"))
+        XCTAssertTrue(text("Run Immediately").exists || shortcuts.descendants(matching: .any)["Run Immediately"].firstMatch.exists || press("Next", "Done", "Add"))
+        _ = press("Info", "Details", "Shortcut Details", "More Info")
+        _ = press("Privacy")
+    }
+
     /// Terms, privacy and help each lead to their own page.
     func testWhereTheLinksLead() {
         let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
         func leads(_ link: String, to page: String, line: UInt = #line) {
             safari.terminate()
             app.activate()
+            Thread.sleep(forTimeInterval: 2) // a page that is still closing has links too
             let all = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@ AND elementType IN %@", link, [XCUIElement.ElementType.link, .button].map(\.rawValue)))
             XCTAssertTrue(all.firstMatch.waitForExistence(timeout: 10), line: line)
             for _ in 0..<4 where !all.allElementsBoundByIndex.contains(where: \.isHittable) { app.swipeUp() }

@@ -6,6 +6,8 @@ import Foundation
 final class LiveMiles {
     private var activity: Activity<DriveActivity>?
     private var shown: DriveActivity.ContentState?
+    /// One after the other, so an older number can never arrive last.
+    private var sending: Task<Void, Never>?
 
     func begin(_ tracker: DriveTracker, _ distance: Distance) {
         guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
@@ -20,7 +22,10 @@ final class LiveMiles {
         let state = state(tracker, distance)
         guard state.number != shown?.number else { return }
         shown = state
-        Task { await activity.update(.init(state: state, staleDate: nil)) }
+        sending = Task { [sending] in
+            await sending?.value
+            await activity.update(.init(state: state, staleDate: nil))
+        }
     }
 
     func end() {

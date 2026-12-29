@@ -443,6 +443,7 @@ NOT_HANDED = {
     "only a real iPhone can switch these while the app runs": ["accuracyAuthorization", "let isOff = ", "self.endIfForbidden(", "self.manager.authorizationStatus"],
     "Settings on the simulator, seen in testAllowingLocationLater": ["openSettingsURLString"],
     "the walk that reads on after it stops: testARealDrive, testSayingNoToLocation": ["manager.requestWhenInUseAuthorization", "manager.requestTemporaryFullAccuracyAuthorization", "Task { @MainActor in"],
+    "the order of two quick updates, seen in testTheLockScreenCountsAlong on iOS 26.2": ["sending"],
     "saves the battery and shows nothing": ["manager.stopUpdatingLocation()", "guard state.number != shown", "isUserInteractionEnabled"],
     "only while the phone is locked with a passcode, which no simulator has": ["FileProtectionType"],
     "the simulator answers no whatever it is told, so on a real iPhone": ["pausesLocationUpdatesAutomatically"],
