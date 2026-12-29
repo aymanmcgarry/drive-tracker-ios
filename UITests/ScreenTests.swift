@@ -388,6 +388,11 @@ final class ScreenTests: Walk {
         if find("Continue") != nil { press("Continue") }
         if #available(iOS 27, *) {
             press("New Shortcut")
+            // An iPhone with Apple Intelligence asks for a description first. Edit, in the corner, leads to the actions, but it has no name to find it by.
+            if find("Automation") == nil {
+                shortcuts.coordinate(withNormalizedOffset: .init(dx: 0.89, dy: 0.103)).tap()
+                look()
+            }
             press("Automation")
             scroll(to: "CarPlay")
             press("CarPlay")
@@ -401,8 +406,8 @@ final class ScreenTests: Walk {
         } else {
             press("Automation")
             press("New Automation")
-            scroll(to: "CarPlay")
-            press("CarPlay")
+            scroll(to: "Bluetooth") // CarPlay is only in the list of a real iPhone
+            press("Bluetooth")
             press("Run Immediately")
         }
     }
@@ -423,9 +428,12 @@ final class ScreenTests: Walk {
             // The bar shows only the site. Touched, it shows the whole address.
             let bar = safari.descendants(matching: .any).matching(NSPredicate(format: "identifier IN {'Address', 'TabBarItemTitle', 'URL'} OR label == 'Address'")).firstMatch
             XCTAssertTrue(bar.waitForExistence(timeout: 20), safari.debugDescription, line: line)
-            bar.tap()
-            Thread.sleep(forTimeInterval: 2)
-            let address = safari.textFields.allElementsBoundByIndex.compactMap { $0.value as? String }.joined(separator: " ")
+            var address = ""
+            for _ in 0..<4 where !address.contains("jobcatcherapp.com/") { // while the page still loads, a touch can go by
+                if bar.exists, bar.isHittable { bar.tap() }
+                Thread.sleep(forTimeInterval: 2)
+                address = safari.textFields.allElementsBoundByIndex.compactMap { $0.value as? String }.joined(separator: " ")
+            }
             XCTAssertTrue(address.contains("jobcatcherapp.com/" + page), "\(link) leads to \(address)", line: line)
         }
         open("-demo", "10")
