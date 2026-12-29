@@ -9985,70 +9985,6 @@
         }
       }
     },
-    "Tap the plus, then pick CarPlay, or Bluetooth and your car.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "اضغط على علامة الزائد، ثم اختر ⁨CarPlay⁩، أو اختر ⁨Bluetooth⁩ ثم سيارتك."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Tippe auf das Plus und wähle CarPlay oder Bluetooth und dein Auto."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Toca el signo más y elige CarPlay, o Bluetooth y tu coche."
-          }
-        },
-        "es-419": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Toca el signo más y elige CarPlay, o Bluetooth y tu auto."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Touchez le plus, puis choisissez CarPlay, ou Bluetooth et votre voiture."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Tocca il più, poi scegli CarPlay, oppure Bluetooth e la tua auto."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "プラスをタップし、CarPlay、またはBluetoothと自分の車を選びます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "더하기를 탭하고 CarPlay를 선택하거나, Bluetooth와 내 차를 선택하세요."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Toque no sinal de mais e escolha CarPlay, ou Bluetooth e seu carro."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "點一下加號，選擇 CarPlay，或選擇藍牙和你的車。"
-          }
-        }
-      }
-    },
     "Terms": {
       "localizations": {
         "ar": {
@@ -13035,6 +12971,70 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "mph"
+          }
+        }
+      }
+    },
+    "Make a new automation, then pick CarPlay, or Bluetooth and your car.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "أنشئ عملية تلقائية جديدة، ثم اختر ⁨CarPlay⁩، أو اختر ⁨Bluetooth⁩ ثم سيارتك."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Erstelle eine neue Automation und wähle CarPlay oder Bluetooth und dein Auto."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Crea una automatización nueva y elige CarPlay, o Bluetooth y tu coche."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Crea una automatización nueva y elige CarPlay, o Bluetooth y tu auto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Créez une automatisation, puis choisissez CarPlay, ou Bluetooth et votre voiture."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Crea una nuova automazione, poi scegli CarPlay, oppure Bluetooth e la tua auto."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "新しいオートメーションを作成し、CarPlay、またはBluetoothと自分の車を選びます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "새로운 자동화를 만들고 CarPlay를 선택하거나, Bluetooth와 내 차를 선택하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Crie uma nova automação e escolha CarPlay, ou Bluetooth e seu carro."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "新增自動化，選擇 CarPlay，或選擇藍牙和你的車。"
           }
         }
       }

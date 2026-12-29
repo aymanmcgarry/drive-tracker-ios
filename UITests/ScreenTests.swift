@@ -699,8 +699,10 @@ final class ScreenTests: Walk {
             see("3, Search for Roadquilt and add Start a drive.")
         } else {
             see("1, Open the Shortcuts app and tap Automation.")
+            see("2, Make a new automation, then pick CarPlay, or Bluetooth and your car.")
             see("3, Pick Run Immediately, then add Start a drive from Roadquilt.")
         }
+        keep("29-car-steps", after: 1)
         see("If your iPhone is locked, it can ask you to unlock it first.")
         tap("Close")
         tap("Privacy and terms")

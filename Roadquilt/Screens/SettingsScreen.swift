@@ -150,7 +150,7 @@ struct CarTip: View {
         } else {
             [
                 "Open the Shortcuts app and tap Automation.",
-                "Tap the plus, then pick CarPlay, or Bluetooth and your car.",
+                "Make a new automation, then pick CarPlay, or Bluetooth and your car.",
                 "Pick Run Immediately, then add Start a drive from Roadquilt.",
                 "Make a second one for when your car disconnects, with End drive.",
             ]
