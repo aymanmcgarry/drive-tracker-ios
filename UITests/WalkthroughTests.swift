@@ -270,6 +270,13 @@ final class WalkthroughTests: Walk {
         try store.expireSubscription(productIdentifier: "roadquilt.allroads.month")
         Thread.sleep(forTimeInterval: 3)
         app.activate()
+        let log = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'LOG'")).firstMatch
+        func say(_ s: String) { print("DIAG \(s) ended=\(text("Your plan ended").exists) store=\(store.allTransactions().map { "\($0.identifier) \(String(describing: $0.expirationDate))" })\n" + log.label.split(separator: "\n").suffix(30).map { "DIAG " + $0 }.joined(separator: "\n")) }
+        say("now")
+        Thread.sleep(forTimeInterval: 25); say("25 s later")
+        XCUIDevice.shared.press(.home); Thread.sleep(forTimeInterval: 3); app.activate()
+        Thread.sleep(forTimeInterval: 10); say("second return")
+        app.terminate(); open("-demo", "21"); Thread.sleep(forTimeInterval: 10); say("new launch")
         XCTAssertTrue(text("Your plan ended").waitForExistence(timeout: 20))
         XCTAssertTrue(text("21 drives").exists)
         keep("17b-plan-ended", after: 3)

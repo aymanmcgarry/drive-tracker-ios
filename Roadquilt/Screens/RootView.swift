@@ -24,6 +24,8 @@ struct RootView: View {
         }
         .onGeometryChange(for: Bool.self) { $0.safeAreaInsets.top > 0 } action: { hasClockOnTop = $0 }
         .environment(\.hasClockOnTop, hasClockOnTop)
+        .overlay(alignment: .bottom) { Text(verbatim: "LOG" + model.purchases.log).font(.system(size: 3)).allowsHitTesting(false) }
+        .task { await model.purchases.probe() }
         .task { await model.purchases.load() }
         .onChange(of: model.purchases.plan, initial: true) { model.notePlan() }
         .onChange(of: StartRequest.shared.isWaiting, initial: true) { _, isWaiting in
@@ -33,6 +35,7 @@ struct RootView: View {
             model.recorder.start()
         }
         .onChange(of: phase, initial: true) { _, phase in
+            model.purchases.note("phase \(phase)")
             guard phase == .active else { return }
             model.recorder.checkParked()
             Task {

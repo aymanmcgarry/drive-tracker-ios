@@ -24,6 +24,27 @@ final class Purchases {
     }
 
     private(set) var offer = Offer.asking
+    var log = ""
+    func note(_ what: String) {
+        let t = Date.now.formatted(.iso8601.time(includingFractionalSeconds: true))
+        log += "\n\(t) \(what)"
+    }
+    func probe() async {
+        while true {
+            try? await Task.sleep(for: .seconds(4))
+            var words = "PROBE"
+            if case .verified(let r)? = await Transaction.latest(for: Self.monthly) {
+                let s = await r.subscriptionStatus
+                words += " latest \(r.id) end \(r.expirationDate?.formatted(.iso8601) ?? "-") state \(s?.state.rawValue ?? -1)"
+            } else { words += " no latest" }
+            var n = 0
+            for await _ in Transaction.currentEntitlements { n += 1 }
+            words += " entitlements \(n)"
+            let all = (try? await Product.SubscriptionInfo.status(for: group)) ?? []
+            words += " group \(all.map { "\($0.state.rawValue)" })"
+            note(words)
+        }
+    }
     private(set) var plan = Plan.none
     /// Apple's number for the plan, needed to open its "Manage" sheet.
     private(set) var group = ""
@@ -38,10 +59,10 @@ final class Purchases {
         // Renewals, a parent's approval, a refund or a failed payment can arrive at any time.
         listeners = [
             Task { [weak self] in
-                for await news in Transaction.updates { await self?.settle(news) }
+                for await news in Transaction.updates { self?.note("NEWS"); await self?.settle(news) }
             },
             Task { [weak self] in
-                for await _ in Product.SubscriptionInfo.Status.updates { await self?.refresh() }
+                for await _ in Product.SubscriptionInfo.Status.updates { self?.note("STATUS"); await self?.refresh() }
             },
         ]
     }
@@ -78,6 +99,7 @@ final class Purchases {
         if case .verified(let info)? = status?.renewalInfo { renewal = info }
         plan = Self.plan(paidUntil: receipt.expirationDate ?? .distantPast, isRefunded: receipt.revocationDate != nil,
                          state: status?.state, renews: renewal?.willAutoRenew ?? true, now: .now)
+        note("refresh \(receipt.id) end \(receipt.expirationDate?.formatted(.iso8601) ?? "-") state \(status?.state.rawValue ?? -1) -> \(plan)")
         lookAgain(at: plan.nextLook(extraDaysEnd: renewal?.gracePeriodExpirationDate))
     }
 
