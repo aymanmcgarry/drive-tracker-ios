@@ -1,0 +1,17 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "223EC9CF-EABB-42DE-BEB3-C4F77EDC478F",
+        "deviceName" : "iPhone SE (3rd generation)",
+        "exportedFileName" : "7FD6A7B0-E09E-40A0-99D6-04FE8725B75F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "screen-23-opened-from-the-map_0_8C6867C8-BD13-4B4C-BDBA-9E5EE8F8FF9B.png",
+        "timestamp" : 1798657857.936
+      }
+    ],
+    "testIdentifier" : "WalkthroughTests/testATapOnARoad()",
+    "testIdentifierURL" : "test://com.apple.xcode/Roadquilt/RoadquiltUITests/WalkthroughTests/testATapOnARoad"
+  }
+]
