@@ -299,15 +299,16 @@ final class WalkthroughTests: Walk {
         canvas.draw(picture, in: CGRect(x: 0, y: 0, width: width, height: height))
         // Between the signs on top of the map and the list under it, and on the left, because Apple's own highways on the right are gray too.
         let spots = { (color: (Int, Int, Int)) -> [(x: Int, y: Int)] in
-            (height * 30 / 100 ..< height * 55 / 100).flatMap { y in (20 ..< width * 6 / 10).compactMap { x in
+            (height * 20 / 100 ..< height * 55 / 100).flatMap { y in (20 ..< width * 6 / 10).compactMap { x in
                 let at = (y * width + x) * 4
                 return abs(Int(pixels[at]) - color.0) < 10 && abs(Int(pixels[at + 1]) - color.1) < 10 && abs(Int(pixels[at + 2]) - color.2) < 10 ? (x, y) : nil
             } }
         }
-        let good = spots(color), bad = spots(other)
+        // The edges of Apple's black letters are gray too.
+        let good = spots(color), bad = spots(other), letters = spots((9, 9, 9)) + spots((26, 26, 26))
         func near(_ spot: (x: Int, y: Int), _ all: [(x: Int, y: Int)], _ away: Int) -> Int { all.count { abs($0.x - spot.x) <= away && abs($0.y - spot.y) <= away } }
         let apart = Int(24 * scale) / step // 24 points
-        guard let best = good.filter({ near($0, bad, apart) == 0 }).max(by: { near($0, good, 4) < near($1, good, 4) }) else { return XCTFail("no road of this color on the map: \(good.count), \(bad.count)") }
+        guard let best = good.filter({ near($0, bad, apart) == 0 && near($0, letters, apart / 3) == 0 }).max(by: { near($0, good, 4) < near($1, good, 4) }) else { return XCTFail("no road of this color on the map: \(good.count), \(bad.count)") }
         app.coordinate(withNormalizedOffset: .zero).withOffset(.init(dx: CGFloat(best.x * step) / scale, dy: CGFloat(best.y * step) / scale)).tap()
     }
 
