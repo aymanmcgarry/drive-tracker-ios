@@ -386,9 +386,17 @@ final class ScreenTests: Walk {
             } while Date.now < limit
             XCTFail("none of \(names) among \(all().map(\.words))", line: line)
         }
-        func scroll(to name: String) {
-            // Further down, the search field can lie over it.
-            for _ in 0..<8 where find(name).map({ $0.midY > shortcuts.frame.height * 0.75 }) ?? true { shortcuts.swipeUp(velocity: .slow) }
+        // Rows further down say they are where they aren't, so this one goes by what can be read on the screen.
+        func scrollAndPress(_ name: String, line: UInt = #line) {
+            for _ in 0..<10 {
+                if let place = read().first(where: { $0.words == name })?.place, place.midY < 0.8 {
+                    shortcuts.coordinate(withNormalizedOffset: .init(dx: place.midX, dy: place.midY)).tap()
+                    return look()
+                }
+                shortcuts.swipeUp(velocity: .slow)
+                Thread.sleep(forTimeInterval: 1)
+            }
+            XCTFail("no \(name) among \(read().map(\.words))", line: line)
         }
         look()
         if find("Continue") != nil { press("Continue") }
@@ -401,14 +409,12 @@ final class ScreenTests: Walk {
             }
             press("Automation")
             // CarPlay and the actions of other apps are only there on a real iPhone, so this stops where one searches for Roadquilt.
-            scroll(to: "Airplane Mode")
-            press("Airplane Mode")
+            scrollAndPress("Airplane Mode")
             XCTAssertTrue(all().contains { $0.words.hasPrefix("Search") }, "\(all().map(\.words))")
         } else {
             press("Automation")
             press("New Automation")
-            scroll(to: "Bluetooth") // CarPlay is only in the list of a real iPhone
-            press("Bluetooth")
+            scrollAndPress("Bluetooth") // CarPlay is only in the list of a real iPhone
             press("Run Immediately")
         }
     }

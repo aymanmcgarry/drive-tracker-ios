@@ -59,6 +59,7 @@ final class CheckupTests: XCTestCase {
 
     private func press(_ name: String) {
         XCTAssertTrue(app.buttons[name].firstMatch.waitForExistence(timeout: 15), "no \(name) button")
+        Thread.sleep(forTimeInterval: 1) // on a slow Mac the page can still be on its way up, and then the touch goes by
         (app.buttons.matching(identifier: name).allElementsBoundByIndex.last { $0.isHittable } ?? app.buttons[name].firstMatch).tap()
     }
 
