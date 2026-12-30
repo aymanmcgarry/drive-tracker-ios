@@ -298,9 +298,9 @@ final class WalkthroughTests: Walk {
         let canvas = CGContext(data: &pixels, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
         canvas.interpolationQuality = .none
         canvas.draw(picture, in: CGRect(x: 0, y: 0, width: width, height: height))
-        // Between the signs on top of the map and the list under it.
+        // Between the signs on top of the map and the list under it, and on the left, because Apple's own highways on the right are gray too.
         let spots = { (color: (Int, Int, Int)) -> [(x: Int, y: Int)] in
-            (height * 30 / 100 ..< height * 55 / 100).flatMap { y in (20 ..< width - 20).compactMap { x in
+            (height * 30 / 100 ..< height * 55 / 100).flatMap { y in (20 ..< width * 6 / 10).compactMap { x in
                 let at = (y * width + x) * 4
                 return abs(Int(pixels[at]) - color.0) < 10 && abs(Int(pixels[at + 1]) - color.1) < 10 && abs(Int(pixels[at + 2]) - color.2) < 10 ? (x, y) : nil
             } }

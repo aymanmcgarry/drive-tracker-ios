@@ -66,8 +66,10 @@ final class Purchases {
     /// Right after a purchase the iPhone can still hand out the receipt or the standing of an earlier month, so the new receipt goes first.
     func refresh(new: Transaction? = nil) async {
         defer { hasLooked = true }
-        var latest: Transaction?
-        if case .verified(let receipt)? = await Transaction.latest(for: Self.monthly) { latest = receipt }
+        let hadPlan = plan.isRunning
+        let latest = await Self.askTwiceMore(hadPlan) { await Transaction.latest(for: Self.monthly) } good: { answer in
+            if case .verified(let receipt) = answer { receipt } else { nil }
+        }
         guard let receipt = [new, latest].compactMap({ $0 }).max(by: { $0.purchaseDate < $1.purchaseDate }) else { return plan = .none }
         group = receipt.subscriptionGroupID ?? ""
         var status = await receipt.subscriptionStatus
@@ -124,6 +126,18 @@ final class Purchases {
         guard let month = old(answer) else { return answer }
         await putAway(month)
         return await ask()
+    }
+
+    /// For a moment Apple can say that there is no receipt, or that it isn't sure of it, although all is well.
+    /// Nobody's older drives should turn gray over that, so it is asked again before it is believed.
+    static func askTwiceMore<Answer, Good>(_ hadPlan: Bool, pause: Duration = .seconds(1), _ ask: () async -> Answer?, good: (Answer) -> Good?) async -> Good? {
+        for attempt in 1...3 {
+            let answer = await ask()
+            if let found = answer.flatMap(good) { return found }
+            if attempt == 3 || (answer == nil && !hadPlan) { break }
+            try? await Task.sleep(for: pause)
+        }
+        return nil
     }
 
     nonisolated static func isOver(_ end: Date?, now: Date) -> Bool { end.map { $0 <= now } ?? false }

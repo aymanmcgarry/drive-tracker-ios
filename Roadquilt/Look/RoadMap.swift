@@ -40,6 +40,8 @@ struct RoadMap: UIViewRepresentable {
     var canMove = true
     /// Room at the bottom that a sign covers.
     var coveredBottom: CGFloat = 0
+    /// Room for signs at the top where there is no clock, which makes that room everywhere else.
+    var coveredTop: CGFloat = 0
     var onTap: ((UUID) -> Void)?
 
     func makeUIView(context: Context) -> MKMapView {
@@ -117,7 +119,7 @@ struct RoadMap: UIViewRepresentable {
             if box.width < small, box.height < small { box = box.insetBy(dx: (box.width - small) / 2, dy: (box.height - small) / 2) }
             // Room for the clock. An iPhone Duo has it at the side instead of on top.
             let clock = map.window?.safeAreaInsets ?? .init(top: 1, left: 0, bottom: 0, right: 0)
-            let top: CGFloat = map.bounds.height > 380 ? 100 : clock.top == 0 ? 28 : 64
+            let top: CGFloat = map.bounds.height > 380 ? 100 : clock.top == 0 ? shown.coveredTop + 28 : 64
             map.setVisibleMapRect(box, edgePadding: .init(top: top, left: 32, bottom: shown.coveredBottom + 26, right: 32 + clock.right), animated: animated)
         }
 

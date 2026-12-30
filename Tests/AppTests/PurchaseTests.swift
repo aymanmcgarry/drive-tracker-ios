@@ -127,6 +127,23 @@ final class PurchaseTests: XCTestCase {
         XCTAssertFalse(Purchases.isOver(nil, now: .now))
     }
 
+    /// Apple can lose sight of the receipt for a moment. Nothing is believed before the third time.
+    func testAMomentWithoutAReceiptChangesNothing() async {
+        let cases: [(hadPlan: Bool, answers: [String?], right: String?, asked: Int)] = [
+            (true, ["good"], "good", 1), (true, [nil, "good"], "good", 2), (true, [nil, "unsure", "good"], "good", 3), (true, [nil, nil, nil], nil, 3),
+            (false, ["unsure", "good"], "good", 2), (false, [nil], nil, 1), (false, ["unsure", nil], nil, 2),
+        ]
+        for one in cases {
+            var asked = 0
+            let answer = await Purchases.askTwiceMore(one.hadPlan, pause: .milliseconds(1)) { () -> String? in
+                asked += 1
+                return one.answers[asked - 1]
+            } good: { $0 == "good" ? $0 : nil }
+            XCTAssertEqual(answer, one.right, "\(one)")
+            XCTAssertEqual(asked, one.asked, "\(one)")
+        }
+    }
+
     /// The card is refused when the month is over, and there are no extra days.
     func testARefusedCardClosesThePlan() async throws {
         shelf.billingGracePeriodIsEnabled = false
