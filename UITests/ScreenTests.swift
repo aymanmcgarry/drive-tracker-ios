@@ -259,9 +259,10 @@ final class ScreenTests: Walk {
 
     /// What the card on the Lock Screen and the black island really draw, read from the screen.
     func testTheLockScreenCard() throws {
+        if model.contains("Duo") { throw XCTSkip("This simulator doesn't lock") }
         try openStandingStill()
         Thread.sleep(forTimeInterval: 3)
-        let hasIsland = !["Duo", "SE", "iPad"].contains(where: model.contains)
+        let hasIsland = !["SE", "iPad"].contains(where: model.contains)
         // The time it shows, in minutes, on the same line as other words of the card. The big clock of the phone is somewhere else.
         func clock(_ seen: [(words: String, place: CGRect)], beside: (String) -> Bool) -> Int? {
             guard let line = seen.first(where: { beside($0.words) })?.place else { return nil }
@@ -270,8 +271,7 @@ final class ScreenTests: Walk {
         }
         XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton"))
         Thread.sleep(forTimeInterval: 2)
-        // On an iPhone Duo the home button opens the phone again at once.
-        if model.contains("Duo") { XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton")) } else { XCUIDevice.shared.press(.home) }
+        XCUIDevice.shared.press(.home)
         waitToRead("the miles") { $0.contains { $0.words.contains("4.9 miles") } }
         waitToRead("the clock, twelve and a half minutes after the start") { (12...14).contains(clock($0) { $0.contains("Recording") } ?? 0) }
         keep("25-lock-screen-card")
@@ -318,7 +318,8 @@ final class ScreenTests: Walk {
             let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@ AND label CONTAINS ' mi'", name)).firstMatch
             // Two rows at a time, so none is passed over.
             let list = app.scrollViews.firstMatch, low = list.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.8)), high = low.withOffset(.init(dx: 0, dy: -90))
-            for _ in 0..<16 where !(row.exists && row.isHittable) { low.press(forDuration: 0.05, thenDragTo: high, withVelocity: .slow, thenHoldForDuration: 0.3) }
+            let bottom = app.buttons["Start a drive"].firstMatch.frame.minY // a row that only peeks out over it doesn't count
+            for _ in 0..<16 where !(row.exists && row.isHittable && row.frame.maxY < bottom) { low.press(forDuration: 0.05, thenDragTo: high, withVelocity: .slow, thenHoldForDuration: 0.3) }
             Thread.sleep(forTimeInterval: 1)
             XCTAssertGreaterThan(share(of: color, in: row.screenshot()), 4000, name)
         }
@@ -386,7 +387,8 @@ final class ScreenTests: Walk {
             XCTFail("none of \(names) among \(all().map(\.words))", line: line)
         }
         func scroll(to name: String) {
-            for _ in 0..<6 where find(name) == nil { shortcuts.swipeUp(velocity: .slow) }
+            // Further down, the search field can lie over it.
+            for _ in 0..<8 where find(name).map({ $0.midY > shortcuts.frame.height * 0.75 }) ?? true { shortcuts.swipeUp(velocity: .slow) }
         }
         look()
         if find("Continue") != nil { press("Continue") }
@@ -414,6 +416,10 @@ final class ScreenTests: Walk {
     /// Terms, privacy and help each lead to their own page.
     func testWhereTheLinksLead() {
         let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        // All at one moment, because Safari's fields come and go.
+        func fields(_ part: XCUIElementSnapshot) -> [String] {
+            (part.elementType == .textField ? [part.value as? String ?? ""] : []) + part.children.flatMap(fields)
+        }
         func leads(_ link: String, to page: String, line: UInt = #line) {
             safari.terminate()
             app.activate()
@@ -431,7 +437,7 @@ final class ScreenTests: Walk {
             for _ in 0..<4 where !address.contains("jobcatcherapp.com/") { // while the page still loads, a touch can go by
                 if bar.exists, bar.isHittable { bar.tap() }
                 Thread.sleep(forTimeInterval: 2)
-                address = safari.textFields.allElementsBoundByIndex.compactMap { $0.value as? String }.joined(separator: " ")
+                address = (try? safari.snapshot()).map(fields)?.joined(separator: " ") ?? ""
             }
             XCTAssertTrue(address.contains("jobcatcherapp.com/" + page), "\(link) leads to \(address)", line: line)
         }
@@ -485,6 +491,7 @@ final class ScreenTests: Walk {
         XCTAssertTrue(text("Hours, 0:1").exists)
         XCTAssertTrue(text("Average mph").exists)
         XCTAssertFalse(text("Saved for you").exists)
+        keep("30-saved-drive", after: 1)
         XCTAssertGreaterThan(share(of: green, in: XCUIScreen.main.screenshot(), top: 0.4), 40, "the road is on the map")
         let day = DateFormatter()
         day.locale = Locale(identifier: "en_US")
