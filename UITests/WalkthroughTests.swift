@@ -210,8 +210,7 @@ final class WalkthroughTests: Walk {
     }
 
     func testFromTheEleventhDriveToEveryDrive() {
-        open("-demo", "11")
-        XCTAssertTrue(text("turned gray").waitForExistence(timeout: 20))
+        openWithoutAPlan(drives: 11, saying: "turned gray")
         keep("15-eleventh-drive", after: 5)
         // The gray one can go without paying.
         let gray = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Point Reyes' AND label CONTAINS ' mi'")).firstMatch
@@ -252,7 +251,7 @@ final class WalkthroughTests: Walk {
 
     /// The plan runs out: gray again, said once, nothing lost.
     func testWhenThePlanEnds() throws {
-        open("-demo", "21")
+        openWithoutAPlan()
         app.descendants(matching: .any)["card"].firstMatch.tap()
         tap("Subscribe for $4.99 a month")
         XCTAssertTrue(text("All 21 drives are open").waitForExistence(timeout: 20))
@@ -337,7 +336,7 @@ final class WalkthroughTests: Walk {
     /// A parent says yes while the child still looks at the price. The app has to hear it by itself.
     func testAParentApprovesWhileTheAppIsOpen() throws {
         store.askToBuyEnabled = true
-        open("-demo", "21")
+        openWithoutAPlan()
         app.descendants(matching: .any)["card"].firstMatch.tap()
         tap("Subscribe for $4.99 a month")
         XCTAssertTrue(text("waiting for approval").waitForExistence(timeout: 20))
@@ -409,7 +408,7 @@ final class WalkthroughTests: Walk {
     /// The last paid day passes while the app stays open the whole time. The month is thirty seconds long here.
     func testThePlanEndsWhileTheAppIsOpen() throws {
         store.timeRate = .oneRenewalEveryThirtySeconds
-        open("-demo", "21")
+        openWithoutAPlan()
         app.descendants(matching: .any)["card"].firstMatch.tap()
         tap("Subscribe for $4.99 a month")
         XCTAssertTrue(text("All 21 drives are open").waitForExistence(timeout: 20))
@@ -422,7 +421,7 @@ final class WalkthroughTests: Walk {
 
     /// The card is refused when the month is over. The way out is Apple's own page, never a second purchase.
     func testARefusedCard() throws {
-        open("-demo", "21")
+        openWithoutAPlan()
         app.descendants(matching: .any)["card"].firstMatch.tap()
         XCTAssertTrue(app.buttons["Subscribe for $4.99 a month"].waitForExistence(timeout: 20))
         store.billingGracePeriodIsEnabled = false
@@ -483,7 +482,7 @@ final class WalkthroughTests: Walk {
 
     /// The person's own roads as a poster. Looking is free, sharing is part of the plan.
     func testRoadPosters() {
-        open("-demo", "21")
+        openWithoutAPlan()
         tap("Road posters")
         XCTAssertTrue(text("Poster of December, Night drive").waitForExistence(timeout: 20))
         keep("19-road-posters")

@@ -30,12 +30,12 @@ class Walk: XCTestCase {
     }
 
     /// Apple's pretend store can hand the plan of the test before this one to the first launch, although it was cleared.
-    func openWithoutAPlan() {
-        open("-demo", "21")
-        if text("11 older drives").waitForExistence(timeout: 20) { return }
+    func openWithoutAPlan(drives: Int = 21, saying words: String = "11 older drives") {
+        open("-demo", "\(drives)")
+        if text(words).waitForExistence(timeout: 20) { return }
         store.clearTransactions()
-        open("-demo", "21")
-        XCTAssertTrue(text("11 older drives").waitForExistence(timeout: 20))
+        open("-demo", "\(drives)")
+        XCTAssertTrue(text(words).waitForExistence(timeout: 20))
     }
 
     func keep(_ name: String, after wait: TimeInterval = 1.5) {
