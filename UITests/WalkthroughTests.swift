@@ -461,6 +461,24 @@ final class WalkthroughTests: Walk {
         keep("17d-manage-from-settings", after: 10)
         XCTAssertFalse(app.buttons["Subscribe for $4.99 a month"].exists, "Apple's page opens, not the price")
         XCTAssertGreaterThan(share(of: (242, 242, 247), in: XCUIScreen.main.screenshot()), 3000, "Apple's gray page lies over Settings")
+        // When Apple's page doesn't come, a second press opens it in the browser.
+        let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        safari.terminate()
+        open("-demo", "21", "-noPlanPage")
+        XCTAssertTrue(refused.waitForExistence(timeout: 20))
+        let card = app.descendants(matching: .any)["card"].firstMatch
+        card.tap()
+        XCTAssertFalse(safari.wait(for: .runningForeground, timeout: 4), "Apple gets a moment first")
+        card.tap()
+        XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 20), "from the card")
+        keep("17d-manage-in-the-browser", after: 5)
+        safari.terminate()
+        app.activate()
+        tap("Settings")
+        tap("Manage plan")
+        XCTAssertFalse(safari.wait(for: .runningForeground, timeout: 4), "Apple gets a moment first")
+        tap("Manage plan")
+        XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 20), "from Settings")
     }
 
     /// The person's own roads as a poster. Looking is free, sharing is part of the plan.

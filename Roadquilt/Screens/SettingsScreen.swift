@@ -12,7 +12,7 @@ struct SettingsScreen: View {
     @Environment(\.openURL) private var openURL
     @State private var sheet: Sheet?
     @State private var isDeleting = false
-    @State private var isManaging = false
+    @State private var planPage = PlanPage()
     @State private var message: String?
     @State private var export: URL?
 
@@ -25,7 +25,7 @@ struct SettingsScreen: View {
                     Spacer()
                     CornerButton(symbol: "xmark", name: "Close", color: .ink, ink: .signYellow) { dismiss() }
                 }
-                Button { if hasPlan { isManaging = true } else { sheet = .paywall } } label: {
+                Button { if hasPlan { managePlan() } else { sheet = .paywall } } label: {
                     Sign(color: .signGreen) {
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
@@ -41,7 +41,7 @@ struct SettingsScreen: View {
                 .buttonStyle(.plain).padding(.top, 14).padding(.bottom, 8)
 
                 Group {
-                    if hasPlan { tapRow("Manage plan") { isManaging = true } }
+                    if hasPlan { tapRow("Manage plan") { managePlan() } }
                     tapRow("Your road sign") { sheet = .sign }
                     tapRow("Road posters") { sheet = .posters }
                     row("Distance") {
@@ -91,7 +91,7 @@ struct SettingsScreen: View {
             case .privacy: PrivacyScreen()
             }
         }
-        .manageSubscriptionsSheet(isPresented: $isManaging, subscriptionGroupID: model.purchases.group)
+        .applesPlanPage($planPage, group: model.purchases.group)
         .alert(message ?? "", isPresented: .init(get: { message != nil }, set: { if !$0 { message = nil } })) { Button("OK") {} }
         .alert("Delete every drive?", isPresented: $isDeleting) {
             Button("Delete everything", role: .destructive) {
@@ -104,6 +104,10 @@ struct SettingsScreen: View {
     }
 
     private var hasPlan: Bool { model.purchases.plan.isRunning }
+
+    private func managePlan() {
+        if planPage.press() { openURL(AppInfo.plansURL) }
+    }
 
     private var chevron: some View { Image(systemName: "chevron.forward").font(.system(size: 14, weight: .bold)) }
 

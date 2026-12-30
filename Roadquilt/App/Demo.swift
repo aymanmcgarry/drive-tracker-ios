@@ -9,12 +9,15 @@ import Foundation
 /// and `-cutOff` one that was still going when the phone turned off. `-underWay` is in the middle of a drive that has stood still for a while,
 /// `-short` adds a drive that is too short to hide its ends, and `-again` opens what the launch before this one left. With `-stuck` nothing can be saved or deleted, like on a full iPhone.
 /// `-notExact` is a phone that gives only a rough place, and `-unnamed` adds a drive that waits for its name.
+/// With `-noPlanPage` Apple's page for the plan never comes.
 /// `-startShortcut` and `-endShortcut` press the buttons of the Shortcuts app a few seconds after the start.
 /// `-inKilometers` is for the Australian and Canadian store pictures.
 enum Demo {
     private struct Sample {
         var name: String, day: Int, minutes: Double, line: String
     }
+
+    static var hasNoPlanPage: Bool { ProcessInfo.processInfo.arguments.contains("-noPlanPage") }
 
     @MainActor
     static func model() -> Model? {

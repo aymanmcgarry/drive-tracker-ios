@@ -21,7 +21,8 @@ struct HomeScreen: View {
 
     @Environment(Model.self) private var model
     @State private var sheet: Sheet?
-    @State private var isManaging = false
+    @State private var planPage = PlanPage()
+    @Environment(\.openURL) private var openURL
     /// The drive to delete, while the app asks if that is right.
     @State private var deleting: UUID?
     /// The drive that was opened last, until its screen is closed.
@@ -119,7 +120,7 @@ struct HomeScreen: View {
             Button("Delete", role: .destructive) { model.delete(id) }
             Button("Keep it", role: .cancel) {}
         } message: { _ in Text("It can’t be brought back.") }
-        .manageSubscriptionsSheet(isPresented: $isManaging, subscriptionGroupID: model.purchases.group)
+        .applesPlanPage($planPage, group: model.purchases.group)
         .onAppear {
             guard model.priceIsDue else { return }
             model.priceIsDue = false
@@ -136,7 +137,7 @@ struct HomeScreen: View {
         model.close(card)
         switch card {
         case .planRuns, .planEnded(hasGray: false): break
-        case .paymentFailed: isManaging = true
+        case .paymentFailed: managePlan()
         case .planEnded(hasGray: true), .gray: sheet = .paywall
         case .lockScreen: sheet = .lockScreen
         }
@@ -156,11 +157,15 @@ struct HomeScreen: View {
         .accessibilityIdentifier("card")
     }
 
+    private func managePlan() {
+        if planPage.press() { openURL(AppInfo.plansURL) }
+    }
+
     private func open(_ id: UUID) {
         switch model.door(to: id) {
         case .open: show(id)
         case .price: sheet = .paywall
-        case .managePlan: isManaging = true
+        case .managePlan: managePlan()
         case nil: break
         }
     }
