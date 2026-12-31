@@ -38,6 +38,18 @@ class Walk: XCTestCase {
         XCTAssertTrue(text(words).waitForExistence(timeout: 20))
     }
 
+    /// Leaves the app. The Home button does nothing on the simulated iPhone Duo, so there another app comes to the front.
+    func leave() {
+        if model.contains("Duo") {
+            XCUIApplication(bundleIdentifier: "com.apple.Preferences").activate()
+        } else {
+            XCUIDevice.shared.press(.home)
+        }
+        let limit = Date.now + 15
+        while app.state == .runningForeground, .now < limit { Thread.sleep(forTimeInterval: 0.3) }
+        XCTAssertNotEqual(app.state, .runningForeground, "the app is still in front")
+    }
+
     func keep(_ name: String, after wait: TimeInterval = 1.5) {
         Thread.sleep(forTimeInterval: wait)
         let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())

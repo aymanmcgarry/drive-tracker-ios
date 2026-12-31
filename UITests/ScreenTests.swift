@@ -444,6 +444,8 @@ final class ScreenTests: Walk {
                 if bar.exists, bar.isHittable { bar.tap() }
                 Thread.sleep(forTimeInterval: 2)
                 address = (try? safari.snapshot()).map(fields)?.joined(separator: " ") ?? ""
+                // On an iPad the field can keep only the site for itself while the whole address is on the screen.
+                if !address.contains("jobcatcherapp.com/") { address += read().map { $0.words.filter { !" |".contains($0) } }.joined(separator: " ") }
             }
             XCTAssertTrue(address.contains("jobcatcherapp.com/" + page), "\(link) leads to \(address)", line: line)
         }
