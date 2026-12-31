@@ -2,7 +2,7 @@
 
 Name: Roadquilt (called Roadprint until December 24, 2026, when an app with that name turned up in the App Store). Press one button, drive, and the route is drawn on a map of everywhere the car has been.
 
-**State:** built, not on the App Store. On December 24 the price changed from one payment to $4.99 a month with monthly road posters. The rules in `Core/` pass their tests. Every walk through the app passes on a simulated iPhone 17 (iOS 27.2); every line that shows, keeps or decides something has a test that notices when it breaks (`ci/broken_lines.py`). Nothing has been tried in a real car yet. `design/app-screens.jpg` shows the version before this change.
+**State:** built, not on the App Store. The rules in `Core/` pass their tests, and every walk that can run passes on simulated iPhones from the SE to the 18 Pro Max, on the iPhone Duo and on an iPad (December 31). Every line that shows, keeps or decides something has a test that notices when it breaks (`ci/broken_lines.py`). Nothing has been tried in a real car yet. `design/app-screens.jpg` shows every step as it is now.
 
 ## How it is put together
 
