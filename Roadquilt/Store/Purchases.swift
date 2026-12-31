@@ -1,5 +1,6 @@
 import Observation
 import StoreKit
+import UIKit
 
 /// Sells one thing: All Roads, a monthly plan with every older drive and the road posters.
 @MainActor
@@ -30,9 +31,12 @@ final class Purchases {
         log += "\n\(t) \(what)"
     }
     func probe() async {
+        for name in [UIApplication.willResignActiveNotification, UIApplication.didEnterBackgroundNotification, UIApplication.willEnterForegroundNotification, UIApplication.didBecomeActiveNotification, UIScene.willDeactivateNotification, UIScene.didEnterBackgroundNotification, UIScene.didActivateNotification] {
+            Task { [weak self] in for await _ in NotificationCenter.default.notifications(named: name).map({ _ in 0 }) { self?.note("** \(name.rawValue)") } }
+        }
         while true {
             try? await Task.sleep(for: .seconds(4))
-            var words = "PROBE"
+            var words = "PROBE app \(UIApplication.shared.applicationState.rawValue) scenes \(UIApplication.shared.connectedScenes.map { $0.activationState.rawValue })"
             if case .verified(let r)? = await Transaction.latest(for: Self.monthly) {
                 let s = await r.subscriptionStatus
                 words += " latest \(r.id) end \(r.expirationDate?.formatted(.iso8601) ?? "-") state \(s?.state.rawValue ?? -1)"
