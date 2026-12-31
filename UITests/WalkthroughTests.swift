@@ -469,16 +469,16 @@ final class WalkthroughTests: Walk {
         let card = app.descendants(matching: .any)["card"].firstMatch
         card.tap()
         XCTAssertFalse(safari.wait(for: .runningForeground, timeout: 4), "Apple gets a moment first")
-        card.tap()
-        XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 20), "from the card")
+        // On a slow Mac more than thirty seconds can pass between two presses, and then the next one counts as the first.
+        func pressAgain(_ press: () -> Void) -> Bool { (1...3).contains { _ in press(); return safari.wait(for: .runningForeground, timeout: 15) } }
+        XCTAssertTrue(pressAgain { card.tap() }, "from the card")
         keep("17d-manage-in-the-browser", after: 5)
         safari.terminate()
         app.activate()
         tap("Settings")
         tap("Manage plan")
         XCTAssertFalse(safari.wait(for: .runningForeground, timeout: 4), "Apple gets a moment first")
-        tap("Manage plan")
-        XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 20), "from Settings")
+        XCTAssertTrue(pressAgain { tap("Manage plan") }, "from Settings")
     }
 
     /// The person's own roads as a poster. Looking is free, sharing is part of the plan.
