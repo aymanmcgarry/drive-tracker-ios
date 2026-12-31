@@ -1,0 +1,53 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "EEA643BF-0472-46BA-B5CA-1BC340B11F99.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "screen-17d-manage-in-the-browser_0_27CA3F07-DD93-42BE-9C4E-F839089CE989.png",
+        "timestamp" : 1798702202.111
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "88D0D4E4-3D42-486E-82E9-182C8AE2E0FC.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "screen-17d-manage-from-settings_0_58123925-C973-4356-A3AE-B954043D051F.png",
+        "timestamp" : 1798702177.982
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "C841F884-BD5E-4DEC-8398-33EB0C510157.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "screen-17d-manage-from-the-card_0_821ED8A8-C1FD-4CEC-9611-43C4CBC112AF.png",
+        "timestamp" : 1798702154.909
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "F7F1629A-42B9-4402-B949-9F1054AA99A8.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "screen-17d-manage-at-apple_0_8B40A590-B4AA-4114-B107-5CABD4B23500.png",
+        "timestamp" : 1798702134.534
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "05C22DCA-6EC8-42A1-8643-809849D2E8EC",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "868EB7A1-E401-436E-86AE-6EAC29D5007C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "screen-17c-card-refused_0_DA5937EE-DF6A-4C5D-AD13-E196BD83BBAB.png",
+        "timestamp" : 1798702109.784
+      }
+    ],
+    "testIdentifier" : "WalkthroughTests/testARefusedCard()",
+    "testIdentifierURL" : "test://com.apple.xcode/Roadquilt/RoadquiltUITests/WalkthroughTests/testARefusedCard"
+  }
+]

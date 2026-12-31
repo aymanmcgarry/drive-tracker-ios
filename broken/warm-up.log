@@ -1,0 +1,32 @@
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Roadquilt.xcodeproj -scheme Roadquilt -derivedDataPath build -destination id=05C22DCA-6EC8-42A1-8643-809849D2E8EC -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -collect-test-diagnostics never "-only-testing:RoadquiltTests/PurchaseTests/testOnePriceAMonthAndNothingBoughtYet"
+
+2026-12-31 07:32:36.393628+0000 Roadquilt[15162:53924] [ResourceManifest] Failed to locate resource named "default.csv"
+2026-12-31 07:32:36.543472+0000 Roadquilt[15162:53924] [API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+2026-12-31 07:32:37.382417+0000 Roadquilt[15162:53924] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-31 07:32:37.441499+0000 Roadquilt[15162:53924] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-31 07:32:37.457957+0000 Roadquilt[15162:53924] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-31 07:32:37.529276+0000 Roadquilt[15162:53924] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-31 07:32:37.543574+0000 Roadquilt[15162:53924] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-31 07:32:37.559522+0000 Roadquilt[15162:53924] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+Test Suite 'Selected tests' started at 2026-12-31 07:32:38.163.
+Test Suite 'RoadquiltTests.xctest' started at 2026-12-31 07:32:38.164.
+Test Suite 'PurchaseTests' started at 2026-12-31 07:32:38.164.
+Test Case '-[RoadquiltTests.PurchaseTests testOnePriceAMonthAndNothingBoughtYet]' started.
+Test Case '-[RoadquiltTests.PurchaseTests testOnePriceAMonthAndNothingBoughtYet]' passed (1.621 seconds).
+Test Suite 'PurchaseTests' passed at 2026-12-31 07:32:39.788.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1.621 (1.624) seconds
+Test Suite 'RoadquiltTests.xctest' passed at 2026-12-31 07:32:39.789.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1.621 (1.625) seconds
+Test Suite 'Selected tests' passed at 2026-12-31 07:32:39.789.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1.621 (1.625) seconds
+2026-12-31 07:32:42.767 xcodebuild[14558:50851] [MT] IDETestOperationsObserverDebug: 98.824 elapsed -- Testing started completed.
+2026-12-31 07:32:42.767 xcodebuild[14558:50851] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 07:32:42.767 xcodebuild[14558:50851] [MT] IDETestOperationsObserverDebug: 98.824 sec, +98.824 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/drive-tracker-ios/drive-tracker-ios/build/Logs/Test/Test-Roadquilt-2026.12.31_07-31-03-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

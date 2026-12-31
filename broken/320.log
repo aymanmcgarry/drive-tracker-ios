@@ -1,0 +1,281 @@
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Roadquilt.xcodeproj -scheme Roadquilt -derivedDataPath build -destination id=05C22DCA-6EC8-42A1-8643-809849D2E8EC -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -collect-test-diagnostics never "-only-testing:RoadquiltUITests/WalkthroughTests/testARefusedCard"
+
+2026-12-31 07:40:11.885592+0000 RoadquiltUITests-Runner[23713:82527] [Default] Running tests...
+objc[23713]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.8h33Ks/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1079b4310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.8h33Ks/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x107a08398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-31 07:40:19.243.
+Test Suite 'RoadquiltUITests.xctest' started at 2026-12-31 07:40:19.244.
+Test Suite 'WalkthroughTests' started at 2026-12-31 07:40:19.244.
+Test Case '-[RoadquiltUITests.WalkthroughTests testARefusedCard]' started.
+    t =     0.00s Start Test at 2026-12-31 07:40:19.248
+    t =     0.77s Set Up
+    t =     0.78s     Terminate app.roadquilt.drives:0
+    t =     0.98s Open app.roadquilt.drives
+    t =     0.98s     Launch app.roadquilt.drives
+2026-12-31 07:40:21.423 xcodebuild[23173:79771] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 07:40:21.423 xcodebuild[23173:79771] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     5.39s         Setting up automation session
+    t =     8.71s         Wait for app.roadquilt.drives to idle
+    t =    11.43s Waiting 20.0s for Any (First Match) to exist
+    t =    12.45s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    12.45s         Checking existence of `Any (First Match)`
+    t =    12.69s Tap "card" Any
+    t =    12.69s     Wait for app.roadquilt.drives to idle
+    t =    12.71s     Find the "card" Any
+    t =    12.84s     Check for interrupting elements affecting "card" Button
+    t =    12.92s     Synthesize event
+    t =    13.42s     Wait for app.roadquilt.drives to idle
+    t =    13.51s Waiting 20.0s for "Subscribe for $4.99 a month" Button to exist
+    t =    14.51s     Checking `Expect predicate `existsNoRetry == 1` for object "Subscribe for $4.99 a month" Button`
+    t =    14.51s         Checking existence of `"Subscribe for $4.99 a month" Button`
+    t =    14.57s Waiting 20.0s for "Subscribe for $4.99 a month" Button to exist
+    t =    15.60s     Checking `Expect predicate `existsNoRetry == 1` for object "Subscribe for $4.99 a month" Button`
+    t =    15.60s         Checking existence of `"Subscribe for $4.99 a month" Button`
+    t =    15.68s Get all elements bound by index for: Elements matching predicate '"Subscribe for $4.99 a month" IN identifiers'
+    t =    15.71s Find the "Subscribe for $4.99 a month" Button
+    t =    15.77s Tap "Subscribe for $4.99 a month" Button
+    t =    15.77s     Wait for app.roadquilt.drives to idle
+    t =    15.77s     Find the "Subscribe for $4.99 a month" Button
+    t =    15.82s     Check for interrupting elements affecting "Subscribe for $4.99 a month" Button
+    t =    15.86s     Synthesize event
+    t =    16.17s     Wait for app.roadquilt.drives to idle
+    t =    16.26s Waiting 20.0s for Any (First Match) to exist
+    t =    17.26s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    17.26s         Checking existence of `Any (First Match)`
+    t =    17.30s Tap "card" Any
+    t =    17.30s     Wait for app.roadquilt.drives to idle
+    t =    17.31s     Find the "card" Any
+    t =    17.37s     Check for interrupting elements affecting "card" Button
+    t =    17.42s     Synthesize event
+    t =    17.73s     Wait for app.roadquilt.drives to idle
+    t =    17.75s Pressing Home button
+    t =    21.33s Open app.roadquilt.drives
+    t =    21.33s     Activate app.roadquilt.drives
+    t =    21.37s         Wait for app.roadquilt.drives to idle
+    t =    21.37s Waiting 20.0s for Any (First Match) to exist
+    t =    22.45s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    22.45s         Checking existence of `Any (First Match)`
+    t =    25.13s Added attachment named 'screen-17c-card-refused'
+    t =    25.13s Waiting 20.0s for "Settings" Button to exist
+    t =    26.20s     Checking `Expect predicate `existsNoRetry == 1` for object "Settings" Button`
+    t =    26.20s         Checking existence of `"Settings" Button`
+    t =    26.23s Get all elements bound by index for: Elements matching predicate '"Settings" IN identifiers'
+    t =    26.28s Find the "Settings" Button
+    t =    26.33s Tap "Settings" Button
+    t =    26.33s     Wait for app.roadquilt.drives to idle
+    t =    26.33s     Find the "Settings" Button
+    t =    26.37s     Check for interrupting elements affecting "Settings" Button
+    t =    26.42s     Synthesize event
+    t =    26.72s     Wait for app.roadquilt.drives to idle
+    t =    26.79s Waiting 5.0s for Any (First Match) to exist
+    t =    27.85s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    27.85s         Checking existence of `Any (First Match)`
+    t =    27.92s Checking existence of `"Manage plan" Button`
+    t =    27.97s Waiting 20.0s for "Close" Button to exist
+    t =    29.06s     Checking `Expect predicate `existsNoRetry == 1` for object "Close" Button`
+    t =    29.06s         Checking existence of `"Close" Button`
+    t =    29.16s Get all elements bound by index for: Elements matching predicate '"Close" IN identifiers'
+    t =    29.21s Find the "Close" Button
+    t =    29.28s Tap "xmark" Button
+    t =    29.28s     Wait for app.roadquilt.drives to idle
+    t =    29.28s     Find the "xmark" Button
+    t =    29.34s     Check for interrupting elements affecting "xmark" Button
+    t =    29.38s     Synthesize event
+    t =    29.70s     Wait for app.roadquilt.drives to idle
+    t =    30.04s Checking existence of `Button (First Match)`
+    t =    30.15s Swipe up ScrollView (First Match)
+    t =    30.15s     Wait for app.roadquilt.drives to idle
+    t =    30.16s     Find the ScrollView (First Match)
+    t =    30.20s     Check for interrupting elements affecting ScrollView
+    t =    30.24s     Synthesize event
+    t =    30.69s     Wait for app.roadquilt.drives to idle
+    t =    32.80s Checking existence of `Button (First Match)`
+    t =    32.96s Find the Button (First Match)
+    t =    33.13s Checking existence of `"Point Reyes, 48.2 mi" Button`
+    t =    33.17s Find the "Point Reyes, 48.2 mi" Button
+    t =    33.25s Checking existence of `"Point Reyes, 48.2 mi" Button`
+    t =    33.29s Find the "Point Reyes, 48.2 mi" Button
+    t =    33.36s Checking existence of `"Point Reyes, 48.2 mi" Button`
+    t =    33.41s Find the "Point Reyes, 48.2 mi" Button
+    t =    33.48s Checking existence of `"Point Reyes, 48.2 mi" Button`
+    t =    33.52s Find the "Point Reyes, 48.2 mi" Button
+    t =    33.60s Checking existence of `"Point Reyes, 48.2 mi" Button`
+    t =    33.64s Find the "Point Reyes, 48.2 mi" Button
+    t =    33.71s Checking existence of `"Point Reyes, 48.2 mi" Button`
+    t =    33.75s Find the "Point Reyes, 48.2 mi" Button
+    t =    33.82s Tap "Point Reyes, 48.2 mi" Button
+    t =    33.82s     Wait for app.roadquilt.drives to idle
+    t =    34.05s     Find the "Point Reyes, 48.2 mi" Button
+    t =    34.13s     Check for interrupting elements affecting "Point Reyes, 48.2 mi" Button
+    t =    34.17s     Synthesize event
+    t =    34.48s     Wait for app.roadquilt.drives to idle
+    t =    49.63s Added attachment named 'screen-17d-manage-at-apple'
+    t =    49.63s Checking existence of `"Subscribe for $4.99 a month" Button`
+    t =    49.69s Checking existence of `"Rename" Button`
+    t =    50.40s Open app.roadquilt.drives
+    t =    50.40s     Launch app.roadquilt.drives
+    t =    50.40s         Terminate app.roadquilt.drives:24270
+2026-12-31 07:41:10.695 xcodebuild[23173:79771] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 07:41:10.695 xcodebuild[23173:79771] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    51.88s         Setting up automation session
+    t =    55.32s         Wait for app.roadquilt.drives to idle
+    t =    57.36s Waiting 20.0s for Any (First Match) to exist
+    t =    58.43s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    58.43s         Checking existence of `Any (First Match)`
+    t =    58.57s Tap "card" Any
+    t =    58.57s     Wait for app.roadquilt.drives to idle
+    t =    58.57s     Find the "card" Any
+    t =    58.79s     Check for interrupting elements affecting "card" Button
+    t =    58.88s     Synthesize event
+    t =    59.36s     Wait for app.roadquilt.drives to idle
+    t =    70.46s Added attachment named 'screen-17d-manage-from-the-card'
+    t =    71.68s Open app.roadquilt.drives
+    t =    71.68s     Launch app.roadquilt.drives
+    t =    71.68s         Terminate app.roadquilt.drives:26255
+2026-12-31 07:41:32.521 xcodebuild[23173:79771] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 07:41:32.521 xcodebuild[23173:79771] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    74.03s         Setting up automation session
+    t =    77.36s         Wait for app.roadquilt.drives to idle
+    t =    79.34s Waiting 20.0s for Any (First Match) to exist
+    t =    80.38s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    80.38s         Checking existence of `Any (First Match)`
+    t =    80.55s Waiting 20.0s for "Settings" Button to exist
+    t =    81.61s     Checking `Expect predicate `existsNoRetry == 1` for object "Settings" Button`
+    t =    81.61s         Checking existence of `"Settings" Button`
+    t =    81.65s Get all elements bound by index for: Elements matching predicate '"Settings" IN identifiers'
+    t =    81.71s Find the "Settings" Button
+    t =    81.84s Tap "Settings" Button
+    t =    81.84s     Wait for app.roadquilt.drives to idle
+    t =    81.84s     Find the "Settings" Button
+    t =    81.87s     Check for interrupting elements affecting "Settings" Button
+    t =    81.91s     Synthesize event
+    t =    82.22s     Wait for app.roadquilt.drives to idle
+    t =    82.27s Waiting 20.0s for "Manage plan" Button to exist
+    t =    83.31s     Checking `Expect predicate `existsNoRetry == 1` for object "Manage plan" Button`
+    t =    83.31s         Checking existence of `"Manage plan" Button`
+    t =    83.42s Get all elements bound by index for: Elements matching predicate '"Manage plan" IN identifiers'
+    t =    83.48s Find the "Manage plan" Button
+    t =    83.55s Tap "Manage plan" Button
+    t =    83.55s     Wait for app.roadquilt.drives to idle
+    t =    83.55s     Find the "Manage plan" Button
+    t =    83.60s     Check for interrupting elements affecting "Manage plan" Button
+    t =    83.64s     Synthesize event
+    t =    83.95s     Wait for app.roadquilt.drives to idle
+    t =    94.26s Added attachment named 'screen-17d-manage-from-settings'
+    t =    94.26s Checking existence of `"Subscribe for $4.99 a month" Button`
+    t =    95.28s Terminate com.apple.mobilesafari:0
+    t =    95.28s Open app.roadquilt.drives
+    t =    95.28s     Launch app.roadquilt.drives
+    t =    95.28s         Terminate app.roadquilt.drives:27386
+2026-12-31 07:41:55.532 xcodebuild[23173:79771] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 07:41:55.532 xcodebuild[23173:79771] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    97.10s         Setting up automation session
+    t =   100.35s         Wait for app.roadquilt.drives to idle
+    t =   102.32s Waiting 20.0s for Any (First Match) to exist
+    t =   103.33s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   103.33s         Checking existence of `Any (First Match)`
+    t =   103.44s Tap "card" Any
+    t =   103.45s     Wait for app.roadquilt.drives to idle
+    t =   103.45s     Find the "card" Any
+    t =   103.53s     Check for interrupting elements affecting "card" Button
+    t =   103.60s     Synthesize event
+    t =   103.97s     Wait for app.roadquilt.drives to idle
+    t =   103.97s Wait for com.apple.mobilesafari to become Running Foreground
+    t =   107.98s Tap "card" Button
+    t =   107.98s     Wait for app.roadquilt.drives to idle
+    t =   107.99s     Find the "card" Button
+    t =   108.06s     Check for interrupting elements affecting "card" Button
+    t =   108.13s     Synthesize event
+    t =   108.53s     Wait for app.roadquilt.drives to idle
+    t =   108.59s Wait for com.apple.mobilesafari to become Running Foreground
+    t =   114.08s Added attachment named 'screen-17d-manage-in-the-browser'
+    t =   114.08s Terminate com.apple.mobilesafari:28769
+    t =   115.08s Open app.roadquilt.drives
+    t =   115.08s     Activate app.roadquilt.drives
+    t =   115.51s         Wait for app.roadquilt.drives to idle
+    t =   115.53s Waiting 20.0s for "Settings" Button to exist
+    t =   116.55s     Checking `Expect predicate `existsNoRetry == 1` for object "Settings" Button`
+    t =   116.55s         Checking existence of `"Settings" Button`
+    t =   116.62s Get all elements bound by index for: Elements matching predicate '"Settings" IN identifiers'
+    t =   116.67s Find the "Settings" Button
+    t =   116.75s Tap "Settings" Button
+    t =   116.75s     Wait for app.roadquilt.drives to idle
+    t =   116.76s     Find the "Settings" Button
+    t =   116.86s     Check for interrupting elements affecting "Settings" Button
+    t =   116.91s     Synthesize event
+    t =   117.24s     Wait for app.roadquilt.drives to idle
+    t =   117.34s Waiting 20.0s for "Manage plan" Button to exist
+    t =   118.38s     Checking `Expect predicate `existsNoRetry == 1` for object "Manage plan" Button`
+    t =   118.38s         Checking existence of `"Manage plan" Button`
+    t =   118.82s Get all elements bound by index for: Elements matching predicate '"Manage plan" IN identifiers'
+    t =   118.90s Find the "Manage plan" Button
+    t =   119.03s Tap "Manage plan" Button
+    t =   119.03s     Wait for app.roadquilt.drives to idle
+    t =   119.04s     Find the "Manage plan" Button
+    t =   119.15s     Check for interrupting elements affecting "Manage plan" Button
+    t =   119.23s     Synthesize event
+    t =   119.55s     Wait for app.roadquilt.drives to idle
+    t =   119.55s Wait for com.apple.mobilesafari to become Running Foreground
+    t =   123.56s Waiting 20.0s for "Manage plan" Button to exist
+    t =   124.59s     Checking `Expect predicate `existsNoRetry == 1` for object "Manage plan" Button`
+    t =   124.59s         Checking existence of `"Manage plan" Button`
+    t =   138.62s Get all elements bound by index for: Elements matching predicate '"Manage plan" IN identifiers'
+    t =   141.75s Find the "Manage plan" Button
+    t =   154.92s Tap "Manage plan" Button
+    t =   154.92s     Wait for app.roadquilt.drives to idle
+    t =   155.52s     Find the "Manage plan" Button
+    t =   162.72s     Check for interrupting elements affecting "Manage plan" Button
+    t =   166.51s     Synthesize event
+    t =   168.39s     Wait for app.roadquilt.drives to idle
+    t =   169.12s Wait for com.apple.mobilesafari to become Running Foreground
+    t =   184.13s Waiting 20.0s for "Manage plan" Button to exist
+    t =   185.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Manage plan" Button`
+    t =   185.15s         Checking existence of `"Manage plan" Button`
+    t =   204.57s         Capturing element debug description
+    t =   204.78s     Checking existence of `"Manage plan" Button`
+    t =   235.88s     Checking existence of `"Manage plan" Button` (retry 1)
+    t =   250.36s Get all elements bound by index for: Elements matching predicate '"Manage plan" IN identifiers'
+    t =   251.60s Find the "Manage plan" Button
+    t =   253.87s Tap "Manage plan" Button
+    t =   253.87s     Wait for app.roadquilt.drives to idle
+    t =   253.97s     Find the "Manage plan" Button
+    t =   255.13s     Check for interrupting elements affecting "Manage plan" Button
+    t =   256.61s     Synthesize event
+    t =   257.32s     Wait for app.roadquilt.drives to idle
+    t =   257.34s Wait for com.apple.mobilesafari to become Running Foreground
+    t =   272.35s Waiting 20.0s for "Manage plan" Button to exist
+    t =   273.40s     Checking `Expect predicate `existsNoRetry == 1` for object "Manage plan" Button`
+    t =   273.41s         Checking existence of `"Manage plan" Button`
+    t =   276.94s Get all elements bound by index for: Elements matching predicate '"Manage plan" IN identifiers'
+    t =   277.06s Find the "Manage plan" Button
+    t =   277.28s Tap "Manage plan" Button
+    t =   277.28s     Wait for app.roadquilt.drives to idle
+    t =   277.34s     Find the "Manage plan" Button
+    t =   278.39s     Check for interrupting elements affecting "Manage plan" Button
+    t =   278.56s     Synthesize event
+    t =   278.92s     Wait for app.roadquilt.drives to idle
+    t =   278.93s Wait for com.apple.mobilesafari to become Running Foreground
+/Users/runner/work/drive-tracker-ios/drive-tracker-ios/UITests/WalkthroughTests.swift:481: error: -[RoadquiltUITests.WalkthroughTests testARefusedCard] : XCTAssertTrue failed - from Settings
+    t =   294.64s Tear Down
+    t =   295.05s     Added attachment named 'screen-failed'
+Test Case '-[RoadquiltUITests.WalkthroughTests testARefusedCard]' failed (299.958 seconds).
+Test Suite 'WalkthroughTests' failed at 2026-12-31 07:45:19.207.
+	 Executed 1 test, with 1 failure (0 unexpected) in 299.958 (299.963) seconds
+Test Suite 'RoadquiltUITests.xctest' failed at 2026-12-31 07:45:19.209.
+	 Executed 1 test, with 1 failure (0 unexpected) in 299.958 (299.965) seconds
+Test Suite 'Selected tests' failed at 2026-12-31 07:45:19.211.
+	 Executed 1 test, with 1 failure (0 unexpected) in 299.958 (299.968) seconds
+2026-12-31 07:45:24.308 xcodebuild[23173:79771] [MT] IDETestOperationsObserverDebug: 397.329 elapsed -- Testing started completed.
+2026-12-31 07:45:24.308 xcodebuild[23173:79771] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 07:45:24.308 xcodebuild[23173:79771] [MT] IDETestOperationsObserverDebug: 397.329 sec, +397.329 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/drive-tracker-ios/drive-tracker-ios/build/Logs/Test/Test-Roadquilt-2026.12.31_07-38-46-+0000.xcresult
+
+Failing tests:
+	WalkthroughTests.testARefusedCard()
+
+** TEST EXECUTE FAILED **
+
+Testing started

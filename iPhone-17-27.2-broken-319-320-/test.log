@@ -1,0 +1,4 @@
+1 lines at once in 343 s 
+319 caught: HomeScreen.swift 'if planPage.press() { openURL(AppInfo.plansURL) }' -> '_ = planPage.press()' by testARefusedCard: XCTAssertTrue failed - from the card
+1 lines at once in 420 s 
+320 caught: SettingsScreen.swift 'if planPage.press() { openURL(AppInfo.plansURL) }' -> '_ = planPage.press()' by testARefusedCard: XCTAssertTrue failed - from Settings
