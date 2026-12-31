@@ -438,10 +438,14 @@ final class ScreenTests: Walk {
             Thread.sleep(forTimeInterval: 3)
             // The bar shows only the site. Touched, it shows the whole address.
             let bar = safari.descendants(matching: .any).matching(NSPredicate(format: "identifier IN {'Address', 'TabBarItemTitle', 'URL'} OR label == 'Address'")).firstMatch
-            XCTAssertTrue(bar.waitForExistence(timeout: 20), safari.debugDescription, line: line)
+            _ = bar.waitForExistence(timeout: 20)
             var address = ""
             for _ in 0..<4 where !address.contains("jobcatcherapp.com/") { // while the page still loads, a touch can go by
-                if bar.exists, bar.isHittable { bar.tap() }
+                if bar.exists, bar.isHittable {
+                    bar.tap()
+                } else if let place = read().first(where: { $0.words.contains("jobcatcherapp.com") })?.place { // on an iPad it can have no name
+                    safari.coordinate(withNormalizedOffset: .init(dx: place.midX, dy: place.midY)).tap()
+                }
                 Thread.sleep(forTimeInterval: 2)
                 address = (try? safari.snapshot()).map(fields)?.joined(separator: " ") ?? ""
                 // On an iPad the field can keep only the site for itself while the whole address is on the screen.
